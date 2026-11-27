@@ -1,0 +1,24 @@
+# RunPod Serverless v2 GPU Container (RTX 4090 / NVIDIA L4) for MC-AutoStudio
+FROM nvidia/cuda:12.4.1-runtime-ubuntu22.04
+
+ENV DEBIAN_FRONTEND=noninteractive \
+    BLENDER_BIN=/opt/blender/blender \
+    FFMPEG_BIN=/usr/bin/ffmpeg \
+    BER_WORKSPACE=/tmp/mc_ber_ws \
+    __EGL_VENDOR_LIBRARY_FILENAMES=/usr/share/glvnd/egl_vendor.d/10_nvidia.json
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    python3 python3-pip curl xz-utils ffmpeg \
+    libegl1 libgl1 libgomp1 libxi6 libxkbcommon0 libxrender1 libsm6 \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN mkdir -p /opt/blender && \
+    curl -fsSL https://download.blender.org/release/Blender4.4/blender-4.4.0-linux-x64.tar.xz \
+    | tar -xJ -C /opt/blender --strip-components=1
+
+RUN pip3 install --no-cache-dir runpod fastapi uvicorn
+
+WORKDIR /app
+COPY backend/render_cloud/remote_agent.py /app/remote_agent.py
+
+CMD ["python3", "-c", "import runpod, remote_agent; runpod.serverless.start({'handler': remote_agent.runpod_handler})"]

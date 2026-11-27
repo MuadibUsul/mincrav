@@ -114,3 +114,137 @@ def test_universal_lighting_camera_prefabs_and_srgb() -> None:
     assert any("lantern" in b[0] for b in cwb3.blocks.values())
     assert any("chiseled_stone_bricks" in b[0] for b in cwb3.blocks.values())
     assert len(cwb3.blocks) > 250
+
+
+def test_subtitle_toggle_across_vsdl_cli_overlay_and_compiler(tmp_path: Path) -> None:
+    from backend.compiler.scene_compiler import SceneCompiler
+    from backend.pipeline.studio_cli import _with_render_options
+    from backend.ui.mc_console_overlay import build_mc_console_ass_overlay
+    from backend.vsdl.models import VSDLRenderSpec, load_vsdl_file
+
+    # 1. Default VSDLRenderSpec disables both soft & hard subtitles cleanly
+    default_spec = VSDLRenderSpec()
+    assert default_spec.subtitles_enabled is False
+    assert default_spec.burn_subtitles is False
+
+    # 2. Legacy `burn_subtitles=True` auto-enables `subtitles_enabled`, while explicit `subtitles_enabled=False` suppresses burn
+    legacy_burn = VSDLRenderSpec(burn_subtitles=True)
+    assert legacy_burn.subtitles_enabled is True
+    assert legacy_burn.burn_subtitles is True
+
+    explicit_off = VSDLRenderSpec(subtitles_enabled=False, burn_subtitles=True)
+    assert explicit_off.subtitles_enabled is False
+    assert explicit_off.burn_subtitles is False
+
+    # 3. CLI `--subtitles {off,soft,burn}` & SceneCompiler `TimelineIR` propagation
+    vsdl_path = Path("examples/sanctum-dawn-duel/scene.vsdl.yaml")
+    doc_base = load_vsdl_file(vsdl_path)
+    assert doc_base.render.subtitles_enabled is False
+    assert doc_base.render.burn_subtitles is False
+
+    doc_soft = _with_render_options(doc_base, subtitles="soft")
+    comp_soft = SceneCompiler().compile(doc_soft)
+    assert comp_soft.timeline_ir.subtitles_enabled is True
+    assert comp_soft.timeline_ir.burn_subtitles is False
+
+    doc_burn = _with_render_options(doc_base, subtitles="burn")
+    comp_burn = SceneCompiler().compile(doc_burn)
+    assert comp_burn.timeline_ir.subtitles_enabled is True
+    assert comp_burn.timeline_ir.burn_subtitles is True
+
+    doc_off = _with_render_options(doc_burn, subtitles="off")
+    comp_off = SceneCompiler().compile(doc_off)
+    assert comp_off.timeline_ir.subtitles_enabled is False
+    assert comp_off.timeline_ir.burn_subtitles is False
+
+    # 4. ASS overlay omits bottom spoken subtitles when `include_subtitles=False`
+    sched = [{"shot_id": "s1", "start_sec": 0.5, "end_sec": 2.5, "speaker": "HIM", "text": "测试字幕开关"}]
+    ass_off = build_mc_console_ass_overlay(
+        comp_off.shot_manifests, 24.0, sched, tmp_path / "off.ass", include_subtitles=False
+    )
+    ass_on = build_mc_console_ass_overlay(
+        comp_off.shot_manifests, 24.0, sched, tmp_path / "on.ass", include_subtitles=True
+    )
+    assert "Dialogue: 7," not in ass_off.read_text(encoding="utf-8-sig")
+    assert "Dialogue: 7," in ass_on.read_text(encoding="utf-8-sig")
+
+
+def test_equipped_prop_360_yaw_invariance_and_3d_obb_body_clearance() -> None:
+    import math
+    from backend.motion.prop_ergonomics import (
+        resolve_character_local_offset_world,
+        solve_oriented_box_body_clearance,
+    )
+
+    # 1. Verify 360-degree yaw invariance of character-local `user_offset`
+    local_off = (-0.18, 0.12, 0.02)
+    for yaw_deg in (0.0, 45.0, 90.0, 168.0, 180.0, -135.0, 270.0):
+        yr = math.radians(yaw_deg)
+        # Character `+Y` forward -> `(-sin(yaw), cos(yaw))`; `+X` right -> `(cos(yaw), sin(yaw))`
+        right_xy = (math.cos(yr), math.sin(yr))
+        fwd_xy = (-math.sin(yr), math.cos(yr))
+        wx, wy, wz = resolve_character_local_offset_world(local_off, right_xy, fwd_xy)
+        proj_right = wx * right_xy[0] + wy * right_xy[1]
+        proj_fwd = wx * fwd_xy[0] + wy * fwd_xy[1]
+        assert abs(proj_right - (-0.18)) < 1e-6
+        assert abs(proj_fwd - 0.12) < 1e-6
+        assert abs(wz - 0.02) < 1e-6
+
+    # 2. Verify 3D OBB body-clearance pushes a `-9 deg` tilted tower shield completely outside Head & Torso
+    for yaw_deg in (0.0, 168.0, -90.0):
+        yr = math.radians(yaw_deg)
+        rx, ry = math.cos(yr), math.sin(yr)
+        fx, fy = -math.sin(yr), math.cos(yr)
+        slope = math.radians(-9.0)
+        # Shield axes: x_ax = right, y_ax = tilted forward, z_ax = right x y_ax
+        x_ax = (rx, ry, 0.0)
+        y_ax = (fx * math.cos(slope), fy * math.cos(slope), -math.sin(slope))
+        z_ax = (
+            x_ax[1] * y_ax[2] - x_ax[2] * y_ax[1],
+            x_ax[2] * y_ax[0] - x_ax[0] * y_ax[2],
+            x_ax[0] * y_ax[1] - x_ax[1] * y_ax[0],
+        )
+        out_dir = (-rx, -ry, 0.0)
+        fwd_dir = (fx, fy, 0.0)
+
+        # Build Greathelm Head (`x in [-0.19, 0.19], y in [-0.18, 0.21], z in [1.34, 1.88]`) + Torso vertices in world space
+        body_pts = []
+        for lx in (-0.19, 0.0, 0.19):
+            for ly in (-0.18, 0.05, 0.21):
+                for lz in (1.34, 1.52, 1.88):
+                    body_pts.append((rx * lx + fx * ly, ry * lx + fy * ly, lz))
+        for lx in (-0.42, -0.22, 0.0, 0.22):
+            for ly in (-0.15, 0.18):
+                for lz in (0.72, 1.05, 1.35):
+                    body_pts.append((rx * lx + fx * ly, ry * lx + fy * ly, lz))
+
+        # Intentionally start shield embedded in the face/cheek (`local x = -0.22m, local y = +0.16m, z = 0.90m`)
+        init_pos = (rx * (-0.22) + fx * 0.16, ry * (-0.22) + fy * 0.16, 0.90)
+        b_min = (-0.39, -0.09, -0.69)
+        b_max = (0.39, 0.09, 0.69)
+        s_out, s_fwd = solve_oriented_box_body_clearance(
+            box_pos=init_pos,
+            x_axis=x_ax,
+            y_axis=y_ax,
+            z_axis=z_ax,
+            local_bounds_min=b_min,
+            local_bounds_max=b_max,
+            body_points_world=body_pts,
+            forward_dir_world=fwd_dir,
+            outward_dir_world=out_dir,
+            clearance_margin_m=0.025,
+        )
+        assert s_out > 0.0 or s_fwd > 0.0
+        solved_pos = (
+            init_pos[0] + out_dir[0] * s_out + fwd_dir[0] * s_fwd,
+            init_pos[1] + out_dir[1] * s_out + fwd_dir[1] * s_fwd,
+            init_pos[2],
+        )
+        # Every single Head & Torso point must now lie strictly outside the shield OBB + 2cm margin!
+        for vx, vy, vz in body_pts:
+            dx, dy, dz = vx - solved_pos[0], vy - solved_pos[1], vz - solved_pos[2]
+            px = dx * x_ax[0] + dy * x_ax[1] + dz * x_ax[2]
+            py = dx * y_ax[0] + dy * y_ax[1] + dz * y_ax[2]
+            pz = dx * z_ax[0] + dy * z_ax[1] + dz * z_ax[2]
+            inside = (-0.41 < px < 0.41) and (-0.11 < py < 0.11) and (-0.71 < pz < 0.71)
+            assert not inside, f"Body point still inside shield OBB at yaw={yaw_deg}: {(px, py, pz)}"

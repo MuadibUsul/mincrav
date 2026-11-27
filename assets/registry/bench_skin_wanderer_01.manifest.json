@@ -7,7 +7,7 @@
   "format": "blend",
   "content_sha256": "b0a1db59c7d1e60469e7629f6516ca42c02cf63718e6d4b7a3d1a3059d1ce586",
   "rig_profile": "voxel_humanoid_v2",
-  "archetype": "mail_infantry",
+  "archetype": "civilian_cloth",
   "bounds_m": [
     0.75,
     0.45,

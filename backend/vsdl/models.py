@@ -691,9 +691,18 @@ class VSDLRenderSpec(BaseModel):
     ] = "auto"
     master_target_lufs: float = Field(default=-14.0, ge=-28.0, le=-8.0)
     auto_fit_dialogue_timing: bool = False
+    subtitles_enabled: bool = False
     burn_subtitles: bool = False
     prune_frames_after_encode: Optional[bool] = None
     feature_versions: Optional[Dict[str, StrictInt]] = None
+
+    @model_validator(mode="after")
+    def sync_subtitle_flags(self) -> VSDLRenderSpec:
+        if "subtitles_enabled" not in self.model_fields_set and self.burn_subtitles:
+            self.subtitles_enabled = True
+        elif not self.subtitles_enabled:
+            self.burn_subtitles = False
+        return self
 
 
 class VSDLDocument(BaseModel):

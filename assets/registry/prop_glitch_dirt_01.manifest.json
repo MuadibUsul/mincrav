@@ -7,7 +7,7 @@
   "type": "prop",
   "format": "blend",
   "rig_profile": null,
-  "archetype": "handheld_orb",
+  "archetype": "generic",
   "tags": [
     "glitch",
     "missing_texture",
@@ -39,5 +39,17 @@
     "source": "baitong_ep01_v2_foundry",
     "author": "Voxel Animation Studio",
     "evidence_uri": "local://build_baitong_ep01_assets"
+  },
+  "physics": {
+    "category": "balanced_1h",
+    "mass_kg": 1.15,
+    "com_dist_m": 0.112,
+    "length_m": 0.4,
+    "grip_hands": 1,
+    "restitution": 0.28,
+    "embeds_on_hit": false,
+    "fragile_shatter": false,
+    "default_strike_speed_m_s": 8.5,
+    "impact_impulse_multiplier": 1.0
   }
 }

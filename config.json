@@ -85,6 +85,20 @@
     "udio_api_key": "",
     "enable_demucs_stem_split": true
   },
+  "render_cluster": {
+    "mode": "local",
+    "fallback_to_local": true,
+    "max_cloud_concurrency": 8,
+    "remote_endpoints": [],
+    "remote_api_key": "",
+    "serverless_provider": "none",
+    "runpod_endpoint_id": "",
+    "runpod_api_key": "",
+    "modal_webhook_url": "",
+    "modal_auth_token": "",
+    "colab_drive_sync_dir": "",
+    "colab_auto_unassign_runtime": true
+  },
   "server": {
     "host": "127.0.0.1",
     "port": 8765

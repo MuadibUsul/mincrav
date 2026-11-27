@@ -43,9 +43,9 @@
   "archetype": "staff_obj",
   "physics": {
     "category": "balanced_1h",
-    "mass_kg": 1.85,
-    "com_dist_m": 0.56,
-    "length_m": 1.32,
+    "mass_kg": 1.75,
+    "com_dist_m": 0.42,
+    "length_m": 1.42,
     "grip_hands": 1,
     "restitution": 0.22,
     "embeds_on_hit": false,

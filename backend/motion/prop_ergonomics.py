@@ -179,8 +179,8 @@ def classify_handheld_prop(
     if socket == "back":
         return PropErgonomicProfile(
             archetype="back_scabbard",
-            local_offset=(0.14, -0.16, -0.02),
-            local_rot_deg=(-118.0, 28.0, 90.0),
+            local_offset=(0.12, -0.20, -0.26),
+            local_rot_deg=(-112.0, 42.0, 90.0),
             world_stabilize=False,
         )
 
@@ -276,6 +276,224 @@ def classify_handheld_prop(
     )
 
 
+def resolve_character_local_offset_world(
+    user_offset: Sequence[float],
+    right_xy: Tuple[float, float],
+    fwd_xy: Tuple[float, float],
+) -> Tuple[float, float, float]:
+    """Transform `(dx_right, dy_fwd, dz_up)` from character-local space into world `(wx, wy, wz)`.
+
+    Guarantees 360-degree yaw invariance: e.g. `(-0.18, +0.12, +0.02)` always shifts `18cm` toward
+    the character's left, `12cm` forward in front of the torso, and `2cm` upward regardless of world yaw.
+    """
+    ux, uy, uz = float(user_offset[0]), float(user_offset[1]), float(user_offset[2])
+    rx, ry = float(right_xy[0]), float(right_xy[1])
+    fx, fy = float(fwd_xy[0]), float(fwd_xy[1])
+    r_len = math.hypot(rx, ry)
+    f_len = math.hypot(fx, fy)
+    if r_len > 1e-6:
+        rx, ry = rx / r_len, ry / r_len
+    else:
+        rx, ry = 1.0, 0.0
+    if f_len > 1e-6:
+        fx, fy = fx / f_len, fy / f_len
+    else:
+        fx, fy = 0.0, 1.0
+    return (
+        rx * ux + fx * uy,
+        ry * ux + fy * uy,
+        uz,
+    )
+
+
+def solve_oriented_box_body_clearance(
+    box_pos: Tuple[float, float, float],
+    x_axis: Tuple[float, float, float],
+    y_axis: Tuple[float, float, float],
+    z_axis: Tuple[float, float, float],
+    local_bounds_min: Tuple[float, float, float],
+    local_bounds_max: Tuple[float, float, float],
+    body_points_world: Sequence[Tuple[float, float, float]],
+    forward_dir_world: Tuple[float, float, float],
+    outward_dir_world: Tuple[float, float, float],
+    clearance_margin_m: float = 0.026,
+    max_outward_shift_m: float = 0.14,
+) -> Tuple[float, float]:
+    """Compute `(outward_shift_m, forward_shift_m)` so no body point penetrates the prop's 3D OBB.
+
+    Pure-Python geometric solver usable both in unit tests and inside Blender's per-frame prop baker.
+    """
+    if not body_points_world:
+        return (0.0, 0.0)
+
+    bx0 = float(local_bounds_min[0]) - clearance_margin_m
+    by0 = float(local_bounds_min[1]) - clearance_margin_m
+    bz0 = float(local_bounds_min[2]) - clearance_margin_m
+    bx1 = float(local_bounds_max[0]) + clearance_margin_m
+    by1 = float(local_bounds_max[1]) + clearance_margin_m
+    bz1 = float(local_bounds_max[2]) + clearance_margin_m
+
+    xx, xy, xz = float(x_axis[0]), float(x_axis[1]), float(x_axis[2])
+    yx, yy, yz = float(y_axis[0]), float(y_axis[1]), float(y_axis[2])
+    zx, zy, zz = float(z_axis[0]), float(z_axis[1]), float(z_axis[2])
+    ox, oy, oz = float(outward_dir_world[0]), float(outward_dir_world[1]), float(outward_dir_world[2])
+    fx, fy, fz = float(forward_dir_world[0]), float(forward_dir_world[1]), float(forward_dir_world[2])
+
+    def _penetrating_coords(px: float, py: float, pz: float) -> List[Tuple[float, float, float]]:
+        hits: List[Tuple[float, float, float]] = []
+        for vx, vy, vz in body_points_world:
+            dx, dy, dz = vx - px, vy - py, vz - pz
+            lz = dx * zx + dy * zy + dz * zz
+            if lz < bz0 or lz > bz1:
+                continue
+            lx = dx * xx + dy * xy + dz * xz
+            if lx < bx0 or lx > bx1:
+                continue
+            ly = dx * yx + dy * yy + dz * yz
+            if ly < by0 or ly > by1:
+                continue
+            hits.append((lx, ly, lz))
+        return hits
+
+    px0, py0, pz0 = float(box_pos[0]), float(box_pos[1]), float(box_pos[2])
+    init_hits = _penetrating_coords(px0, py0, pz0)
+    if not init_hits:
+        return (0.0, 0.0)
+
+    # 1. Modest outward lateral shift when inner shield rim grazes head/cheek (`<= max_outward_shift_m`)
+    out_dot_x = ox * xx + oy * xy + oz * xz
+    s_out = 0.0
+    if abs(out_dot_x) > 0.45:
+        lat_candidates: List[float] = []
+        for lx, _ly, _lz in init_hits:
+            # Moving box by `+s * outward_dir` changes `lx = (v - pos).x_axis` by `-s * out_dot_x`
+            if out_dot_x < 0.0:
+                need = (bx1 - lx) / (-out_dot_x)
+            else:
+                need = (lx - bx0) / out_dot_x
+            if 0.0 < need <= max_outward_shift_m * 1.35:
+                lat_candidates.append(need)
+        if lat_candidates:
+            s_out = min(max_outward_shift_m, max(lat_candidates))
+
+    # 2. Exact iterative forward push along `forward_dir_world` until 0 points remain inside the 3D OBB
+    fwd_dot_y = max(0.35, fx * yx + fy * yy + fz * yz)
+    s_fwd = 0.0
+    for _ in range(4):
+        cx = px0 + ox * s_out + fx * s_fwd
+        cy = py0 + oy * s_out + fy * s_fwd
+        cz = pz0 + oz * s_out + fz * s_fwd
+        rem = _penetrating_coords(cx, cy, cz)
+        if not rem:
+            break
+        max_pen_y = max(ly - by0 for _lx, ly, _lz in rem)
+        if max_pen_y <= 0.0:
+            break
+        s_fwd += (max_pen_y + 0.003) / fwd_dot_y
+
+    return (round(s_out, 5), round(s_fwd, 5))
+
+
+def _smooth_non_shrinking_series(vals: Sequence[float]) -> List[float]:
+    """Smooth per-frame clearance shifts without ever dropping below raw collision-free `vals[i]`."""
+    n = len(vals)
+    if n <= 2:
+        return list(vals)
+    env = [0.0] * n
+    weights = ((-2, 0.60), (-1, 0.85), (0, 1.0), (1, 0.85), (2, 0.60))
+    for i in range(n):
+        best = vals[i]
+        for off, w in weights:
+            j = i + off
+            if 0 <= j < n:
+                best = max(best, vals[j] * w)
+        env[i] = best
+    out = [0.0] * n
+    for i in range(n):
+        l_v = env[max(0, i - 1)]
+        c_v = env[i]
+        r_v = env[min(n - 1, i + 1)]
+        out[i] = max(vals[i], 0.25 * l_v + 0.50 * c_v + 0.25 * r_v)
+    return out
+
+
+def _collect_holder_local_bounds(
+    holder: Any,
+    scale: float,
+    fallback_half_h: float,
+) -> Tuple[Tuple[float, float, float], Tuple[float, float, float]]:
+    """Measure exact local `[min_xyz, max_xyz]` (in meters, scaled) of all mesh children under `holder`."""
+    xs: List[float] = []
+    ys: List[float] = []
+    zs: List[float] = []
+    stack = list(getattr(holder, "children", ()))
+    while stack:
+        ch = stack.pop()
+        stack.extend(getattr(ch, "children", ()))
+        if getattr(ch, "type", "") == "MESH" and getattr(ch, "data", None) is not None:
+            ml = ch.matrix_local
+            for v in ch.data.vertices:
+                p = ml @ v.co
+                xs.append(float(p.x) * scale)
+                ys.append(float(p.y) * scale)
+                zs.append(float(p.z) * scale)
+    if not xs:
+        return ((-0.38 * scale, -0.09 * scale, -fallback_half_h * scale), (0.38 * scale, 0.09 * scale, fallback_half_h * scale))
+    return ((min(xs), min(ys), min(zs)), (max(xs), max(ys), max(zs)))
+
+
+def _collect_actor_body_meshes_excluding_arm(scene: Any, arm_obj: Any, bone_name: str) -> List[Any]:
+    """Return character's own `Head / Torso / Leg / opposite-Arm` meshes for shield self-collision push-out."""
+    hold_side = "_L" if bone_name.lower().endswith("_l") else ("_R" if bone_name.lower().endswith("_r") else "")
+    hold_limb = "ArmL" if hold_side == "_L" else ("ArmR" if hold_side == "_R" else "")
+    skip_tokens = (
+        "Eye", "Brow", "Pupil", "Sclera", "Lip", "Teeth", "Tongue", "OralCavity", "Eyelid", "EyeGlow", "Sparkle",
+    )
+    out: List[Any] = []
+    for obj in scene.objects:
+        if getattr(obj, "type", "") != "MESH" or getattr(obj, "data", None) is None:
+            continue
+        if obj.get("semantic_role") == "equipped_prop":
+            continue
+        belongs = (obj.parent == arm_obj) or any(
+            getattr(m, "type", "") == "ARMATURE" and getattr(m, "object", None) == arm_obj
+            for m in getattr(obj, "modifiers", ())
+        )
+        if not belongs:
+            continue
+        nm = obj.name
+        if any(t in nm for t in skip_tokens):
+            continue
+        if hold_limb and (nm.endswith(f"_{hold_limb}") or (hold_side and any(nm.endswith(f"_{p}{hold_side}") for p in ("Palm", "Fingers", "Thumb", "SleeveCuff")))):
+            continue
+        out.append(obj)
+    return out
+
+
+def _sample_evaluated_body_points(body_meshes: Sequence[Any], depsgraph: Any) -> List[Tuple[float, float, float]]:
+    """Sample world-space vertices, edge midpoints, and polygon centers of `body_meshes` at current frame."""
+    pts: List[Tuple[float, float, float]] = []
+    for obj in body_meshes:
+        ev = obj.evaluated_get(depsgraph)
+        me = ev.to_mesh()
+        mw = ev.matrix_world
+        w_verts = [mw @ v.co for v in me.vertices]
+        for wv in w_verts:
+            pts.append((float(wv.x), float(wv.y), float(wv.z)))
+        for ed in me.edges:
+            v0, v1 = w_verts[ed.vertices[0]], w_verts[ed.vertices[1]]
+            pts.append(((float(v0.x) + float(v1.x)) * 0.5, (float(v0.y) + float(v1.y)) * 0.5, (float(v0.z) + float(v1.z)) * 0.5))
+        for poly in me.polygons:
+            if len(poly.vertices) >= 3:
+                inv_k = 1.0 / float(len(poly.vertices))
+                cx = sum(float(w_verts[vi].x) for vi in poly.vertices) * inv_k
+                cy = sum(float(w_verts[vi].y) for vi in poly.vertices) * inv_k
+                cz = sum(float(w_verts[vi].z) for vi in poly.vertices) * inv_k
+                pts.append((cx, cy, cz))
+        ev.to_mesh_clear()
+    return pts
+
+
 def bake_world_stabilized_prop_physics(
     bpy_mod: Any,
     scene: Any,
@@ -305,6 +523,20 @@ def bake_world_stabilized_prop_physics(
     pendulum_state: Dict[int, List[float]] = {idx: [0.0, 0.0, 0.0, 0.0] for idx in range(len(StabilizeJobs))}
     prev_wrist_pos: Dict[int, Any] = {}
 
+    # Pre-cache shield mesh local bounds & wielder's body meshes for real-time 3D OBB self-clearance!
+    shield_bounds_map: Dict[int, Tuple[Tuple[float, float, float], Tuple[float, float, float]]] = {}
+    shield_body_meshes: Dict[int, List[Any]] = {}
+    shield_raw_frames: Dict[int, List[Dict[str, Any]]] = {}
+    for idx_j, job_init in enumerate(StabilizeJobs):
+        prof_init: PropErgonomicProfile = job_init["profile"]
+        if prof_init.archetype in ("shield_blend", "shield_obj"):
+            sc_i = float(job_init.get("scale", 1.0))
+            shield_bounds_map[idx_j] = _collect_holder_local_bounds(job_init["holder"], sc_i, prof_init.half_height_m)
+            shield_body_meshes[idx_j] = _collect_actor_body_meshes_excluding_arm(
+                scene, job_init["arm_obj"], str(job_init["bone_name"])
+            )
+            shield_raw_frames[idx_j] = []
+
     # Collect per-frame world location & XYZ Euler rotation series for each stabilized prop holder
     loc_series: Dict[int, List[Tuple[float, float, float]]] = {idx: [] for idx in range(len(StabilizeJobs))}
     rot_series: Dict[int, List[Tuple[float, float, float]]] = {idx: [] for idx in range(len(StabilizeJobs))}
@@ -312,6 +544,7 @@ def bake_world_stabilized_prop_physics(
     for f in range(1, frame_end + 1):
         scene.frame_set(f)
         bpy_mod.context.view_layer.update()
+        deps = bpy_mod.context.evaluated_depsgraph_get()
 
         for j_idx, job in enumerate(StabilizeJobs):
             arm_obj = job["arm_obj"]
@@ -378,26 +611,47 @@ def bake_world_stabilized_prop_physics(
                 z_ax = shield_right.cross(y_ax).normalized()
                 x_ax = y_ax.cross(z_ax).normalized()
 
+                outward_sign = -1.0 if str(bone_name).lower().endswith("_l") else 1.0
+                outward_dir = shield_right * outward_sign
                 roof_w = guard_w if tgt_slope_deg <= -30.0 else 0.0
                 # Advance forward clearance `+0.16m * roof_w` when pitched `-42 deg` overhead so top rim clears helmet crown!
                 strap_pt = (
                     wrist_w.lerp(elbow_w, 0.28)
-                    + y_ax * 0.155
+                    + y_ax * 0.165
                     + shield_fwd * (0.16 * roof_w - shudder_m * 0.6)
-                    - shield_right * 0.06
+                    + outward_dir * 0.065
+                )
+                u_wx, u_wy, u_wz = resolve_character_local_offset_world(
+                    user_off,
+                    (char_right.x, char_right.y),
+                    (char_fwd.x, char_fwd.y),
                 )
                 min_center_z = ground_z + prof.half_height_m + 0.04
                 base_max_z = ground_z + (0.94 if prof.half_height_m > 0.5 else 1.18)
                 dyn_max_z = base_max_z + max(0.0, tgt_z_off) * guard_w
-                raw_z = (strap_pt.z - 0.22 + user_off[2]) * (1.0 - roof_w) + (ground_z + 0.92 + tgt_z_off - shudder_m) * roof_w
+                raw_z = (strap_pt.z - 0.22 + u_wz) * (1.0 - roof_w) + (ground_z + 0.92 + tgt_z_off - shudder_m) * roof_w
                 if tgt_z_off < -0.05 and guard_w > 1e-3:
                     raw_z = min(raw_z, ground_z + 0.90 + tgt_z_off * guard_w)
                 target_z = max(min_center_z, min(dyn_max_z, raw_z))
-                pos_w = Vector((
-                    strap_pt.x + user_off[0],
-                    strap_pt.y + user_off[1],
+                base_pos_w = Vector((
+                    strap_pt.x + u_wx,
+                    strap_pt.y + u_wy,
                     target_z,
                 ))
+
+                body_pts = _sample_evaluated_body_points(shield_body_meshes.get(j_idx, ()), deps)
+                b_min, b_max = shield_bounds_map[j_idx]
+                s_out_f, s_fwd_f = solve_oriented_box_body_clearance(
+                    box_pos=(base_pos_w.x, base_pos_w.y, base_pos_w.z),
+                    x_axis=(x_ax.x, x_ax.y, x_ax.z),
+                    y_axis=(y_ax.x, y_ax.y, y_ax.z),
+                    z_axis=(z_ax.x, z_ax.y, z_ax.z),
+                    local_bounds_min=b_min,
+                    local_bounds_max=b_max,
+                    body_points_world=body_pts,
+                    forward_dir_world=(shield_fwd.x, shield_fwd.y, shield_fwd.z),
+                    outward_dir_world=(outward_dir.x, outward_dir.y, outward_dir.z),
+                )
 
                 # Orthonormal rotation matrix `[x_ax | y_ax | z_ax]` (`+X` width, `+Y` bronze crest front, `+Z` top!)
                 rot_m = Matrix((
@@ -406,7 +660,16 @@ def bake_world_stabilized_prop_physics(
                     (x_ax.z, y_ax.z, z_ax.z),
                 ))
                 eul = rot_m.to_euler("XYZ")
-                loc_series[j_idx].append((pos_w.x, pos_w.y, pos_w.z))
+                shield_raw_frames[j_idx].append(
+                    {
+                        "base_pos": (base_pos_w.x, base_pos_w.y, base_pos_w.z),
+                        "out_dir": (outward_dir.x, outward_dir.y, outward_dir.z),
+                        "fwd_dir": (shield_fwd.x, shield_fwd.y, shield_fwd.z),
+                        "s_out": s_out_f,
+                        "s_fwd": s_fwd_f,
+                    }
+                )
+                loc_series[j_idx].append((base_pos_w.x, base_pos_w.y, base_pos_w.z))
                 rot_series[j_idx].append((eul.x, eul.y, eul.z))
 
             elif prof.archetype == "bow":
@@ -435,7 +698,12 @@ def bake_world_stabilized_prop_physics(
                 z_ax = x_ax.cross(aim_dir).normalized()
                 y_ax = aim_dir
 
-                pos_w = wrist_w + y_ax * 0.035 + Vector(user_off)
+                u_wx, u_wy, u_wz = resolve_character_local_offset_world(
+                    user_off,
+                    (char_right.x, char_right.y),
+                    (char_fwd.x, char_fwd.y),
+                )
+                pos_w = wrist_w + y_ax * 0.035 + Vector((u_wx, u_wy, u_wz))
                 rot_m = Matrix((
                     (x_ax.x, y_ax.x, z_ax.x),
                     (x_ax.y, y_ax.y, z_ax.y),
@@ -452,7 +720,12 @@ def bake_world_stabilized_prop_physics(
                 grip_anc = job.get("grip_anchor")
                 sc_job = float(job.get("scale", 1.0))
                 bail_h = (float(grip_anc[2]) * sc_job) if (grip_anc and len(grip_anc) == 3 and float(grip_anc[2]) > 0.05) else abs(prof.local_offset[2]) * sc_job
-                bail_w = wrist_w + forearm_dir * 0.042 + char_fwd * 0.025 + Vector(user_off)
+                u_wx, u_wy, u_wz = resolve_character_local_offset_world(
+                    user_off,
+                    (char_right.x, char_right.y),
+                    (char_fwd.x, char_fwd.y),
+                )
+                bail_w = wrist_w + forearm_dir * 0.042 + char_fwd * 0.025 + Vector((u_wx, u_wy, u_wz))
                 # Never let a low crouch push the lantern UP through the fingers: ensure bail stays >= `bail_h + 0.025m` above floor!
                 if bail_w.z < ground_z + bail_h + 0.025:
                     bail_w.z = ground_z + bail_h + 0.025
@@ -481,6 +754,21 @@ def bake_world_stabilized_prop_physics(
                 eul_xyz = eul_l.to_euler("XYZ")
                 loc_series[j_idx].append((origin_w.x, origin_w.y, origin_w.z))
                 rot_series[j_idx].append((eul_xyz.x, eul_xyz.y, eul_xyz.z))
+
+    # Apply smooth non-shrinking 3D body-clearance shifts to all shield trajectories!
+    for j_idx, raw_list in shield_raw_frames.items():
+        if not raw_list:
+            continue
+        sm_out = _smooth_non_shrinking_series([r["s_out"] for r in raw_list])
+        sm_fwd = _smooth_non_shrinking_series([r["s_fwd"] for r in raw_list])
+        new_locs: List[Tuple[float, float, float]] = []
+        for idx_r, r in enumerate(raw_list):
+            bx, by, bz = r["base_pos"]
+            ox, oy, oz = r["out_dir"]
+            fx, fy, fz = r["fwd_dir"]
+            so, sf = sm_out[idx_r], sm_fwd[idx_r]
+            new_locs.append((bx + ox * so + fx * sf, by + oy * so + fy * sf, bz + oz * so + fz * sf))
+        loc_series[j_idx] = new_locs
 
     # Write dense 24fps world-space F-curves onto each `sock_holder` (unparented world object)!
     for j_idx, job in enumerate(StabilizeJobs):

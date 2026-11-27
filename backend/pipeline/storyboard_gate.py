@@ -49,9 +49,12 @@ def run_storyboard_triptych_gate(
         inject_acting_visemes_into_manifests(doc, comp, paths["manifests_dir"], wav_map)
 
     gate_dir = build_dir / "storyboard_gate"
-    if gate_dir.is_dir():
-        shutil.rmtree(gate_dir)
     gate_dir.mkdir(parents=True, exist_ok=True)
+    for stale_png in gate_dir.glob("storyboard_triptych_*.png"):
+        stale_png.unlink(missing_ok=True)
+    burned_prev = gate_dir / "burned_shots"
+    if burned_prev.is_dir():
+        shutil.rmtree(burned_prev)
 
     # Build spoken dialogue schedule for exact subtitle & console timing
     fps = float(comp.timeline_ir.fps)
@@ -78,6 +81,7 @@ def run_storyboard_triptych_gate(
         dialogue_schedule=dialogue_sched,
         ass_path=gate_dir / "gate_console_hud.ass",
         extra_ass_events=extra_ass_events,
+        include_subtitles=bool(doc.render.subtitles_enabled or doc.render.burn_subtitles),
     )
 
     # 1. Render `[f_start, f_mid, f_end]` per shot via persistent Blender 5.3 daemon pool!
@@ -100,20 +104,35 @@ def run_storyboard_triptych_gate(
             m_path = paths["manifests_dir"] / f"{sm.shot_id}.manifest.json"
             b_out = gate_dir / "raw_shots" / f"{sm.shot_id}.blend"
             i_out = gate_dir / "raw_shots" / f"{sm.shot_id}.insp.json"
+            hash_file = fdir / ".shot_hash"
+
+            expected_pngs = [fdir / f"frame_{fl:04d}.png" for fl in (f_s, f_m, f_e)]
+            cache_hit = (
+                hash_file.is_file()
+                and hash_file.read_text(encoding="utf-8").strip() == sm.shot_hash
+                and i_out.is_file()
+                and all(ep.is_file() for ep in expected_pngs)
+            )
+            if not cache_hit and fdir.is_dir():
+                shutil.rmtree(fdir)
 
             tri_pngs: List[Path] = []
             for tag, f_loc in (("start", f_s), ("mid", f_m), ("end", f_e)):
-                pool.render_shot(
-                    manifest_path=m_path,
-                    blend_out=b_out,
-                    frames_dir=fdir,
-                    inspection_out=i_out,
-                    only_frame=f_loc,
-                )
+                if not cache_hit:
+                    pool.render_shot(
+                        manifest_path=m_path,
+                        blend_out=b_out,
+                        frames_dir=fdir,
+                        inspection_out=i_out,
+                        only_frame=f_loc,
+                    )
                 p_rendered = fdir / f"frame_{f_loc:04d}.png"
                 t_sec = (cur_f_global + f_loc - 1) / fps
                 tri_pngs.append(p_rendered)
                 sample_timestamps_sec.append((t_sec, f"{sm.shot_id}_{tag}", p_rendered))
+            if not cache_hit:
+                fdir.mkdir(parents=True, exist_ok=True)
+                hash_file.write_text(sm.shot_hash, encoding="utf-8")
 
             motion = analyze_triptych_motion_delta(tri_pngs[0], tri_pngs[1], tri_pngs[2])
             scale_lbl = estimate_shot_optical_scale(shot_model.camera.position, shot_model.camera.look_at, shot_model.camera.focal_length_mm)
@@ -124,6 +143,7 @@ def run_storyboard_triptych_gate(
             dead_fx = bool(has_dyn_event and motion.get("motion_rms", 0.0) < 0.010)
             bvh_env_cnt = 0
             bvh_self_cnt = 0
+            bvh_prop_cnt = 0
             cam_obs_cnt = 0
             occluded_actors: List[str] = []
             if i_out.is_file():
@@ -132,6 +152,7 @@ def run_storyboard_triptych_gate(
                     bvh_d = insp_d.get("bvh_audit") or {}
                     bvh_env_cnt = int(bvh_d.get("env_overlap_count", 0))
                     bvh_self_cnt = int(bvh_d.get("self_overlap_count", 0))
+                    bvh_prop_cnt = int(bvh_d.get("prop_overlap_count", 0))
                     cam_obs_cnt = int(bvh_d.get("camera_obstruction_count", 0))
                     framing_d = insp_d.get("actor_framing") or {}
                     occluded_actors = [
@@ -156,6 +177,7 @@ def run_storyboard_triptych_gate(
                     "dead_fx_warning": dead_fx,
                     "bvh_env_overlaps": bvh_env_cnt,
                     "bvh_self_overlaps": bvh_self_cnt,
+                    "bvh_prop_overlaps": bvh_prop_cnt,
                     "camera_obstructions": cam_obs_cnt,
                     "head_occluded_actors": occluded_actors,
                     "console_modes": [c.mode for c in shot_model.console_events],
@@ -316,6 +338,7 @@ def run_storyboard_triptych_gate(
     dead_shots = [r["shot_id"] for r in triptych_records if r["dead_fx_warning"]]
     bvh_env_shots = [r["shot_id"] for r in triptych_records if r.get("bvh_env_overlaps", 0) > 0]
     bvh_self_shots = [r["shot_id"] for r in triptych_records if r.get("bvh_self_overlaps", 0) > 0]
+    bvh_prop_shots = [r["shot_id"] for r in triptych_records if r.get("bvh_prop_overlaps", 0) > 0]
     cam_obstructed_shots = [r["shot_id"] for r in triptych_records if r.get("camera_obstructions", 0) > 0]
     occluded_lead_shots = [r["shot_id"] for r in triptych_records if r.get("head_occluded_actors")]
     diagnostics_out = [
@@ -331,12 +354,14 @@ def run_storyboard_triptych_gate(
         "dead_fx_shots": dead_shots,
         "bvh_env_shots": bvh_env_shots,
         "bvh_self_shots": bvh_self_shots,
+        "bvh_prop_shots": bvh_prop_shots,
         "cam_obstructed_shots": cam_obstructed_shots,
         "occluded_lead_shots": occluded_lead_shots,
         "gate_passed": (
             len(dead_shots) == 0
             and scale_dist["WIDE"] >= 0.22
             and len(bvh_env_shots) == 0
+            and len(bvh_prop_shots) == 0
             and len(cam_obstructed_shots) == 0
             and len(occluded_lead_shots) == 0
         ),

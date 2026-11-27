@@ -50,9 +50,9 @@
   "archetype": "shield_obj",
   "physics": {
     "category": "shield_light",
-    "mass_kg": 4.2,
-    "com_dist_m": 0.36,
-    "length_m": 0.72,
+    "mass_kg": 3.4,
+    "com_dist_m": 0.12,
+    "length_m": 0.68,
     "grip_hands": 1,
     "restitution": 0.2,
     "embeds_on_hit": false,

@@ -282,7 +282,7 @@ def test_5_world_rules_swept_capsule_gaze_ik_and_optical_perspective_guard() -> 
     d_after = math.hypot(chars[0]["position"][0] - chars[1]["position"][0], chars[0]["position"][1] - chars[1]["position"][1])
     assert d_after >= 1.15
 
-    cam_b: Dict[str, Any] = {"focal_length_mm": 28.0, "position": [-1.2, -4.6, 1.5], "look_at": [0.0, -2.0, 1.4]}
+    cam_b: Dict[str, Any] = {"focal_length_mm": 32.0, "position": [-0.45, -3.75, 1.5], "look_at": [0.0, -2.0, 1.4]}
     lens_note = enforce_optical_perspective_guard(cam_b, chars)
     assert lens_note is not None and cam_b["focal_length_mm"] >= 38.0
 

@@ -45,5 +45,6 @@
     "source": "minecraft_anvil_importer",
     "author": "bench_vanilla_forest_01",
     "evidence_uri": ""
-  }
+  },
+  "archetype": "natural_terrain"
 }

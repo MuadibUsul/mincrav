@@ -970,9 +970,14 @@ def execute_shot_manifest(
                         anc_o.parent_bone = bn_nm
                         anc_o.matrix_parent_inverse = b_ref.matrix_local.to_3x3().inverted().to_4x4()
                         if is_back:
-                            # Diagonal scabbard position across upper back (`hilt over right shoulder`, blade down-left)
-                            anc_o.location = (0.14, -0.16, -0.02)
-                            anc_o.rotation_euler = (math.radians(-118.0), math.radians(28.0), math.radians(90.0))
+                            # Diagonal scabbard position across back (`hilt clearing blocky head over right shoulder`)
+                            back_ergo = classify_handheld_prop(str(eq.get("asset_id", "")), str(eq.get("file_path", "")), "back")
+                            anc_o.location = back_ergo.local_offset
+                            anc_o.rotation_euler = (
+                                math.radians(back_ergo.local_rot_deg[0]),
+                                math.radians(back_ergo.local_rot_deg[1]),
+                                math.radians(back_ergo.local_rot_deg[2]),
+                            )
                         else:
                             anc_o.location = eff_off
                             anc_o.rotation_euler = (
@@ -1029,6 +1034,11 @@ def execute_shot_manifest(
 
                 if eq_file.suffix.lower() == ".obj":
                     eo = _load_obj_into_scene(bpy, scene, eq_file, f"{inst_id}_Eq_{eq_i}", eq["asset_id"], "equipped_prop")
+                    eo["owner_instance_id"] = str(inst_id)
+                    eo["holder_socket"] = str(eq.get("socket", "hand_r"))
+                    eo["from_socket"] = str(eq.get("from_socket") or "")
+                    eo["switch_at_frame"] = int(sw_frame)
+                    eo["two_handed"] = bool(eq.get("two_handed", False))
                     eo.parent = sock_holder
                 else:
                     with bpy.data.libraries.load(str(eq_file), link=False) as (ef_from, ef_to):
@@ -1037,6 +1047,11 @@ def execute_shot_manifest(
                         if eo is not None:
                             eo.name = f"{inst_id}_Eq_{eq_i}_{eo.name}"
                             eo["semantic_role"] = "equipped_prop"
+                            eo["owner_instance_id"] = str(inst_id)
+                            eo["holder_socket"] = str(eq.get("socket", "hand_r"))
+                            eo["from_socket"] = str(eq.get("from_socket") or "")
+                            eo["switch_at_frame"] = int(sw_frame)
+                            eo["two_handed"] = bool(eq.get("two_handed", False))
                             scene.collection.objects.link(eo)
                             if eo.parent is None:
                                 eo.parent = sock_holder

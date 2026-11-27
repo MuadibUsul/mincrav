@@ -43,9 +43,9 @@
   "archetype": "blade_obj",
   "physics": {
     "category": "balanced_1h",
-    "mass_kg": 1.4,
+    "mass_kg": 1.45,
     "com_dist_m": 0.28,
-    "length_m": 0.92,
+    "length_m": 1.08,
     "grip_hands": 1,
     "restitution": 0.16,
     "embeds_on_hit": false,

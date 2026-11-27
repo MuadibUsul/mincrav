@@ -1079,8 +1079,8 @@
       "physics": {
         "category": "light_tool",
         "mass_kg": 1.35,
-        "com_dist_m": 0.14,
-        "length_m": 0.28,
+        "com_dist_m": 0.36,
+        "length_m": 0.76,
         "grip_hands": 1,
         "restitution": 0.26,
         "embeds_on_hit": false,
@@ -1134,9 +1134,9 @@
       "archetype": "lantern",
       "physics": {
         "category": "light_tool",
-        "mass_kg": 1.45,
-        "com_dist_m": 0.14,
-        "length_m": 0.28,
+        "mass_kg": 1.35,
+        "com_dist_m": 0.36,
+        "length_m": 0.76,
         "grip_hands": 1,
         "restitution": 0.26,
         "embeds_on_hit": false,
@@ -1414,9 +1414,9 @@
       "archetype": "torch_obj",
       "physics": {
         "category": "light_tool",
-        "mass_kg": 0.65,
-        "com_dist_m": 0.18,
-        "length_m": 0.42,
+        "mass_kg": 0.68,
+        "com_dist_m": 0.24,
+        "length_m": 0.58,
         "grip_hands": 1,
         "restitution": 0.26,
         "embeds_on_hit": false,
@@ -2478,9 +2478,9 @@
       "archetype": "blade_obj",
       "physics": {
         "category": "balanced_1h",
-        "mass_kg": 1.4,
+        "mass_kg": 1.45,
         "com_dist_m": 0.28,
-        "length_m": 0.92,
+        "length_m": 1.08,
         "grip_hands": 1,
         "restitution": 0.16,
         "embeds_on_hit": false,
@@ -2534,9 +2534,9 @@
       "archetype": "blade_obj",
       "physics": {
         "category": "heavy_2h",
-        "mass_kg": 2.45,
-        "com_dist_m": 0.42,
-        "length_m": 0.76,
+        "mass_kg": 3.2,
+        "com_dist_m": 0.52,
+        "length_m": 1.15,
         "grip_hands": 2,
         "restitution": 0.18,
         "embeds_on_hit": false,
@@ -2597,9 +2597,9 @@
       "archetype": "shield_obj",
       "physics": {
         "category": "shield_light",
-        "mass_kg": 4.2,
-        "com_dist_m": 0.36,
-        "length_m": 0.72,
+        "mass_kg": 3.4,
+        "com_dist_m": 0.12,
+        "length_m": 0.68,
         "grip_hands": 1,
         "restitution": 0.2,
         "embeds_on_hit": false,
@@ -2653,9 +2653,9 @@
       "archetype": "staff_obj",
       "physics": {
         "category": "balanced_1h",
-        "mass_kg": 1.85,
-        "com_dist_m": 0.56,
-        "length_m": 1.32,
+        "mass_kg": 1.75,
+        "com_dist_m": 0.42,
+        "length_m": 1.42,
         "grip_hands": 1,
         "restitution": 0.22,
         "embeds_on_hit": false,
@@ -2772,9 +2772,9 @@
       "archetype": "generic",
       "physics": {
         "category": "nuisance",
-        "mass_kg": 0.42,
-        "com_dist_m": 0.07,
-        "length_m": 0.17,
+        "mass_kg": 0.22,
+        "com_dist_m": 0.05,
+        "length_m": 0.24,
         "grip_hands": 1,
         "restitution": 0.34,
         "embeds_on_hit": false,
@@ -2835,9 +2835,9 @@
       "archetype": "generic",
       "physics": {
         "category": "nuisance",
-        "mass_kg": 0.42,
-        "com_dist_m": 0.07,
-        "length_m": 0.17,
+        "mass_kg": 0.22,
+        "com_dist_m": 0.05,
+        "length_m": 0.24,
         "grip_hands": 1,
         "restitution": 0.34,
         "embeds_on_hit": false,
@@ -4494,7 +4494,7 @@
       "type": "prop",
       "format": "blend",
       "rig_profile": null,
-      "archetype": "vfx_prop",
+      "archetype": "generic",
       "tags": [
         "beam",
         "delete",
@@ -4527,6 +4527,18 @@
         "source": "baitong_ep01_procedural_foundry",
         "author": "Voxel Animation Studio",
         "evidence_uri": "local://build_baitong_ep01_assets"
+      },
+      "physics": {
+        "category": "heavy_2h",
+        "mass_kg": 35.0,
+        "com_dist_m": 0.55,
+        "length_m": 4.6,
+        "grip_hands": 2,
+        "restitution": 0.28,
+        "embeds_on_hit": false,
+        "fragile_shatter": false,
+        "default_strike_speed_m_s": 8.5,
+        "impact_impulse_multiplier": 1.0
       }
     },
     {
@@ -4538,7 +4550,7 @@
       "type": "prop",
       "format": "blend",
       "rig_profile": null,
-      "archetype": "vfx_prop",
+      "archetype": "generic",
       "tags": [
         "beam",
         "deflect",
@@ -4571,6 +4583,18 @@
         "source": "baitong_ep01_procedural_foundry",
         "author": "Voxel Animation Studio",
         "evidence_uri": "local://build_baitong_ep01_assets"
+      },
+      "physics": {
+        "category": "heavy_2h",
+        "mass_kg": 35.0,
+        "com_dist_m": 0.55,
+        "length_m": 4.2,
+        "grip_hands": 2,
+        "restitution": 0.28,
+        "embeds_on_hit": false,
+        "fragile_shatter": false,
+        "default_strike_speed_m_s": 8.5,
+        "impact_impulse_multiplier": 1.0
       }
     },
     {
@@ -4620,7 +4644,8 @@
         "source": "minecraft_anvil_importer",
         "author": "bench_vanilla_forest_01",
         "evidence_uri": ""
-      }
+      },
+      "archetype": "natural_terrain"
     },
     {
       "asset_id": "entity_000_v2",
@@ -4631,7 +4656,7 @@
       "format": "blend",
       "content_sha256": "5ee6bea288602a521d2eefdd717f2b46b03c54d9c618142c90470cf3630a36f6",
       "rig_profile": "voxel_humanoid_v2",
-      "archetype": "explorer_hero",
+      "archetype": "civilian_cloth",
       "bounds_m": [
         0.88,
         0.56,
@@ -4706,7 +4731,7 @@
       "format": "blend",
       "content_sha256": "9e11cc31207931d2ac996c098859cb268ab56bd80fba3263cc1fa56c51a5c8b6",
       "rig_profile": "voxel_humanoid_v2",
-      "archetype": "mythic_entity",
+      "archetype": "civilian_cloth",
       "bounds_m": [
         0.88,
         0.56,
@@ -4781,7 +4806,7 @@
       "format": "blend",
       "content_sha256": "e89385ada78ae721d861f1f404bcb25ead6b9388b4954271f15744f8edd54807",
       "rig_profile": "voxel_humanoid_v2",
-      "archetype": "mythic_entity",
+      "archetype": "civilian_cloth",
       "bounds_m": [
         0.88,
         0.56,
@@ -4999,7 +5024,7 @@
       "type": "environment",
       "format": "blend",
       "rig_profile": null,
-      "archetype": "fortress_stone",
+      "archetype": "natural_terrain",
       "tags": [
         "code",
         "matrix",
@@ -5142,7 +5167,7 @@
       "type": "prop",
       "format": "blend",
       "rig_profile": null,
-      "archetype": "handheld_orb",
+      "archetype": "generic",
       "tags": [
         "glitch",
         "missing_texture",
@@ -5174,6 +5199,18 @@
         "source": "baitong_ep01_v2_foundry",
         "author": "Voxel Animation Studio",
         "evidence_uri": "local://build_baitong_ep01_assets"
+      },
+      "physics": {
+        "category": "balanced_1h",
+        "mass_kg": 1.15,
+        "com_dist_m": 0.112,
+        "length_m": 0.4,
+        "grip_hands": 1,
+        "restitution": 0.28,
+        "embeds_on_hit": false,
+        "fragile_shatter": false,
+        "default_strike_speed_m_s": 8.5,
+        "impact_impulse_multiplier": 1.0
       }
     },
     {
@@ -5185,7 +5222,7 @@
       "type": "prop",
       "format": "blend",
       "rig_profile": null,
-      "archetype": "vfx_prop",
+      "archetype": "generic",
       "tags": [
         "halo",
         "scavenger",
@@ -5217,6 +5254,18 @@
         "source": "baitong_ep01_v2_foundry",
         "author": "Voxel Animation Studio",
         "evidence_uri": "local://build_baitong_ep01_assets"
+      },
+      "physics": {
+        "category": "heavy_2h",
+        "mass_kg": 35.0,
+        "com_dist_m": 0.55,
+        "length_m": 6.4,
+        "grip_hands": 2,
+        "restitution": 0.28,
+        "embeds_on_hit": false,
+        "fragile_shatter": false,
+        "default_strike_speed_m_s": 8.5,
+        "impact_impulse_multiplier": 1.0
       }
     },
     {
@@ -5228,7 +5277,7 @@
       "type": "prop",
       "format": "blend",
       "rig_profile": null,
-      "archetype": "handheld_orb",
+      "archetype": "generic",
       "tags": [
         "shard",
         "eye",
@@ -5260,6 +5309,18 @@
         "source": "baitong_ep01_v2_foundry",
         "author": "Voxel Animation Studio",
         "evidence_uri": "local://build_baitong_ep01_assets"
+      },
+      "physics": {
+        "category": "nuisance",
+        "mass_kg": 0.25,
+        "com_dist_m": 0.078,
+        "length_m": 0.28,
+        "grip_hands": 1,
+        "restitution": 0.28,
+        "embeds_on_hit": false,
+        "fragile_shatter": false,
+        "default_strike_speed_m_s": 8.5,
+        "impact_impulse_multiplier": 1.0
       }
     },
     {
@@ -5271,7 +5332,7 @@
       "type": "prop",
       "format": "blend",
       "rig_profile": null,
-      "archetype": "vfx_prop",
+      "archetype": "generic",
       "tags": [
         "pig",
         "creature",
@@ -5303,6 +5364,18 @@
         "source": "baitong_ep01_v2_foundry",
         "author": "Voxel Animation Studio",
         "evidence_uri": "local://build_baitong_ep01_assets"
+      },
+      "physics": {
+        "category": "heavy_2h",
+        "mass_kg": 8.52,
+        "com_dist_m": 0.294,
+        "length_m": 1.05,
+        "grip_hands": 2,
+        "restitution": 0.28,
+        "embeds_on_hit": false,
+        "fragile_shatter": false,
+        "default_strike_speed_m_s": 8.5,
+        "impact_impulse_multiplier": 1.0
       }
     },
     {
@@ -5379,7 +5452,8 @@
         "source": "recessed_face_v2_foundry",
         "author": "Voxel Animation Studio",
         "evidence_uri": "local://recessed_face_v2"
-      }
+      },
+      "archetype": "plate_vanguard"
     },
     {
       "asset_id": "crimson_champion_v2",
@@ -5456,7 +5530,8 @@
         "source": "recessed_face_v2_foundry",
         "author": "Voxel Animation Studio",
         "evidence_uri": "local://recessed_face_v2"
-      }
+      },
+      "archetype": "plate_vanguard"
     },
     {
       "asset_id": "elven_ranger_v2",
@@ -5532,7 +5607,8 @@
         "source": "recessed_face_v2_foundry",
         "author": "Voxel Animation Studio",
         "evidence_uri": "local://recessed_face_v2"
-      }
+      },
+      "archetype": "light_ranger"
     },
     {
       "asset_id": "arcane_sage_v2",
@@ -5608,7 +5684,8 @@
         "source": "recessed_face_v2_foundry",
         "author": "Voxel Animation Studio",
         "evidence_uri": "local://recessed_face_v2"
-      }
+      },
+      "archetype": "cloth_scholar"
     },
     {
       "asset_id": "prop_recurve_bow_v2",
@@ -5651,6 +5728,19 @@
         "source": "recessed_face_v2_foundry",
         "author": "Voxel Animation Studio",
         "evidence_uri": "local://recessed_face_v2"
+      },
+      "archetype": "bow",
+      "physics": {
+        "category": "light_tool",
+        "mass_kg": 1.15,
+        "com_dist_m": 0.14,
+        "length_m": 1.22,
+        "grip_hands": 1,
+        "restitution": 0.25,
+        "embeds_on_hit": false,
+        "fragile_shatter": false,
+        "default_strike_speed_m_s": 7.0,
+        "impact_impulse_multiplier": 1.0
       }
     },
     {
@@ -5693,6 +5783,19 @@
         "source": "recessed_face_v2_foundry",
         "author": "Voxel Animation Studio",
         "evidence_uri": "local://recessed_face_v2"
+      },
+      "archetype": "generic",
+      "physics": {
+        "category": "projectile_sharp",
+        "mass_kg": 0.068,
+        "com_dist_m": 0.34,
+        "length_m": 0.82,
+        "grip_hands": 1,
+        "restitution": 0.08,
+        "embeds_on_hit": true,
+        "fragile_shatter": false,
+        "default_strike_speed_m_s": 52.0,
+        "impact_impulse_multiplier": 2.6
       }
     },
     {
@@ -5785,7 +5888,7 @@
       "format": "blend",
       "content_sha256": "975af871e04bb0f75bf87350f54ede6ecce6f4492c3ed71d867b23304d020795",
       "rig_profile": "voxel_humanoid_v2",
-      "archetype": "explorer_hero",
+      "archetype": "mail_infantry",
       "bounds_m": [
         0.92,
         0.62,
@@ -5862,7 +5965,7 @@
       "format": "blend",
       "content_sha256": "cc0ed78817072000204da0bd50f9a6856f2f7b62729c7b134a6daeb038a7a62c",
       "rig_profile": "voxel_humanoid_v2",
-      "archetype": "ranger_agile",
+      "archetype": "light_ranger",
       "bounds_m": [
         0.92,
         0.62,
@@ -6001,7 +6104,8 @@
         "source": "minecraft_world_importer",
         "author": "user_imported_world",
         "evidence_uri": ""
-      }
+      },
+      "archetype": "natural_terrain"
     },
     {
       "asset_id": "bench_mw_cabin_01",
@@ -6072,7 +6176,8 @@
         "source": "minecraft_world_importer",
         "author": "user_imported_world",
         "evidence_uri": ""
-      }
+      },
+      "archetype": "wood_cabin"
     },
     {
       "asset_id": "bench_skin_wanderer_01",
@@ -6083,7 +6188,7 @@
       "format": "blend",
       "content_sha256": "b0a1db59c7d1e60469e7629f6516ca42c02cf63718e6d4b7a3d1a3059d1ce586",
       "rig_profile": "voxel_humanoid_v2",
-      "archetype": "mail_infantry",
+      "archetype": "civilian_cloth",
       "bounds_m": [
         0.75,
         0.45,
@@ -6209,7 +6314,8 @@
         "source": "minecraft_world_importer",
         "author": "user_imported_world",
         "evidence_uri": ""
-      }
+      },
+      "archetype": "natural_terrain"
     }
   ]
 }

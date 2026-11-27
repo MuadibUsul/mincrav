@@ -46,7 +46,7 @@ COMPILER_VERSION = "0.6.0"
 SUBSYSTEM_FEATURE_VERSIONS: Dict[str, int] = {
     "causality": 1,
     "door_physics": 1,
-    "prop_ergonomics": 2,
+    "prop_ergonomics": 3,
     "joint_rom": 1,
 }
 STANDARD_STRIDE_PER_CYCLE_M = round(4.0 * VOXEL_LEG_LENGTH_M * math.sin(math.radians(31.0)), 4)
@@ -143,6 +143,7 @@ class TimelineIR:
     burn_subtitles: bool
     shots: List[ShotBuildManifest]
     dependency_dag: Dict[str, List[str]]
+    subtitles_enabled: bool = False
     subtitles: List[Dict[str, Any]] = field(default_factory=list)
     acts: List[Dict[str, Any]] = field(default_factory=list)
     scenes: List[Dict[str, Any]] = field(default_factory=list)
@@ -1191,6 +1192,7 @@ class SceneCompiler:
             render_mode=doc.render.mode,
             bgm_asset=doc.render.bgm_asset,
             bgm_volume=doc.render.bgm_volume,
+            subtitles_enabled=doc.render.subtitles_enabled,
             burn_subtitles=doc.render.burn_subtitles,
             shots=shot_manifests,
             dependency_dag=dag,

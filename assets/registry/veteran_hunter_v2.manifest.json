@@ -7,7 +7,7 @@
   "format": "blend",
   "content_sha256": "cc0ed78817072000204da0bd50f9a6856f2f7b62729c7b134a6daeb038a7a62c",
   "rig_profile": "voxel_humanoid_v2",
-  "archetype": "ranger_agile",
+  "archetype": "light_ranger",
   "bounds_m": [
     0.92,
     0.62,

@@ -6,280 +6,372 @@
   <meta name="theme-color" content="#0b1116">
   <meta name="application-name" content="MC-AutoStudio · Voxel Animation Studio">
   <title>Voxel Animation Studio · AI 体素动画导演台</title>
-  <link rel="stylesheet" href="/static/style.css?v=20261126a">
-  <script defer src="/static/app.js?v=20261126a"></script>
-  <script defer src="/static/infinite_canvas.js?v=20261126a"></script>
-  <script defer src="/static/studio_v1.js?v=20261126a"></script>
+  <link rel="stylesheet" href="/static/style.css?v=20261127b">
+  <link rel="stylesheet" href="/static/studio_pro.css?v=20261127b">
+  <script defer src="/static/app.js?v=20261127b"></script>
+  <script defer src="/static/infinite_canvas.js?v=20261127b"></script>
+  <script defer src="/static/studio_v1.js?v=20261127b"></script>
 </head>
-<body>
-  <header class="topbar">
-    <a class="brand" href="/" aria-label="Voxel Animation Studio 首页">
-      <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
-      <span>Voxel <strong>Animation Studio</strong></span>
-    </a>
-    <div class="vas-mode-switch" role="tablist" aria-label="工作台模式切换">
-      <button id="modeBtnV1" class="vas-mode-btn is-active" type="button">VSDL 导演工坊</button>
-      <button id="modeBtnClassic" class="vas-mode-btn" type="button">经典快速模式</button>
+<body class="is-studio-spatial">
+  <header class="topbar sp-topbar">
+    <div class="sp-topbar-left">
+      <a class="brand sp-brand" href="/" aria-label="Voxel Animation Studio 首页">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+        <span>Voxel <strong>Studio</strong> <em class="sp-pro-tag">PRO</em></span>
+      </a>
+      <span class="sp-vsep"></span>
+      <div class="sp-proj-switcher">
+        <select id="vasProjectSelect" class="vas-proj-select sp-proj-select" aria-label="选择当前工程"></select>
+        <button id="vasNewProjBtn" class="sp-icon-pill" type="button" title="新建空白分镜工程">+ 新建</button>
+        <span id="vasStateBadge" class="vas-state-pill sp-state-pill">READY</span>
+      </div>
     </div>
-    <div class="top-actions">
-      <span id="runtimeStatus" class="runtime-status" role="status">正在检查运行环境</span>
-      <button id="openSettingsBtn" class="button button-quiet button-small" type="button">设置</button>
+
+    <!-- Center: Laper-Style Workspace Pipeline Stepper -->
+    <nav class="sp-workspace-tabs" role="tablist" aria-label="主工作区导航">
+      <button id="vasTab_project" class="sp-ws-tab is-active" type="button">
+        <span class="sp-step-idx">01</span>空间导演台
+      </button>
+      <button id="vasTab_assets" class="sp-ws-tab" type="button">
+        <span class="sp-step-idx">02</span>资产与声效工坊
+      </button>
+      <button id="vasTab_telemetry" class="sp-ws-tab" type="button">
+        <span class="sp-step-idx">03</span>性能与版权审计
+      </button>
+      <button id="vasTab_settings" class="sp-ws-tab" type="button">
+        <span class="sp-step-idx">04</span>模型与云配置
+      </button>
+    </nav>
+
+    <!-- Right: Explicit Render / Cloud Delivery / Theater Monitor Actions -->
+    <div class="top-actions sp-topbar-right">
+      <div class="vas-mode-switch sp-mini-mode" role="tablist" aria-label="工作台模式切换">
+        <button id="modeBtnV1" class="vas-mode-btn is-active" type="button" title="工业级空间画布模式">空间工坊</button>
+        <button id="modeBtnClassic" class="vas-mode-btn" type="button" title="三步向导简版模式">向导模式</button>
+      </div>
+
+      <button id="vasToggleMonitorBtn" class="sp-top-btn is-monitor" type="button" title="展开/收起悬浮成片监视器与时间轴 (快捷键 M)">
+        ▶ 监视器
+      </button>
+
+      <div class="sp-render-dropdown-wrap">
+        <button id="vasOpenRenderMenuBtn" class="sp-cta-render" type="button">
+          ✦ 导出与渲染出片 ▾
+        </button>
+        <div id="vasRenderMenuPopover" class="sp-render-popover" hidden>
+          <div class="sp-pop-section">
+            <span class="vas-kicker">EXPLICIT GENERATION · 显式渲染交付</span>
+            <label class="check-row sp-pop-check">
+              <input id="vasDualMasterCheck" type="checkbox" checked>
+              <span>🌐 中英双母带独立成片 (<code>film_zh</code> + <code>film_en</code>)</span>
+            </label>
+            <div class="sp-pop-grid2">
+              <button id="vasPreviewBtn" class="button button-quiet button-small" type="button">⚡ 540p 快速预演</button>
+              <button id="vasFinalRenderBtn" class="button button-primary button-small" type="button">🎬 1080p 母带终渲</button>
+            </div>
+            <button id="vasRemasterAudioBtn" class="button button-quiet button-small button-wide" type="button" style="margin-top:.4rem">
+              ♫ 仅秒级重混豆包 3.0 配音与 3D 声场
+            </button>
+          </div>
+          <div class="sp-pop-section">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.35rem">
+              <span class="vas-kicker">MULTI-CHANNEL CLOUD · 算力渠道</span>
+              <span id="vasDriveSyncBadge" class="sp-micro-badge">检测云盘…</span>
+            </div>
+            <select id="vasRenderChannelSelect" class="sp-compact-select">
+              <option value="local">本地 Blender 5.3 守护池 (local)</option>
+              <option value="colab_pack">Google One · Colab L4 加速包 (Drive 同步)</option>
+              <option value="remote_worker">远程云主机 GPU 池 (AutoDL / 火山云)</option>
+              <option value="serverless">Serverless 弹性并发 (RunPod / Modal)</option>
+              <option value="hybrid">混合抢占调度 (本地 + 云端并发)</option>
+            </select>
+            <div class="sp-pop-grid2" style="margin-top:.45rem">
+              <button id="vasColabExportBtn" class="button button-quiet button-small" type="button">☁️ 投递 Colab 包</button>
+              <button id="vasColabImportBtn" class="button button-quiet button-small" type="button">📥 从 Drive 拉回</button>
+            </div>
+            <input id="vasColabZipFileInput" type="file" accept=".zip,application/zip" hidden>
+          </div>
+        </div>
+      </div>
+
+      <span id="runtimeStatus" class="runtime-status sp-dot-only" role="status" title="正在检查运行环境"></span>
+      <button id="openSettingsBtn" class="sp-icon-pill" type="button" title="打开系统与模型密钥设置">⚙</button>
     </div>
   </header>
 
-  <!-- P3/P4 VSDL v1 Production Studio Shell -->
-  <section id="vasStudioShell" class="shell vas-shell" aria-label="AI-Native Voxel Studio v1">
-    <!-- Top Studio Control Bar -->
-    <div class="vas-command-bar">
-      <div class="vas-nav-pills" role="tablist">
-        <button id="vasTab_project" class="vas-nav-pill is-active" type="button">01 · 导演分镜与审片台</button>
-        <button id="vasTab_assets" class="vas-nav-pill" type="button">02 · 资产与动作库 <small>65 / 30</small></button>
-        <button id="vasTab_telemetry" class="vas-nav-pill" type="button">03 · 性能基准与安全审计</button>
-        <button id="vasTab_settings" class="vas-nav-pill" type="button">04 · 系统与模型配置</button>
-      </div>
-      <div class="vas-project-bar">
-        <select id="vasProjectSelect" class="vas-proj-select" aria-label="选择当前工程"></select>
-        <button id="vasNewProjBtn" class="button button-quiet button-small" type="button">+ 新建工程</button>
-        <span id="vasStateBadge" class="vas-state-pill">READY</span>
-      </div>
-    </div>
+  <!-- P3/P4 VSDL v1 Production Studio Shell (Edge-to-Edge Spatial Architecture) -->
+  <section id="vasStudioShell" class="shell vas-shell sp-studio-shell" aria-label="AI-Native Voxel Studio v1">
+    <div id="vasJobBanner" class="vas-job-banner sp-floating-job-banner" hidden></div>
 
-    <div id="vasJobBanner" class="vas-job-banner" hidden></div>
+    <!-- Pane 1: Full-Bleed Stitch × Laper Spatial Director Stage -->
+    <div id="vasPane_project" class="sp-stage-viewport">
+      <!-- Top-Left Floating Multi-Dimension View Switcher (Laper.ai 4-View Architecture) -->
+      <div class="sp-floating-viewbar">
+        <div class="sp-seg-pills" role="tablist" aria-label="分镜多维视图切换">
+          <button id="vasViewCanvasBtn" class="sp-view-pill is-active" type="button" title="Google Stitch 风格 2D 无限空间故事图谱">✦ 空间画布</button>
+          <button id="vasViewTableBtn" class="sp-view-pill" type="button" title="Laper.ai 风格全剧场记通览与连戏精修表">☷ 场记通览表</button>
+          <button id="vasViewCardsBtn" class="sp-view-pill" type="button" title="传统关键帧曲线与卡片审片视图">▦ 故事板卡片</button>
+          <button id="vasViewYamlBtn" class="sp-view-pill" type="button" title="底层确定性 VSDL 0.2 工程源码">&lt;/&gt; VSDL 源码</button>
+        </div>
+        <span id="vasDeckSummary" class="sp-summary-pill">加载图谱中…</span>
+        <span id="vasResolutionTag" class="sp-summary-pill is-mono">1920×1080 · 24 FPS</span>
+      </div>
 
-    <!-- Pane 1: Director Workspace (2-Column Cinema Layout) -->
-    <div id="vasPane_project" class="vas-workspace-grid">
-      <div class="vas-col-main">
-        <!-- Card A: Creative Brief & 7-Agent Composer -->
-        <section class="vas-card">
-          <div class="vas-card-head">
-            <div>
-              <span class="vas-kicker">CREATIVE BRIEF · 7-AGENT PIPELINE</span>
-              <h3>故事构思与自动分镜编排</h3>
+      <!-- DIMENSION 1: Edge-to-Edge Infinite Spatial Canvas -->
+      <section id="vasStoryboardDeckCard" class="sp-canvas-stage">
+        <div id="vasCanvasDeck" class="ic-shell sp-ic-shell">
+          <!-- Left Floating Vertical Stitch Tool Dock -->
+          <aside class="sp-left-rail" aria-label="空间画布工具栏">
+            <button id="icToolSelectBtn" class="sp-rail-btn is-active" type="button" title="指针与框选多选工具 (快捷键 V · Shift+拖拽框选)">↖</button>
+            <button id="icToolHandBtn" class="sp-rail-btn" type="button" title="抓手平移工具 (快捷键 H 或按住空格拖拽)">✋</button>
+            <span class="sp-rail-sep"></span>
+            <button id="icAddSceneBtn" class="sp-rail-btn is-accent" type="button" title="新增场次泳道与建立镜头">+场</button>
+            <button id="icAiOtsBtn" class="sp-rail-btn" type="button" title="AI 将选中镜头裂变为 3 镜 180° 双人正反打">正反</button>
+            <button id="icAiCombatBtn" class="sp-rail-btn" type="button" title="AI 注入 3 镜高燃打斗序列（含顿帧与火星）">战</button>
+            <button id="vasVisualCriticBtn" class="sp-rail-btn" type="button" title="运行 6 维院线视觉导演自审并自动修正遮挡/越轴">审</button>
+            <button id="icAddNoteBtn" class="sp-rail-btn" type="button" title="放置导演灵感便签 (快捷键 N)">签</button>
+            <span class="sp-rail-sep"></span>
+            <button id="icAutoLayoutBtn" class="sp-rail-btn" type="button" title="按 剧本 → 幕 → 场次泳道 → 镜头流 智能重排">排</button>
+            <button id="icZoomInBtn" class="sp-rail-btn" type="button" title="放大视口 (+)">＋</button>
+            <span id="icZoomReadout" class="sp-rail-zoom">75%</span>
+            <button id="icZoomOutBtn" class="sp-rail-btn" type="button" title="缩小视口 (-)">－</button>
+            <button id="icFitBtn" class="sp-rail-btn" type="button" title="自适应全局居中 (快捷键 F)">⌖</button>
+            <button id="icFullscreenBtn" class="sp-rail-btn" type="button" title="纯净沉浸全屏 (Esc 退出)">⛶</button>
+          </aside>
+
+          <div class="ic-body sp-ic-body">
+            <div id="icViewport" class="ic-viewport sp-ic-viewport" tabindex="0" aria-label="2D 无限剧本与分镜空间画布">
+              <div id="icWorld" class="ic-world">
+                <svg id="icEdgesSvg" class="ic-edges-svg" width="1" height="1" style="overflow:visible" aria-hidden="true"></svg>
+                <div id="icLanesLayer" class="ic-layer"></div>
+                <div id="icNodesLayer" class="ic-layer"></div>
+                <div id="icNotesLayer" class="ic-layer"></div>
+                <svg id="icSnapGuidesSvg" class="sp-snap-svg" width="1" height="1" style="overflow:visible" aria-hidden="true"></svg>
+              </div>
+
+              <!-- Rubber-Band Multi-Select Marquee -->
+              <div id="icMarqueeBox" class="sp-marquee-box" hidden></div>
+
+              <!-- Bottom-Left Subtle Shortcut Legend -->
+              <div class="ic-hud-hint sp-hud-hint">
+                <span><kbd>滚轮</kbd>/<kbd>双指</kbd> 平移缩放</span>
+                <span><kbd>Shift+拖拽</kbd> 框选多镜</span>
+                <span><kbd>F</kbd> 居中</span>
+                <span><kbd>Ctrl+K</kbd> 唤起 AI 导演舱</span>
+              </div>
+
+              <!-- Bottom-Right Radar Minimap -->
+              <div class="ic-minimap-wrap sp-minimap-wrap" title="全局雷达导航图（点击任意位置瞬移视口）">
+                <canvas id="icMinimap" width="192" height="118"></canvas>
+              </div>
             </div>
-            <div class="vas-preset-chips">
-              <button type="button" class="vas-chip-btn" data-preset="red_door">《红门》30s</button>
-              <button type="button" class="vas-chip-btn" data-preset="snow">雪山哨所 15s</button>
-              <button type="button" class="vas-chip-btn" data-preset="library">奥术藏书阁 15s</button>
+
+            <!-- Floating Right Glass Node Inspector Drawer -->
+            <aside id="icInspector" class="ic-inspector sp-floating-inspector" aria-label="选中节点精修检查器">
+              <div class="ic-insp-head sp-insp-head">
+                <div style="min-width:0">
+                  <span id="icInspKicker" class="vas-kicker">NODE INSPECTOR</span>
+                  <h4 id="icInspTitle">点击画布节点查看详情</h4>
+                </div>
+                <button id="icInspCloseBtn" class="ic-btn ic-btn-icon" type="button" title="收起右侧检查器">×</button>
+              </div>
+              <div id="icInspContent" class="ic-insp-body sp-insp-body">
+                <p class="muted"><small>点击画布中的 <strong>剧本总纲、幕节点、场次泳道</strong> 或 <strong>任意分镜卡</strong>，即可在此精修台词、<strong>豆包 3.0 实时试听</strong>、运镜焦段与光影母版，未改动镜头保持 <code>0.0s</code> 缓存复用。</small></p>
+              </div>
+            </aside>
+          </div>
+        </div>
+
+        <!-- DIMENSION 2: Laper.ai Production Continuity Spreadsheet View -->
+        <div id="vasTableDeck" class="sp-deck-scroll" hidden>
+          <div class="sp-table-header-bar">
+            <div>
+              <span class="vas-kicker">LAPER PRODUCTION CONTINUITY SHEET · 场记与连戏精修通览表</span>
+              <h4>全剧镜头参数、豆包 3.0 对白试听与 180° 轴线连戏总表</h4>
+            </div>
+            <div class="sp-table-actions">
+              <span id="vasTableStatsBadge" class="vas-mono-tag">0 镜</span>
             </div>
           </div>
+          <div id="vasLaperTableWrap" class="sp-laper-table-wrap"></div>
+        </div>
 
-          <div class="vas-brief-fields">
+        <!-- DIMENSION 3: Sequential Storyboard Keyframe Cards -->
+        <div id="vasCardsDeck" class="sp-deck-scroll" hidden>
+          <div id="vasSceneFilterBar" class="vas-preset-chips" style="margin-bottom:12px" hidden></div>
+          <div id="vasShotsGrid" class="vas-shots-stack"></div>
+        </div>
+
+        <!-- DIMENSION 4: Deterministic VSDL 0.2 Source Editor -->
+        <div id="vasYamlDeck" class="sp-deck-scroll" hidden>
+          <div class="vas-yaml-toolbar">
+            <span class="muted"><small>直接修改 YAML 后将经过 Pydantic Schema 与 SceneCompiler 静态物理/连戏校验，仅变更镜头重算哈希。</small></span>
+            <button id="vasSaveYamlBtn" class="button button-small button-primary" type="button">✓ 校验并保存 VSDL</button>
+          </div>
+          <textarea id="vasYamlEditor" class="vas-code-editor sp-yaml-full" rows="26" spellcheck="false"></textarea>
+        </div>
+      </section>
+
+      <!-- Bottom-Center Floating Google Stitch Multimodal Omni-Prompt Capsule -->
+      <section id="vasOmniPromptDock" class="sp-omni-dock" aria-label="AI 导演指令与剧本立项舱">
+        <div class="sp-omni-bar-top">
+          <button id="vasToggleOmniExpandBtn" class="sp-omni-pill-toggle" type="button" title="展开/折叠完整剧作立项参数面板">
+            <span class="sp-sparkle-dot"></span>
+            <strong id="vasOmniModeTitle">AI 空间导演舱</strong>
+            <span id="vasOmniContextChip" class="sp-ctx-chip">@全片剧本</span>
+            <span id="vasOmniChevron" style="opacity:.7">▴ 参数与预设</span>
+          </button>
+
+          <div class="vas-preset-chips sp-omni-presets">
+            <button type="button" class="vas-chip-btn sp-mini-chip" data-preset="red_door">《红门》30s</button>
+            <button type="button" class="vas-chip-btn sp-mini-chip" data-preset="snow">雪山哨所 15s</button>
+            <button type="button" class="vas-chip-btn sp-mini-chip" data-preset="library">奥术藏书阁 15s</button>
+          </div>
+        </div>
+
+        <!-- Expandable Macro Brief Drawer (Collapsed by default so 92% of viewport is pure canvas!) -->
+        <div id="vasOmniParamsDrawer" class="sp-omni-drawer" hidden>
+          <div class="sp-omni-grid">
             <div class="vas-field">
-              <label for="vasTitleInput">短片标题</label>
+              <label for="vasTitleInput">影片标题</label>
               <input id="vasTitleInput" type="text" value="The Red Door (红门)">
             </div>
             <div class="vas-field">
-              <label for="vasPromptInput">剧情梗概与镜头构想</label>
-              <textarea id="vasPromptInput" rows="3" placeholder="描述角色、环境氛围与关键交互动作，7 个结构化 Agent 将在白名单资产约束下编译为确定性 VSDL 工程…">雨夜森林与木屋，镜头推近；小探险家走向木屋停步回头，随后看到门缝渗出红光，犹豫伸手推开红门，红光暴涨切黑。</textarea>
+              <label for="vasDirectorSkillSelect">导演风格 Skill</label>
+              <select id="vasDirectorSkillSelect">
+                <option value="squared_cinematic" selected>Squared Media 叙事电影导演</option>
+                <option value="action_choreography">Black Plasma 高燃动作张力</option>
+                <option value="suspense_thriller">希区柯克悬疑滑动变焦</option>
+              </select>
             </div>
-            <div class="vas-spec-grid vas-spec-grid-4">
-              <div class="vas-field">
-                <label for="vasDirectorSkillSelect">导演与动画 Skill</label>
-                <select id="vasDirectorSkillSelect">
-                  <option value="squared_cinematic" selected>Squared Media 叙事电影导演</option>
-                  <option value="action_choreography">Black Plasma 高燃动作张力</option>
-                  <option value="suspense_thriller">希区柯克悬疑滑动变焦</option>
-                </select>
-              </div>
-              <div class="vas-field">
-                <label for="vasDurationSelect">片长与幕场规格</label>
-                <select id="vasDurationSelect">
-                  <option value="360">15 秒 · 单场短片 (360帧)</option>
-                  <option value="720" selected>30 秒 · 单场成片 (720帧)</option>
-                  <option value="1440">60 秒 · 双场叙事 (1440帧)</option>
-                  <option value="2160">90 秒 · 三幕剧集 (2160帧)</option>
-                  <option value="7200">5 分钟 · 10场章节 (7200帧)</option>
-                  <option value="21600">15 分钟 · 20场单元剧 (21600帧)</option>
-                  <option value="86400">60 分钟 · 80场小电影 (86400帧)</option>
-                </select>
-              </div>
-              <div class="vas-field">
-                <label for="vasCastCountSelect">同屏阵容 / 对手戏</label>
-                <select id="vasCastCountSelect">
-                  <option value="1" selected>1 人独角叙事</option>
-                  <option value="2">2 人双主角正反打对话</option>
-                  <option value="3">3 人探险小队群像</option>
-                  <option value="4">4 人完整剧集阵容</option>
-                </select>
-              </div>
-              <div class="vas-field">
-                <label for="vasCharSelect">领衔主角模型</label>
-                <select id="vasCharSelect">
-                  <option value="ardonia_knight_v2">阿尔多尼亚守誓骑士 · ardonia_knight_v2 (内嵌五官+披风)</option>
-                  <option value="crimson_champion_v2">深红战神统帅 · crimson_champion_v2 (内嵌五官+披风)</option>
-                  <option value="elven_ranger_v2">精灵神射游侠 · elven_ranger_v2 (内嵌五官+拉弓)</option>
-                  <option value="arcane_sage_v2">星界奥术贤者 · arcane_sage_v2 (内嵌五官+法袍)</option>
-                  <option value="iron_knight_006">重装黑铁骑士 · iron_knight (3D立体甲)</option>
-                  <option value="boy_explorer_001" selected>探险少年 · boy_explorer</option>
-                  <option value="ranger_002">森林游侠 · ranger</option>
-                  <option value="mage_scholar_003">奥术学者 · mage_scholar</option>
-                  <option value="blacksmith_004">铁匠大师 · blacksmith</option>
-                  <option value="sentinel_guard_005">王国守卫 · sentinel</option>
-                  <option value="skeleton_archer_007">骷髅神射手 · skeleton_archer</option>
-                  <option value="enderman_shadow_008">暗影末影使者 · enderman_shadow</option>
-                  <option value="iron_golem_boss_009">远古铁傀儡巨像 · iron_golem_boss</option>
-                  <option value="warhorse_mount_001">重甲战马坐骑 · warhorse_mount</option>
-                </select>
-              </div>
-              <div class="vas-field">
-                <label for="vasEnvSelect">主场景资产</label>
-                <select id="vasEnvSelect">
-                  <option value="fortress_gate_011">暮色双塔要塞 · fortress_gate (神光)</option>
-                  <option value="cabin_wood_001" selected>雨夜红门木屋 · cabin_wood</option>
-                  <option value="forest_clearing_002">迷雾林间空地 · forest</option>
-                  <option value="stone_watchtower_003">石砌瞭望塔 · watchtower</option>
-                  <option value="village_square_004">古村水井广场 · village</option>
-                  <option value="ancient_ruins_005">古老祭坛遗迹 · ruins</option>
-                  <option value="crimson_hall_006">深红门后大殿 · crimson_hall</option>
-                  <option value="wooden_bridge_ravine_007">峡谷木桥 · ravine_bridge</option>
-                  <option value="snowy_outpost_008">雪山哨所 · snowy_outpost</option>
-                  <option value="harbor_dock_009">迷雾木码头 · harbor_dock</option>
-                  <option value="library_sanctum_010">体素藏书阁 · library</option>
-                </select>
-              </div>
+            <div class="vas-field">
+              <label for="vasDurationSelect">片长与幕场规格</label>
+              <select id="vasDurationSelect">
+                <option value="360">15 秒 · 单场短片 (360f)</option>
+                <option value="720" selected>30 秒 · 单场成片 (720f)</option>
+                <option value="1440">60 秒 · 双场叙事 (1440f)</option>
+                <option value="2160">90 秒 · 四幕剧集 (2160f)</option>
+                <option value="7200">5 分钟 · 10场章节 (7200f)</option>
+                <option value="21600">15 分钟 · 单元剧 (21600f)</option>
+              </select>
             </div>
-            <div id="vasSkillHighlights" class="vas-skill-banner">
-              <strong>✦ 当前挂载 Skill：</strong><span>Squared Media 叙事电影导演 + Disney 12 法则体素 K 帧动画师（预备蓄力 · 14% 过冲回弹 · 脊柱/头部 2 帧重叠跟随 · 柔和手持呼吸感）</span>
+            <div class="vas-field">
+              <label for="vasCastCountSelect">同屏演员阵容</label>
+              <select id="vasCastCountSelect">
+                <option value="1" selected>1 人独角叙事</option>
+                <option value="2">2 人双主角正反打</option>
+                <option value="3">3 人探险小队群像</option>
+                <option value="4">4 人完整剧集阵容</option>
+              </select>
+            </div>
+            <div class="vas-field">
+              <label for="vasCharSelect">领衔主角资产</label>
+              <select id="vasCharSelect">
+                <option value="steve_miner_v2">矿工史蒂夫 v2 · steve_miner_v2 (内嵌五官)</option>
+                <option value="veteran_hunter_v2">历战老猎人 v2 · veteran_hunter_v2 (3D胡须)</option>
+                <option value="herobrine_him_v2">传说白眼 HIM v2 · herobrine_him_v2 (发光双眸)</option>
+                <option value="ardonia_knight_v2">阿尔多尼亚守誓骑士 · ardonia_knight_v2</option>
+                <option value="crimson_champion_v2">深红战神统帅 · crimson_champion_v2</option>
+                <option value="elven_ranger_v2">精灵神射游侠 · elven_ranger_v2</option>
+                <option value="arcane_sage_v2">星界奥术贤者 · arcane_sage_v2</option>
+                <option value="iron_knight_006">重装黑铁骑士 · iron_knight</option>
+                <option value="boy_explorer_001" selected>探险少年 · boy_explorer</option>
+                <option value="ranger_002">森林游侠 · ranger</option>
+                <option value="mage_scholar_003">奥术学者 · mage_scholar</option>
+                <option value="blacksmith_004">铁匠大师 · blacksmith</option>
+                <option value="sentinel_guard_005">王国守卫 · sentinel</option>
+              </select>
+            </div>
+            <div class="vas-field">
+              <label for="vasEnvSelect">主场景舞台</label>
+              <select id="vasEnvSelect">
+                <option value="fortress_gate_011">暮色双塔要塞 · fortress_gate</option>
+                <option value="cabin_wood_001" selected>雨夜红门木屋 · cabin_wood</option>
+                <option value="forest_clearing_002">迷雾林间空地 · forest</option>
+                <option value="ancient_ruins_005">古老祭坛遗迹 · ruins</option>
+                <option value="crimson_hall_006">深红门后大殿 · crimson_hall</option>
+                <option value="stone_watchtower_003">石砌瞭望塔 · watchtower</option>
+                <option value="village_square_004">古村水井广场 · village</option>
+                <option value="wooden_bridge_ravine_007">峡谷木桥 · ravine_bridge</option>
+                <option value="snowy_outpost_008">雪山哨所 · snowy_outpost</option>
+                <option value="harbor_dock_009">迷雾木码头 · harbor_dock</option>
+                <option value="library_sanctum_010">体素藏书阁 · library</option>
+              </select>
             </div>
           </div>
-
-          <div class="vas-brief-footer">
-            <label class="check-row"><input id="vasCreateNewCheck" type="checkbox">另存为新工程（不勾选则在当前工程递增 Revision）</label>
-            <div class="vas-action-group">
-              <button id="vasPlanBtn" class="button button-primary" type="button">✦ 7-Agent 生成分镜</button>
-              <label class="check-row" style="margin:0 .35rem 0 0;font-size:.82rem;color:#c9f27b" title="开启后一次任务自动创译并输出两支各自贴合中英文语速与口型的独立成片 (film_zh.mp4 + film_en.mp4)">
-                <input id="vasDualMasterCheck" type="checkbox" checked>🌐 中英双母带独立成片
-              </label>
-              <button id="vasPreviewBtn" class="button button-quiet" type="button">渲染 540p 预览</button>
-              <button id="vasFinalRenderBtn" class="button button-quiet" type="button">渲染 1080p 终渲</button>
-              <button id="vasRemasterAudioBtn" class="button button-quiet" type="button" title="无需重渲3D画面，秒级重合成多角色神经配音、3D空间混响与4轨动态配乐">♫ 秒级重混音轨</button>
-              <button id="vasVisualCriticBtn" class="button button-quiet" type="button" title="运行 6 维院线构图/曝光/180°轴线视觉自审，并自动修正不合格镜头机位">👁️ 视觉导演自审</button>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:.45rem;gap:.75rem;flex-wrap:wrap">
+            <div id="vasSkillHighlights" class="sp-skill-inline">
+              <strong>挂载 Skill：</strong><span>Squared Media 叙事电影导演 + Disney 12 法则 K 帧动画师</span>
             </div>
+            <label class="check-row" style="margin:0;font-size:.78rem">
+              <input id="vasCreateNewCheck" type="checkbox">另存为新工程（不勾选则在当前工程新增 Revision）
+            </label>
           </div>
-        </section>
+        </div>
 
-        <!-- Card B: Infinite Story & Storyboard Canvas / Cards / VSDL Source Switchable Deck -->
-        <section id="vasStoryboardDeckCard" class="vas-card">
-          <div class="vas-card-head">
-            <div>
-              <span class="vas-kicker">INFINITE STORY &amp; STORYBOARD CANVAS · DAG CACHE</span>
-              <h3 id="vasDeckSummary">无限剧本分镜画布与定点审片</h3>
-            </div>
-            <div class="vas-deck-tabs">
-              <button id="vasViewCanvasBtn" class="vas-seg-btn is-active" type="button">✦ 无限分镜画布</button>
-              <button id="vasViewCardsBtn" class="vas-seg-btn" type="button">经典卡片列表</button>
-              <button id="vasViewYamlBtn" class="vas-seg-btn" type="button">VSDL 0.2 源码</button>
-            </div>
+        <!-- Primary Stitch Prompt Input Row -->
+        <div class="sp-omni-input-row">
+          <textarea id="vasPromptInput" rows="1" placeholder="输入故事构想或对选中镜头的导演改写指令（例如：在当前镜头后插入双人拔剑交锋，镜头急推至面部特写）…">雨夜森林与木屋，镜头推近；小探险家走向木屋停步回头，随后看到门缝渗出红光，犹豫伸手推开红门，红光暴涨切黑。</textarea>
+          <div class="sp-omni-btns">
+            <button id="vasOmniLocalAiBtn" class="sp-btn-local-ai" type="button" title="仅针对画布当前选中的镜头执行局部 AI 扩写/改写，其余镜头 100% 保留缓存">
+              ⚡ 改写选中镜
+            </button>
+            <button id="vasPlanBtn" class="sp-btn-plan-all" type="button" title="调用 7-Agent 编剧/导演/摄影管线生成整部影片分镜图谱">
+              ✦ 生成全片分镜
+            </button>
           </div>
+        </div>
+      </section>
 
-          <!-- Mode 1: Interactive 2D Infinite Spatial Story & Storyboard Canvas -->
-          <div id="vasCanvasDeck" class="ic-shell">
-            <div class="ic-toolbar">
-              <div class="ic-tool-group">
-                <button id="icAddSceneBtn" class="ic-btn ic-btn-accent" type="button" title="在画布新增一条场次泳道与建立镜头">+ 新增场次泳道</button>
-                <button id="icAiOtsBtn" class="ic-btn" type="button" title="将当前选中镜头/场次一键裂变为 3 镜 180° 双人过肩正反打序列（未改动镜头 100% 缓存保留）">✨ AI 裂变正反打</button>
-                <button id="icAiCombatBtn" class="ic-btn" type="button" title="在当前节点后注入 3 镜双人刀剑交锋序列（含 Hit-Stop 顿帧 + 3D 刀光火星 + 甩镜转场）">⚔️ AI 注入打斗</button>
-                <button id="icAddNoteBtn" class="ic-btn" type="button" title="在画布中心放置一张可自由拖拽的导演批注便签">+ 导演便签</button>
-                <button id="icAutoLayoutBtn" class="ic-btn" type="button" title="按 幕 → 场次泳道 → 镜头顺序 自动对齐排布">✦ 智能排布</button>
-              </div>
-              <div class="ic-tool-group">
-                <button id="icZoomOutBtn" class="ic-btn ic-btn-icon" type="button" title="缩小画布">−</button>
-                <span id="icZoomReadout" class="ic-zoom-label">85%</span>
-                <button id="icZoomInBtn" class="ic-btn ic-btn-icon" type="button" title="放大画布">+</button>
-                <button id="icFitBtn" class="ic-btn" type="button" title="自适应缩放并居中整部电影图谱">⌖ 全局居中</button>
-                <button id="icFullscreenBtn" class="ic-btn" type="button" title="切换沉浸式全屏无限分镜画布 (Esc 退出)">⛶ 全屏画布</button>
-              </div>
-            </div>
-
-            <div class="ic-body">
-              <div id="icViewport" class="ic-viewport" tabindex="0" aria-label="2D 无限剧本与分镜画布 (滚轮缩放，空白处或按住空格拖拽平移)">
-                <div id="icWorld" class="ic-world">
-                  <svg id="icEdgesSvg" class="ic-edges-svg" width="8000" height="6000" viewBox="0 0 8000 6000" aria-hidden="true"></svg>
-                  <div id="icLanesLayer" class="ic-layer"></div>
-                  <div id="icNodesLayer" class="ic-layer"></div>
-                  <div id="icNotesLayer" class="ic-layer"></div>
-                </div>
-
-                <div class="ic-hud-hint">滚轮无极缩放 · 拖拽空白处平移 · 点击任意剧本/幕/场/镜头节点打开右侧精修面板</div>
-
-                <div class="ic-minimap-wrap" title="全局雷达小地图（点击任意区域快速跳转视口）">
-                  <canvas id="icMinimap" width="196" height="124"></canvas>
-                </div>
-              </div>
-
-              <!-- Docked Right Node Inspector Drawer -->
-              <aside id="icInspector" class="ic-inspector" aria-label="选中节点精修检查器">
-                <div class="ic-insp-head">
-                  <div>
-                    <span id="icInspKicker" class="vas-kicker">NODE INSPECTOR</span>
-                    <h4 id="icInspTitle">点击画布节点查看详情</h4>
-                  </div>
-                  <button id="icInspCloseBtn" class="ic-btn ic-btn-icon" type="button" title="收起属性栏">×</button>
-                </div>
-                <div id="icInspContent" class="ic-insp-body">
-                  <p class="muted"><small>在左侧无限画布中点击 <strong>故事总纲、幕节点、场次泳道</strong> 或 <strong>任意分镜卡</strong>，即可在此精修台词、神经配音角色、运镜机位、焦距、布光神光母版与骨骼动作，并实时保持未改动镜头 <code>0.0s</code> 缓存复用。</small></p>
-                </div>
-              </aside>
-            </div>
+      <!-- Floating Glass Cinema Theater Monitor & Synchronized Timeline Drawer -->
+      <aside id="vasTheaterDrawer" class="sp-theater-drawer" hidden aria-label="悬浮成片监视器与版本中心">
+        <div class="sp-theater-head">
+          <div style="display:flex;align-items:center;gap:.5rem">
+            <span class="sp-live-dot"></span>
+            <strong>院线监视器 · Master Monitor</strong>
+            <code id="vasTimecodeReadout" class="sp-tc-readout">00:00:00</code>
           </div>
-
-          <div id="vasCardsDeck" hidden>
-            <div id="vasSceneFilterBar" class="vas-preset-chips" style="margin-bottom: 12px;" hidden></div>
-            <div id="vasShotsGrid" class="vas-shots-stack"></div>
+          <div style="display:flex;align-items:center;gap:.35rem">
+            <button id="vasTheaterTabVideoBtn" class="sp-mini-tab is-active" type="button">监视器</button>
+            <button id="vasTheaterTabRevBtn" class="sp-mini-tab" type="button">版本 DAG</button>
+            <button id="vasCloseTheaterBtn" class="ic-btn ic-btn-icon" type="button" title="收起监视器 (M)">×</button>
           </div>
+        </div>
 
-          <div id="vasYamlDeck" hidden>
-            <div class="vas-yaml-toolbar">
-              <span class="muted"><small>直接修改 YAML 后将经过 Pydantic Schema 与 SceneCompiler 静态校验，仅变更镜头重新计算哈希。</small></span>
-              <button id="vasSaveYamlBtn" class="button button-small button-primary" type="button">校验并保存 VSDL</button>
-            </div>
-            <textarea id="vasYamlEditor" class="vas-code-editor" rows="20" spellcheck="false"></textarea>
-          </div>
-        </section>
-      </div>
-
-      <!-- Right Sticky Monitor & Revision Column -->
-      <aside class="vas-col-side">
-        <section class="vas-card">
-          <div class="vas-card-head">
-            <div>
-              <span class="vas-kicker">STUDIO MONITOR</span>
-              <h3>成片监视器与交付包</h3>
-            </div>
-            <span id="vasResolutionTag" class="vas-mono-tag">9:16 · 24 FPS</span>
-          </div>
-
-          <div id="vasMasterLangBar" class="vas-deck-tabs" style="margin-bottom:.55rem" hidden>
+        <div id="vasTheaterPaneVideo" class="sp-theater-body">
+          <div id="vasMasterLangBar" class="vas-deck-tabs" style="margin-bottom:.45rem" hidden>
             <button id="vasSwitchMasterZhBtn" class="vas-seg-btn is-active" type="button">🇨🇳 中文原盘 (film_zh)</button>
             <button id="vasSwitchMasterEnBtn" class="vas-seg-btn" type="button">🇺🇸 English Master (film_en)</button>
           </div>
 
-          <div class="vas-theater">
+          <div class="vas-theater sp-video-box">
             <video id="vasVideoPlayer" controls playsinline hidden></video>
             <div id="vasVideoPlaceholder" class="vas-theater-empty">
               <span class="play-icon" aria-hidden="true">▶</span>
-              <strong>暂无已渲染视频</strong>
-              <small>点击左侧「渲染 540p 预览」或切换至《红门》基准工程即可播放</small>
+              <strong>暂无已渲染母带</strong>
+              <small>点击右上角「✦ 导出与渲染出片」或切换至已渲染样片即可声画同步预演</small>
             </div>
           </div>
 
-          <div class="vas-export-actions">
-            <a id="vasExportZipLink" class="button button-primary button-wide" download hidden>打包下载双母带工程交付物 (.zip)</a>
-            <a id="vasDirectMp4Link" class="button button-quiet button-wide" download="film.mp4" hidden>单独下载当前版本 MP4</a>
-            <a id="vasDirectMp4EnLink" class="button button-quiet button-wide" download="film_en.mp4" hidden>单独下载英文成片 (film_en.mp4)</a>
-          </div>
-          <p class="vas-micro-note">交付包内含：<code>film_zh.mp4</code>、<code>film_en.mp4</code>、各自口型弹性 <code>.blend</code>、双语 <code>.srt</code> 字幕与 <code>dual_master_report.json</code>。</p>
-        </section>
-
-        <section class="vas-card">
-          <div class="vas-card-head">
-            <div>
-              <span class="vas-kicker">REVISION &amp; DAG DIFF</span>
-              <h3>版本历史与缓存命中记录</h3>
+          <!-- Interactive 16-Shot Scrubbing Timeline Strip synced with Infinite Canvas! -->
+          <div class="sp-timeline-wrap">
+            <div class="sp-timeline-meta">
+              <span>分镜时间轴联动（点击任意色块瞬移播放并高亮画布镜头）</span>
+              <span id="vasActivePlayingShotLbl" class="sp-playing-lbl">—</span>
             </div>
+            <div id="vasTimelineStrip" class="sp-timeline-strip"></div>
           </div>
+
+          <div class="vas-export-actions sp-export-row">
+            <a id="vasExportZipLink" class="button button-primary button-small" download hidden>⬇ 交付工程包 (.zip)</a>
+            <a id="vasDirectMp4Link" class="button button-quiet button-small" download="film.mp4" hidden>⬇ 下载 MP4</a>
+            <a id="vasDirectMp4EnLink" class="button button-quiet button-small" download="film_en.mp4" hidden>⬇ 英文 MP4</a>
+          </div>
+        </div>
+
+        <div id="vasTheaterPaneRev" class="sp-theater-body" hidden>
           <div id="vasRevisionsList" class="vas-rev-timeline"></div>
-        </section>
+        </div>
       </aside>
     </div>
 

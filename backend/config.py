@@ -10,7 +10,7 @@ from __future__ import annotations
 import json
 import os
 from pathlib import Path
-from typing import Dict, Literal, Tuple
+from typing import Dict, List, Literal, Tuple
 
 from dotenv import dotenv_values
 from pydantic import BaseModel, ConfigDict, Field, StrictInt, field_validator
@@ -140,6 +140,25 @@ class AudioV2Config(BaseModel):
     enable_demucs_stem_split: bool = True
 
 
+class RenderClusterConfig(BaseModel):
+    """Multi-Channel Cloud, Hybrid & Google Colab Distributed Render Configuration."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    mode: Literal["local", "remote_worker", "serverless", "hybrid", "colab_pack"] = "local"
+    fallback_to_local: bool = True
+    max_cloud_concurrency: StrictInt = Field(default=8, ge=1, le=64)
+    remote_endpoints: List[str] = Field(default_factory=list)
+    remote_api_key: str = ""
+    serverless_provider: Literal["none", "runpod", "modal"] = "none"
+    runpod_endpoint_id: str = ""
+    runpod_api_key: str = ""
+    modal_webhook_url: str = ""
+    modal_auth_token: str = ""
+    colab_drive_sync_dir: str = ""
+    colab_auto_unassign_runtime: bool = True
+
+
 class ServerConfig(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
@@ -159,6 +178,7 @@ class AppConfig(BaseModel):
     mc_server: MCServerConfig = Field(default_factory=MCServerConfig)
     tts: TTSConfig = Field(default_factory=TTSConfig)
     audio_v2: AudioV2Config = Field(default_factory=AudioV2Config)
+    render_cluster: RenderClusterConfig = Field(default_factory=RenderClusterConfig)
     server: ServerConfig = Field(default_factory=ServerConfig)
 
     def resolve_path(self, relative_path: str, root: Path = PROJECT_ROOT) -> Path:
@@ -194,6 +214,9 @@ SECRET_FIELDS = {
     "FAL_API_KEY": ("audio_v2", "fal_api_key"),
     "EPIDEMIC_API_KEY": ("audio_v2", "epidemic_api_key"),
     "UDIO_API_KEY": ("audio_v2", "udio_api_key"),
+    "RENDER_CLUSTER_API_KEY": ("render_cluster", "remote_api_key"),
+    "RUNPOD_API_KEY": ("render_cluster", "runpod_api_key"),
+    "MODAL_AUTH_TOKEN": ("render_cluster", "modal_auth_token"),
 }
 
 

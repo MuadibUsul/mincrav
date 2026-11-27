@@ -374,7 +374,7 @@ class PipelineOrchestrator:
                 script=aligned_script,
                 raw_video_path=raw_video_path,
                 output_mp4_path=final_mp4,
-                ass_subtitle_path=audio_res.ass_path,
+                ass_subtitle_path=audio_res.ass_path if aligned_script.enable_subtitles else None,
             )
 
             # Stage 4: Completed (100%)

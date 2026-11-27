@@ -7,7 +7,7 @@
   "format": "blend",
   "content_sha256": "e89385ada78ae721d861f1f404bcb25ead6b9388b4954271f15744f8edd54807",
   "rig_profile": "voxel_humanoid_v2",
-  "archetype": "mythic_entity",
+  "archetype": "civilian_cloth",
   "bounds_m": [
     0.88,
     0.56,

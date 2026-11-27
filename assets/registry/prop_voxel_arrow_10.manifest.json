@@ -38,5 +38,18 @@
     "source": "recessed_face_v2_foundry",
     "author": "Voxel Animation Studio",
     "evidence_uri": "local://recessed_face_v2"
+  },
+  "archetype": "generic",
+  "physics": {
+    "category": "projectile_sharp",
+    "mass_kg": 0.068,
+    "com_dist_m": 0.34,
+    "length_m": 0.82,
+    "grip_hands": 1,
+    "restitution": 0.08,
+    "embeds_on_hit": true,
+    "fragile_shatter": false,
+    "default_strike_speed_m_s": 52.0,
+    "impact_impulse_multiplier": 2.6
   }
 }

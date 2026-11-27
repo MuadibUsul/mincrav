@@ -212,6 +212,7 @@ def build_mc_console_ass_overlay(
     dialogue_schedule: Sequence[Dict[str, Any]],
     ass_path: Path,
     extra_ass_events: Optional[Sequence[str]] = None,
+    include_subtitles: bool = True,
 ) -> Path:
     """Compile all shot `console_events` + spoken `dialogue_schedule` into a 1920x1080 `.ass` master overlay."""
     header = """[Script Info]
@@ -343,7 +344,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         events.extend(extra_ass_events)
 
     # 2. Spoken Cinema Subtitles (strictly centered at bottom `Y ~ 1038`, zero collision with left console!)
-    for row in dialogue_schedule:
+    for row in (dialogue_schedule if include_subtitles else ()):
         st_s = float(row["start_sec"])
         en_s = float(row["end_sec"]) + 0.14
         spk = str(row.get("speaker") or "").strip()

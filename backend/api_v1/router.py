@@ -44,6 +44,7 @@ from backend.agents.provider import LLMProviderAdapter
 from backend.agents.skills_registry import StudioSkillRegistry
 from backend.api_v1.asset_and_studio_routes import register_asset_and_studio_routes
 from backend.api_v1.audio_v2_routes import register_audio_v2_routes
+from backend.api_v1.render_cloud_routes import register_render_cloud_routes
 from backend.audio import DEFAULT_ELEVENLABS_VOICE_MAP, ElevenLabsAudioStudio
 from backend.audio_v2 import DualMasterOrchestrator
 from backend.ber.worker import BERWorker, classify_worker_failure
@@ -118,6 +119,16 @@ class SubmitRenderBody(BaseModel):
     run_synchronously: bool = False  # Optional test helper; defaults to async non-blocking Job queue
     dual_master: bool = False        # When True, outputs independent breath-synced `film_zh.mp4` + `film_en.mp4`
     force_offline: bool = False
+    subtitles_enabled: Optional[bool] = None
+    burn_subtitles: Optional[bool] = None
+
+
+class SubtitleSettingsBody(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    subtitles_enabled: bool = False
+    burn_subtitles: bool = False
+    expected_revision: Optional[int] = None
 
 
 class RemasterAudioBody(BaseModel):
@@ -842,12 +853,34 @@ def create_v1_router(
             "artifacts": {k: str(v) for k, v in paths.items()},
         }
 
+    def _apply_subtitle_overrides_to_vsdl(
+        vsdl_yaml: str,
+        subtitles_enabled: Optional[bool],
+        burn_subtitles: Optional[bool],
+    ) -> str:
+        if subtitles_enabled is None and burn_subtitles is None:
+            return vsdl_yaml
+        doc = parse_vsdl_text(vsdl_yaml, fmt="yaml")
+        raw = doc.model_dump(mode="python")
+        if subtitles_enabled is not None:
+            raw["render"]["subtitles_enabled"] = bool(subtitles_enabled)
+            if not subtitles_enabled:
+                raw["render"]["burn_subtitles"] = False
+        if burn_subtitles is not None:
+            raw["render"]["burn_subtitles"] = bool(burn_subtitles)
+            if burn_subtitles:
+                raw["render"]["subtitles_enabled"] = True
+        validated = VSDLDocument.model_validate(raw)
+        return yaml.safe_dump(validated.model_dump(mode="json", exclude_none=True), sort_keys=False, allow_unicode=True)
+
     def _enqueue_dual_master(
         project_id: str,
         stage: str,
         run_sync: bool,
         force_offline: bool = False,
         expected_rev: Optional[int] = None,
+        subtitles_enabled: Optional[bool] = None,
+        burn_subtitles: Optional[bool] = None,
     ) -> Dict[str, Any]:
         _check_safe_id(project_id, "project_id")
         proj = store.get_project(project_id)
@@ -856,8 +889,9 @@ def create_v1_router(
         if expected_rev is not None and proj["current_revision"] != expected_rev:
             raise HTTPException(status_code=409, detail="Revision conflict")
 
+        eff_vsdl = _apply_subtitle_overrides_to_vsdl(proj["vsdl_yaml"], subtitles_enabled, burn_subtitles)
         eff_stage = f"dual_{stage}{'_offline' if force_offline else ''}"
-        inp_hash = hashlib.sha256(f"{eff_stage}:{proj['vsdl_yaml']}".encode("utf-8")).hexdigest()
+        inp_hash = hashlib.sha256(f"{eff_stage}:{eff_vsdl}".encode("utf-8")).hexdigest()
         job, reused = store.create_or_reuse_job(
             project_id=project_id,
             revision=proj["current_revision"],
@@ -866,10 +900,10 @@ def create_v1_router(
         )
         if not reused:
             if run_sync:
-                _execute_render_job(job["job_id"], project_id, proj["vsdl_yaml"], eff_stage)
+                _execute_render_job(job["job_id"], project_id, eff_vsdl, eff_stage)
                 job = store.get_job(job["job_id"]) or job
             else:
-                job_queue.put_nowait((job["job_id"], project_id, proj["vsdl_yaml"], eff_stage))
+                job_queue.put_nowait((job["job_id"], project_id, eff_vsdl, eff_stage))
         return {**job, "reused_existing_job": reused}
 
     def _enqueue_render(project_id: str, stage: str, body: SubmitRenderBody) -> Dict[str, Any]:
@@ -880,15 +914,20 @@ def create_v1_router(
                 body.run_synchronously,
                 body.force_offline,
                 body.expected_revision,
+                body.subtitles_enabled,
+                body.burn_subtitles,
             )
         _check_safe_id(project_id, "project_id")
         proj = store.get_project(project_id)
         if proj is None or not proj.get("vsdl_yaml"):
             raise HTTPException(status_code=404, detail="Project or VSDL not found")
-        if body.expected_revision is not None and proj["current_revision"] != body.expected_revision:
+        if body.expected_revision is not None and proj["current_revision"] != expected_rev if (expected_rev := body.expected_revision) is not None else False:
             raise HTTPException(status_code=409, detail="Revision conflict")
 
-        inp_hash = hashlib.sha256(f"{stage}:{proj['vsdl_yaml']}".encode("utf-8")).hexdigest()
+        eff_vsdl = _apply_subtitle_overrides_to_vsdl(
+            proj["vsdl_yaml"], body.subtitles_enabled, body.burn_subtitles
+        )
+        inp_hash = hashlib.sha256(f"{stage}:{eff_vsdl}".encode("utf-8")).hexdigest()
         job, reused = store.create_or_reuse_job(
             project_id=project_id,
             revision=proj["current_revision"],
@@ -897,11 +936,39 @@ def create_v1_router(
         )
         if not reused:
             if body.run_synchronously:
-                _execute_render_job(job["job_id"], project_id, proj["vsdl_yaml"], stage)
+                _execute_render_job(job["job_id"], project_id, eff_vsdl, stage)
                 job = store.get_job(job["job_id"]) or job
             else:
-                job_queue.put_nowait((job["job_id"], project_id, proj["vsdl_yaml"], stage))
+                job_queue.put_nowait((job["job_id"], project_id, eff_vsdl, stage))
         return {**job, "reused_existing_job": reused}
+
+    @router.patch("/projects/{project_id}/subtitle-settings")
+    def update_subtitle_settings(project_id: str, body: SubtitleSettingsBody) -> Dict[str, Any]:
+        _check_safe_id(project_id, "project_id")
+        proj = store.get_project(project_id)
+        if proj is None or not proj.get("vsdl_yaml"):
+            raise HTTPException(status_code=404, detail="Project or VSDL not found")
+        eff_vsdl = _apply_subtitle_overrides_to_vsdl(
+            proj["vsdl_yaml"], body.subtitles_enabled, body.burn_subtitles
+        )
+        doc = parse_vsdl_text(eff_vsdl, fmt="yaml")
+        comp = SceneCompiler(root).compile(doc)
+        try:
+            updated = store.save_revision(
+                project_id=project_id,
+                kind="subtitle_settings",
+                summary=f"Updated subtitle settings (enabled={doc.render.subtitles_enabled}, burn={doc.render.burn_subtitles})",
+                expected_revision=body.expected_revision,
+                vsdl_yaml=eff_vsdl,
+                shot_hashes=comp.project_lock["shot_hashes"],
+            )
+        except RuntimeError as exc:
+            raise HTTPException(status_code=409, detail=str(exc)) from exc
+        return {
+            "project": updated,
+            "subtitles_enabled": doc.render.subtitles_enabled,
+            "burn_subtitles": doc.render.burn_subtitles,
+        }
 
     @router.post("/projects/{project_id}/preview")
     def submit_preview(project_id: str, body: SubmitRenderBody = SubmitRenderBody()) -> Dict[str, Any]:
@@ -1367,6 +1434,15 @@ def create_v1_router(
         project_build_dir=_project_build_dir,
         mk_worker=mk_worker,
         enqueue_dual_master=_enqueue_dual_master,
+    )
+
+    register_render_cloud_routes(
+        router=router,
+        root=root,
+        store=store,
+        check_safe_id=_check_safe_id,
+        project_build_dir=_project_build_dir,
+        mk_worker=mk_worker,
     )
 
     register_asset_and_studio_routes(

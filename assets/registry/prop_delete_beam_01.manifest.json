@@ -7,7 +7,7 @@
   "type": "prop",
   "format": "blend",
   "rig_profile": null,
-  "archetype": "vfx_prop",
+  "archetype": "generic",
   "tags": [
     "beam",
     "delete",
@@ -40,5 +40,17 @@
     "source": "baitong_ep01_procedural_foundry",
     "author": "Voxel Animation Studio",
     "evidence_uri": "local://build_baitong_ep01_assets"
+  },
+  "physics": {
+    "category": "heavy_2h",
+    "mass_kg": 35.0,
+    "com_dist_m": 0.55,
+    "length_m": 4.6,
+    "grip_hands": 2,
+    "restitution": 0.28,
+    "embeds_on_hit": false,
+    "fragile_shatter": false,
+    "default_strike_speed_m_s": 8.5,
+    "impact_impulse_multiplier": 1.0
   }
 }

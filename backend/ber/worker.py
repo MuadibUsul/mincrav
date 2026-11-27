@@ -98,9 +98,11 @@ class BERWorker:
         self,
         config: Optional[AppConfig] = None,
         project_root: Path = PROJECT_ROOT,
-        timeout_per_shot_sec: float = 900.0,
+        timeout_per_shot_sec: float = 3600.0,
         max_parallel_shots: int = 1,
         use_daemon_pool: bool = False,
+        http_post: Optional[Callable[..., Any]] = None,
+        http_get: Optional[Callable[..., Any]] = None,
     ) -> None:
         self.project_root = project_root.resolve()
         self._explicit_config = config is not None
@@ -108,6 +110,8 @@ class BERWorker:
         self.timeout_per_shot_sec = timeout_per_shot_sec
         self.max_parallel_shots = max(1, int(max_parallel_shots))
         self.use_daemon_pool = use_daemon_pool
+        self._http_post = http_post
+        self._http_get = http_get
         self.executor_script = (self.project_root / "backend" / "ber" / "executor.py").resolve()
 
     def _live_config(self) -> AppConfig:
@@ -1095,7 +1099,12 @@ class BERWorker:
             srt_path.write_text("\n".join(srt_blocks), encoding="utf-8")
 
         has_soft_subs = bool(srt_path and srt_path.is_file() and srt_path.stat().st_size > 4)
-        want_burn_subs = bool(getattr(comp.timeline_ir, "burn_subtitles", False)) and has_soft_subs
+        subs_enabled = bool(
+            getattr(comp.timeline_ir, "subtitles_enabled", False)
+            or getattr(comp.timeline_ir, "burn_subtitles", False)
+        )
+        embed_soft_subs = subs_enabled and has_soft_subs
+        want_burn_subs = subs_enabled and bool(getattr(comp.timeline_ir, "burn_subtitles", False)) and has_soft_subs
         mux_timeout = max(300, int(total_dur * 1.2) + 180)
 
         def _build_mux_cmd(stream_copy_video: bool, burn_ass: bool = False) -> List[str]:
@@ -1111,10 +1120,10 @@ class BERWorker:
                 "-i",
                 str(master_wav.resolve()),
             ]
-            if has_soft_subs and srt_path is not None:
+            if embed_soft_subs and srt_path is not None:
                 cmd_m.extend(["-i", str(srt_path.resolve())])
             cmd_m.extend(["-map", "0:v", "-map", "1:a"])
-            if has_soft_subs:
+            if embed_soft_subs:
                 cmd_m.extend(["-map", "2:s", "-c:s", "mov_text"])
             if stream_copy_video and not burn_ass:
                 cmd_m.extend(["-c:v", "copy"])
@@ -1409,8 +1418,145 @@ class BERWorker:
                     on_progress(f"Rendered {sm.shot_id} ({completed_count}/{total_shots})", round((completed_count / total_shots) * 84.0, 1))
             return idx, rec, clip_out, ftimes, False
 
-        parallel_n = 2 if (self.use_daemon_pool and len(comp.shot_manifests) >= 4) else 1
-        if parallel_n > 1:
+        parallel_n = min(max(1, self.max_parallel_shots), 2) if (self.use_daemon_pool and len(comp.shot_manifests) >= 4) else 1
+        rc_cfg = getattr(self._live_config(), "render_cluster", None)
+        rc_mode = getattr(rc_cfg, "mode", "local") if rc_cfg else "local"
+
+        if rc_cfg is not None and rc_mode in ("remote_worker", "serverless", "hybrid"):
+            from backend.render_cloud.channels import RenderChannelRouter, ShotRenderOutcome, ShotRenderTask
+
+            indexed_hits: Dict[int, Tuple[int, ShotExecutionRecord, Path, List[float], bool]] = {}
+            miss_tasks: List[Tuple[int, ShotBuildManifest, ShotRenderTask]] = []
+
+            for idx, sm in enumerate(comp.shot_manifests):
+                m_path = paths["manifests_dir"] / f"{sm.shot_id}.manifest.json"
+                b_out = shots_dir / f"{sm.shot_id}.blend"
+                i_out = shots_dir / f"{sm.shot_id}.inspection.json"
+                fdir = frames_root / sm.shot_id
+                c_out = shots_dir / f"{sm.shot_id}.mp4"
+                prev_entry = cache_index.get(sm.shot_id)
+                if self._is_shot_cached(prev_entry, sm, b_out, fdir, i_out, clip_path=c_out) and c_out.is_file():
+                    rec_h = ShotExecutionRecord(
+                        shot_id=sm.shot_id,
+                        shot_hash=sm.shot_hash,
+                        cache_status="CACHE_HIT",
+                        rebuilt=False,
+                        frame_count=sm.local_frame_end,
+                        resumed_frames=sm.local_frame_end,
+                        elapsed_sec=0.0,
+                        blend_path=str(b_out),
+                        frames_dir=str(fdir),
+                        inspection_path=str(i_out),
+                    )
+                    completed_count += 1
+                    self._append_audit(build_dir, "SHOT_CACHE_HIT", {"shot_id": sm.shot_id, "shot_hash": sm.shot_hash})
+                    indexed_hits[idx] = (idx, rec_h, c_out, [], True)
+                else:
+                    m_dict = json.loads(m_path.read_text(encoding="utf-8"))
+                    miss_tasks.append(
+                        (
+                            idx,
+                            sm,
+                            ShotRenderTask(
+                                project_id=doc.project_id,
+                                shot_id=sm.shot_id,
+                                shot_hash=sm.shot_hash,
+                                fps=sm.fps,
+                                local_frame_end=sm.local_frame_end,
+                                transition_in=getattr(sm, "transition_in", "cut"),
+                                manifest_path=m_path,
+                                manifest_dict=m_dict,
+                                blend_out=b_out,
+                                frames_dir=fdir,
+                                inspection_out=i_out,
+                                clip_out=c_out,
+                            ),
+                        )
+                    )
+
+            def _local_task_runner(t_item: ShotRenderTask) -> ShotRenderOutcome:
+                el_s, ft_s, res_n = self._run_blender_shot(
+                    manifest_path=t_item.manifest_path,
+                    blend_out=t_item.blend_out,
+                    frames_dir=t_item.frames_dir,
+                    inspection_out=t_item.inspection_out,
+                    clear_existing_frames=True,
+                )
+                self._encode_shot_clip(t_item.frames_dir, t_item.fps, t_item.clip_out, transition_in=t_item.transition_in)
+                pruned = False
+                if comp.timeline_ir.prune_frames_after_encode and t_item.clip_out.is_file():
+                    pruned = self._prune_shot_frames(t_item.frames_dir, t_item.local_frame_end) > 0
+                    t_item.blend_out.unlink(missing_ok=True)
+                return ShotRenderOutcome(
+                    shot_id=t_item.shot_id,
+                    shot_hash=t_item.shot_hash,
+                    channel_used="local",
+                    worker_id="local_ber",
+                    elapsed_sec=el_s,
+                    frame_durations=ft_s,
+                    resumed_frames=res_n,
+                    frames_pruned=pruned,
+                )
+
+            def _on_cloud_shot(out_s: ShotRenderOutcome) -> None:
+                nonlocal completed_count
+                with io_lock:
+                    completed_count += 1
+                    cache_index[out_s.shot_id] = {
+                        "shot_hash": out_s.shot_hash,
+                        "status": "COMPLETE",
+                        "frames_pruned": bool(out_s.frames_pruned),
+                        "channel": out_s.channel_used,
+                        "worker_id": out_s.worker_id,
+                        "updated_at": _utc_now(),
+                    }
+                    cache_file.write_text(json.dumps(cache_index, indent=2), encoding="utf-8")
+                    self._append_audit(
+                        build_dir,
+                        "SHOT_RENDERED",
+                        {
+                            "shot_id": out_s.shot_id,
+                            "shot_hash": out_s.shot_hash,
+                            "channel": out_s.channel_used,
+                            "worker_id": out_s.worker_id,
+                            "elapsed_sec": out_s.elapsed_sec,
+                        },
+                    )
+                    if on_progress:
+                        on_progress(
+                            f"[{out_s.channel_used}] Rendered {out_s.shot_id} ({completed_count}/{total_shots})",
+                            round((completed_count / total_shots) * 84.0, 1),
+                        )
+
+            router_mc = RenderChannelRouter(
+                project_root=self.project_root,
+                cluster_config=rc_cfg,
+                local_shot_runner=_local_task_runner,
+                http_post=self._http_post,
+                http_get=self._http_get,
+            )
+            cloud_outcomes = router_mc.execute_batch(
+                [t for _, _, t in miss_tasks],
+                local_parallelism=parallel_n,
+                on_shot_done=_on_cloud_shot,
+            )
+            for idx_m, sm_m, t_m in miss_tasks:
+                co = cloud_outcomes[sm_m.shot_id]
+                rec_m = ShotExecutionRecord(
+                    shot_id=sm_m.shot_id,
+                    shot_hash=sm_m.shot_hash,
+                    cache_status="CACHE_MISS",
+                    rebuilt=True,
+                    frame_count=sm_m.local_frame_end,
+                    resumed_frames=co.resumed_frames,
+                    elapsed_sec=co.elapsed_sec,
+                    blend_path=str(t_m.blend_out),
+                    frames_dir=str(t_m.frames_dir),
+                    inspection_path=str(t_m.inspection_out),
+                )
+                indexed_hits[idx_m] = (idx_m, rec_m, t_m.clip_out, co.frame_durations, False)
+            ordered_results = [indexed_hits[k] for k in sorted(indexed_hits.keys())]
+        elif parallel_n > 1:
             from concurrent.futures import ThreadPoolExecutor
 
             try:

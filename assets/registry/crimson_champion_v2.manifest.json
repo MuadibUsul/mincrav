@@ -73,5 +73,6 @@
     "source": "recessed_face_v2_foundry",
     "author": "Voxel Animation Studio",
     "evidence_uri": "local://recessed_face_v2"
-  }
+  },
+  "archetype": "plate_vanguard"
 }

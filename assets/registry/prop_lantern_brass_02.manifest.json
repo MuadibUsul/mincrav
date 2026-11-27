@@ -43,9 +43,9 @@
   "archetype": "lantern",
   "physics": {
     "category": "light_tool",
-    "mass_kg": 1.45,
-    "com_dist_m": 0.14,
-    "length_m": 0.28,
+    "mass_kg": 1.35,
+    "com_dist_m": 0.36,
+    "length_m": 0.76,
     "grip_hands": 1,
     "restitution": 0.26,
     "embeds_on_hit": false,

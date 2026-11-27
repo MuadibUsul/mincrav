@@ -275,18 +275,22 @@ def configure_cycles_gpu_raytracing(
 ) -> str:
     """Configure Blender Cycles with single-vendor GPU acceleration (OptiX preferred) + denoising."""
     scene.render.engine = "CYCLES"
-    scene.cycles.samples = 64 if is_final else 32
+    if hasattr(scene.render, "use_persistent_data"):
+        scene.render.use_persistent_data = True
+    scene.cycles.samples = 48 if is_final else 24
     scene.cycles.use_adaptive_sampling = True
-    scene.cycles.adaptive_threshold = 0.025
+    scene.cycles.adaptive_threshold = 0.03
     scene.cycles.use_denoising = True
-    scene.cycles.max_bounces = 6
-    scene.cycles.diffuse_bounces = 3
-    scene.cycles.glossy_bounces = 3
-    scene.cycles.volume_bounces = 1
+    scene.cycles.max_bounces = 4
+    scene.cycles.diffuse_bounces = 2
+    scene.cycles.glossy_bounces = 2
+    scene.cycles.volume_bounces = 0
     scene.cycles.transparent_max_bounces = 8
     scene.cycles.sample_clamp_indirect = 8.0
     if hasattr(scene.cycles, "volume_step_rate"):
-        scene.cycles.volume_step_rate = 0.6
+        scene.cycles.volume_step_rate = 2.5
+    if hasattr(scene.cycles, "volume_max_steps"):
+        scene.cycles.volume_max_steps = 256
     selected = "CPU"
     try:
         prefs = bpy_mod.context.preferences.addons["cycles"].preferences
@@ -299,6 +303,11 @@ def configure_cycles_gpu_raytracing(
                     for d in prefs.devices:
                         d.use = d.type == dev_type
                     scene.cycles.device = "GPU"
+                    if dev_type == "OPTIX" and hasattr(scene.cycles, "denoiser"):
+                        try:
+                            scene.cycles.denoiser = "OPTIX"
+                        except Exception:
+                            pass
                     selected = dev_type
                     break
             except Exception:

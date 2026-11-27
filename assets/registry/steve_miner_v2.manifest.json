@@ -7,7 +7,7 @@
   "format": "blend",
   "content_sha256": "975af871e04bb0f75bf87350f54ede6ecce6f4492c3ed71d867b23304d020795",
   "rig_profile": "voxel_humanoid_v2",
-  "archetype": "explorer_hero",
+  "archetype": "mail_infantry",
   "bounds_m": [
     0.92,
     0.62,

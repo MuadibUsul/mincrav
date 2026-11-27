@@ -67,5 +67,6 @@
     "source": "minecraft_world_importer",
     "author": "user_imported_world",
     "evidence_uri": ""
-  }
+  },
+  "archetype": "natural_terrain"
 }

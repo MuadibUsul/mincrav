@@ -394,6 +394,10 @@ class ProjectScript(BaseModel):
         le=1.0,
         description="Linear volume multiplier for optional background music",
     )
+    enable_subtitles: bool = Field(
+        default=True,
+        description="Whether to burn ASS subtitles onto the composited MP4",
+    )
     shots: List[Shot] = Field(..., min_length=1, description="Ordered list of shots")
 
     @field_validator("asset_pack")

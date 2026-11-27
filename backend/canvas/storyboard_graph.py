@@ -37,6 +37,37 @@ class CanvasMutationError(ValueError):
     """Raised when a requested canvas graph edit violates VSDL structural invariants."""
 
 
+def _fmt_smpte(frame_idx: int, fps: int) -> str:
+    fps_i = max(1, int(fps))
+    total_s, ff = divmod(max(0, int(frame_idx)), fps_i)
+    mm, ss = divmod(total_s, 60)
+    return f"{mm:02d}:{ss:02d}:{ff:02d}"
+
+
+def _evaluate_shot_continuity(sh: Any, prev_sh: Optional[Any]) -> Dict[str, str]:
+    """Compute Laper-style 180-degree screen axis & optical lens continuity badge for `sh`."""
+    focal = float(sh.camera.focal_length_mm or 35.0)
+    kfs = sh.camera.keyframes or []
+    if len(kfs) >= 2:
+        fs = [float(k.focal_length_mm or focal) for k in kfs if k.focal_length_mm is not None]
+        if len(fs) >= 2 and (max(fs) - min(fs)) >= 8.0:
+            return {"status": "fx", "label": "Dolly-Zoom 变焦"}
+
+    cx, cy = float(sh.camera.position[0]), float(sh.camera.position[1])
+    lx, ly = float(sh.camera.look_at[0]), float(sh.camera.look_at[1])
+    side = "R轴" if (cx - lx) >= 0.0 else "L轴"
+
+    if prev_sh is not None and prev_sh.scene_id == sh.scene_id:
+        pcx = float(prev_sh.camera.position[0]) - float(prev_sh.camera.look_at[0])
+        ccx = cx - lx
+        # Flag sharp 180-degree cross within the same dialogue scene when neither shot is centered
+        if abs(pcx) > 0.65 and abs(ccx) > 0.65 and (pcx * ccx) < 0 and sh.dialogue and prev_sh.dialogue:
+            return {"status": "warn", "label": f"越轴提示 · {side}"}
+
+    scale_hint = "特写" if focal >= 48 else ("中景" if focal >= 35 else "广角")
+    return {"status": "ok", "label": f"{scale_hint} {int(round(focal))}mm · {side}"}
+
+
 def _localize_shot_internals(shot_dict: Dict[str, Any], old_start: int, old_end: int, new_len: int) -> None:
     """Convert any global-frame actions/keyframes/events inside `shot_dict` into clean `[0..new_len]` local frames."""
     old_len = max(1, old_end - old_start)
@@ -421,6 +452,10 @@ class InfiniteStoryboardEngine:
                 )
                 c_status = forecast.get(sh.id, "WILL_RENDER")
                 s_dur = round((sh.range[1] - sh.range[0]) / float(fps), 2)
+                prev_sh_obj = doc.shots[g_idx - 1] if g_idx > 0 else None
+                cont_info = _evaluate_shot_continuity(sh, prev_sh_obj)
+                start_sec = round(sh.range[0] / float(fps), 3)
+                end_sec = round(sh.range[1] / float(fps), 3)
 
                 nodes.append(
                     {
@@ -430,6 +465,10 @@ class InfiniteStoryboardEngine:
                         "shot_index": g_idx,
                         "scene_id": sc_id,
                         "range": list(sh.range),
+                        "start_sec": start_sec,
+                        "end_sec": end_sec,
+                        "timecode": f"{_fmt_smpte(sh.range[0], fps)} – {_fmt_smpte(sh.range[1], fps)}",
+                        "continuity": cont_info,
                         "duration_sec": s_dur,
                         "environment_ref": sh.environment,
                         "environment_asset_id": s_env_aid,

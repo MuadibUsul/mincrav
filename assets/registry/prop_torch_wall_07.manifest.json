@@ -43,9 +43,9 @@
   "archetype": "torch_obj",
   "physics": {
     "category": "light_tool",
-    "mass_kg": 0.65,
-    "com_dist_m": 0.18,
-    "length_m": 0.42,
+    "mass_kg": 0.68,
+    "com_dist_m": 0.24,
+    "length_m": 0.58,
     "grip_hands": 1,
     "restitution": 0.26,
     "embeds_on_hit": false,

@@ -188,7 +188,7 @@ class BlenderPersistentDaemonPool:
         inspection_out: Path,
         only_frame: Optional[int] = None,
         clear_existing_frames: bool = True,
-        timeout_sec: float = 600.0,
+        timeout_sec: float = 3600.0,
     ) -> Tuple[float, List[float], int]:
         if clear_existing_frames and only_frame is None and frames_dir.is_dir():
             for old_png in frames_dir.glob("frame_*.png"):

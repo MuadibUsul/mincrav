@@ -1,0 +1,417 @@
+schema_version: "0.2.0"
+project_id: sanctum_dawn_duel
+film:
+  title: "《圣殿破晓·白瞳问剑》"
+  fps: 24
+  duration_frames: 432
+  resolution: [1920, 1080]
+coordinate_system:
+  up_axis: Z
+  forward_axis: "+Y"
+  unit: meter
+assets:
+  - id: env_sanctum
+    uri: asset://environments/bench_mw_sanctum_01@1.0.0
+    type: environment
+  - id: char_him
+    uri: asset://characters/herobrine_him_v2@2.0.0
+    type: character
+    rig_profile: voxel_humanoid_v2
+  - id: char_templar
+    uri: asset://characters/iron_knight_006@1.0.0
+    type: character
+    rig_profile: voxel_humanoid_v1
+  - id: greatsword_iron
+    uri: asset://props/prop_greatsword_iron_07@1.0.0
+    type: prop
+  - id: crest_shield
+    uri: asset://props/prop_tower_shield_crest_08@1.0.0
+    type: prop
+acts:
+  - act_id: act_01
+    title: "第一幕：圣殿破晓·白瞳问剑"
+    summary: "残破石砖圣殿天窗倾泻晨曦丁达尔光束，白瞳 HIM 踏入主殿拔出背负双手重剑，与守坛重甲圣殿骑士展开三段递进交锋、格挡顿帧迸溅火星，并以重劈剑气震退强敌。"
+    scene_ids: [scene_approach_draw, scene_blade_clash, scene_shockwave_standoff]
+scenes:
+  - scene_id: scene_approach_draw
+    act_id: act_01
+    title: "场次一：天窗丁达尔入殿与白瞳拔剑"
+    environment: env_sanctum
+    frame_range: [0, 144]
+    continuous_bout: false
+    summary: "24mm 广角仰拍残破石砖圣殿晨曦丁达尔光束与祭坛重甲守卫，切 40mm 浅景深近景展现白瞳微眯、右手反握拔出背负重剑。"
+  - scene_id: scene_blade_clash
+    act_id: act_01
+    title: "场次二：双雄剑盾交锋与顿帧火星反击"
+    environment: env_sanctum
+    frame_range: [144, 282]
+    continuous_bout: false
+    summary: "严格锁定东南侧 180° 轴线与 1.76m 清晰刀剑剪影间距：首合突进斜斩撞击塔盾迸发刀光火星，次合圣殿骑士挥重剑反劈、白瞳横剑招架顿帧擦出漫天金焰火星。"
+  - scene_id: scene_shockwave_standoff
+    act_id: act_01
+    title: "场次三：重劈剑气震退与破晓立剑定格"
+    environment: env_sanctum
+    frame_range: [282, 432]
+    continuous_bout: false
+    summary: "22mm 低机位仰拍重剑跳劈引爆 2.35m 金色环形剑气波震退圣殿骑士，35mm 摇臂升起定格丁达尔光束中的立剑问晓。"
+shots:
+  # Shot 1 [0..72] (3.0s, WIDE 24mm): Ruined Stone Sanctum Establishing Dolly — Nishita Dawn Tyndall Shafts & Altar Guardian
+  - id: shot_001_sanctum_establish
+    scene_id: scene_approach_draw
+    range: [0, 72]
+    transition_in: fade_in
+    environment: env_sanctum
+    horizon_vista: false
+    camera:
+      focal_length_mm: 24.0
+      position: [1.95, -6.45, 0.88]
+      look_at: [0.05, -0.55, 1.38]
+      dof_fstop: 4.0
+      handheld_sway: 0.10
+      movement:
+        type: dolly
+        to: [1.65, -5.85, 0.96]
+        look_at_to: [0.05, -0.45, 1.44]
+        easing: ease_in_out
+    lighting:
+      preset: epic_godrays
+      exposure: 0.28
+      weather: clear
+    characters:
+      - asset: char_him
+        instance_id: him
+        position: [-0.38, -4.65, -1.0]
+        move_to: [-0.24, -3.75, -1.0]
+        yaw_deg: -10.0
+        composure: stoic
+        equipped_props:
+          - asset: greatsword_iron
+            socket: back
+        actions:
+          - clip: walk_slow
+            range: [0, 72]
+      - asset: char_templar
+        instance_id: templar
+        position: [0.22, -0.15, 0.0]
+        yaw_deg: 168.0
+        composure: stoic
+        equipped_props:
+          - asset: greatsword_iron
+            socket: hand_r
+            offset: [0.05, 0.04, 0.02]
+            rot_deg: [-34.0, 18.0, -8.0]
+            scale: 0.98
+          - asset: crest_shield
+            socket: hand_l
+            scale: 1.02
+        actions:
+          - clip: idle
+            range: [0, 72]
+        keyframes:
+          - frame: 0
+            bone: arm_r
+            rot_deg: [20.0, 0.0, -18.0]
+            interp: bezier
+          - frame: 0
+            bone: arm_l
+            rot_deg: [14.0, 0.0, 12.0]
+            interp: bezier
+    dialogue:
+      speaker: "圣殿骑士"
+      speaker_instance_id: templar
+      voice_id: knight_vanguard
+      emotion: stern
+      text: "止步。古圣殿的晨光，不容异端染指。"
+
+  # Shot 2 [72..144] (3.0s, CLOSE 40mm): Blazing White Eyes Low-Angle MCU & Dynamic Back-to-Hand Greatsword Unsheathe
+  - id: shot_002_white_eyes_draw
+    scene_id: scene_approach_draw
+    range: [72, 144]
+    transition_in: cut
+    environment: env_sanctum
+    horizon_vista: false
+    camera:
+      focal_length_mm: 40.0
+      position: [1.55, -3.45, 0.16]
+      look_at: [-0.18, -3.85, 0.38]
+      dof_fstop: 2.0
+      handheld_sway: 0.12
+      movement:
+        type: dolly
+        to: [1.42, -3.48, 0.18]
+        look_at_to: [-0.16, -3.85, 0.36]
+        easing: ease_in_out
+    lighting:
+      preset: epic_godrays
+      exposure: 0.26
+      weather: clear
+    characters:
+      - asset: char_him
+        instance_id: him
+        position: [-0.18, -3.85, -1.0]
+        yaw_deg: -52.0
+        composure: stoic
+        equipped_props:
+          - asset: greatsword_iron
+            from_socket: back
+            socket: hand_r
+            switch_at_frame: 22
+            two_handed: true
+        actions:
+          - clip: sow_dramatic_monologue
+            range: [72, 86]
+          - clip: sow_draw_greatsword
+            range: [86, 144]
+            layer: 1
+            body_mask: upper
+        keyframes:
+          - frame: 12
+            bone: brow_l
+            rot_deg: [0.0, 0.0, -10.0]
+            interp: anticipation
+          - frame: 12
+            bone: brow_r
+            rot_deg: [0.0, 0.0, 10.0]
+            interp: anticipation
+    dialogue:
+      speaker: "HIM"
+      speaker_instance_id: him
+      emotion: cold_resolve
+      text: "残殿守誓者……且接我一剑。"
+
+  # Shot 3 [144..210] (2.75s, MEDIUM 30mm): Opening Diagonal Lunge & Greatsword-on-Shield Clash + Slash Arc
+  - id: shot_003_duel_clash_wide
+    scene_id: scene_blade_clash
+    range: [144, 210]
+    transition_in: cut
+    environment: env_sanctum
+    horizon_vista: false
+    camera:
+      focal_length_mm: 30.0
+      position: [2.15, -5.65, 0.42]
+      look_at: [0.02, -3.65, 0.22]
+      roll_deg: -2.8
+      dof_fstop: 2.8
+      handheld_sway: 0.20
+      movement:
+        type: dolly
+        to: [1.88, -5.28, 0.36]
+        look_at_to: [0.05, -3.55, 0.24]
+        easing: ease_out
+    lighting:
+      preset: epic_godrays
+      exposure: 0.28
+      weather: clear
+    characters:
+      - asset: char_him
+        instance_id: him
+        position: [-0.62, -4.92, -1.0]
+        move_to: [-0.45, -4.55, -1.0]
+        yaw_deg: -29.6
+        equipped_props:
+          - asset: greatsword_iron
+            socket: hand_r
+            two_handed: true
+        actions:
+          - clip: sword_slash_combo
+            range: [144, 210]
+      - asset: char_templar
+        instance_id: templar
+        position: [0.42, -3.02, -1.0]
+        yaw_deg: 150.4
+        equipped_props:
+          - asset: greatsword_iron
+            socket: hand_r
+            scale: 0.96
+          - asset: crest_shield
+            socket: hand_l
+        actions:
+          - clip: shield_block_impact
+            range: [144, 210]
+
+  # Shot 4 [210..282] (3.0s, CLOSE 42mm): Whip-Pan Tight Counter-Cleave, Edge-on-Edge Parry & Stepped Hit-Stop Sparks
+  - id: shot_004_duel_hitstop_sparks
+    scene_id: scene_blade_clash
+    range: [210, 282]
+    transition_in: whip_pan
+    environment: env_sanctum
+    horizon_vista: false
+    camera:
+      focal_length_mm: 42.0
+      position: [2.28, -5.05, 0.44]
+      look_at: [-0.08, -3.92, 0.36]
+      roll_deg: 3.2
+      dof_fstop: 4.0
+      handheld_sway: 0.22
+      movement:
+        type: dolly
+        to: [2.10, -4.88, 0.40]
+        look_at_to: [-0.10, -3.95, 0.34]
+        easing: ease_in_out
+    lighting:
+      preset: epic_godrays
+      exposure: 0.28
+      weather: clear
+    characters:
+      - asset: char_templar
+        instance_id: templar
+        position: [0.42, -3.02, -1.0]
+        yaw_deg: 150.4
+        equipped_props:
+          - asset: greatsword_iron
+            socket: hand_r
+            scale: 0.96
+          - asset: crest_shield
+            socket: hand_l
+        actions:
+          - clip: sword_slash_combo
+            range: [210, 282]
+      - asset: char_him
+        instance_id: him
+        position: [-0.45, -4.55, -1.0]
+        yaw_deg: -29.6
+        equipped_props:
+          - asset: greatsword_iron
+            socket: hand_r
+            two_handed: true
+        actions:
+          - clip: shield_block_impact
+            range: [210, 282]
+        keyframes:
+          - frame: 30
+            bone: arm_r
+            rot_deg: [58.0, -18.0, -24.0]
+            interp: stepped
+          - frame: 34
+            bone: arm_r
+            rot_deg: [58.0, -18.0, -24.0]
+            interp: overshoot
+
+  # Shot 5 [282..360] (3.25s, WIDE 22mm): Low-Angle Heavy Overhead Cleave — Golden Sword-Qi Shockwave & Knockback Skid
+  - id: shot_005_shockwave_knockback
+    scene_id: scene_shockwave_standoff
+    range: [282, 360]
+    transition_in: whip_pan
+    environment: env_sanctum
+    horizon_vista: false
+    camera:
+      focal_length_mm: 22.0
+      position: [2.25, -6.45, 0.22]
+      look_at: [0.05, -3.55, 0.42]
+      roll_deg: -3.5
+      dof_fstop: 2.8
+      handheld_sway: 0.20
+      movement:
+        type: dolly
+        to: [2.52, -6.72, 0.16]
+        look_at_to: [0.08, -3.35, 0.38]
+        easing: ease_out
+    lighting:
+      preset: epic_godrays
+      exposure: 0.28
+      weather: clear
+    characters:
+      - asset: char_him
+        instance_id: him
+        position: [-0.44, -4.75, -1.0]
+        yaw_deg: -29.0
+        equipped_props:
+          - asset: greatsword_iron
+            socket: hand_r
+            two_handed: true
+        actions:
+          - clip: heavy_overhead_strike
+            range: [282, 360]
+      - asset: char_templar
+        instance_id: templar
+        position: [0.40, -3.22, -1.0]
+        yaw_deg: 151.0
+        equipped_props:
+          - asset: greatsword_iron
+            socket: hand_r
+            scale: 0.96
+          - asset: crest_shield
+            socket: hand_l
+        actions:
+          - clip: shield_block_impact
+            range: [282, 360]
+
+  # Shot 6 [360..432] (3.0s, MEDIUM 35mm): Dawn Crane Standoff Finale — Planted Greatsword & Volumetric Sunbeams
+  - id: shot_006_dawn_standoff_oath
+    scene_id: scene_shockwave_standoff
+    range: [360, 432]
+    transition_in: cut
+    environment: env_sanctum
+    horizon_vista: false
+    camera:
+      focal_length_mm: 35.0
+      position: [1.85, -5.65, 0.24]
+      look_at: [-0.05, -3.55, 0.42]
+      dof_fstop: 2.4
+      handheld_sway: 0.12
+      movement:
+        type: crane
+        to: [1.55, -5.25, 0.44]
+        look_at_to: [-0.05, -3.50, 0.46]
+        easing: ease_out
+    lighting:
+      preset: epic_godrays
+      exposure: 0.28
+      weather: clear
+    characters:
+      - asset: char_him
+        instance_id: him
+        position: [-0.42, -4.25, -1.0]
+        yaw_deg: -115.0
+        composure: stoic
+        equipped_props:
+          - asset: greatsword_iron
+            socket: hand_r
+            two_handed: true
+        actions:
+          - clip: sow_sword_plant_oath
+            range: [360, 432]
+      - asset: char_templar
+        instance_id: templar
+        position: [0.52, -2.18, -1.0]
+        yaw_deg: 158.0
+        composure: alert
+        equipped_props:
+          - asset: greatsword_iron
+            socket: hand_r
+            offset: [0.05, 0.04, 0.02]
+            rot_deg: [-34.0, 18.0, -8.0]
+            scale: 0.96
+          - asset: crest_shield
+            socket: hand_l
+            scale: 1.02
+        actions:
+          - clip: idle
+            range: [360, 432]
+        keyframes:
+          - frame: 1
+            bone: torso
+            rot_deg: [-8.0, 12.0, 0.0]
+            interp: bezier
+          - frame: 1
+            bone: arm_l
+            rot_deg: [36.0, 0.0, 18.0]
+            interp: bezier
+          - frame: 1
+            bone: arm_r
+            rot_deg: [18.0, 0.0, -14.0]
+            interp: bezier
+    dialogue:
+      speaker: "HIM"
+      speaker_instance_id: him
+      emotion: calm_majesty
+      text: "剑锋所问，不过破晓。"
+render:
+  mode: final
+  preview_resolution: [960, 540]
+  engine: cycles
+  score_theme: epic_vanguard
+  reverb_preset: courtyard_citadel
+  master_target_lufs: -14.0
+  subtitles_enabled: false
+  burn_subtitles: false

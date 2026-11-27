@@ -1245,6 +1245,127 @@
       notify,
     };
 
+    async function refreshRenderChannelStatus() {
+      try {
+        const st = await v1Api('/v1/render-channels/status');
+        const sel = q('vasRenderChannelSelect');
+        if (sel && st.active_mode) sel.value = st.active_mode;
+        const badge = q('vasDriveSyncBadge');
+        if (badge && st.colab_drive) {
+          if (st.colab_drive.drive_mounted) {
+            badge.textContent = `✓ Google Drive 已挂载 (${st.colab_drive.active_sync_dir})`;
+          } else if (st.colab_drive.drive_fs_installed) {
+            badge.textContent = 'Google Drive 已安装（启动桌面端即可自动同步）';
+          } else {
+            badge.textContent = '本地离线打包模式';
+          }
+        }
+      } catch (_) { /* ignore initial status probe failure */ }
+    }
+
+    q('vasRenderChannelSelect')?.addEventListener('change', async (ev) => {
+      const mode = ev.target.value;
+      try {
+        const st = await v1Api('/v1/render-channels/config', {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ mode }),
+        });
+        notify(`渲染渠道已切换为：${st.active_mode}`);
+      } catch (err) {
+        notify(`切换渠道失败：${err.message}`);
+      }
+    });
+
+    q('vasColabExportBtn')?.addEventListener('click', async () => {
+      if (!activeProject) {
+        notify('请先选择一个工程');
+        return;
+      }
+      const btn = q('vasColabExportBtn');
+      btn.disabled = true;
+      btn.textContent = '☁️ 烘焙配音与打包中…';
+      try {
+        const res = await v1Api(`/v1/projects/${encodeURIComponent(activeProject.project_id)}/colab/export`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ include_cached_shots: false }),
+        });
+        await refreshRenderChannelStatus();
+        if (res.synced_to_drive_job_dir) {
+          notify(`已自动投递至 Google Drive (${res.shots_exported.length} 镜 · ${res.bundle_size_mb} MB)！直接在 Colab 打开 .ipynb 选 L4 运行即可`);
+        } else {
+          window.open(res.download_notebook_url, '_blank');
+          window.open(res.download_bundle_url, '_blank');
+          notify(`已生成 Colab 加速包 (${res.bundle_size_mb} MB)！请启动 Google Drive 桌面端或直接上传下载的 zip 与 ipynb`);
+        }
+      } catch (err) {
+        notify(`导出 Colab 渲染包失败：${err.message}`);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '☁️ 投递 Colab 渲染包';
+      }
+    });
+
+    q('vasColabImportBtn')?.addEventListener('click', async () => {
+      if (!activeProject) {
+        notify('请先选择一个工程');
+        return;
+      }
+      const btn = q('vasColabImportBtn');
+      btn.disabled = true;
+      btn.textContent = '📥 同步校验与终混中…';
+      try {
+        const res = await v1Api(`/v1/projects/${encodeURIComponent(activeProject.project_id)}/colab/import`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({}),
+        });
+        await selectProject(activeProject.project_id);
+        notify(`成功从 Google Drive 拉回 ${res.imported_shots.length} 镜${res.finalized_film ? ' 并已秒级压制 1080p 成片！' : '（部分分镜待完成）'}`);
+      } catch (err) {
+        if (String(err.message || '').includes('尚未在 Google Drive')) {
+          q('vasColabZipFileInput')?.click();
+          notify('Google Drive 同步目录暂未检测到结果包，可手动选择下载的 colab_results_*.zip 导入');
+        } else {
+          notify(`拉回 Colab 结果失败：${err.message}`);
+        }
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '📥 从 Drive 拉回成片';
+      }
+    });
+
+    q('vasColabZipFileInput')?.addEventListener('change', async (ev) => {
+      const f = ev.target.files?.[0];
+      if (!f || !activeProject) return;
+      const btn = q('vasColabImportBtn');
+      btn.disabled = true;
+      btn.textContent = '📥 导入 zip 终混中…';
+      try {
+        const b64 = await new Promise((resolve, reject) => {
+          const r = new FileReader();
+          r.onload = () => resolve(String(r.result || ''));
+          r.onerror = () => reject(new Error('文件读取失败'));
+          r.readAsDataURL(f);
+        });
+        const res = await v1Api(`/v1/projects/${encodeURIComponent(activeProject.project_id)}/colab/import`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ result_zip_base64: b64 }),
+        });
+        await selectProject(activeProject.project_id);
+        notify(`已导入 ${res.imported_shots.length} 镜并合成最终成片！`);
+      } catch (err) {
+        notify(`手动导入失败：${err.message}`);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '📥 从 Drive 拉回成片';
+        ev.target.value = '';
+      }
+    });
+
+    refreshRenderChannelStatus();
     refreshV1All();
   }
 

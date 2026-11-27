@@ -39,5 +39,18 @@
     "source": "recessed_face_v2_foundry",
     "author": "Voxel Animation Studio",
     "evidence_uri": "local://recessed_face_v2"
+  },
+  "archetype": "bow",
+  "physics": {
+    "category": "light_tool",
+    "mass_kg": 1.15,
+    "com_dist_m": 0.14,
+    "length_m": 1.22,
+    "grip_hands": 1,
+    "restitution": 0.25,
+    "embeds_on_hit": false,
+    "fragile_shatter": false,
+    "default_strike_speed_m_s": 7.0,
+    "impact_impulse_multiplier": 1.0
   }
 }

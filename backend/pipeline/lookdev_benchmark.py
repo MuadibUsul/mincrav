@@ -195,7 +195,7 @@ def _build_benchmark_vsdl(sanctum_uri: str, cabin_uri: str, skin_uri: str, fores
                         "yaw_deg": 166.0,
                         "equipped_props": [
                             {"asset": "prop_sword", "socket": "hand_r", "offset": [0.03, 0.04, 0.02], "rot_deg": [-44.0, 38.0, -52.0], "scale": 1.06},
-                            {"asset": "prop_shield", "socket": "hand_l", "offset": [-0.20, 0.14, 0.02], "rot_deg": [-6.0, 0.0, 46.0], "scale": 1.04},
+                            {"asset": "prop_shield", "socket": "hand_l", "scale": 1.04},
                         ],
                         "actions": [{"clip": "idle", "range": [0, 24]}],
                         "keyframes": [

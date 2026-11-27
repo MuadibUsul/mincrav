@@ -1,0 +1,1036 @@
+/* ==========================================================================
+   Voxel Studio PRO — Stitch × Laper Spatial Design System (`studio_pro.css`)
+   Industrial-Grade Commercial Full-Viewport Spatial UI & Multi-Dimension Deck
+   ========================================================================== */
+
+:root {
+  --sp-bg-deep: #07090d;
+  --sp-glass: rgba(15, 20, 26, 0.84);
+  --sp-glass-heavy: rgba(12, 16, 22, 0.94);
+  --sp-surface: #11171e;
+  --sp-surface-hover: #18212b;
+  --sp-border: rgba(148, 173, 194, 0.16);
+  --sp-border-bright: rgba(200, 245, 96, 0.48);
+  --sp-accent: #c8f560;
+  --sp-accent-ink: #0f1b05;
+  --sp-cyan: #5eead4;
+  --sp-amber: #fbbf24;
+  --sp-rose: #fb7185;
+  --sp-text: #f1f5f9;
+  --sp-muted: #94a3b8;
+  --sp-shadow: 0 20px 50px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  --sp-radius: 14px;
+}
+
+/* Lock body scroll ONLY when viewing the 2D Spatial Stage in V1 mode */
+body.is-studio-spatial {
+  background: var(--sp-bg-deep);
+  overflow: hidden;
+  height: 100vh;
+}
+
+body.is-scrollable-pane {
+  overflow-y: auto !important;
+  height: auto !important;
+}
+
+/* 1. Slim 52px Commercial Glass Topbar */
+.sp-topbar {
+  height: 52px;
+  padding: 0 14px;
+  background: rgba(9, 12, 16, 0.90);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--sp-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  z-index: 200;
+}
+
+.sp-topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.sp-brand {
+  font-size: .95rem;
+  gap: .55rem;
+  white-space: nowrap;
+}
+
+.sp-brand .brand-mark {
+  width: 24px;
+  height: 24px;
+}
+
+.sp-pro-tag {
+  font-style: normal;
+  font-size: .62rem;
+  font-weight: 800;
+  letter-spacing: .08em;
+  padding: 2px 5px;
+  border-radius: 4px;
+  background: rgba(200, 245, 96, 0.16);
+  color: var(--sp-accent);
+  border: 1px solid rgba(200, 245, 96, 0.35);
+  vertical-align: middle;
+}
+
+.sp-vsep {
+  width: 1px;
+  height: 20px;
+  background: var(--sp-border);
+}
+
+.sp-proj-switcher {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.sp-proj-select {
+  width: auto !important;
+  min-width: 190px;
+  max-width: 280px;
+  padding: .3rem 2rem .3rem .65rem !important;
+  font-size: .8rem !important;
+  font-weight: 600;
+  border-radius: 8px !important;
+  background-color: var(--sp-surface) !important;
+  border-color: var(--sp-border) !important;
+}
+
+.sp-state-pill {
+  font-size: .68rem !important;
+  padding: .2rem .5rem !important;
+  border-radius: 6px !important;
+  white-space: nowrap;
+}
+
+.sp-icon-pill {
+  border: 1px solid var(--sp-border);
+  background: var(--sp-surface);
+  color: var(--sp-text);
+  border-radius: 8px;
+  padding: .28rem .58rem;
+  font-size: .76rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background .15s ease, border-color .15s ease;
+}
+
+.sp-icon-pill:hover {
+  background: var(--sp-surface-hover);
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+/* Center Pipeline Stepper */
+.sp-workspace-tabs {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  background: #0c1016;
+  padding: 3px;
+  border-radius: 10px;
+  border: 1px solid var(--sp-border);
+}
+
+.sp-ws-tab {
+  border: 0;
+  background: transparent;
+  color: var(--sp-muted);
+  font-size: .78rem;
+  font-weight: 600;
+  padding: .3rem .72rem;
+  border-radius: 7px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+  transition: all .15s ease;
+}
+
+.sp-ws-tab:hover {
+  color: var(--sp-text);
+}
+
+.sp-ws-tab.is-active {
+  background: #1b2530;
+  color: #fff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, .4), inset 0 1px 0 rgba(255, 255, 255, .08);
+}
+
+.sp-step-idx {
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: .66rem;
+  color: var(--sp-accent);
+  opacity: .85;
+}
+
+/* Right Topbar Actions & Render Popover */
+.sp-topbar-right {
+  gap: 7px;
+}
+
+.sp-mini-mode {
+  padding: 2px !important;
+  border-radius: 8px !important;
+}
+
+.sp-mini-mode .vas-mode-btn {
+  padding: .24rem .55rem !important;
+  font-size: .73rem !important;
+}
+
+.sp-top-btn {
+  border: 1px solid rgba(94, 234, 212, 0.32);
+  background: rgba(17, 36, 40, 0.72);
+  color: var(--sp-cyan);
+  border-radius: 8px;
+  padding: .3rem .68rem;
+  font-size: .78rem;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: all .15s ease;
+}
+
+.sp-top-btn:hover,
+.sp-top-btn.is-active {
+  background: rgba(94, 234, 212, 0.18);
+  border-color: var(--sp-cyan);
+  color: #fff;
+}
+
+.sp-render-dropdown-wrap {
+  position: relative;
+}
+
+.sp-cta-render {
+  border: 1px solid #d9ff82;
+  background: linear-gradient(180deg, #d4fa73 0%, #b7e84b 100%);
+  color: var(--sp-accent-ink);
+  border-radius: 8px;
+  padding: .32rem .82rem;
+  font-size: .8rem;
+  font-weight: 800;
+  white-space: nowrap;
+  box-shadow: 0 4px 16px rgba(200, 245, 96, 0.24);
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+
+.sp-cta-render:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 22px rgba(200, 245, 96, 0.36);
+}
+
+.sp-render-popover {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 8px);
+  width: 346px;
+  background: var(--sp-glass-heavy);
+  backdrop-filter: blur(24px);
+  border: 1px solid rgba(200, 245, 96, 0.28);
+  border-radius: 14px;
+  box-shadow: var(--sp-shadow);
+  padding: 12px;
+  z-index: 500;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sp-pop-section {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sp-pop-section + .sp-pop-section {
+  padding-top: 10px;
+  border-top: 1px solid var(--sp-border);
+}
+
+.sp-pop-check {
+  margin: 2px 0 4px !important;
+  font-size: .78rem !important;
+}
+
+.sp-pop-grid2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.sp-compact-select {
+  padding: .38rem 2rem .38rem .6rem !important;
+  font-size: .78rem !important;
+  border-radius: 8px !important;
+}
+
+.sp-micro-badge {
+  font-size: .68rem;
+  color: var(--sp-cyan);
+  background: rgba(94, 234, 212, 0.1);
+  border: 1px solid rgba(94, 234, 212, 0.25);
+  padding: 1px 6px;
+  border-radius: 99px;
+}
+
+.sp-dot-only {
+  font-size: 0 !important;
+  margin: 0 !important;
+}
+.sp-dot-only::before {
+  margin-right: 0 !important;
+  width: 8px !important;
+  height: 8px !important;
+}
+
+/* 2. Edge-to-Edge Studio Shell (`100vw × calc(100vh - 52px)`) */
+.sp-studio-shell {
+  max-width: none !important;
+  width: 100vw !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+body.is-scrollable-pane .sp-studio-shell {
+  max-width: 1480px !important;
+  margin: 0 auto !important;
+  padding: 1.25rem clamp(1rem, 2.5vw, 2.5rem) 4rem !important;
+}
+
+.sp-floating-job-banner {
+  position: fixed;
+  top: 60px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 450;
+  min-width: 360px;
+  max-width: 680px;
+  border-radius: 999px !important;
+  padding: .42rem 1.1rem !important;
+  box-shadow: var(--sp-shadow);
+}
+
+.sp-stage-viewport {
+  position: relative;
+  width: 100vw;
+  height: calc(100vh - 52px);
+  overflow: hidden;
+  background: var(--sp-bg-deep);
+}
+
+/* Top-Left Floating Multi-View Switcher */
+.sp-floating-viewbar {
+  position: absolute;
+  top: 12px;
+  left: 64px;
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  pointer-events: auto;
+}
+
+.sp-seg-pills {
+  display: inline-flex;
+  background: var(--sp-glass);
+  backdrop-filter: blur(18px);
+  border: 1px solid var(--sp-border);
+  border-radius: 10px;
+  padding: 3px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+}
+
+.sp-view-pill {
+  border: 0;
+  background: transparent;
+  color: var(--sp-muted);
+  font-size: .76rem;
+  font-weight: 700;
+  padding: .32rem .72rem;
+  border-radius: 7px;
+  transition: all .14s ease;
+}
+
+.sp-view-pill:hover {
+  color: #fff;
+}
+
+.sp-view-pill.is-active {
+  background: rgba(200, 245, 96, 0.16);
+  color: var(--sp-accent);
+  box-shadow: inset 0 0 0 1px rgba(200, 245, 96, 0.36);
+}
+
+.sp-summary-pill {
+  background: var(--sp-glass);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--sp-border);
+  border-radius: 8px;
+  padding: .28rem .62rem;
+  font-size: .73rem;
+  color: #cbd5e1;
+}
+
+.sp-summary-pill.is-mono {
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  color: var(--sp-cyan);
+}
+
+/* Left Floating Stitch Tool Rail */
+.sp-left-rail {
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  z-index: 95;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 6px;
+  background: var(--sp-glass);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--sp-border);
+  border-radius: 12px;
+  box-shadow: var(--sp-shadow);
+}
+
+.sp-rail-btn {
+  width: 34px;
+  height: 32px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #cbd5e1;
+  border-radius: 8px;
+  font-size: .74rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  transition: all .13s ease;
+}
+
+.sp-rail-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+}
+
+.sp-rail-btn.is-active {
+  background: rgba(200, 245, 96, 0.18);
+  border-color: rgba(200, 245, 96, 0.45);
+  color: var(--sp-accent);
+}
+
+.sp-rail-btn.is-accent {
+  color: var(--sp-accent);
+  border-color: rgba(200, 245, 96, 0.26);
+}
+
+.sp-rail-sep {
+  width: 20px;
+  height: 1px;
+  background: var(--sp-border);
+  margin: 2px 0;
+}
+
+.sp-rail-zoom {
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: .66rem;
+  color: var(--sp-accent);
+  padding: 2px 0;
+}
+
+/* Full-Stage Infinite Canvas */
+.sp-canvas-stage,
+.sp-ic-shell,
+.sp-ic-body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  display: block !important;
+  position: relative;
+}
+
+.sp-ic-viewport {
+  width: 100% !important;
+  height: 100% !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background-color: #070a0e !important;
+  background-image:
+    radial-gradient(rgba(148, 178, 198, 0.17) 1.15px, transparent 1.15px),
+    radial-gradient(rgba(94, 234, 212, 0.04) 1px, transparent 1px) !important;
+}
+
+.sp-ic-viewport.is-select-mode {
+  cursor: default;
+}
+
+/* Snap Guides & Marquee Selection */
+.sp-snap-svg {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+  z-index: 60;
+}
+
+.sp-snap-line {
+  stroke: #38bdf8;
+  stroke-width: 1.5;
+  stroke-dasharray: 4 3;
+  filter: drop-shadow(0 0 4px rgba(56, 189, 248, 0.65));
+}
+
+.sp-marquee-box {
+  position: absolute;
+  border: 1.5px solid var(--sp-accent);
+  background: rgba(200, 245, 96, 0.11);
+  border-radius: 4px;
+  pointer-events: none;
+  z-index: 80;
+}
+
+/* Animated Bezier Edges & Playhead Glow */
+@keyframes spDashFlow {
+  to { stroke-dashoffset: -28; }
+}
+
+.ic-edge.is-shot_sequence {
+  stroke: #b9f35c !important;
+  stroke-width: 2.5 !important;
+  stroke-dasharray: 9 5;
+  animation: spDashFlow 1.4s linear infinite;
+}
+
+.ic-node.is-multi-selected {
+  border-color: #38bdf8 !important;
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.28), 0 16px 36px rgba(0, 0, 0, .6) !important;
+}
+
+.ic-node-shot.is-playing-now {
+  border-color: var(--sp-cyan) !important;
+  box-shadow: 0 0 0 4px rgba(94, 234, 212, 0.35), 0 0 28px rgba(94, 234, 212, 0.45) !important;
+}
+
+/* Continuity & SMPTE Timecode Badges on Shot Cards */
+.sp-tc-pill {
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: .65rem;
+  color: #cbd5e1;
+  background: rgba(8, 13, 18, 0.85);
+  padding: 2px 5px;
+  border-radius: 5px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.sp-cont-chip {
+  font-size: .66rem;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 5px;
+}
+.sp-cont-chip.is-ok {
+  background: rgba(16, 46, 38, 0.85);
+  color: #6ee7b7;
+  border: 1px solid rgba(52, 211, 153, 0.3);
+}
+.sp-cont-chip.is-warn {
+  background: rgba(68, 36, 14, 0.9);
+  color: #fcd34d;
+  border: 1px solid rgba(251, 191, 36, 0.45);
+}
+.sp-cont-chip.is-fx {
+  background: rgba(46, 26, 71, 0.9);
+  color: #e9d5ff;
+  border: 1px solid rgba(192, 132, 252, 0.45);
+}
+
+/* 3-Tier Semantic Zoom LOD (`macro` < 0.46 | `standard` | `detail` >= 0.95) */
+.ic-world[data-lod="macro"] .ic-shot-actions,
+.ic-world[data-lod="macro"] .ic-shot-bot-badges,
+.ic-world[data-lod="macro"] .ic-shot-chips {
+  display: none !important;
+}
+
+.ic-world[data-lod="macro"] .ic-shot-dialogue {
+  font-size: .92rem !important;
+  font-weight: 700;
+  -webkit-line-clamp: 2 !important;
+}
+
+.ic-world[data-lod="macro"] .ic-shot-idx {
+  font-size: .88rem !important;
+  padding: .28rem .6rem !important;
+}
+
+/* Floating Right Glass Node Inspector */
+.sp-floating-inspector {
+  position: absolute !important;
+  top: 12px;
+  right: 12px;
+  bottom: 84px;
+  width: 344px;
+  max-height: none !important;
+  background: var(--sp-glass-heavy) !important;
+  backdrop-filter: blur(24px);
+  border: 1px solid var(--sp-border) !important;
+  border-radius: 16px !important;
+  box-shadow: var(--sp-shadow);
+  z-index: 92;
+}
+
+.sp-insp-subtabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3px;
+  background: #0a0e13;
+  padding: 3px;
+  border-radius: 8px;
+  border: 1px solid var(--sp-border);
+}
+
+.sp-insp-tab {
+  border: 0;
+  background: transparent;
+  color: var(--sp-muted);
+  font-size: .72rem;
+  font-weight: 700;
+  padding: .3rem .35rem;
+  border-radius: 6px;
+}
+
+.sp-insp-tab.is-active {
+  background: #1b2632;
+  color: var(--sp-accent);
+}
+
+.sp-audition-box {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px;
+  background: rgba(20, 32, 40, 0.72);
+  border: 1px solid rgba(94, 234, 212, 0.25);
+  border-radius: 8px;
+}
+
+/* 3. Bottom-Center Floating Google Stitch Multimodal Omni-Prompt Capsule */
+.sp-omni-dock {
+  position: absolute;
+  left: 50%;
+  bottom: 14px;
+  transform: translateX(-50%);
+  width: min(820px, calc(100vw - 140px));
+  background: rgba(13, 18, 24, 0.90);
+  backdrop-filter: blur(26px);
+  border: 1px solid rgba(200, 245, 96, 0.28);
+  border-radius: 18px;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.09);
+  padding: 8px 12px 10px;
+  z-index: 100;
+  transition: border-color .16s ease;
+}
+
+.sp-omni-dock:focus-within {
+  border-color: rgba(200, 245, 96, 0.62);
+}
+
+.sp-omni-bar-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.sp-omni-pill-toggle {
+  border: 0;
+  background: transparent;
+  color: var(--sp-text);
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: .76rem;
+  padding: 2px 4px;
+}
+
+.sp-sparkle-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--sp-accent);
+  box-shadow: 0 0 10px var(--sp-accent);
+}
+
+.sp-ctx-chip {
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: .7rem;
+  color: var(--sp-cyan);
+  background: rgba(94, 234, 212, 0.12);
+  border: 1px solid rgba(94, 234, 212, 0.28);
+  padding: 1px 7px;
+  border-radius: 99px;
+}
+
+.sp-mini-chip {
+  padding: .16rem .52rem !important;
+  font-size: .7rem !important;
+}
+
+.sp-omni-drawer {
+  padding: 10px 4px 10px;
+  margin-bottom: 8px;
+  border-top: 1px solid var(--sp-border);
+  border-bottom: 1px solid var(--sp-border);
+}
+
+.sp-omni-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.sp-omni-grid .vas-field label {
+  font-size: .7rem;
+  margin-bottom: 2px;
+}
+
+.sp-omni-grid input,
+.sp-omni-grid select {
+  padding: .36rem .55rem !important;
+  font-size: .78rem !important;
+  border-radius: 8px !important;
+}
+
+.sp-skill-inline {
+  font-size: .73rem;
+  color: var(--sp-muted);
+}
+.sp-skill-inline strong {
+  color: var(--sp-accent);
+}
+
+.sp-omni-input-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sp-omni-input-row textarea {
+  flex: 1;
+  min-height: 38px;
+  max-height: 96px;
+  padding: .48rem .72rem !important;
+  font-size: .83rem !important;
+  line-height: 1.45 !important;
+  border-radius: 11px !important;
+  background: rgba(7, 11, 15, 0.78) !important;
+  border: 1px solid var(--sp-border) !important;
+}
+
+.sp-omni-btns {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.sp-btn-local-ai {
+  border: 1px solid rgba(94, 234, 212, 0.38);
+  background: rgba(16, 40, 44, 0.85);
+  color: var(--sp-cyan);
+  border-radius: 10px;
+  padding: .48rem .72rem;
+  font-size: .77rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.sp-btn-local-ai:hover {
+  background: rgba(94, 234, 212, 0.2);
+  color: #fff;
+}
+
+.sp-btn-plan-all {
+  border: 1px solid #d8ff80;
+  background: linear-gradient(180deg, #cff86b 0%, #b3e548 100%);
+  color: var(--sp-accent-ink);
+  border-radius: 10px;
+  padding: .48rem .86rem;
+  font-size: .79rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+/* 4. Floating Glass Cinema Theater Monitor & Synchronized Shot Timeline */
+.sp-theater-drawer {
+  position: absolute;
+  top: 56px;
+  right: 368px;
+  width: 440px;
+  background: var(--sp-glass-heavy);
+  backdrop-filter: blur(26px);
+  border: 1px solid rgba(94, 234, 212, 0.32);
+  border-radius: 16px;
+  box-shadow: var(--sp-shadow);
+  z-index: 110;
+  overflow: hidden;
+}
+
+.sp-stage-viewport:has(#icInspector[hidden]) .sp-theater-drawer {
+  right: 16px;
+}
+
+.sp-theater-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: .58rem .82rem;
+  background: rgba(8, 13, 18, 0.78);
+  border-bottom: 1px solid var(--sp-border);
+  font-size: .8rem;
+}
+
+.sp-live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--sp-cyan);
+  box-shadow: 0 0 8px var(--sp-cyan);
+}
+
+.sp-tc-readout {
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: .72rem;
+  color: var(--sp-accent);
+  background: #090e13;
+  padding: 2px 6px;
+  border-radius: 5px;
+}
+
+.sp-mini-tab {
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--sp-muted);
+  font-size: .72rem;
+  font-weight: 700;
+  padding: .2rem .5rem;
+  border-radius: 6px;
+}
+
+.sp-mini-tab.is-active {
+  background: #1a2632;
+  color: #fff;
+  border-color: var(--sp-border);
+}
+
+.sp-theater-body {
+  padding: .72rem .82rem;
+  max-height: calc(100vh - 150px);
+  overflow-y: auto;
+}
+
+.sp-video-box {
+  aspect-ratio: 16 / 9;
+  max-height: 248px;
+  border-radius: 10px !important;
+  overflow: hidden;
+  background: #04070a;
+}
+
+.sp-video-box video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.sp-timeline-wrap {
+  margin-top: .6rem;
+  padding: .48rem .58rem;
+  background: #090d12;
+  border: 1px solid var(--sp-border);
+  border-radius: 10px;
+}
+
+.sp-timeline-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: .68rem;
+  color: var(--sp-muted);
+  margin-bottom: 5px;
+}
+
+.sp-playing-lbl {
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  color: var(--sp-cyan);
+  font-weight: 700;
+}
+
+.sp-timeline-strip {
+  display: flex;
+  height: 20px;
+  gap: 2px;
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.sp-tl-seg {
+  height: 100%;
+  border: 0;
+  padding: 0;
+  background: #1e332a;
+  border-top: 2px solid #59a87a;
+  position: relative;
+  transition: filter .12s ease, transform .12s ease;
+}
+
+.sp-tl-seg.is-miss {
+  background: #362817;
+  border-top-color: #f59e0b;
+}
+
+.sp-tl-seg.is-active,
+.sp-tl-seg:hover {
+  filter: brightness(1.45);
+  border-top-color: var(--sp-accent);
+}
+
+.sp-export-row {
+  display: flex !important;
+  gap: 6px;
+  margin-top: .6rem !important;
+  flex-wrap: wrap;
+}
+
+/* 5. Laper.ai Production Continuity Table & Scrollable Decks */
+.sp-deck-scroll {
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+  padding: 62px 24px 128px 68px;
+  background: #080c10;
+}
+
+.sp-table-header-bar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.sp-table-header-bar h4 {
+  margin: 3px 0 0;
+  font-size: 1.05rem;
+}
+
+.sp-laper-table-wrap {
+  border: 1px solid var(--sp-border);
+  border-radius: 14px;
+  background: #0c1218;
+  overflow-x: auto;
+  box-shadow: var(--sp-shadow);
+}
+
+.sp-laper-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: .79rem;
+}
+
+.sp-laper-table th {
+  position: sticky;
+  top: 0;
+  background: #121b24;
+  color: #94a3b8;
+  font-size: .7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  padding: .68rem .65rem;
+  border-bottom: 1px solid var(--sp-border);
+  text-align: left;
+  white-space: nowrap;
+  z-index: 2;
+}
+
+.sp-laper-table td {
+  padding: .58rem .65rem;
+  border-bottom: 1px solid rgba(148, 173, 194, 0.1);
+  vertical-align: middle;
+}
+
+.sp-laper-table tr:hover td {
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.sp-tbl-thumb {
+  width: 92px;
+  height: 52px;
+  object-fit: cover;
+  border-radius: 6px;
+  border: 1px solid var(--sp-border);
+  cursor: pointer;
+}
+
+.sp-tbl-input,
+.sp-tbl-select {
+  padding: .3rem .48rem !important;
+  font-size: .77rem !important;
+  border-radius: 6px !important;
+  background: #080d12 !important;
+}
+
+.sp-yaml-full {
+  min-height: calc(100vh - 260px);
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+
+/* HUD & Minimap polish */
+.sp-hud-hint {
+  left: 64px !important;
+  bottom: 16px !important;
+  display: flex;
+  gap: 10px;
+  background: rgba(11, 16, 22, 0.78) !important;
+  backdrop-filter: blur(12px);
+}
+
+.sp-hud-hint kbd {
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: .66rem;
+  background: rgba(255, 255, 255, 0.1);
+  padding: 1px 5px;
+  border-radius: 4px;
+  color: #e2e8f0;
+}
+
+.sp-minimap-wrap {
+  right: 16px !important;
+  bottom: 16px !important;
+  z-index: 88;
+}
+
+.sp-stage-viewport:not(:has(#icInspector[hidden])) .sp-minimap-wrap {
+  right: 368px !important;
+}
+
+@media (max-width: 1024px) {
+  .sp-workspace-tabs span.sp-step-idx { display: none; }
+  .sp-omni-dock { width: calc(100vw - 24px); }
+  .sp-omni-grid { grid-template-columns: 1fr 1fr; }
+  .sp-floating-inspector { width: 300px; }
+  .sp-theater-drawer { right: 12px; width: min(400px, calc(100vw - 24px)); }
+}
