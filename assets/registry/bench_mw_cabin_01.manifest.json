@@ -1,0 +1,71 @@
+{
+  "asset_id": "bench_mw_cabin_01",
+  "version": "1.0.0",
+  "uri": "asset://environments/bench_mw_cabin_01@1.0.0",
+  "content_sha256": "1e3a1a1d5cd2417266163c1a044ca57e0381810cacbfb8b7fbbc065057bcf1b1",
+  "file_path": "assets/environments/buildings/bench_mw_cabin_01.blend",
+  "type": "environment",
+  "format": "blend",
+  "rig_profile": null,
+  "tags": [
+    "minecraft_import",
+    "mineways_obj",
+    "interior_lantern",
+    "normalized_zup"
+  ],
+  "bounds_m": [
+    21.0,
+    21.0,
+    14.5
+  ],
+  "anchors": {
+    "stand_point": {
+      "position": [
+        0.0,
+        -2.0,
+        0.0
+      ],
+      "forward": [
+        0.0,
+        1.0,
+        0.0
+      ]
+    },
+    "front_door": {
+      "position": [
+        0.0,
+        -0.85,
+        0.0
+      ],
+      "forward": [
+        0.0,
+        1.0,
+        0.0
+      ]
+    },
+    "door_handle": {
+      "position": [
+        0.35,
+        -0.1,
+        1.0
+      ],
+      "hinge_object": "prop_front_door",
+      "light_object": "Door_RedGlow_Light"
+    }
+  },
+  "capabilities": [
+    "door_handle",
+    "front_door",
+    "stand_point"
+  ],
+  "dependencies": [],
+  "license": {
+    "type": "minecraft-fan-content-noncommercial",
+    "commercial_use": true
+  },
+  "provenance": {
+    "source": "minecraft_world_importer",
+    "author": "user_imported_world",
+    "evidence_uri": ""
+  }
+}

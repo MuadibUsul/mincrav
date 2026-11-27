@@ -1,0 +1,56 @@
+{
+  "asset_id": "prop_banner_crimson_36",
+  "version": "1.0.0",
+  "uri": "asset://props/prop_banner_crimson_36@1.0.0",
+  "content_sha256": "293223e72455547deb75cbec15f7a795691a38f1dd9be01d9733d9e1d89c27c4",
+  "file_path": "assets/props/interactive/prop_banner_crimson_36.obj",
+  "type": "prop",
+  "format": "obj",
+  "rig_profile": null,
+  "tags": [
+    "prop",
+    "voxel",
+    "greedy_mesh",
+    "banner"
+  ],
+  "bounds_m": [
+    0.8,
+    0.48,
+    0.48
+  ],
+  "anchors": {
+    "interact": {
+      "position": [
+        0.0,
+        -0.32,
+        0.16
+      ]
+    }
+  },
+  "capabilities": [
+    "interact"
+  ],
+  "dependencies": [],
+  "license": {
+    "type": "CC0-1.0",
+    "commercial_use": true
+  },
+  "provenance": {
+    "source": "native_voxel_generator_v1",
+    "author": "voxel-animation-studio",
+    "evidence_uri": ""
+  },
+  "archetype": "generic",
+  "physics": {
+    "category": "heavy_2h",
+    "mass_kg": 3.32,
+    "com_dist_m": 0.224,
+    "length_m": 0.8,
+    "grip_hands": 2,
+    "restitution": 0.28,
+    "embeds_on_hit": false,
+    "fragile_shatter": false,
+    "default_strike_speed_m_s": 8.5,
+    "impact_impulse_multiplier": 1.0
+  }
+}

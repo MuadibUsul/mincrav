@@ -1,0 +1,43 @@
+{
+  "asset_id": "prop_recurve_bow_v2",
+  "type": "prop",
+  "version": "2.0.0",
+  "uri": "asset://props/prop_recurve_bow_v2@2.0.0",
+  "file_path": "assets/props/prop_recurve_bow_v2/prop_recurve_bow_v2.blend",
+  "format": "blend",
+  "content_sha256": "0ab5f0f5a7c41822faf967097526f0e778567788daf7ff4ad8d3bbbf11b99867",
+  "bounds_m": [
+    0.08,
+    0.38,
+    1.18
+  ],
+  "capabilities": [
+    "hand_socket",
+    "deforming_bowstring"
+  ],
+  "dependencies": [],
+  "anchors": {
+    "grip": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "tags": [
+    "bow",
+    "recurve",
+    "archery",
+    "v2"
+  ],
+  "license": {
+    "type": "CC0-1.0",
+    "commercial_use": true
+  },
+  "provenance": {
+    "source": "recessed_face_v2_foundry",
+    "author": "Voxel Animation Studio",
+    "evidence_uri": "local://recessed_face_v2"
+  }
+}

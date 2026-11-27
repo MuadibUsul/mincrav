@@ -1,0 +1,73 @@
+{
+  "asset_id": "stone_watchtower_003",
+  "version": "1.0.0",
+  "uri": "asset://environments/stone_watchtower_003@1.0.0",
+  "content_sha256": "7e6a9213b42b560ebb70a0f8ed1b2feb471d3fad28d32170d5dd9871bf8b1273",
+  "file_path": "assets/environments/buildings/stone_watchtower_003.blend",
+  "type": "environment",
+  "format": "blend",
+  "rig_profile": null,
+  "tags": [
+    "watchtower",
+    "castle",
+    "stone",
+    "gate",
+    "original"
+  ],
+  "bounds_m": [
+    30.0,
+    30.0,
+    4.5
+  ],
+  "anchors": {
+    "front_door": {
+      "position": [
+        0.0,
+        -0.85,
+        0.0
+      ],
+      "forward": [
+        0.0,
+        1.0,
+        0.0
+      ]
+    },
+    "door_handle": {
+      "position": [
+        0.34,
+        -0.05,
+        1.02
+      ],
+      "hinge_object": "prop_front_door",
+      "light_object": "Door_RedGlow_Light"
+    },
+    "tower_gate": {
+      "position": [
+        0.0,
+        -1.2,
+        0.0
+      ],
+      "forward": [
+        0.0,
+        1.0,
+        0.0
+      ]
+    }
+  },
+  "capabilities": [
+    "open_front_door",
+    "interior_red_glow",
+    "tower_gate"
+  ],
+  "dependencies": [],
+  "license": {
+    "type": "CC0-1.0",
+    "commercial_use": true
+  },
+  "provenance": {
+    "source": "original_procedural_voxel",
+    "author": "voxel-animation-studio",
+    "evidence_uri": ""
+  },
+  "archetype": "fortress_stone"
+}

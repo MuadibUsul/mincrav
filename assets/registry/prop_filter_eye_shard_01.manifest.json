@@ -1,0 +1,43 @@
+{
+  "asset_id": "prop_filter_eye_shard_01",
+  "version": "1.0.0",
+  "uri": "asset://props/prop_filter_eye_shard_01@1.0.0",
+  "content_sha256": "3412c01af7b6e91d14b493655ffacb5893c09eacc3beb9a88940b050389d095d",
+  "file_path": "assets/props/interactive/prop_filter_eye_shard_01.blend",
+  "type": "prop",
+  "format": "blend",
+  "rig_profile": null,
+  "archetype": "handheld_orb",
+  "tags": [
+    "shard",
+    "eye",
+    "filter"
+  ],
+  "bounds_m": [
+    0.28,
+    0.18,
+    0.28
+  ],
+  "anchors": {
+    "grip": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "capabilities": [
+    "prop_interaction"
+  ],
+  "dependencies": [],
+  "license": {
+    "type": "CC0-1.0",
+    "commercial_use": true
+  },
+  "provenance": {
+    "source": "baitong_ep01_v2_foundry",
+    "author": "Voxel Animation Studio",
+    "evidence_uri": "local://build_baitong_ep01_assets"
+  }
+}

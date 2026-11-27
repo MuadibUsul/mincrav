@@ -1,0 +1,47 @@
+{
+  "night_rain": {
+    "exposure": 0.1,
+    "world_strength": 0.65,
+    "tint": [
+      0.48,
+      0.66,
+      0.98
+    ]
+  },
+  "daylight_clear": {
+    "exposure": 0.35,
+    "world_strength": 1.15,
+    "tint": [
+      1.0,
+      0.96,
+      0.9
+    ]
+  },
+  "golden_hour": {
+    "exposure": 0.25,
+    "world_strength": 0.95,
+    "tint": [
+      1.0,
+      0.68,
+      0.36
+    ]
+  },
+  "interior_red_glow": {
+    "exposure": 0.2,
+    "world_strength": 0.45,
+    "tint": [
+      1.0,
+      0.18,
+      0.12
+    ]
+  },
+  "snow_overcast": {
+    "exposure": 0.3,
+    "world_strength": 1.05,
+    "tint": [
+      0.82,
+      0.9,
+      1.0
+    ]
+  }
+}

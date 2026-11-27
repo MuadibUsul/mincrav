@@ -1,0 +1,64 @@
+{
+  "asset_id": "blacksmith_004",
+  "version": "1.0.0",
+  "uri": "asset://characters/blacksmith_004@1.0.0",
+  "content_sha256": "5e86867e1dd3fbe4ded543a9bef17700f1f05a25a12d2e24cebfa863e8a5e10a",
+  "file_path": "assets/characters/humanoids/blacksmith_004.blend",
+  "type": "character",
+  "format": "blend",
+  "rig_profile": "voxel_humanoid_v1",
+  "tags": [
+    "humanoid",
+    "blacksmith",
+    "artisan",
+    "original"
+  ],
+  "bounds_m": [
+    0.75,
+    0.45,
+    1.8
+  ],
+  "anchors": {
+    "hand_r": {
+      "bone": "forearm_r",
+      "offset": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "hand_l": {
+      "bone": "forearm_l",
+      "offset": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "head_look": {
+      "bone": "head",
+      "offset": [
+        0.0,
+        0.22,
+        1.58
+      ]
+    }
+  },
+  "capabilities": [
+    "locomotion",
+    "door_interaction",
+    "prop_interaction",
+    "head_look"
+  ],
+  "dependencies": [],
+  "license": {
+    "type": "CC0-1.0",
+    "commercial_use": true
+  },
+  "provenance": {
+    "source": "original_procedural_voxel",
+    "author": "voxel-animation-studio",
+    "evidence_uri": ""
+  },
+  "archetype": "plate_vanguard"
+}

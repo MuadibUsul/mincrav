@@ -1,0 +1,63 @@
+{
+  "asset_id": "prop_potion_red_31",
+  "version": "1.0.0",
+  "uri": "asset://props/prop_potion_red_31@1.0.0",
+  "content_sha256": "46196c344ebaf13523e8af6055cc2e53cc47a55fec3a38c5582558476ba89c3e",
+  "file_path": "assets/props/interactive/prop_potion_red_31.obj",
+  "type": "prop",
+  "format": "obj",
+  "rig_profile": null,
+  "tags": [
+    "prop",
+    "voxel",
+    "greedy_mesh",
+    "potion"
+  ],
+  "bounds_m": [
+    0.11,
+    0.11,
+    0.172
+  ],
+  "anchors": {
+    "grip": {
+      "position": [
+        0.0,
+        0.0,
+        0.08
+      ]
+    },
+    "pickup": {
+      "position": [
+        0.0,
+        0.0,
+        0.08
+      ]
+    }
+  },
+  "capabilities": [
+    "pickup"
+  ],
+  "dependencies": [],
+  "license": {
+    "type": "CC0-1.0",
+    "commercial_use": true
+  },
+  "provenance": {
+    "source": "native_voxel_generator_v1",
+    "author": "voxel-animation-studio",
+    "evidence_uri": ""
+  },
+  "archetype": "generic",
+  "physics": {
+    "category": "nuisance",
+    "mass_kg": 0.42,
+    "com_dist_m": 0.07,
+    "length_m": 0.17,
+    "grip_hands": 1,
+    "restitution": 0.34,
+    "embeds_on_hit": false,
+    "fragile_shatter": true,
+    "default_strike_speed_m_s": 6.5,
+    "impact_impulse_multiplier": 1.0
+  }
+}

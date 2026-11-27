@@ -1,0 +1,43 @@
+{
+  "asset_id": "prop_glitch_dirt_01",
+  "version": "1.0.0",
+  "uri": "asset://props/prop_glitch_dirt_01@1.0.0",
+  "content_sha256": "f3aafd7c530906926a57132065cddd1311d881bde0acbbbd716f7f6bd9bb376a",
+  "file_path": "assets/props/interactive/prop_glitch_dirt_01.blend",
+  "type": "prop",
+  "format": "blend",
+  "rig_profile": null,
+  "archetype": "handheld_orb",
+  "tags": [
+    "glitch",
+    "missing_texture",
+    "gu"
+  ],
+  "bounds_m": [
+    0.4,
+    0.4,
+    0.4
+  ],
+  "anchors": {
+    "grip": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "capabilities": [
+    "prop_interaction"
+  ],
+  "dependencies": [],
+  "license": {
+    "type": "CC0-1.0",
+    "commercial_use": true
+  },
+  "provenance": {
+    "source": "baitong_ep01_v2_foundry",
+    "author": "Voxel Animation Studio",
+    "evidence_uri": "local://build_baitong_ep01_assets"
+  }
+}

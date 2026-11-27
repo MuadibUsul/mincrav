@@ -1,0 +1,18 @@
+{
+  "establishing_wide": {
+    "focal_length_mm": 26.0,
+    "dof_fstop": 5.6
+  },
+  "medium_follow": {
+    "focal_length_mm": 35.0,
+    "dof_fstop": 2.8
+  },
+  "close_up_portrait": {
+    "focal_length_mm": 55.0,
+    "dof_fstop": 2.0
+  },
+  "dramatic_low_angle": {
+    "focal_length_mm": 28.0,
+    "dof_fstop": 2.8
+  }
+}

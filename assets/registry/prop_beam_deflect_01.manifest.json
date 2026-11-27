@@ -1,0 +1,44 @@
+{
+  "asset_id": "prop_beam_deflect_01",
+  "version": "1.0.0",
+  "uri": "asset://props/prop_beam_deflect_01@1.0.0",
+  "content_sha256": "29db4c5338e515e936b5ef9b7eb4b2064aea99836268304ebf918f03b657259e",
+  "file_path": "assets/props/interactive/prop_beam_deflect_01.blend",
+  "type": "prop",
+  "format": "blend",
+  "rig_profile": null,
+  "archetype": "vfx_prop",
+  "tags": [
+    "beam",
+    "deflect",
+    "null_pointer",
+    "glitch"
+  ],
+  "bounds_m": [
+    2.4,
+    4.2,
+    1.2
+  ],
+  "anchors": {
+    "grip": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "capabilities": [
+    "prop_interaction"
+  ],
+  "dependencies": [],
+  "license": {
+    "type": "CC0-1.0",
+    "commercial_use": true
+  },
+  "provenance": {
+    "source": "baitong_ep01_procedural_foundry",
+    "author": "Voxel Animation Studio",
+    "evidence_uri": "local://build_baitong_ep01_assets"
+  }
+}

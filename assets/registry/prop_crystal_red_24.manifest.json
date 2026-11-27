@@ -1,0 +1,56 @@
+{
+  "asset_id": "prop_crystal_red_24",
+  "version": "1.0.0",
+  "uri": "asset://props/prop_crystal_red_24@1.0.0",
+  "content_sha256": "35dd6f3046a6cff669da8b3c612e256fe85fa1bc26928397ca5b043ffaabe648",
+  "file_path": "assets/props/interactive/prop_crystal_red_24.obj",
+  "type": "prop",
+  "format": "obj",
+  "rig_profile": null,
+  "tags": [
+    "prop",
+    "voxel",
+    "greedy_mesh",
+    "crystal"
+  ],
+  "bounds_m": [
+    0.48,
+    0.48,
+    0.8
+  ],
+  "anchors": {
+    "pickup": {
+      "position": [
+        0.0,
+        0.0,
+        0.32
+      ]
+    }
+  },
+  "capabilities": [
+    "pickup"
+  ],
+  "dependencies": [],
+  "license": {
+    "type": "CC0-1.0",
+    "commercial_use": true
+  },
+  "provenance": {
+    "source": "native_voxel_generator_v1",
+    "author": "voxel-animation-studio",
+    "evidence_uri": ""
+  },
+  "archetype": "generic",
+  "physics": {
+    "category": "heavy_2h",
+    "mass_kg": 3.32,
+    "com_dist_m": 0.224,
+    "length_m": 0.8,
+    "grip_hands": 2,
+    "restitution": 0.28,
+    "embeds_on_hit": false,
+    "fragile_shatter": false,
+    "default_strike_speed_m_s": 8.5,
+    "impact_impulse_multiplier": 1.0
+  }
+}

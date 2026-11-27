@@ -1,0 +1,73 @@
+{
+  "asset_id": "library_sanctum_010",
+  "version": "1.0.0",
+  "uri": "asset://environments/library_sanctum_010@1.0.0",
+  "content_sha256": "49239dea3c4aed8401e35e7133cf9f5a8b427fee1553cf90a0380310e514b862",
+  "file_path": "assets/environments/buildings/library_sanctum_010.blend",
+  "type": "environment",
+  "format": "blend",
+  "rig_profile": null,
+  "tags": [
+    "library",
+    "interior",
+    "books",
+    "warm",
+    "original"
+  ],
+  "bounds_m": [
+    30.0,
+    30.0,
+    4.5
+  ],
+  "anchors": {
+    "front_door": {
+      "position": [
+        0.0,
+        -0.85,
+        0.0
+      ],
+      "forward": [
+        0.0,
+        1.0,
+        0.0
+      ]
+    },
+    "door_handle": {
+      "position": [
+        0.34,
+        -0.05,
+        1.02
+      ],
+      "hinge_object": "prop_front_door",
+      "light_object": "Door_RedGlow_Light"
+    },
+    "reading_desk": {
+      "position": [
+        0.0,
+        -1.2,
+        0.0
+      ],
+      "forward": [
+        0.0,
+        1.0,
+        0.0
+      ]
+    }
+  },
+  "capabilities": [
+    "open_front_door",
+    "interior_red_glow",
+    "reading_desk"
+  ],
+  "dependencies": [],
+  "license": {
+    "type": "CC0-1.0",
+    "commercial_use": true
+  },
+  "provenance": {
+    "source": "original_procedural_voxel",
+    "author": "voxel-animation-studio",
+    "evidence_uri": ""
+  },
+  "archetype": "natural_terrain"
+}

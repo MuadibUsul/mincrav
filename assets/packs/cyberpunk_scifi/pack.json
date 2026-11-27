@@ -1,0 +1,14 @@
+{
+  "pack_id": "cyberpunk_scifi",
+  "name": "Cyberpunk Sci-Fi Noir",
+  "category": "stylized_3d",
+  "description": "Neon-lit futuristic sci-fi animation pack with smooth world_pos coordinates, atmospheric dark lighting, and cyan tech subtitles.",
+  "coordinate_mode": "world_float",
+  "lighting_mood": "neon_night",
+  "proxy_style": "stylized_humanoid",
+  "default_scene": "neon_alley.blend",
+  "default_rigs": ["runner.blend", "android.blend"],
+  "default_actions": ["idle", "walk", "talk", "swing_sword", "shock"],
+  "director_style_prompt": "Direct a tense cyberpunk sci-fi noir scene. Use smooth world_pos [x, 0.0, z] and optional move_to for pacing, favor slow_push_in and over_shoulder camera presets, and write sharp cinematic dialogue.",
+  "subtitle_color": "&H00FFFF66"
+}

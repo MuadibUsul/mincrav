@@ -1,0 +1,56 @@
+{
+  "asset_id": "prop_chest_iron_04",
+  "version": "1.0.0",
+  "uri": "asset://props/prop_chest_iron_04@1.0.0",
+  "content_sha256": "ebe2a128e3c085aec0f91377f42cf2d39d17e9c66b2997e81ce230b053a06d38",
+  "file_path": "assets/props/interactive/prop_chest_iron_04.obj",
+  "type": "prop",
+  "format": "obj",
+  "rig_profile": null,
+  "tags": [
+    "prop",
+    "voxel",
+    "greedy_mesh",
+    "chest"
+  ],
+  "bounds_m": [
+    0.8,
+    0.64,
+    0.64
+  ],
+  "anchors": {
+    "latch": {
+      "position": [
+        0.0,
+        -0.32,
+        0.32
+      ]
+    }
+  },
+  "capabilities": [
+    "latch"
+  ],
+  "dependencies": [],
+  "license": {
+    "type": "CC0-1.0",
+    "commercial_use": true
+  },
+  "provenance": {
+    "source": "native_voxel_generator_v1",
+    "author": "voxel-animation-studio",
+    "evidence_uri": ""
+  },
+  "archetype": "generic",
+  "physics": {
+    "category": "burden",
+    "mass_kg": 42.0,
+    "com_dist_m": 0.35,
+    "length_m": 0.8,
+    "grip_hands": 2,
+    "restitution": 0.12,
+    "embeds_on_hit": false,
+    "fragile_shatter": false,
+    "default_strike_speed_m_s": 4.5,
+    "impact_impulse_multiplier": 1.0
+  }
+}

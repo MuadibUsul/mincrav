@@ -1,0 +1,44 @@
+{
+  "asset_id": "prop_delete_beam_01",
+  "version": "1.0.0",
+  "uri": "asset://props/prop_delete_beam_01@1.0.0",
+  "content_sha256": "ec017f4f490f4bf9feafd999f64b377840c81c1e3cb35fa50c8928fb8d1e1222",
+  "file_path": "assets/props/interactive/prop_delete_beam_01.blend",
+  "type": "prop",
+  "format": "blend",
+  "rig_profile": null,
+  "archetype": "vfx_prop",
+  "tags": [
+    "beam",
+    "delete",
+    "laser",
+    "scavenger"
+  ],
+  "bounds_m": [
+    0.85,
+    4.6,
+    0.85
+  ],
+  "anchors": {
+    "grip": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "capabilities": [
+    "prop_interaction"
+  ],
+  "dependencies": [],
+  "license": {
+    "type": "CC0-1.0",
+    "commercial_use": true
+  },
+  "provenance": {
+    "source": "baitong_ep01_procedural_foundry",
+    "author": "Voxel Animation Studio",
+    "evidence_uri": "local://build_baitong_ep01_assets"
+  }
+}

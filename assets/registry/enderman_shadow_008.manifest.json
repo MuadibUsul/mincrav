@@ -1,0 +1,48 @@
+{
+  "asset_id": "enderman_shadow_008",
+  "type": "character",
+  "version": "1.0.0",
+  "uri": "asset://characters/enderman_shadow_008@1.0.0",
+  "file_path": "assets/characters/enderman_shadow_008/enderman_shadow_008.blend",
+  "format": "blend",
+  "content_sha256": "df1e25f20d1477ac30ebb922aec9b164590e124c42eac6bb749be6c587c48654",
+  "rig_profile": "voxel_humanoid_v1",
+  "bounds_m": [
+    0.75,
+    0.45,
+    2.48
+  ],
+  "capabilities": [
+    "locomotion",
+    "facial_rig",
+    "void_mob"
+  ],
+  "dependencies": [],
+  "anchors": {
+    "head": {
+      "bone": "head",
+      "position": [
+        0.0,
+        0.0,
+        2.15
+      ]
+    }
+  },
+  "tags": [
+    "enderman",
+    "void",
+    "shadow",
+    "mob",
+    "monster"
+  ],
+  "license": {
+    "type": "CC0-1.0",
+    "commercial_use": true
+  },
+  "provenance": {
+    "source": "mob_and_mount_builder",
+    "author": "Voxel Animation Studio",
+    "evidence_uri": "local://mob_and_mount_builder"
+  },
+  "archetype": "colossal_boss"
+}

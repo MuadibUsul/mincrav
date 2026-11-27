@@ -1,0 +1,60 @@
+{
+  "asset_id": "cabin_wood_001",
+  "version": "1.0.0",
+  "uri": "asset://environments/cabin_wood_001@1.0.0",
+  "content_sha256": "394c634432c5d25fbca557e6e9640409e0b09d867d47b044e1c07b53676708b2",
+  "file_path": "assets/environments/buildings/cabin_wood_001.blend",
+  "type": "environment",
+  "format": "blend",
+  "rig_profile": null,
+  "tags": [
+    "cabin",
+    "wooden",
+    "forest",
+    "red_door",
+    "original"
+  ],
+  "bounds_m": [
+    32.0,
+    32.0,
+    5.2
+  ],
+  "anchors": {
+    "front_door": {
+      "position": [
+        0.0,
+        -0.85,
+        0.0
+      ],
+      "forward": [
+        0.0,
+        1.0,
+        0.0
+      ]
+    },
+    "door_handle": {
+      "position": [
+        0.34,
+        -0.05,
+        1.02
+      ],
+      "hinge_object": "prop_front_door",
+      "light_object": "Door_RedGlow_Light"
+    }
+  },
+  "capabilities": [
+    "open_front_door",
+    "interior_red_glow"
+  ],
+  "dependencies": [],
+  "license": {
+    "type": "CC0-1.0",
+    "commercial_use": true
+  },
+  "provenance": {
+    "source": "original_procedural_voxel",
+    "author": "voxel-animation-studio",
+    "evidence_uri": ""
+  },
+  "archetype": "wood_cabin"
+}

@@ -1,0 +1,129 @@
+schema_version: "0.2.0"
+project_id: causality_contrast_hd
+film:
+  title: "《物理因果与器械分量实证 · Causality & Effort Contrast》"
+  fps: 24
+  duration_frames: 96
+  resolution: [1920, 1080]
+coordinate_system:
+  up_axis: Z
+  forward_axis: "+Y"
+  unit: meter
+assets:
+  - id: env_fortress
+    uri: asset://environments/fortress_gate_011@1.0.0
+    type: environment
+  - id: kid_explorer
+    uri: asset://characters/boy_explorer_001@1.0.0
+    type: character
+    rig_profile: voxel_humanoid_v1
+  - id: knight_hero
+    uri: asset://characters/ardonia_knight_v2@2.0.0
+    type: character
+    rig_profile: voxel_humanoid_v2
+  - id: crimson_warlord
+    uri: asset://characters/crimson_champion_v2@2.0.0
+    type: character
+    rig_profile: voxel_humanoid_v2
+  - id: greatsword_iron
+    uri: asset://props/prop_greatsword_iron_07@1.0.0
+    type: prop
+  - id: crest_shield
+    uri: asset://props/prop_tower_shield_crest_08@1.0.0
+    type: prop
+  - id: red_bottle
+    uri: asset://props/prop_potion_red_31@1.0.0
+    type: prop
+shots:
+  # Shot 1: 0.22kg Thrown Bottle vs 105kg Stoic Plate Champion -> R = 0.016 (Zero Flinch, Casual Glance, Bottle Bounces to Floor!)
+  - id: shot_001_bottle_ignore
+    range: [0, 48]
+    transition_in: fade_in
+    environment: env_fortress
+    camera:
+      focal_length_mm: 30.0
+      position: [3.45, -1.65, 1.32]
+      look_at: [0.08, -0.80, 0.86]
+      dof_fstop: 3.2
+      handheld_sway: 0.12
+    lighting:
+      preset: epic_godrays
+      exposure: 0.12
+      weather: clear
+    characters:
+      - asset: kid_explorer
+        instance_id: thrower_boy
+        position: [-0.45, -2.15, 0.0]
+        yaw_deg: -18.0
+        actions:
+          - clip: idle
+            range: [0, 48]
+      - asset: crimson_warlord
+        instance_id: stoic_champion
+        position: [0.25, 0.35, 0.0]
+        yaw_deg: 196.0
+        composure: stoic
+        equipped_props:
+          - asset: greatsword_iron
+            socket: hand_r
+          - asset: crest_shield
+            socket: hand_l
+        actions:
+          - clip: shield_block_impact
+            range: [0, 48]
+    events:
+      - frame: 8
+        end_frame: 22
+        kind: throw_prop
+        target: stoic_champion
+        params:
+          from_actor: thrower_boy
+          prop_asset: red_bottle
+          speed_m_s: 6.4
+
+  # Shot 2: 4.4kg Greatsword Overhead Cleave (+62 deg) vs Dynamic -42 deg High Roof-Block Shield Guard (R = 0.63)!
+  - id: shot_002_overhead_roof_block
+    range: [48, 96]
+    transition_in: whip_pan
+    environment: env_fortress
+    camera:
+      focal_length_mm: 28.0
+      position: [4.65, -0.45, 1.55]
+      look_at: [0.25, -0.45, 1.28]
+      roll_deg: -1.5
+      dof_fstop: 4.0
+      handheld_sway: 0.16
+    lighting:
+      preset: epic_godrays
+      exposure: 0.12
+      weather: embers
+    characters:
+      - asset: knight_hero
+        instance_id: thalleous
+        position: [0.25, -1.18, 0.0]
+        yaw_deg: 0.0
+        equipped_props:
+          - asset: greatsword_iron
+            socket: hand_r
+            two_handed: true
+        actions:
+          - clip: heavy_overhead_strike
+            range: [48, 96]
+      - asset: crimson_warlord
+        instance_id: stoic_champion
+        position: [0.25, 0.28, 0.0]
+        yaw_deg: 180.0
+        composure: stoic
+        equipped_props:
+          - asset: greatsword_iron
+            socket: hand_r
+          - asset: crest_shield
+            socket: hand_l
+        actions:
+          - clip: shield_block_impact
+            range: [48, 96]
+render:
+  mode: final
+  engine: eevee
+  score_theme: epic_vanguard
+  reverb_preset: courtyard_citadel

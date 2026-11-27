@@ -1,0 +1,73 @@
+{
+  "asset_id": "village_square_004",
+  "version": "1.0.0",
+  "uri": "asset://environments/village_square_004@1.0.0",
+  "content_sha256": "477d7fa6146a818d99cc7c4164784ebf736298fe2d6ce5947a65ada45a242f3c",
+  "file_path": "assets/environments/buildings/village_square_004.blend",
+  "type": "environment",
+  "format": "blend",
+  "rig_profile": null,
+  "tags": [
+    "village",
+    "plaza",
+    "well",
+    "daylight",
+    "original"
+  ],
+  "bounds_m": [
+    30.0,
+    30.0,
+    4.5
+  ],
+  "anchors": {
+    "front_door": {
+      "position": [
+        0.0,
+        -0.85,
+        0.0
+      ],
+      "forward": [
+        0.0,
+        1.0,
+        0.0
+      ]
+    },
+    "door_handle": {
+      "position": [
+        0.34,
+        -0.05,
+        1.02
+      ],
+      "hinge_object": "prop_front_door",
+      "light_object": "Door_RedGlow_Light"
+    },
+    "plaza_well": {
+      "position": [
+        0.0,
+        -1.2,
+        0.0
+      ],
+      "forward": [
+        0.0,
+        1.0,
+        0.0
+      ]
+    }
+  },
+  "capabilities": [
+    "open_front_door",
+    "interior_red_glow",
+    "plaza_well"
+  ],
+  "dependencies": [],
+  "license": {
+    "type": "CC0-1.0",
+    "commercial_use": true
+  },
+  "provenance": {
+    "source": "original_procedural_voxel",
+    "author": "voxel-animation-studio",
+    "evidence_uri": ""
+  },
+  "archetype": "wood_cabin"
+}

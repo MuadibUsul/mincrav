@@ -1,0 +1,332 @@
+schema_version: "0.1.0"
+project_id: "the_red_door_30s"
+film:
+  title: "The Red Door (红门)"
+  fps: 24
+  duration_frames: 720
+  resolution: [1080, 1920]
+coordinate_system:
+  up_axis: "Z"
+  forward_axis: "+Y"
+  unit: "meter"
+assets:
+  - id: boy
+    uri: "asset://characters/boy_explorer_001@1.0.0"
+    type: character
+    rig_profile: voxel_humanoid_v1
+  - id: cabin
+    uri: "asset://environments/cabin_wood_001@1.0.0"
+    type: environment
+shots:
+  - id: shot_001
+    range: [0, 144]
+    environment: cabin
+    camera:
+      projection: perspective
+      focal_length_mm: 24.0
+      dof_fstop: 4.0
+      handheld_sway: 0.16
+      rig:
+        preset: establishing_dolly
+        subject: actor_boy.head
+        secondary_target: cabin.front_door
+        axis_side: right
+        shot_scale: LS
+        focal_length_mm: 24.0
+        end_focal_length_mm: 28.0
+        dolly_push_m: 0.85
+        elevation_m: 0.12
+        damping_sec: 0.45
+        handheld_profile: steadicam
+        rack_focus:
+          from_target: cabin.front_door
+          to_target: actor_boy.head
+          start_frame: 0
+          end_frame: 72
+    lighting:
+      preset: night_rain
+      exposure: 0.25
+      weather: rain
+    characters:
+      - asset: boy
+        instance_id: actor_boy
+        position: [0.0, -7.20, 0.0]
+        move_to: [0.0, -3.95, 0.0]
+        yaw_deg: 0.0
+        actions:
+          - clip: walk_slow
+            range: [0, 108]
+            foot_lock: true
+          - clip: idle
+            range: [108, 144]
+            body_mask: full
+    dialogue:
+      speaker: "旁白"
+      text: "雨夜森林深处，那扇红门静静伫立。"
+      emotion: "mysterious"
+    events:
+      - frame: 8
+        kind: sfx
+        target: "thunder_crack.wav"
+        params:
+          volume: 0.55
+
+  - id: shot_002
+    range: [144, 336]
+    environment: cabin
+    camera:
+      projection: perspective
+      focal_length_mm: 32.0
+      dof_fstop: 2.4
+      handheld_sway: 0.20
+      rig:
+        preset: lead_follow
+        subject: actor_boy.head
+        axis_side: right
+        shot_scale: MS
+        focal_length_mm: 32.0
+        end_focal_length_mm: 36.0
+        dolly_push_m: 0.35
+        elevation_m: 0.04
+        damping_sec: 0.36
+        handheld_profile: steadicam
+    lighting:
+      preset: night_rain
+      exposure: 0.30
+      weather: rain
+    characters:
+      - asset: boy
+        instance_id: actor_boy
+        position: [0.0, -3.95, 0.0]
+        move_to: [0.0, -2.15, 0.0]
+        yaw_deg: 0.0
+        actions:
+          - clip: walk
+            range: [0, 72]
+            foot_lock: true
+          - clip: look_back
+            range: [72, 150]
+            layer: 1
+            body_mask: upper
+          - clip: idle
+            range: [150, 192]
+            body_mask: full
+        keyframes:
+          - frame: 122
+            bone: torso
+            rot_deg: [2.0, -4.0, 0.0]
+            interp: anticipation
+          - frame: 136
+            bone: eye_l
+            loc: [-0.012, 0.0, 0.0]
+            interp: stepped
+          - frame: 136
+            bone: eye_r
+            loc: [-0.012, 0.0, 0.0]
+            interp: stepped
+          - frame: 140
+            bone: head
+            rot_deg: [3.0, 14.0, -3.0]
+            interp: overshoot
+          - frame: 186
+            bone: head
+            rot_deg: [0.0, 0.0, 0.0]
+            interp: bezier
+        polish:
+          overlap_frames: 2
+          overshoot_factor: 0.14
+          breathing_intensity: 0.38
+    dialogue:
+      speaker: "探险者"
+      text: "刚才是谁在身后？"
+      emotion: "cautious"
+    events:
+      - frame: 18
+        kind: sfx
+        target: "footstep_stone.wav"
+        params:
+          volume: 0.65
+      - frame: 72
+        kind: sfx
+        target: "footstep_stone.wav"
+        params:
+          volume: 0.70
+
+  - id: shot_003
+    range: [336, 552]
+    environment: cabin
+    camera:
+      projection: perspective
+      focal_length_mm: 38.0
+      roll_deg: 0.6
+      dof_fstop: 2.0
+      handheld_sway: 0.22
+      rig:
+        preset: ots_anchor
+        subject: actor_boy.head
+        secondary_target: cabin.door_handle
+        axis_side: right
+        shot_scale: MCU
+        focal_length_mm: 38.0
+        end_focal_length_mm: 43.0
+        dolly_push_m: 0.24
+        elevation_m: -0.02
+        damping_sec: 0.32
+        handheld_profile: handheld_organic
+    lighting:
+      preset: night_rain
+      exposure: 0.32
+      weather: fog
+    characters:
+      - asset: boy
+        instance_id: actor_boy
+        position: [0.0, -0.78, 0.0]
+        yaw_deg: 0.0
+        actions:
+          - clip: look_at
+            range: [0, 60]
+            body_mask: upper
+          - clip: hesitate
+            range: [60, 144]
+            body_mask: upper
+          - clip: reach
+            range: [144, 216]
+            body_mask: upper
+            target_anchor: "cabin.door_handle"
+        keyframes:
+          - frame: 60
+            bone: brow_l
+            rot_deg: [0.0, -10.0, 0.0]
+            interp: bezier
+          - frame: 60
+            bone: brow_r
+            rot_deg: [0.0, 10.0, 0.0]
+            interp: bezier
+          - frame: 144
+            bone: torso
+            rot_deg: [4.0, -4.0, 0.0]
+            interp: anticipation
+          - frame: 164
+            bone: arm_r
+            rot_deg: [8.0, 0.0, 2.0]
+            interp: overshoot
+          - frame: 166
+            bone: brow_l
+            rot_deg: [0.0, 8.0, 0.0]
+            interp: overshoot
+          - frame: 166
+            bone: brow_r
+            rot_deg: [0.0, -8.0, 0.0]
+            interp: overshoot
+        polish:
+          overlap_frames: 2
+          overshoot_factor: 0.15
+          breathing_intensity: 0.38
+    dialogue:
+      speaker: "探险者"
+      text: "门缝里……透着暗红的光。"
+      emotion: "hesitant"
+    events:
+      - frame: 12
+        end_frame: 210
+        kind: light_intensity
+        target: "cabin.door_handle"
+        params:
+          from_energy: 95.0
+          to_energy: 240.0
+
+  - id: shot_004
+    range: [552, 720]
+    environment: cabin
+    camera:
+      projection: perspective
+      focal_length_mm: 32.0
+      roll_deg: 1.4
+      dof_fstop: 2.8
+      handheld_sway: 0.20
+      rig:
+        preset: portal_reveal_ots
+        subject: actor_boy.head
+        secondary_target: cabin.interior_focal
+        axis_side: right
+        shot_scale: MS
+        focal_length_mm: 32.0
+        end_focal_length_mm: 28.0
+        dolly_push_m: 0.55
+        elevation_m: -0.02
+        damping_sec: 0.40
+        handheld_profile: steadicam
+    lighting:
+      preset: interior_red_glow
+      exposure: 0.28
+      weather: embers
+    characters:
+      - asset: boy
+        instance_id: actor_boy
+        position: [-0.28, -0.82, 0.0]
+        yaw_deg: -10.0
+        actions:
+          - clip: open_door
+            range: [0, 96]
+            body_mask: upper
+            target_anchor: "cabin.door_handle"
+          - clip: idle
+            range: [96, 168]
+            body_mask: full
+        keyframes:
+          - frame: 6
+            bone: torso
+            rot_deg: [5.0, -6.0, 0.0]
+            interp: anticipation
+          - frame: 28
+            bone: torso
+            rot_deg: [-8.0, 6.0, 0.0]
+            interp: overshoot
+          - frame: 96
+            bone: head
+            rot_deg: [5.0, -4.0, 0.0]
+            interp: overshoot
+        polish:
+          overlap_frames: 3
+          overshoot_factor: 0.16
+          breathing_intensity: 0.42
+    dialogue:
+      speaker: "旁白"
+      text: "当红门开启，未知的世界随之苏醒。"
+      emotion: "climax"
+    events:
+      - frame: 6
+        kind: sfx
+        target: "door_creak_open.wav"
+        params:
+          volume: 0.85
+      - frame: 8
+        end_frame: 96
+        kind: door_open
+        target: "cabin.door_handle"
+        params:
+          angle_deg: 78.0
+      - frame: 8
+        end_frame: 126
+        kind: light_intensity
+        target: "cabin.door_handle"
+        params:
+          from_energy: 220.0
+          to_energy: 680.0
+      - frame: 132
+        end_frame: 168
+        kind: fade_out
+        target: "scene_exposure"
+        params:
+          to_exposure: -9.5
+      - frame: 18
+        kind: sfx
+        target: "impact_boom.wav"
+        params:
+          volume: 0.65
+render:
+  mode: preview
+  preview_resolution: [540, 960]
+  engine: eevee
+  bgm_asset: "heartbeat_tension.wav"
+  bgm_volume: 0.20

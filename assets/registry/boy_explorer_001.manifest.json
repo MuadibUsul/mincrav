@@ -1,0 +1,65 @@
+{
+  "asset_id": "boy_explorer_001",
+  "version": "1.0.0",
+  "uri": "asset://characters/boy_explorer_001@1.0.0",
+  "content_sha256": "88dbf23aa22813f39049c695df128dfe36b1b4461f4e78d890df2917f0ac1d18",
+  "file_path": "assets/characters/humanoids/boy_explorer_001.blend",
+  "type": "character",
+  "format": "blend",
+  "rig_profile": "voxel_humanoid_v1",
+  "tags": [
+    "humanoid",
+    "explorer",
+    "boy",
+    "protagonist",
+    "original"
+  ],
+  "bounds_m": [
+    0.75,
+    0.45,
+    1.8
+  ],
+  "anchors": {
+    "hand_r": {
+      "bone": "forearm_r",
+      "offset": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "hand_l": {
+      "bone": "forearm_l",
+      "offset": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "head_look": {
+      "bone": "head",
+      "offset": [
+        0.0,
+        0.22,
+        1.58
+      ]
+    }
+  },
+  "capabilities": [
+    "locomotion",
+    "door_interaction",
+    "prop_interaction",
+    "head_look"
+  ],
+  "dependencies": [],
+  "license": {
+    "type": "CC0-1.0",
+    "commercial_use": true
+  },
+  "provenance": {
+    "source": "original_procedural_voxel",
+    "author": "voxel-animation-studio",
+    "evidence_uri": ""
+  },
+  "archetype": "child_civilian"
+}

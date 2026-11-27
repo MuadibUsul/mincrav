@@ -1,0 +1,328 @@
+schema_version: "0.2.0"
+project_id: ardonia_dawn_hd
+film:
+  title: "《阿尔多尼亚破晓 · Ardonia Dawn》Songs of War 致敬样片"
+  fps: 24
+  duration_frames: 240
+  resolution: [1920, 1080]
+coordinate_system:
+  up_axis: Z
+  forward_axis: "+Y"
+  unit: meter
+assets:
+  - id: env_fortress
+    uri: asset://environments/fortress_gate_011@1.0.0
+    type: environment
+  - id: knight_hero
+    uri: asset://characters/ardonia_knight_v2@2.0.0
+    type: character
+    rig_profile: voxel_humanoid_v2
+  - id: crimson_warlord
+    uri: asset://characters/crimson_champion_v2@2.0.0
+    type: character
+    rig_profile: voxel_humanoid_v2
+  - id: elven_archer
+    uri: asset://characters/elven_ranger_v2@2.0.0
+    type: character
+    rig_profile: voxel_humanoid_v2
+  - id: greatsword_iron
+    uri: asset://props/prop_greatsword_iron_07@1.0.0
+    type: prop
+  - id: crest_shield
+    uri: asset://props/prop_tower_shield_crest_08@1.0.0
+    type: prop
+  - id: recurve_bow_v2
+    uri: asset://props/prop_recurve_bow_v2@2.0.0
+    type: prop
+acts:
+  - act_id: act_01
+    title: "第一幕：城门拔剑与破晓交锋"
+    summary: "守誓骑士在双塔要塞拔出背负重剑，与深红统帅展开跨镜头连续对决，精灵游侠弯弓神箭破盾定胜局。"
+    scene_ids: [scene_oath, scene_continuous_duel, scene_volley_victory]
+scenes:
+  - scene_id: scene_oath
+    act_id: act_01
+    title: "场次一：内嵌五官特写与背剑动态出鞘"
+    environment: env_fortress
+    frame_range: [0, 56]
+    continuous_bout: false
+    summary: "58mm 浅景深面部特写验证内嵌眼眶、不对称冷笑、音素口型及背负大剑动态切槽出鞘。"
+  - scene_id: scene_continuous_duel
+    act_id: act_01
+    title: "场次二：Match-on-Action 跨镜头不断招连续武打"
+    environment: env_fortress
+    frame_range: [56, 148]
+    continuous_bout: true
+    summary: "全场景连续解算双人重剑攻防并跨 2 个机位在挥砍中途无缝切镜，配丝带刀轨与踏地烟尘。"
+  - scene_id: scene_volley_victory
+    act_id: act_01
+    title: "场次三：反曲弓拉弦实体飞箭钉盾与破晓誓言"
+    environment: env_fortress
+    frame_range: [148, 240]
+    continuous_bout: false
+    summary: "精灵游侠拉弯反曲弓发射 3D 抛物线羽箭钉入敌盾，双英雄立剑守望 360° 远景山脉。"
+shots:
+  # Shot 1: MCU Hero Close-Up — Recessed 3D Eye Sockets, Smirk BlendShape, Viseme Lip-Sync & Dynamic Back->Hand Sword Draw!
+  - id: shot_001_oath_draw
+    scene_id: scene_oath
+    range: [0, 56]
+    transition_in: fade_in
+    environment: env_fortress
+    background_crowd:
+      - position: [-1.8, 10.2, 5.35]
+        patrol_dx: 1.6
+        yaw_deg: 180.0
+      - position: [2.4, 10.2, 5.35]
+        patrol_dx: -1.4
+        yaw_deg: 180.0
+    camera:
+      focal_length_mm: 56.0
+      position: [-0.42, -2.65, 1.56]
+      look_at: [0.02, -0.75, 1.50]
+      dof_fstop: 2.2
+      handheld_sway: 0.14
+      movement:
+        type: dolly
+        to: [-0.55, -2.95, 1.52]
+        look_at_to: [0.05, -0.75, 1.46]
+        easing: ease_in_out
+    lighting:
+      preset: epic_godrays
+      exposure: 0.12
+      weather: embers
+    characters:
+      - asset: knight_hero
+        instance_id: thalleous
+        position: [0.0, -0.75, 0.0]
+        yaw_deg: 168.0
+        equipped_props:
+          - asset: greatsword_iron
+            from_socket: back
+            socket: hand_r
+            switch_at_frame: 34
+            two_handed: true
+        actions:
+          - clip: sow_dramatic_monologue
+            range: [0, 22]
+          - clip: sow_draw_greatsword
+            range: [22, 56]
+            layer: 1
+            body_mask: upper
+    dialogue:
+      speaker: "守誓骑士"
+      speaker_instance_id: thalleous
+      voice_id: knight_vanguard
+      emotion: smirk
+      text: "阿尔多尼亚的城门，绝不后退半步！"
+
+  # Shot 2: Match-on-Action Continuous Duel Cut A — Wide Two-Shot Clash, Ribbon Blade Trails & 360° Mountain Horizon!
+  - id: shot_002_duel_wide
+    scene_id: scene_continuous_duel
+    range: [56, 102]
+    transition_in: cut
+    environment: env_fortress
+    background_crowd:
+      - position: [-1.5, 10.2, 5.35]
+        patrol_dx: 0.8
+        yaw_deg: 180.0
+      - position: [2.1, 10.2, 5.35]
+        patrol_dx: -0.8
+        yaw_deg: 180.0
+    camera:
+      focal_length_mm: 32.0
+      position: [-3.15, -3.35, 1.48]
+      look_at: [0.0, -0.20, 1.22]
+      roll_deg: -2.0
+      dof_fstop: 2.8
+      handheld_sway: 0.24
+      movement:
+        type: dolly
+        to: [-2.75, -2.85, 1.42]
+        look_at_to: [0.0, -0.15, 1.22]
+        easing: ease_out
+    lighting:
+      preset: epic_godrays
+      exposure: 0.10
+      weather: embers
+    characters:
+      - asset: knight_hero
+        instance_id: thalleous
+        position: [0.0, -1.55, 0.0]
+        yaw_deg: 0.0
+        equipped_props:
+          - asset: greatsword_iron
+            socket: hand_r
+            two_handed: true
+        actions:
+          - clip: sword_slash_combo
+            range: [56, 102]
+      - asset: crimson_warlord
+        instance_id: ingressus
+        position: [0.0, 1.35, 0.0]
+        yaw_deg: 180.0
+        equipped_props:
+          - asset: greatsword_iron
+            socket: hand_r
+          - asset: crest_shield
+            socket: hand_l
+        actions:
+          - clip: shield_block_impact
+            range: [56, 102]
+
+  # Shot 3: Match-on-Action Continuous Duel Cut B — Tight 42mm Whip-Pan Parry & Riposte (Zero Pose Reset!)
+  - id: shot_003_duel_ots
+    scene_id: scene_continuous_duel
+    range: [102, 148]
+    transition_in: whip_pan
+    environment: env_fortress
+    camera:
+      focal_length_mm: 42.0
+      position: [-3.25, -1.25, 1.58]
+      look_at: [0.05, -0.05, 1.26]
+      roll_deg: 3.2
+      dof_fstop: 2.8
+      handheld_sway: 0.24
+      movement:
+        type: dolly
+        to: [-2.85, -0.55, 1.48]
+        look_at_to: [0.0, 0.05, 1.24]
+        easing: ease_in_out
+    lighting:
+      preset: epic_godrays
+      exposure: 0.12
+      weather: embers
+    characters:
+      - asset: knight_hero
+        instance_id: thalleous
+        position: [0.0, -1.55, 0.0]
+        yaw_deg: 0.0
+        equipped_props:
+          - asset: greatsword_iron
+            socket: hand_r
+            two_handed: true
+        actions:
+          - clip: parry_riposte
+            range: [102, 148]
+      - asset: crimson_warlord
+        instance_id: ingressus
+        position: [0.0, 1.35, 0.0]
+        yaw_deg: 180.0
+        equipped_props:
+          - asset: greatsword_iron
+            socket: hand_r
+          - asset: crest_shield
+            socket: hand_l
+        actions:
+          - clip: heavy_overhead_strike
+            range: [102, 148]
+
+  # Shot 4: Deforming Recurve Bow Draw -> 3D Parabolic Flying Arrow Embedding into Warlord's Shield!
+  - id: shot_004_bow_ballistic
+    scene_id: scene_volley_victory
+    range: [148, 194]
+    transition_in: whip_pan
+    environment: env_fortress
+    camera:
+      focal_length_mm: 32.0
+      position: [-2.55, -4.25, 1.46]
+      look_at: [-0.15, -0.35, 1.28]
+      dof_fstop: 3.2
+      handheld_sway: 0.18
+      movement:
+        type: pan
+        look_at_to: [0.25, 1.35, 1.18]
+        easing: ease_in_out
+    lighting:
+      preset: epic_godrays
+      exposure: 0.10
+      weather: embers
+    characters:
+      - asset: elven_archer
+        instance_id: senn_ranger
+        position: [-0.65, -2.15, 0.0]
+        yaw_deg: -14.0
+        equipped_props:
+          - asset: recurve_bow_v2
+            socket: hand_l
+        actions:
+          - clip: draw_bow_aim
+            range: [148, 166]
+          - clip: shoot_arrow
+            range: [166, 194]
+      - asset: crimson_warlord
+        instance_id: ingressus
+        position: [0.35, 1.75, 0.0]
+        yaw_deg: 166.0
+        equipped_props:
+          - asset: greatsword_iron
+            socket: hand_r
+          - asset: crest_shield
+            socket: hand_l
+        actions:
+          - clip: shield_block_impact
+            range: [148, 194]
+
+  # Shot 5: Heroic Low-Angle Oath Finale — Twin Heroes, Billowing Spring Cloaks, Fluttering Banners & Sunlit Vista!
+  - id: shot_005_dawn_oath
+    scene_id: scene_volley_victory
+    range: [194, 240]
+    transition_in: cut
+    environment: env_fortress
+    background_crowd:
+      - position: [-1.8, 10.2, 5.35]
+        patrol_dx: 0.0
+        yaw_deg: 180.0
+      - position: [2.2, 10.2, 5.35]
+        patrol_dx: 0.0
+        yaw_deg: 180.0
+    camera:
+      focal_length_mm: 35.0
+      position: [-0.85, -4.45, 1.24]
+      look_at: [-0.15, -1.15, 1.46]
+      dof_fstop: 2.6
+      handheld_sway: 0.14
+      movement:
+        type: crane
+        to: [-0.55, -3.95, 1.42]
+        look_at_to: [-0.15, -1.15, 1.50]
+        easing: ease_out
+    lighting:
+      preset: epic_godrays
+      exposure: 0.14
+      weather: embers
+    characters:
+      - asset: knight_hero
+        instance_id: thalleous
+        position: [0.32, -1.15, 0.0]
+        yaw_deg: 172.0
+        equipped_props:
+          - asset: greatsword_iron
+            socket: hand_r
+            two_handed: true
+        actions:
+          - clip: sow_sword_plant_oath
+            range: [194, 240]
+      - asset: elven_archer
+        instance_id: senn_ranger
+        position: [-0.68, -1.35, 0.0]
+        yaw_deg: 164.0
+        equipped_props:
+          - asset: recurve_bow_v2
+            socket: hand_l
+        actions:
+          - clip: sow_victory_blade_flourish
+            range: [194, 240]
+    dialogue:
+      speaker: "精灵游侠"
+      speaker_instance_id: senn_ranger
+      voice_id: ranger_female
+      emotion: determined
+      text: "破晓已至，守望长存。"
+render:
+  mode: final
+  preview_resolution: [960, 540]
+  engine: eevee
+  score_theme: epic_vanguard
+  reverb_preset: courtyard_citadel
+  master_target_lufs: -14.0
+  burn_subtitles: true

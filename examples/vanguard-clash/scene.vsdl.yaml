@@ -1,0 +1,265 @@
+schema_version: 0.2.0
+project_id: vanguard_clash_hd
+
+film:
+  title: 《要塞破晓 · Vanguard Clash》
+  fps: 24
+  duration_frames: 144
+  resolution: [1920, 1080]
+
+coordinate_system:
+  up_axis: Z
+  forward_axis: +Y
+  unit: meter
+
+assets:
+  - id: fortress
+    uri: asset://environments/fortress_gate_011@1.0.0
+    type: environment
+  - id: knight
+    uri: asset://characters/iron_knight_006@1.0.0
+    type: character
+    rig_profile: voxel_humanoid_v1
+  - id: warhorse
+    uri: asset://characters/warhorse_mount_001@1.0.0
+    type: character
+    rig_profile: voxel_quadruped_v1
+  - id: skeleton
+    uri: asset://characters/skeleton_archer_007@1.0.0
+    type: character
+    rig_profile: voxel_humanoid_v1
+  - id: golem
+    uri: asset://characters/iron_golem_boss_009@1.0.0
+    type: character
+    rig_profile: voxel_giant_boss_v1
+  - id: greatsword
+    uri: asset://props/prop_greatsword_iron_07@1.0.0
+    type: prop
+  - id: tower_shield
+    uri: asset://props/prop_tower_shield_crest_08@1.0.0
+    type: prop
+  - id: recurve_bow
+    uri: asset://props/prop_recurve_bow_09@1.0.0
+    type: prop
+
+acts:
+  - act_id: act_01
+    title: 破晓铁骑与要塞交锋
+    summary: 重装黑铁守誓者策马冲锋，在双塔城门前挥剑迎战骷髅射手先锋，与远古铁傀儡共守要塞。
+    scene_ids: [sc_fortress_clash]
+
+scenes:
+  - scene_id: sc_fortress_clash
+    act_id: act_01
+    title: 双塔要塞石道决战
+    environment: fortress
+    frame_range: [0, 144]
+    summary: 体积丁达尔神光穿透云层，战马奔腾、刀剑顿帧火星与冲击波环交织。
+
+shots:
+  - id: shot_001
+    scene_id: sc_fortress_clash
+    range: [0, 48]
+    transition_in: fade_in
+    environment: fortress
+    lighting:
+      preset: epic_godrays
+      exposure: 0.25
+      weather: clear
+    camera:
+      focal_length_mm: 24.0
+      position: [-1.15, -5.25, 1.05]
+      look_at: [0.10, 1.85, 1.68]
+      roll_deg: -1.5
+      dof_fstop: 4.0
+      handheld_sway: 0.18
+      movement:
+        type: dolly
+        to: [-0.82, -4.45, 1.02]
+        look_at_to: [0.05, 1.65, 1.64]
+        easing: ease_out
+    characters:
+      - asset: warhorse
+        instance_id: steed_01
+        position: [0.08, 1.15, 0.0]
+        move_to: [0.02, -1.75, 0.0]
+        yaw_deg: 174.0
+        actions:
+          - clip: run
+            range: [0, 48]
+            body_mask: full
+      - asset: knight
+        instance_id: knight_hero
+        position: [0.08, 1.15, 0.0]
+        yaw_deg: 174.0
+        mounted_on: steed_01
+        equipped_props:
+          - asset: greatsword
+            socket: hand_r
+            offset: [0.0, 0.04, 0.0]
+            rot_deg: [65.0, 0.0, 0.0]
+            scale: 0.92
+          - asset: tower_shield
+            socket: hand_l
+            offset: [-0.08, 0.12, 0.0]
+            rot_deg: [0.0, 0.0, 0.0]
+            scale: 0.86
+        actions:
+          - clip: ride_mount_gallop
+            range: [0, 48]
+            body_mask: full
+      - asset: golem
+        instance_id: guardian_golem
+        position: [1.95, 0.65, 0.0]
+        yaw_deg: 162.0
+        actions:
+          - clip: brace_wind
+            range: [0, 48]
+            body_mask: full
+    dialogue:
+      speaker: 黑铁守誓者
+      speaker_instance_id: knight_hero
+      voice_id: knight_vanguard
+      emotion: determined
+      text: 铁骑出击，冲破暗影包围！
+    events: []
+
+  - id: shot_002
+    scene_id: sc_fortress_clash
+    range: [48, 96]
+    transition_in: whip_pan
+    environment: fortress
+    lighting:
+      preset: epic_godrays
+      exposure: 0.25
+      weather: embers
+    camera:
+      focal_length_mm: 32.0
+      position: [-0.20, -4.65, 1.15]
+      look_at: [0.0, -2.20, 1.24]
+      roll_deg: -4.5
+      dof_fstop: 2.4
+      handheld_sway: 0.32
+      movement:
+        type: dolly
+        to: [-0.10, -4.05, 1.12]
+        look_at_to: [0.0, -2.20, 1.24]
+        easing: ease_in_out
+    characters:
+      - asset: knight
+        instance_id: knight_hero
+        position: [-0.72, -2.20, 0.0]
+        yaw_deg: -90.0
+        equipped_props:
+          - asset: greatsword
+            socket: hand_r
+            offset: [0.0, 0.04, 0.0]
+            rot_deg: [75.0, 0.0, 0.0]
+            scale: 0.94
+          - asset: tower_shield
+            socket: hand_l
+            offset: [-0.08, 0.12, 0.0]
+            rot_deg: [0.0, 0.0, 0.0]
+            scale: 0.88
+        actions:
+          - clip: sword_slash_combo
+            range: [48, 96]
+            body_mask: full
+      - asset: skeleton
+        instance_id: skeleton_raider
+        position: [0.72, -2.20, 0.0]
+        yaw_deg: 90.0
+        equipped_props:
+          - asset: tower_shield
+            socket: hand_l
+            offset: [-0.06, 0.10, 0.0]
+            rot_deg: [0.0, 0.0, 0.0]
+            scale: 0.82
+          - asset: recurve_bow
+            socket: back
+            offset: [0.0, -0.14, 0.12]
+            rot_deg: [0.0, 25.0, 90.0]
+            scale: 0.90
+        actions:
+          - clip: shield_block_impact
+            range: [48, 96]
+            body_mask: full
+    events: []
+
+  - id: shot_003
+    scene_id: sc_fortress_clash
+    range: [96, 144]
+    transition_in: dissolve
+    environment: fortress
+    lighting:
+      preset: epic_godrays
+      exposure: 0.26
+      weather: clear
+    camera:
+      focal_length_mm: 26.0
+      position: [-0.55, -5.15, 1.02]
+      look_at: [-0.10, 1.60, 1.65]
+      roll_deg: 2.0
+      dof_fstop: 3.5
+      handheld_sway: 0.16
+      movement:
+        type: crane
+        to: [-0.35, -4.55, 1.32]
+        look_at_to: [-0.10, 1.60, 1.68]
+        easing: ease_in_out
+    characters:
+      - asset: knight
+        instance_id: knight_hero
+        position: [-0.45, -2.05, 0.0]
+        yaw_deg: -65.0
+        equipped_props:
+          - asset: greatsword
+            socket: hand_r
+            offset: [0.0, 0.04, 0.0]
+            rot_deg: [75.0, 0.0, 0.0]
+            scale: 0.95
+          - asset: tower_shield
+            socket: hand_l
+            offset: [-0.08, 0.12, 0.0]
+            rot_deg: [0.0, 0.0, 0.0]
+            scale: 0.88
+        actions:
+          - clip: heavy_overhead_strike
+            range: [96, 144]
+            body_mask: full
+      - asset: skeleton
+        instance_id: skeleton_raider
+        position: [0.95, -1.95, 0.0]
+        yaw_deg: 110.0
+        equipped_props:
+          - asset: recurve_bow
+            socket: hand_l
+            scale: 0.92
+        actions:
+          - clip: shield_block_impact
+            range: [96, 144]
+            body_mask: full
+      - asset: golem
+        instance_id: guardian_golem
+        position: [-1.85, -0.55, 0.0]
+        yaw_deg: 170.0
+        actions:
+          - clip: cheer
+            range: [96, 144]
+            body_mask: full
+    dialogue:
+      speaker: 旁白
+      voice_id: narrator_epic
+      emotion: climax
+      text: 破晓神光降临，要塞屹立不倒。
+    events: []
+
+render:
+  engine: eevee
+  mode: final
+  preview_resolution: [960, 540]
+  score_theme: epic_vanguard
+  reverb_preset: courtyard_citadel
+  bgm_volume: 0.28
+  master_target_lufs: -14.0
+  burn_subtitles: true

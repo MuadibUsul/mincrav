@@ -1,0 +1,183 @@
+schema_version: 0.2.0
+project_id: organic_motion_hd
+
+film:
+  title: 《丝滑生物力学基准 · Organic Motion v2》
+  fps: 24
+  duration_frames: 96
+  resolution: [1920, 1080]
+
+coordinate_system:
+  up_axis: Z
+  forward_axis: +Y
+  unit: meter
+
+assets:
+  - id: fortress
+    uri: asset://environments/fortress_gate_011@1.0.0
+    type: environment
+  - id: knight
+    uri: asset://characters/iron_knight_006@1.0.0
+    type: character
+    rig_profile: voxel_humanoid_v1
+  - id: explorer
+    uri: asset://characters/boy_explorer_001@1.0.0
+    type: character
+    rig_profile: voxel_humanoid_v1
+  - id: skeleton
+    uri: asset://characters/skeleton_archer_007@1.0.0
+    type: character
+    rig_profile: voxel_humanoid_v1
+  - id: greatsword
+    uri: asset://props/prop_greatsword_iron_07@1.0.0
+    type: prop
+  - id: tower_shield
+    uri: asset://props/prop_tower_shield_crest_08@1.0.0
+    type: prop
+
+acts:
+  - act_id: act_01
+    title: 五层丝滑生物力学动作实拍验证
+    summary: 展示双足真 IK 锁地、骨盆 Contrapposto 重心横移、走停惯性融合、弓步鞭打连斩与二阶弹簧余震。
+    scene_ids: [sc_motion_stage]
+
+scenes:
+  - scene_id: sc_motion_stage
+    act_id: act_01
+    title: 要塞大道全身动作特写台
+    environment: fortress
+    frame_range: [0, 96]
+    summary: 全身入画（含双脚接地细节与骨盆重心摆动）的 1080p 丝滑动作实拍对比。
+
+shots:
+  - id: shot_001
+    scene_id: sc_motion_stage
+    range: [0, 52]
+    transition_in: fade_in
+    environment: fortress
+    lighting:
+      preset: epic_godrays
+      exposure: 0.26
+      weather: clear
+    camera:
+      focal_length_mm: 28.0
+      position: [-0.35, -5.25, 1.08]
+      look_at: [0.05, -0.80, 1.05]
+      dof_fstop: 5.0
+      handheld_sway: 0.10
+      movement:
+        type: dolly
+        to: [-0.20, -4.55, 1.06]
+        look_at_to: [0.05, -1.35, 1.08]
+        easing: ease_in_out
+    characters:
+      - asset: explorer
+        instance_id: hero_explorer
+        position: [-0.62, 0.45, 0.0]
+        move_to: [-0.58, -1.85, 0.0]
+        yaw_deg: 176.0
+        actions:
+          - clip: walk
+            range: [0, 34]
+            body_mask: full
+            blend_out: 8
+          - clip: talk_gesture
+            range: [30, 52]
+            layer: 1
+            body_mask: upper
+            blend_in: 8
+      - asset: knight
+        instance_id: vanguard_knight
+        position: [0.72, -1.65, 0.0]
+        yaw_deg: 152.0
+        equipped_props:
+          - asset: greatsword
+            socket: hand_r
+            offset: [0.0, 0.04, 0.0]
+            rot_deg: [60.0, 0.0, 0.0]
+            scale: 0.94
+          - asset: tower_shield
+            socket: hand_l
+            offset: [-0.08, 0.12, 0.0]
+            scale: 0.88
+        actions:
+          - clip: idle
+            range: [0, 22]
+            body_mask: full
+            blend_out: 7
+          - clip: nod
+            range: [20, 52]
+            body_mask: full
+            blend_in: 7
+    dialogue:
+      speaker: 探险少年
+      speaker_instance_id: hero_explorer
+      voice_id: hero_explorer
+      emotion: determined
+      text: 城门外的侦察完成了，准备迎战！
+    events: []
+
+  - id: shot_002
+    scene_id: sc_motion_stage
+    range: [52, 96]
+    transition_in: whip_pan
+    environment: fortress
+    lighting:
+      preset: epic_godrays
+      exposure: 0.26
+      weather: clear
+    camera:
+      focal_length_mm: 28.0
+      position: [-0.15, -5.05, 1.05]
+      look_at: [0.05, -1.45, 1.02]
+      roll_deg: -2.5
+      dof_fstop: 4.5
+      handheld_sway: 0.18
+      movement:
+        type: dolly
+        to: [-0.08, -4.45, 1.02]
+        look_at_to: [0.05, -1.45, 1.05]
+        easing: ease_out
+    characters:
+      - asset: knight
+        instance_id: vanguard_knight
+        position: [-0.68, -1.75, 0.0]
+        yaw_deg: -90.0
+        equipped_props:
+          - asset: greatsword
+            socket: hand_r
+            offset: [0.0, 0.04, 0.0]
+            rot_deg: [75.0, 0.0, 0.0]
+            scale: 0.95
+          - asset: tower_shield
+            socket: hand_l
+            offset: [-0.08, 0.12, 0.0]
+            scale: 0.88
+        actions:
+          - clip: sword_slash_combo
+            range: [52, 96]
+            body_mask: full
+      - asset: skeleton
+        instance_id: raider_skel
+        position: [0.76, -1.75, 0.0]
+        yaw_deg: 90.0
+        equipped_props:
+          - asset: tower_shield
+            socket: hand_l
+            offset: [-0.06, 0.10, 0.0]
+            scale: 0.84
+        actions:
+          - clip: shield_block_impact
+            range: [52, 96]
+            body_mask: full
+    events: []
+
+render:
+  engine: eevee
+  mode: final
+  preview_resolution: [960, 540]
+  score_theme: epic_vanguard
+  reverb_preset: courtyard_citadel
+  bgm_volume: 0.26
+  master_target_lufs: -14.0
+  burn_subtitles: true

@@ -1,0 +1,48 @@
+{
+  "asset_id": "warhorse_mount_001",
+  "type": "character",
+  "version": "1.0.0",
+  "uri": "asset://characters/warhorse_mount_001@1.0.0",
+  "file_path": "assets/characters/warhorse_mount_001/warhorse_mount_001.blend",
+  "format": "blend",
+  "content_sha256": "1d2c55ad0e9957a368df0ceb792afbea9e42be2ef3ac75e317e3c491b26006d8",
+  "rig_profile": "voxel_quadruped_v1",
+  "bounds_m": [
+    0.65,
+    1.55,
+    1.72
+  ],
+  "capabilities": [
+    "locomotion",
+    "mount_saddle"
+  ],
+  "dependencies": [],
+  "anchors": {
+    "saddle": {
+      "bone": "saddle",
+      "position": [
+        0.0,
+        -0.06,
+        1.28
+      ]
+    }
+  },
+  "tags": [
+    "horse",
+    "warhorse",
+    "mount",
+    "steed",
+    "quadruped",
+    "medieval"
+  ],
+  "license": {
+    "type": "CC0-1.0",
+    "commercial_use": true
+  },
+  "provenance": {
+    "source": "mob_and_mount_builder",
+    "author": "Voxel Animation Studio",
+    "evidence_uri": "local://mob_and_mount_builder"
+  },
+  "archetype": "quadruped_mount"
+}

@@ -1,0 +1,12 @@
+# Native Voxel Generator Material Library
+newmtl brass
+Kd 0.8600 0.6800 0.2400
+Ks 0.0500 0.0500 0.0500
+Ns 20.0
+d 1.0
+
+newmtl oak_plank
+Kd 0.4600 0.3100 0.1800
+Ks 0.0500 0.0500 0.0500
+Ns 20.0
+d 1.0

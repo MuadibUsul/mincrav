@@ -1,0 +1,63 @@
+{
+  "asset_id": "prop_shield_crest_28",
+  "version": "1.0.0",
+  "uri": "asset://props/prop_shield_crest_28@1.0.0",
+  "content_sha256": "ad5db01887db70801b2bd61a20887936e36251cf6c2f2c40d948fe793055d9ee",
+  "file_path": "assets/props/interactive/prop_shield_crest_28.obj",
+  "type": "prop",
+  "format": "obj",
+  "rig_profile": null,
+  "tags": [
+    "prop",
+    "voxel",
+    "greedy_mesh",
+    "shield"
+  ],
+  "bounds_m": [
+    0.58,
+    0.11,
+    0.72
+  ],
+  "anchors": {
+    "grip": {
+      "position": [
+        0.0,
+        -0.04,
+        0.4
+      ]
+    },
+    "interact": {
+      "position": [
+        0.0,
+        -0.04,
+        0.4
+      ]
+    }
+  },
+  "capabilities": [
+    "interact"
+  ],
+  "dependencies": [],
+  "license": {
+    "type": "CC0-1.0",
+    "commercial_use": true
+  },
+  "provenance": {
+    "source": "native_voxel_generator_v1",
+    "author": "voxel-animation-studio",
+    "evidence_uri": ""
+  },
+  "archetype": "shield_obj",
+  "physics": {
+    "category": "shield_light",
+    "mass_kg": 4.2,
+    "com_dist_m": 0.36,
+    "length_m": 0.72,
+    "grip_hands": 1,
+    "restitution": 0.2,
+    "embeds_on_hit": false,
+    "fragile_shatter": false,
+    "default_strike_speed_m_s": 5.5,
+    "impact_impulse_multiplier": 1.0
+  }
+}

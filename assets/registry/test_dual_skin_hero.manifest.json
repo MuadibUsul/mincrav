@@ -1,0 +1,65 @@
+{
+  "asset_id": "test_dual_skin_hero",
+  "type": "character",
+  "version": "1.0.0",
+  "uri": "asset://characters/test_dual_skin_hero@1.0.0",
+  "file_path": "assets/characters/custom/test_dual_skin_hero/test_dual_skin_hero.blend",
+  "format": "blend",
+  "content_sha256": "d7e354a6fdbc3abe39bdd12ea923e20c31b143de7e7e16e7f211ebeb20a80d0e",
+  "rig_profile": "voxel_humanoid_v2",
+  "bounds_m": [
+    0.75,
+    0.45,
+    1.82
+  ],
+  "capabilities": [
+    "locomotion",
+    "facial_rig",
+    "recessed_face_v2",
+    "viseme_shapekeys",
+    "weapon_sockets",
+    "articulated_hands",
+    "custom_skin_2layer"
+  ],
+  "dependencies": [],
+  "anchors": {
+    "hand_r": {
+      "bone": "forearm_r",
+      "position": [
+        0.34,
+        0.0,
+        0.68
+      ]
+    },
+    "hand_l": {
+      "bone": "forearm_l",
+      "position": [
+        -0.34,
+        0.0,
+        0.68
+      ]
+    },
+    "head": {
+      "bone": "head",
+      "position": [
+        0.0,
+        0.0,
+        1.58
+      ]
+    }
+  },
+  "tags": [
+    "custom_skin",
+    "dual_layer"
+  ],
+  "license": {
+    "type": "CC0-1.0",
+    "commercial_use": true
+  },
+  "provenance": {
+    "source": "skin_to_rig_factory_v1",
+    "author": "Voxel Animation Studio Skin Factory",
+    "evidence_uri": "skin://test_dual_skin_hero.png"
+  },
+  "archetype": "civilian_cloth"
+}

@@ -1,0 +1,43 @@
+{
+  "asset_id": "prop_green_digit_stream_01",
+  "version": "1.0.0",
+  "uri": "asset://props/prop_green_digit_stream_01@1.0.0",
+  "content_sha256": "f49c9ba04a7ce8d71950429aeeca6c329d77d46885614ac36ef277f1563f0df2",
+  "file_path": "assets/props/interactive/prop_green_digit_stream_01.blend",
+  "type": "prop",
+  "format": "blend",
+  "rig_profile": null,
+  "archetype": "vfx_prop",
+  "tags": [
+    "pig",
+    "creature",
+    "dissolve"
+  ],
+  "bounds_m": [
+    0.55,
+    1.05,
+    0.82
+  ],
+  "anchors": {
+    "grip": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "capabilities": [
+    "prop_interaction"
+  ],
+  "dependencies": [],
+  "license": {
+    "type": "CC0-1.0",
+    "commercial_use": true
+  },
+  "provenance": {
+    "source": "baitong_ep01_v2_foundry",
+    "author": "Voxel Animation Studio",
+    "evidence_uri": "local://build_baitong_ep01_assets"
+  }
+}

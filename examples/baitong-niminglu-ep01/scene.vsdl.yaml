@@ -1,0 +1,1455 @@
+schema_version: "0.2.0"
+project_id: baitong_niminglu_ep01
+film:
+  title: "《白瞳逆命录》第一集：死档逃生·白瞳初醒"
+  fps: 24
+  duration_frames: 4248
+  resolution: [1920, 1080]
+coordinate_system:
+  up_axis: Z
+  forward_axis: "+Y"
+  unit: meter
+assets:
+  # Multi-Chunk `1m=16px` 6-Face UV + Shaped-Block Environments
+  - id: env_alpha_dead
+    uri: asset://environments/alpha_dead_world_001@1.0.0
+    type: environment
+  - id: env_void_island
+    uri: asset://environments/alpha_void_island_001@1.0.0
+    type: environment
+  - id: env_code_vision
+    uri: asset://environments/code_vision_void_001@1.0.0
+    type: environment
+  - id: env_new_forest
+    uri: asset://environments/new_era_oak_forest_001@1.0.0
+    type: environment
+
+  # Clean Vanilla Dark-Cinema Cast (`vanilla_clean` — zero medieval knight pauldrons)
+  - id: char_entity_000
+    uri: asset://characters/entity_000_v2@2.0.0
+    type: character
+    rig_profile: voxel_humanoid_v2
+  - id: char_entity_glitch
+    uri: asset://characters/entity_000_glitch_v2@2.0.0
+    type: character
+    rig_profile: voxel_humanoid_v2
+  - id: char_him_awakened
+    uri: asset://characters/herobrine_him_v2@2.0.0
+    type: character
+    rig_profile: voxel_humanoid_v2
+  - id: char_scavenger
+    uri: asset://characters/system_scavenger_v2@2.0.0
+    type: character
+    rig_profile: voxel_humanoid_v2
+  - id: char_steve_rookie
+    uri: asset://characters/steve_miner_v2@2.0.0
+    type: character
+    rig_profile: voxel_humanoid_v2
+  - id: char_villager_elder
+    uri: asset://characters/veteran_hunter_v2@2.0.0
+    type: character
+    rig_profile: voxel_humanoid_v2
+
+  # Narrative & Dynamic VFX Props
+  - id: prop_glitch_dirt
+    uri: asset://props/prop_glitch_dirt_01@1.0.0
+    type: prop
+  - id: prop_scavenger_halo
+    uri: asset://props/prop_scavenger_halo_01@1.0.0
+    type: prop
+  - id: prop_eye_shard
+    uri: asset://props/prop_filter_eye_shard_01@1.0.0
+    type: prop
+  - id: prop_fleeing_pig
+    uri: asset://props/prop_green_digit_stream_01@1.0.0
+    type: prop
+
+acts:
+  - act_id: act_01_dead_world
+    title: "第一幕：坟场存档与逆流取蛊"
+    summary: "World_001 进入三分钟彻底清除倒计时，Entity_000 在第七次删档前顿悟天道冷酷，逆着溃散众生将紫黑报错泥土按入胸膛硬抗清道夫抹杀射线。"
+    scene_ids: [scene_01_dead_archive, scene_02_scavenger_and_gu]
+  - act_id: act_02_white_eyes
+    title: "第二幕：自剜凡眸与破界新生"
+    summary: "孤岛绝境之下，Entity_000 亲手挖去双眸渲染滤镜，纯白空洞之光洞穿底层绿白代码骨架，借版本迁移裂缝踏入新纪元迷雾。"
+    scene_ids: [scene_03_gouge_eyes_see_dao, scene_04_into_the_mist]
+
+scenes:
+  - scene_id: scene_01_dead_archive
+    act_id: act_01_dead_world
+    title: "第一场：坟场般的远古存档"
+    environment: env_alpha_dead
+    frame_range: [0, 936]
+    bgm_asset: ep01_alpha_dread_score.wav
+    bgm_volume: 0.24
+    summary: "灰暗压抑的 Alpha 惨绿草地与极近白雾中，大地成片坠入漆黑虚空，Entity_000 静坐荒废木屋箱旁看透造物主的无聊。"
+  - scene_id: scene_02_scavenger_and_gu
+    act_id: act_01_dead_world
+    title: "第二场：清道夫与第一粒蛊材"
+    environment: env_alpha_dead
+    frame_range: [936, 2208]
+    bgm_asset: ep01_alpha_dread_score.wav
+    bgm_volume: 0.26
+    summary: "三道几何清道夫将山林与逃窜生灵分解为绿色数字流，Entity_000 逆行扯出紫黑马赛克泥土按进胸口，化作空指针偏折 DELETE 射线。"
+  - scene_id: scene_03_gouge_eyes_see_dao
+    act_id: act_02_white_eyes
+    title: "第三场：自毁双眸，见得大道"
+    environment: env_void_island
+    frame_range: [2208, 3504]
+    bgm_asset: ep01_awakening_cello_score.wav
+    bgm_volume: 0.28
+    summary: "清道夫合体为巨型纯白抹杀光环，Entity_000 剜碎灰蓝视距滤镜，白瞳初醒洞见绿白代码骨架与迷雾深处的版本迁移裂缝。"
+  - scene_id: scene_04_into_the_mist
+    act_id: act_02_white_eyes
+    title: "第四场：踏入迷雾"
+    environment: env_new_forest
+    frame_range: [3504, 4248]
+    bgm_asset: ep01_awakening_cello_score.wav
+    bgm_volume: 0.22
+    summary: "HIM 踏紫黑泥土撞入裂缝逃离格式化；新版本阳光森林里新手欢快撸树，远处无叶橡树后一双纯白之眼悄然亮起又隐入迷雾。"
+
+shots:
+  # ============================================================================
+  # SCENE 1: 坟场般的远古存档 (Frames 0 - 936)
+  # ============================================================================
+  - id: shot_001_alpha_graveyard_wide
+    scene_id: scene_01_dead_archive
+    range: [0, 168]
+    transition_in: fade_in
+    environment: env_alpha_dead
+    horizon_vista: false
+    camera:
+      focal_length_mm: 22.0
+      position: [-2.4, 3.15, 3.8]
+      look_at: [1.8, 5.2, 0.7]
+      dof_fstop: 5.6
+      handheld_sway: 0.06
+      movement:
+        type: crane
+        to: [-1.0, 3.45, 2.8]
+        look_at_to: [1.4, 4.5, 0.9]
+        easing: ease_in_out
+    lighting:
+      preset: alpha_chiaroscuro
+      exposure: 0.12
+      weather: fog
+    characters:
+      - asset: char_entity_000
+        instance_id: entity_000
+        position: [-3.8, -1.8, 0.0]
+        yaw_deg: 140.0
+        composure: stoic
+        actions:
+          - clip: sit_cabin_floor
+            range: [0, 168]
+    events:
+      - frame: 4
+        end_frame: 164
+        kind: chunk_collapse
+        target: void_cliff_north
+        params:
+          origin: [2.0, 5.8, -0.5]
+          span_xyz: [14.0, 3.5, 4.0]
+          count: 26
+          palette_style: alpha_dead
+      - frame: 2
+        kind: sfx
+        target: ep01_hdd_grind_drone.wav
+        params: {volume: 0.72}
+      - frame: 36
+        kind: sfx
+        target: ep01_chunk_collapse.wav
+        params: {volume: 0.68}
+    console_events:
+      - frame: 6
+        end_frame: 160
+        mode: command_type
+        text: "/world purge World_001 --countdown 00:03:00 --force"
+      - frame: 42
+        end_frame: 164
+        mode: chat_log
+        text: "§7[Server/WARN] §eDeleting abandoned chunks in region r.0.-1.mca..."
+
+  - id: shot_002_cabin_push_in
+    scene_id: scene_01_dead_archive
+    range: [168, 360]
+    transition_in: dissolve
+    environment: env_alpha_dead
+    horizon_vista: false
+    camera:
+      focal_length_mm: 35.0
+      position: [0.2, -5.4, 1.55]
+      look_at: [-3.8, -1.6, 1.05]
+      dof_fstop: 2.8
+      handheld_sway: 0.08
+      movement:
+        type: dolly
+        to: [-0.9, -4.1, 1.38]
+        look_at_to: [-3.8, -1.6, 1.12]
+        easing: ease_in_out
+    lighting:
+      preset: interior_lantern
+      exposure: 0.05
+      weather: fog
+    characters:
+      - asset: char_entity_000
+        instance_id: entity_000
+        position: [-3.8, -1.8, 0.0]
+        yaw_deg: 138.0
+        composure: stoic
+        actions:
+          - clip: sit_cabin_floor
+            range: [168, 360]
+    console_events:
+      - frame: 180
+        end_frame: 352
+        mode: chat_log
+        text: "§8[ArchiveGC] §7Cycle #7: Purging passive entities (Villager, Zombie, Pig) -> §c0x00"
+    dialogue:
+      speaker: "旁白"
+      voice_id: warlord_deep
+      emotion: calm
+      text: "这是我第七次被删档。前六次，我和那些村民、僵尸一样，在倒计时归零时懵懂地化为虚无。"
+
+  - id: shot_003_roof_pixel_dust_lookup
+    scene_id: scene_01_dead_archive
+    range: [360, 528]
+    transition_in: cut
+    environment: env_alpha_dead
+    horizon_vista: false
+    camera:
+      focal_length_mm: 26.0
+      position: [-0.8, -4.5, 1.15]
+      look_at: [-3.5, -1.8, 1.85]
+      roll_deg: -1.8
+      dof_fstop: 3.2
+      handheld_sway: 0.10
+      movement:
+        type: crane
+        to: [-1.1, -4.0, 1.32]
+        look_at_to: [-3.4, -1.8, 2.35]
+        easing: ease_out
+    lighting:
+      preset: interior_lantern
+      exposure: 0.06
+      weather: fog
+    characters:
+      - asset: char_entity_000
+        instance_id: entity_000
+        position: [-3.8, -1.8, 0.0]
+        yaw_deg: 135.0
+        composure: stoic
+        actions:
+          - clip: sit_cabin_floor
+            range: [360, 528]
+        keyframes:
+          - frame: 368
+            bone: head
+            rot_deg: [4.0, 0.0, 0.0]
+            interp: anticipation
+          - frame: 430
+            bone: head
+            rot_deg: [26.0, -6.0, 2.0]
+            interp: overshoot
+    events:
+      - frame: 368
+        end_frame: 520
+        kind: digital_dissolve
+        target: cabin_rafters
+        params:
+          position: [-2.8, -2.2, 3.6]
+          count: 28
+      - frame: 372
+        kind: sfx
+        target: ep01_chunk_collapse.wav
+        params: {volume: 0.52}
+    console_events:
+      - frame: 370
+        end_frame: 520
+        mode: chat_log
+        text: "§7[ChunkCleaner] Structure §foak_cabin_01§7 roof blocks -> §adeallocating..."
+
+  - id: shot_004_void_awakening_monologue
+    scene_id: scene_01_dead_archive
+    range: [528, 768]
+    transition_in: cut
+    environment: env_alpha_dead
+    horizon_vista: false
+    camera:
+      focal_length_mm: 52.0
+      position: [-2.15, -3.45, 1.48]
+      look_at: [-3.75, -1.80, 1.46]
+      dof_fstop: 2.0
+      handheld_sway: 0.08
+      movement:
+        type: dolly
+        to: [-2.45, -3.15, 1.46]
+        look_at_to: [-3.75, -1.80, 1.48]
+        easing: ease_in_out
+    lighting:
+      preset: interior_lantern
+      exposure: 0.08
+      weather: fog
+    characters:
+      - asset: char_entity_000
+        instance_id: entity_000
+        position: [-3.8, -1.8, 0.0]
+        yaw_deg: 136.0
+        composure: stoic
+        actions:
+          - clip: look_at
+            range: [528, 636]
+          - clip: idle
+            range: [636, 768]
+    console_events:
+      - frame: 545
+        end_frame: 755
+        mode: chat_log
+        text: "§8[CreatorSession] §7User_Admin closed save. Reason: §fBoredom_Idle_Timeout"
+    dialogue:
+      speaker: "旁白"
+      voice_id: warlord_deep
+      emotion: cold
+      text: "直到今天，在木屋化作灰烬的前一秒，我突然明白了一件事——造物主赋予我们生命，并不是出于慈悲，只是因为此刻，他恰好觉得无聊。"
+
+  - id: shot_005_walk_out_of_ruins
+    scene_id: scene_01_dead_archive
+    range: [768, 936]
+    transition_in: cut
+    environment: env_alpha_dead
+    horizon_vista: false
+    camera:
+      focal_length_mm: 28.0
+      position: [1.8, 5.8, 1.58]
+      look_at: [0.35, 3.75, 1.35]
+      dof_fstop: 3.5
+      handheld_sway: 0.12
+      movement:
+        type: dolly
+        to: [2.4, 6.2, 1.60]
+        look_at_to: [0.55, 4.20, 1.35]
+        easing: ease_in_out
+    lighting:
+      preset: alpha_chiaroscuro
+      exposure: 0.24
+      weather: fog
+    characters:
+      - asset: char_entity_000
+        instance_id: entity_000
+        position: [0.25, 3.65, 0.0]
+        move_to: [0.55, 4.25, 0.0]
+        yaw_deg: -38.0
+        composure: stoic
+        actions:
+          - clip: walk_slow
+            range: [768, 936]
+            foot_lock: true
+          - clip: hands_clasped_walk
+            range: [768, 936]
+            layer: 1
+            body_mask: upper
+    events:
+      - frame: 774
+        end_frame: 932
+        kind: chunk_collapse
+        target: distant_cliff
+        params:
+          origin: [3.5, 5.6, -0.4]
+          span_xyz: [8.0, 2.5, 3.0]
+          count: 16
+      - frame: 776
+        kind: sfx
+        target: ep01_hdd_grind_drone.wav
+        params: {volume: 0.56}
+
+  # ============================================================================
+  # SCENE 2: 清道夫与第一粒蛊材 (Frames 936 - 2208)
+  # ============================================================================
+  - id: shot_006_scavengers_descend
+    scene_id: scene_02_scavenger_and_gu
+    range: [936, 1104]
+    transition_in: whip_pan
+    environment: env_alpha_dead
+    horizon_vista: false
+    camera:
+      focal_length_mm: 24.0
+      position: [-2.2, 2.65, 1.72]
+      look_at: [1.4, 5.4, 1.85]
+      roll_deg: -3.0
+      dof_fstop: 3.5
+      handheld_sway: 0.22
+      movement:
+        type: dolly
+        to: [-1.6, 3.10, 1.62]
+        look_at_to: [1.2, 4.6, 1.75]
+        easing: ease_out
+    lighting:
+      preset: alpha_chiaroscuro
+      exposure: 0.45
+      weather: fog
+    characters:
+      - asset: char_scavenger
+        instance_id: scav_alpha
+        position: [1.4, 6.2, 1.85]
+        yaw_deg: 196.0
+        composure: stoic
+        actions:
+          - clip: ominous_levitate
+            range: [936, 1104]
+      - asset: char_scavenger
+        instance_id: scav_beta
+        position: [-1.8, 6.8, 2.25]
+        yaw_deg: 170.0
+        composure: stoic
+        actions:
+          - clip: ominous_levitate
+            range: [936, 1104]
+      - asset: char_scavenger
+        instance_id: scav_gamma
+        position: [4.2, 6.6, 2.10]
+        yaw_deg: 212.0
+        composure: stoic
+        actions:
+          - clip: ominous_levitate
+            range: [936, 1104]
+      - asset: char_villager_elder
+        instance_id: fleeing_villager
+        position: [-1.2, 4.2, 0.0]
+        move_to: [-2.4, 2.15, 0.0]
+        yaw_deg: 198.0
+        actions:
+          - clip: run
+            range: [936, 1104]
+    props:
+      - asset: prop_fleeing_pig
+        instance_id: doomed_pig
+        position: [2.1, 3.6, 0.05]
+        yaw_deg: 185.0
+        scale: 1.0
+        keyframes:
+          - frame: 936
+            position: [2.1, 3.6, 0.05]
+          - frame: 980
+            position: [1.8, 2.7, 0.05]
+    events:
+      - frame: 966
+        end_frame: 1096
+        kind: beam_ray
+        target: doomed_pig
+        params:
+          from_pos: [1.4, 6.0, 3.1]
+          to_pos: [1.6, 2.4, 0.5]
+          travel_frames: 6
+      - frame: 974
+        end_frame: 1098
+        kind: digital_dissolve
+        target: doomed_pig
+        params:
+          count: 38
+      - frame: 940
+        kind: sfx
+        target: ep01_scavenger_sweep.wav
+        params: {volume: 0.84}
+      - frame: 964
+        kind: sfx
+        target: thunder_crack.wav
+        params: {volume: 0.48}
+    console_events:
+      - frame: 942
+        end_frame: 1096
+        mode: command_type
+        text: "/kill @e[world=World_001,type=!scavenger]"
+      - frame: 978
+        end_frame: 1100
+        mode: chat_log
+        text: "§a[PurgeEngine] §7Decomposed Entity_Pig_042 & ChunkFoliage -> §2digital_stream"
+
+  - id: shot_007_walk_against_crowd
+    scene_id: scene_02_scavenger_and_gu
+    range: [1104, 1296]
+    transition_in: cut
+    environment: env_alpha_dead
+    horizon_vista: false
+    camera:
+      focal_length_mm: 28.0
+      position: [2.8, 5.8, 1.56]
+      look_at: [0.65, 3.85, 1.35]
+      roll_deg: 1.5
+      dof_fstop: 2.8
+      handheld_sway: 0.14
+      movement:
+        type: dolly
+        to: [2.2, 5.9, 1.58]
+        look_at_to: [0.65, 4.15, 1.35]
+        easing: ease_in_out
+    lighting:
+      preset: alpha_chiaroscuro
+      exposure: 0.24
+      weather: fog
+    characters:
+      - asset: char_entity_000
+        instance_id: entity_000
+        position: [0.30, 3.65, 0.0]
+        move_to: [0.60, 4.25, 0.0]
+        yaw_deg: -21.0
+        composure: stoic
+        actions:
+          - clip: walk_slow
+            range: [1104, 1296]
+            foot_lock: true
+          - clip: hands_clasped_walk
+            range: [1104, 1296]
+            layer: 1
+            body_mask: upper
+      - asset: char_villager_elder
+        instance_id: fleeing_villager
+        position: [2.35, 2.85, 0.0]
+        move_to: [2.85, 1.45, 0.0]
+        yaw_deg: 192.0
+        actions:
+          - clip: run
+            range: [1104, 1296]
+    props:
+      - asset: prop_glitch_dirt
+        instance_id: cliff_glitch_gu
+        position: [1.5, 4.3, 0.25]
+        yaw_deg: 18.0
+        scale: 1.25
+        keyframes:
+          - frame: 1104
+            rot_deg: [0.0, 0.0, 0.0]
+          - frame: 1290
+            rot_deg: [12.0, -14.0, 65.0]
+    events:
+      - frame: 1116
+        kind: sfx
+        target: ep01_chunk_collapse.wav
+        params: {volume: 0.58}
+    console_events:
+      - frame: 1120
+        end_frame: 1288
+        mode: chat_log
+        text: "§d[RenderWarn] §7Missing texture block at (1, 63, -3): §5§kminecraft:null_dirt§r"
+
+  - id: shot_008_glitch_dirt_lockon
+    scene_id: scene_02_scavenger_and_gu
+    range: [1296, 1440]
+    transition_in: cut
+    environment: env_alpha_dead
+    horizon_vista: false
+    camera:
+      focal_length_mm: 40.0
+      position: [3.2, 5.8, 1.48]
+      look_at: [0.95, 4.00, 1.22]
+      dof_fstop: 2.2
+      handheld_sway: 0.14
+      movement:
+        type: dolly
+        to: [2.75, 5.25, 1.38]
+        look_at_to: [1.05, 4.05, 1.18]
+        easing: ease_out
+    lighting:
+      preset: interior_red_glow
+      exposure: 0.20
+      weather: fog
+    characters:
+      - asset: char_entity_000
+        instance_id: entity_000
+        position: [0.65, 3.85, 0.0]
+        yaw_deg: -18.0
+        composure: stoic
+        actions:
+          - clip: look_at
+            range: [1296, 1440]
+    props:
+      - asset: prop_glitch_dirt
+        instance_id: cliff_glitch_gu
+        position: [1.5, 4.3, 0.25]
+        yaw_deg: 24.0
+        scale: 1.25
+    events:
+      - frame: 1316
+        end_frame: 1438
+        kind: diegetic_holo_ui
+        target: entity_000
+        params:
+          text: "[LOCK] TARGET: ENTITY_000 >> DELETE"
+          position: [0.85, 3.95, 2.15]
+          width_m: 2.0
+          theme: danger
+      - frame: 1304
+        kind: sfx
+        target: heartbeat_tension.wav
+        params: {volume: 0.72}
+    console_events:
+      - frame: 1308
+        end_frame: 1436
+        mode: command_type
+        text: "/execute as Scavenger_01 at Entity_000 run format --hard"
+
+  - id: shot_009_scavenger_verdict
+    scene_id: scene_02_scavenger_and_gu
+    range: [1440, 1608]
+    transition_in: whip_pan
+    environment: env_alpha_dead
+    horizon_vista: false
+    camera:
+      focal_length_mm: 36.0
+      position: [0.35, 3.55, 1.28]
+      look_at: [1.45, 6.25, 2.25]
+      roll_deg: -3.5
+      dof_fstop: 2.4
+      handheld_sway: 0.20
+      movement:
+        type: dolly
+        to: [0.55, 3.95, 1.32]
+        look_at_to: [1.45, 6.15, 2.30]
+        easing: ease_out
+    lighting:
+      preset: interior_red_glow
+      exposure: 0.22
+      weather: embers
+    characters:
+      - asset: char_scavenger
+        instance_id: scav_alpha
+        position: [1.45, 6.25, 1.05]
+        yaw_deg: 196.0
+        composure: stoic
+        actions:
+          - clip: ominous_levitate
+            range: [1440, 1496]
+          - clip: cast_arcane_spell
+            range: [1496, 1608]
+      - asset: char_scavenger
+        instance_id: scav_beta
+        position: [-0.65, 6.95, 1.35]
+        yaw_deg: 175.0
+        composure: stoic
+        actions:
+          - clip: ominous_levitate
+            range: [1440, 1608]
+    events:
+      - frame: 1456
+        end_frame: 1604
+        kind: diegetic_holo_ui
+        target: scav_alpha
+        params:
+          text: "[SCAVENGER] FORCE_FORMAT(0x000)"
+          position: [1.25, 5.45, 2.55]
+          width_m: 2.3
+          theme: danger
+      - frame: 1446
+        kind: sfx
+        target: ep01_scavenger_sweep.wav
+        params: {volume: 0.64}
+    console_events:
+      - frame: 1448
+        end_frame: 1604
+        mode: chat_log
+        text: "§c<SystemScavenger> §fResidual entity detected. Executing forced format."
+    dialogue:
+      speaker: "清道夫"
+      speaker_instance_id: scav_alpha
+      voice_id: sentinel_guard
+      emotion: cold
+      text: "检测到未清除残留体。执行强制格式化。"
+
+  - id: shot_010_plunge_hand_into_glitch
+    scene_id: scene_02_scavenger_and_gu
+    range: [1608, 1776]
+    transition_in: whip_pan
+    environment: env_alpha_dead
+    horizon_vista: false
+    camera:
+      focal_length_mm: 40.0
+      position: [2.85, 5.25, 1.38]
+      look_at: [0.75, 3.95, 1.08]
+      roll_deg: 4.0
+      dof_fstop: 2.2
+      handheld_sway: 0.24
+      movement:
+        type: dolly
+        to: [2.35, 4.75, 1.26]
+        look_at_to: [0.70, 3.95, 1.15]
+        easing: ease_out
+    lighting:
+      preset: interior_red_glow
+      exposure: 0.24
+      weather: embers
+    characters:
+      - asset: char_entity_000
+        instance_id: entity_000
+        position: [0.65, 3.95, 0.0]
+        yaw_deg: -22.0
+        composure: stoic
+        equipped_props:
+          - asset: prop_glitch_dirt
+            socket: hand_r
+            scale: 0.88
+        actions:
+          - clip: pick_up
+            range: [1608, 1668]
+            target_anchor: env_alpha_dead.glitch_node
+          - clip: plunge_absorb_glitch
+            range: [1668, 1776]
+    events:
+      - frame: 1660
+        end_frame: 1774
+        kind: beam_ray
+        target: entity_000
+        params:
+          from_pos: [1.45, 6.25, 2.45]
+          to_pos: [0.70, 3.95, 1.22]
+          travel_frames: 16
+      - frame: 1620
+        kind: sfx
+        target: ep01_scavenger_sweep.wav
+        params: {volume: 0.78}
+      - frame: 1684
+        kind: sfx
+        target: impact_boom.wav
+        params: {volume: 0.82}
+    console_events:
+      - frame: 1672
+        end_frame: 1772
+        mode: java_exception
+        text: "WARN: Entity_000 memory fused with §5§kMISSING_TEXTURE_0xFF00FF§r!"
+
+  - id: shot_011_null_pointer_beam_deflect
+    scene_id: scene_02_scavenger_and_gu
+    range: [1776, 1944]
+    transition_in: cut
+    environment: env_alpha_dead
+    horizon_vista: false
+    camera:
+      focal_length_mm: 28.0
+      position: [-2.25, 4.35, 1.56]
+      look_at: [1.25, 4.25, 1.42]
+      roll_deg: -3.2
+      dof_fstop: 2.8
+      handheld_sway: 0.26
+      movement:
+        type: dolly
+        to: [-1.75, 3.95, 1.48]
+        look_at_to: [1.18, 3.85, 1.38]
+        easing: ease_out
+    lighting:
+      preset: interior_red_glow
+      exposure: 0.24
+      weather: embers
+    characters:
+      - asset: char_entity_glitch
+        instance_id: entity_000_corrupted
+        position: [1.15, 3.55, 0.0]
+        yaw_deg: -14.0
+        composure: stoic
+        actions:
+          - clip: brace_wind
+            range: [1776, 1944]
+      - asset: char_scavenger
+        instance_id: scav_alpha
+        position: [1.45, 6.45, 1.08]
+        yaw_deg: 192.0
+        composure: stoic
+        actions:
+          - clip: cast_arcane_spell
+            range: [1776, 1944]
+    events:
+      - frame: 1778
+        end_frame: 1940
+        kind: beam_ray
+        target: entity_000_corrupted
+        params:
+          from_pos: [1.45, 6.35, 2.35]
+          to_pos: [1.15, 3.72, 1.18]
+          travel_frames: 5
+          deflect_at_frame: 1788
+          deflect_to: [4.85, 1.65, 3.95]
+      - frame: 1790
+        end_frame: 1938
+        kind: diegetic_holo_ui
+        target: entity_000_corrupted
+        params:
+          text: "[ERR] NULLPOINTEREXCEPTION: RAY_OFFSET"
+          position: [1.15, 3.65, 2.25]
+          width_m: 2.35
+          theme: glitch
+      - frame: 1780
+        kind: sfx
+        target: ep01_null_pointer_screech.wav
+        params: {volume: 0.90}
+    console_events:
+      - frame: 1786
+        end_frame: 1942
+        mode: java_exception
+        text: "java.lang.NullPointerException: Cannot delete §5§k0x0000_NULL§r — ray deflected!"
+
+  - id: shot_012_entity_cold_retort
+    scene_id: scene_02_scavenger_and_gu
+    range: [1944, 2208]
+    transition_in: cut
+    environment: env_alpha_dead
+    horizon_vista: false
+    camera:
+      focal_length_mm: 52.0
+      position: [-1.45, 5.15, 1.54]
+      look_at: [0.35, 4.35, 1.50]
+      dof_fstop: 2.0
+      handheld_sway: 0.10
+      movement:
+        type: dolly
+        to: [-1.15, 4.95, 1.52]
+        look_at_to: [0.35, 4.35, 1.52]
+        easing: ease_in_out
+    lighting:
+      preset: interior_red_glow
+      exposure: 0.24
+      weather: embers
+    characters:
+      - asset: char_entity_glitch
+        instance_id: entity_000_corrupted
+        position: [0.35, 4.35, 0.0]
+        yaw_deg: 68.0
+        composure: stoic
+        actions:
+          - clip: talk_gesture
+            range: [1944, 2208]
+    console_events:
+      - frame: 1956
+        end_frame: 2200
+        mode: chat_log
+        text: "§5<§kEntity_000§r§5> §cPointer corrupted. System authority: REJECTED."
+    dialogue:
+      speaker: "Entity_000"
+      speaker_instance_id: entity_000_corrupted
+      voice_id: warlord_deep
+      emotion: cold
+      text: "格式化？你的意思是，只要造物主点一下鼠标，我过去存在过的一切，连渣都不配留下？"
+
+  # ============================================================================
+  # SCENE 3: 自毁双眸，见得大道 (Frames 2208 - 3504)
+  # ============================================================================
+  - id: shot_013_last_island_halo_merge
+    scene_id: scene_03_gouge_eyes_see_dao
+    range: [2208, 2376]
+    transition_in: dissolve
+    environment: env_void_island
+    horizon_vista: false
+    camera:
+      focal_length_mm: 22.0
+      position: [-4.8, -6.5, 1.35]
+      look_at: [-0.3, 0.5, 1.85]
+      roll_deg: -2.2
+      dof_fstop: 3.6
+      handheld_sway: 0.14
+      movement:
+        type: crane
+        to: [-3.9, -5.4, 1.75]
+        look_at_to: [-0.3, 0.5, 2.15]
+        easing: ease_in_out
+    lighting:
+      preset: night_rain
+      exposure: 0.24
+      weather: embers
+    characters:
+      - asset: char_entity_glitch
+        instance_id: entity_000_corrupted
+        position: [-0.3, 1.2, 0.0]
+        yaw_deg: 162.0
+        composure: stoic
+        actions:
+          - clip: hands_clasped_walk
+            range: [2208, 2376]
+    props:
+      - asset: prop_scavenger_halo
+        instance_id: giant_purge_halo
+        position: [-0.3, 0.8, 5.2]
+        yaw_deg: 0.0
+        scale: 1.05
+        keyframes:
+          - frame: 2208
+            position: [-0.3, 0.8, 5.8]
+            rot_deg: [0.0, 0.0, 0.0]
+          - frame: 2376
+            position: [-0.3, 0.8, 4.3]
+            rot_deg: [0.0, 0.0, 95.0]
+    events:
+      - frame: 2216
+        end_frame: 2370
+        kind: chunk_collapse
+        target: island_rim
+        params:
+          origin: [2.8, 1.5, -0.5]
+          span_xyz: [3.5, 4.5, 4.0]
+          count: 14
+      - frame: 2212
+        kind: sfx
+        target: him_arcane_vortex_el.wav
+        params: {volume: 0.80}
+      - frame: 2248
+        kind: sfx
+        target: ep01_chunk_collapse.wav
+        params: {volume: 0.64}
+    console_events:
+      - frame: 2214
+        end_frame: 2370
+        mode: command_type
+        text: "/world border set 8.0 5 --annihilate-all"
+
+  - id: shot_014_glitch_hands_faint_laugh
+    scene_id: scene_03_gouge_eyes_see_dao
+    range: [2376, 2544]
+    transition_in: cut
+    environment: env_void_island
+    horizon_vista: false
+    camera:
+      focal_length_mm: 44.0
+      position: [-1.15, -1.55, 1.48]
+      look_at: [-0.30, 1.20, 1.38]
+      dof_fstop: 2.2
+      handheld_sway: 0.12
+      movement:
+        type: dolly
+        to: [-0.92, -1.10, 1.46]
+        look_at_to: [-0.30, 1.20, 1.42]
+        easing: ease_in_out
+    lighting:
+      preset: night_rain
+      exposure: 0.24
+      weather: embers
+    characters:
+      - asset: char_entity_glitch
+        instance_id: entity_000_corrupted
+        position: [-0.30, 1.20, 0.0]
+        yaw_deg: 164.0
+        composure: stoic
+        actions:
+          - clip: inspect_glitch_hands
+            range: [2376, 2544]
+    props:
+      - asset: prop_scavenger_halo
+        instance_id: giant_purge_halo
+        position: [-0.3, 0.8, 4.2]
+        yaw_deg: 35.0
+        scale: 1.08
+        keyframes:
+          - frame: 2376
+            rot_deg: [0.0, 0.0, 35.0]
+          - frame: 2544
+            rot_deg: [0.0, 0.0, 120.0]
+    events:
+      - frame: 2384
+        kind: sfx
+        target: heartbeat_tension.wav
+        params: {volume: 0.72}
+    console_events:
+      - frame: 2390
+        end_frame: 2536
+        mode: chat_log
+        text: "§7[ClientRender] §eFogDistance=TINY | ShaderPack=Creator_Illusion_v1"
+
+  - id: shot_015_fingers_plunge_to_eyes
+    scene_id: scene_03_gouge_eyes_see_dao
+    range: [2544, 2688]
+    transition_in: cut
+    environment: env_void_island
+    horizon_vista: false
+    camera:
+      focal_length_mm: 46.0
+      position: [-0.88, -1.15, 1.52]
+      look_at: [-0.30, 1.20, 1.52]
+      dof_fstop: 2.0
+      handheld_sway: 0.18
+      keyframes:
+        - frame: 2544
+          position: [-0.95, -1.35, 1.50]
+          look_at: [-0.30, 1.20, 1.50]
+          focal_length_mm: 42.0
+          roll_deg: 0.0
+          interp: ease_in
+        - frame: 2608
+          position: [-0.72, -0.82, 1.54]
+          look_at: [-0.30, 1.20, 1.54]
+          focal_length_mm: 54.0
+          roll_deg: 3.5
+          interp: overshoot
+        - frame: 2688
+          position: [-0.76, -0.92, 1.54]
+          look_at: [-0.30, 1.20, 1.54]
+          focal_length_mm: 52.0
+          roll_deg: 1.2
+          interp: ease_out
+    lighting:
+      preset: night_rain
+      exposure: 0.24
+      weather: embers
+    characters:
+      - asset: char_entity_glitch
+        instance_id: entity_000_corrupted
+        position: [-0.30, 1.20, 0.0]
+        yaw_deg: 168.0
+        composure: stoic
+        equipped_props:
+          - asset: prop_eye_shard
+            socket: hand_r
+            scale: 1.05
+          - asset: prop_eye_shard
+            socket: hand_l
+            scale: 1.05
+        actions:
+          - clip: gouge_eyes_recoil
+            range: [2544, 2688]
+    events:
+      - frame: 2600
+        end_frame: 2684
+        kind: digital_dissolve
+        target: eye_filter_shatter
+        params:
+          position: [-0.32, 0.85, 1.50]
+          count: 30
+      - frame: 2588
+        kind: sfx
+        target: ep01_eye_gouge_crunch.wav
+        params: {volume: 0.92}
+    console_events:
+      - frame: 2592
+        end_frame: 2686
+        mode: java_exception
+        text: "FATAL: RenderFilter & FogShader forcefully ripped from Entity_000!"
+
+  - id: shot_016_blazing_white_eyes_erupt
+    scene_id: scene_03_gouge_eyes_see_dao
+    range: [2688, 2856]
+    transition_in: cut
+    environment: env_void_island
+    horizon_vista: false
+    camera:
+      focal_length_mm: 56.0
+      position: [-0.62, -0.68, 1.54]
+      look_at: [-0.30, 1.20, 1.54]
+      dof_fstop: 1.8
+      handheld_sway: 0.08
+      movement:
+        type: dolly
+        to: [-0.82, -1.18, 1.50]
+        look_at_to: [-0.30, 1.20, 1.54]
+        easing: ease_out
+    lighting:
+      preset: night_rain
+      exposure: 0.12
+      weather: embers
+    characters:
+      - asset: char_him_awakened
+        instance_id: herobrine
+        position: [-0.30, 1.20, 0.0]
+        yaw_deg: 168.0
+        composure: stoic
+        actions:
+          - clip: stalk_menace
+            range: [2688, 2856]
+        keyframes:
+          - frame: 2690
+            bone: head
+            rot_deg: [-16.0, 0.0, 0.0]
+            interp: bezier
+          - frame: 2748
+            bone: head
+            rot_deg: [2.0, 0.0, -2.0]
+            interp: overshoot
+    events:
+      - frame: 2689
+        kind: sfx
+        target: ep01_tinnitus_drop_cello.wav
+        params: {volume: 0.95}
+    console_events:
+      - frame: 2700
+        end_frame: 2852
+        mode: chat_log
+        text: "§f[KernelVision] §bRender illusion purged. §aRaw Source-Code Sight: ACTIVE"
+
+  - id: shot_017_first_person_code_world
+    scene_id: scene_03_gouge_eyes_see_dao
+    range: [2856, 3096]
+    transition_in: whip_pan
+    environment: env_void_island
+    horizon_vista: false
+    camera:
+      focal_length_mm: 24.0
+      position: [-0.30, -1.85, 1.65]
+      look_at: [-0.10, 4.50, 1.65]
+      dof_fstop: 4.0
+      handheld_sway: 0.10
+      movement:
+        type: dolly
+        to: [-0.20, 0.45, 1.62]
+        look_at_to: [0.0, 9.50, 1.85]
+        easing: ease_in_out
+    lighting:
+      preset: night_rain
+      exposure: 0.18
+      weather: clear
+    props:
+      - asset: prop_scavenger_halo
+        instance_id: wireframe_halo_target
+        position: [-0.2, 2.5, 4.4]
+        scale: 1.05
+    events:
+      - frame: 2916
+        end_frame: 3094
+        kind: world_code_vision
+        target: reality_peel
+        params:
+          transition_frames: 36
+          rift_pos: [0.0, 10.5, 2.2]
+          rift_height_m: 7.5
+    console_events:
+      - frame: 2868
+        end_frame: 3090
+        mode: command_type
+        text: "/debug render --wireframe-skeleton --expose-rifts"
+    dialogue:
+      speaker: "旁白"
+      voice_id: warlord_deep
+      emotion: solemn
+      text: "凡人之所以看不见牢笼，是因为造物主给你们装上了美丽的贴图与光影。挖去这双愚昧的凡眼，剥离所有的渲染幻象，我才真正看见了这方天地的骨架。"
+
+  - id: shot_018_code_vision_version_rift
+    scene_id: scene_03_gouge_eyes_see_dao
+    range: [3096, 3312]
+    transition_in: cut
+    environment: env_code_vision
+    horizon_vista: false
+    camera:
+      focal_length_mm: 32.0
+      position: [-1.45, -0.25, 1.52]
+      look_at: [0.0, 8.20, 1.78]
+      dof_fstop: 2.8
+      handheld_sway: 0.10
+      movement:
+        type: dolly
+        to: [-0.85, 1.55, 1.54]
+        look_at_to: [0.0, 8.40, 1.85]
+        easing: ease_in_out
+    lighting:
+      preset: night_rain
+      exposure: 0.18
+      weather: clear
+    characters:
+      - asset: char_him_awakened
+        instance_id: herobrine
+        position: [0.25, 2.35, 0.0]
+        yaw_deg: -16.0
+        composure: stoic
+        actions:
+          - clip: point_forward
+            range: [3096, 3180]
+          - clip: hands_clasped_walk
+            range: [3180, 3312]
+    events:
+      - frame: 3110
+        end_frame: 3306
+        kind: diegetic_holo_ui
+        target: version_rift
+        params:
+          text: "[RIFT] CHUNK_MIGRATION_LEAK :: 1.20_FOREST"
+          position: [0.0, 7.6, 3.35]
+          width_m: 2.6
+          theme: code
+    console_events:
+      - frame: 3106
+        end_frame: 3306
+        mode: chat_log
+        text: "§a[ExploitScanner] §fDetected unpatched boundary leak: §bVersion_Migration_Rift"
+    dialogue:
+      speaker: "旁白"
+      voice_id: warlord_deep
+      emotion: cold
+      text: "天意要我死？可漏洞里，偏偏藏着一线生机。"
+
+  - id: shot_019_him_stands_before_halo
+    scene_id: scene_03_gouge_eyes_see_dao
+    range: [3312, 3504]
+    transition_in: cut
+    environment: env_void_island
+    horizon_vista: false
+    camera:
+      focal_length_mm: 26.0
+      position: [-2.35, -3.25, 1.18]
+      look_at: [-0.25, 1.65, 1.85]
+      roll_deg: -2.5
+      dof_fstop: 2.8
+      handheld_sway: 0.18
+      movement:
+        type: crane
+        to: [-1.65, -2.15, 1.38]
+        look_at_to: [-0.25, 1.85, 1.95]
+        easing: ease_out
+    lighting:
+      preset: night_rain
+      exposure: 0.22
+      weather: embers
+    characters:
+      - asset: char_him_awakened
+        instance_id: herobrine
+        position: [-0.25, 1.65, 0.0]
+        yaw_deg: 162.0
+        composure: stoic
+        actions:
+          - clip: ominous_levitate
+            range: [3312, 3504]
+    props:
+      - asset: prop_scavenger_halo
+        instance_id: descending_halo
+        position: [-0.25, 1.65, 4.2]
+        yaw_deg: 0.0
+        scale: 1.12
+        keyframes:
+          - frame: 3312
+            position: [-0.25, 1.65, 4.4]
+            rot_deg: [0.0, 0.0, 0.0]
+          - frame: 3504
+            position: [-0.25, 1.65, 2.2]
+            rot_deg: [0.0, 0.0, 140.0]
+    events:
+      - frame: 3320
+        kind: sfx
+        target: sub_bass_drop.wav
+        params: {volume: 0.80}
+
+  # ============================================================================
+  # SCENE 4: 踏入迷雾 (Frames 3504 - 4248)
+  # ============================================================================
+  - id: shot_020_halo_slam_and_glitch_leap
+    scene_id: scene_04_into_the_mist
+    range: [3504, 3648]
+    transition_in: whip_pan
+    environment: env_code_vision
+    horizon_vista: false
+    camera:
+      focal_length_mm: 26.0
+      position: [-2.85, 2.45, 1.48]
+      look_at: [0.0, 6.45, 1.68]
+      roll_deg: 4.5
+      dof_fstop: 2.8
+      handheld_sway: 0.30
+      movement:
+        type: dolly
+        to: [-1.55, 4.85, 1.56]
+        look_at_to: [0.0, 8.25, 1.82]
+        easing: ease_out
+    lighting:
+      preset: night_rain
+      exposure: 0.24
+      weather: embers
+    characters:
+      - asset: char_him_awakened
+        instance_id: herobrine
+        position: [0.0, 3.85, 0.15]
+        move_to: [0.0, 7.85, 0.55]
+        yaw_deg: 0.0
+        composure: stoic
+        actions:
+          - clip: jump_hop
+            range: [3504, 3576]
+          - clip: run
+            range: [3576, 3648]
+    props:
+      - asset: prop_glitch_dirt
+        instance_id: void_step_block
+        position: [0.0, 3.85, -0.36]
+        yaw_deg: 12.0
+        scale: 1.0
+      - asset: prop_scavenger_halo
+        instance_id: slamming_halo
+        position: [1.95, 7.6, 3.85]
+        yaw_deg: 22.0
+        scale: 0.65
+        keyframes:
+          - frame: 3504
+            position: [1.95, 7.6, 3.85]
+          - frame: 3590
+            position: [1.95, 7.6, 0.85]
+            interp: overshoot
+    events:
+      - frame: 3516
+        end_frame: 3644
+        kind: chunk_collapse
+        target: shattered_island
+        params:
+          origin: [0.0, 2.5, -0.2]
+          span_xyz: [6.0, 5.0, 3.0]
+          count: 24
+      - frame: 3506
+        kind: sfx
+        target: ep01_halo_obliterate.wav
+        params: {volume: 0.92}
+      - frame: 3524
+        kind: sfx
+        target: impact_braaam_hit.wav
+        params: {volume: 0.78}
+    console_events:
+      - frame: 3512
+        end_frame: 3644
+        mode: java_exception
+        text: "§d§k0xFF00FF§r §c[ChunkIO] UNTRACKED_PTR escaped World_001 deletion!"
+
+  - id: shot_021_new_era_rookie_chops_oak
+    scene_id: scene_04_into_the_mist
+    range: [3648, 3816]
+    transition_in: cut
+    environment: env_new_forest
+    horizon_vista: true
+    camera:
+      focal_length_mm: 28.0
+      position: [2.85, -6.25, 1.65]
+      look_at: [-0.25, -2.45, 1.38]
+      dof_fstop: 3.5
+      handheld_sway: 0.10
+      movement:
+        type: dolly
+        to: [2.15, -5.15, 1.54]
+        look_at_to: [-0.25, -2.45, 1.40]
+        easing: ease_in_out
+    lighting:
+      preset: daylight_clear
+      exposure: 0.15
+      weather: clear
+    characters:
+      - asset: char_steve_rookie
+        instance_id: rookie_steve
+        position: [0.45, -2.50, 0.0]
+        yaw_deg: 90.0
+        actions:
+          - clip: chop_tree_loop
+            range: [3648, 3816]
+    events:
+      - frame: 3650
+        kind: sfx
+        target: forest_breeze_birds.wav
+        params: {volume: 0.55}
+      - frame: 3654
+        kind: sfx
+        target: ep01_wood_punch_mc.wav
+        params: {volume: 0.85}
+    console_events:
+      - frame: 3656
+        end_frame: 3810
+        mode: chat_log
+        text: "§ePlayer_Steve joined the game  §7|  §a[Advancement] Getting Wood!"
+
+  - id: shot_022_white_eyes_behind_leafless_oak
+    scene_id: scene_04_into_the_mist
+    range: [3816, 4008]
+    transition_in: dissolve
+    environment: env_new_forest
+    horizon_vista: true
+    camera:
+      focal_length_mm: 42.0
+      position: [1.05, -4.65, 1.58]
+      look_at: [1.55, 4.25, 1.54]
+      dof_fstop: 3.2
+      handheld_sway: 0.08
+      movement:
+        type: dolly
+        to: [1.25, -3.15, 1.58]
+        look_at_to: [1.75, 4.35, 1.56]
+        easing: ease_in_out
+    lighting:
+      preset: alpha_chiaroscuro
+      exposure: 0.02
+      weather: fog
+    characters:
+      - asset: char_steve_rookie
+        instance_id: rookie_steve
+        position: [-0.25, -2.50, 0.0]
+        yaw_deg: 86.0
+        actions:
+          - clip: chop_tree_loop
+            range: [3816, 4008]
+      - asset: char_him_awakened
+        instance_id: herobrine
+        position: [0.45, 5.35, 0.0]
+        move_to: [0.25, 6.45, 0.0]
+        yaw_deg: 186.0
+        composure: stoic
+        actions:
+          - clip: stalk_menace
+            range: [3816, 3918]
+          - clip: walk_slow
+            range: [3918, 4008]
+            foot_lock: true
+    events:
+      - frame: 3824
+        kind: sfx
+        target: ep01_error_detuned_piano.wav
+        params: {volume: 0.90}
+      - frame: 3860
+        kind: sfx
+        target: him_fog_whisper_el.wav
+        params: {volume: 0.68}
+    console_events:
+      - frame: 3832
+        end_frame: 4002
+        mode: chat_log
+        text: "§8[ChunkIO/WARN] §7Anomaly §f§kENTITY_NULL§r §7migrated into chunk (1, -1)"
+
+  - id: shot_023_black_screen_white_eyes_epilogue
+    scene_id: scene_04_into_the_mist
+    range: [4008, 4248]
+    transition_in: dissolve
+    environment: env_void_island
+    horizon_vista: false
+    camera:
+      focal_length_mm: 56.0
+      position: [-0.28, -1.45, 1.54]
+      look_at: [-0.25, 0.65, 1.56]
+      dof_fstop: 2.0
+      handheld_sway: 0.06
+      movement:
+        type: dolly
+        to: [-0.32, -2.15, 1.52]
+        look_at_to: [-0.25, 0.65, 1.56]
+        easing: ease_in_out
+    lighting:
+      preset: night_rain
+      exposure: -1.15
+      weather: fog
+    characters:
+      - asset: char_him_awakened
+        instance_id: herobrine
+        position: [-0.25, 0.65, 0.0]
+        yaw_deg: 178.0
+        composure: stoic
+        actions:
+          - clip: stalk_menace
+            range: [4008, 4248]
+    dialogue:
+      speaker: "旁白"
+      voice_id: warlord_deep
+      emotion: mysterious
+      text: "从今天起，我没有名字，没有过去。叫我什么都无所谓——但这方天地，迟早要记住这双白瞳。"
+    events:
+      - frame: 4016
+        kind: sfx
+        target: heartbeat_tension.wav
+        params: {volume: 0.72}
+      - frame: 4180
+        end_frame: 4248
+        kind: fade_out
+        target: camera
+        params: {to_exposure: -9.5}
+
+render:
+  mode: preview
+  preview_resolution: [960, 540]
+  engine: eevee
+  bgm_asset: ep01_alpha_dread_score.wav
+  bgm_volume: 0.24
+  score_theme: none
+  reverb_preset: auto
+  master_target_lufs: -14.0
+  burn_subtitles: false
+  prune_frames_after_encode: false
+  feature_versions:
+    prop_ergonomics: 3
+    causality: 2

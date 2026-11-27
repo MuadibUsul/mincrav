@@ -1,0 +1,12 @@
+# Native Voxel Generator Material Library
+newmtl brick_red
+Kd 0.5600 0.2400 0.1800
+Ks 0.0500 0.0500 0.0500
+Ns 20.0
+d 1.0
+
+newmtl dark_timber
+Kd 0.2200 0.1400 0.0800
+Ks 0.0500 0.0500 0.0500
+Ns 20.0
+d 1.0

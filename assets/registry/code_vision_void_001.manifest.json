@@ -1,0 +1,71 @@
+{
+  "asset_id": "code_vision_void_001",
+  "version": "1.0.0",
+  "uri": "asset://environments/code_vision_void_001@1.0.0",
+  "content_sha256": "ef9cd80683c70a8a07e38625405476356c64412e35ce7b976d26437110a25f5c",
+  "file_path": "assets/environments/buildings/code_vision_void_001.blend",
+  "type": "environment",
+  "format": "blend",
+  "rig_profile": null,
+  "archetype": "fortress_stone",
+  "tags": [
+    "code",
+    "matrix",
+    "wireframe",
+    "rift"
+  ],
+  "bounds_m": [
+    40.0,
+    40.0,
+    12.0
+  ],
+  "anchors": {
+    "front_door": {
+      "position": [
+        0.0,
+        7.8,
+        0.0
+      ],
+      "forward": [
+        0.0,
+        1.0,
+        0.0
+      ]
+    },
+    "door_handle": {
+      "position": [
+        0.0,
+        8.2,
+        1.6
+      ],
+      "hinge_object": "code_vision_void_001_RiftCore_1",
+      "light_object": "code_vision_void_001_RiftLight"
+    },
+    "rift_core": {
+      "position": [
+        0.0,
+        8.3,
+        1.8
+      ],
+      "forward": [
+        0.0,
+        1.0,
+        0.0
+      ]
+    }
+  },
+  "capabilities": [
+    "open_front_door",
+    "uv_atlas_16px"
+  ],
+  "dependencies": [],
+  "license": {
+    "type": "CC0-1.0",
+    "commercial_use": true
+  },
+  "provenance": {
+    "source": "baitong_ep01_v2_foundry",
+    "author": "Voxel Animation Studio",
+    "evidence_uri": "local://build_baitong_ep01_assets"
+  }
+}

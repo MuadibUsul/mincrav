@@ -1,0 +1,56 @@
+{
+  "asset_id": "skeleton_archer_007",
+  "type": "character",
+  "version": "1.0.0",
+  "uri": "asset://characters/skeleton_archer_007@1.0.0",
+  "file_path": "assets/characters/skeleton_archer_007/skeleton_archer_007.blend",
+  "format": "blend",
+  "content_sha256": "1a6ce9b83160b1d5be8bdb59b2e3f573b62a9e1ec7a536bed46fbb2d64b3b13c",
+  "rig_profile": "voxel_humanoid_v1",
+  "bounds_m": [
+    0.72,
+    0.45,
+    1.82
+  ],
+  "capabilities": [
+    "locomotion",
+    "weapon_sockets",
+    "undead_mob"
+  ],
+  "dependencies": [],
+  "anchors": {
+    "hand_r": {
+      "bone": "forearm_r",
+      "position": [
+        0.32,
+        0.0,
+        0.68
+      ]
+    },
+    "hand_l": {
+      "bone": "forearm_l",
+      "position": [
+        -0.32,
+        0.0,
+        0.68
+      ]
+    }
+  },
+  "tags": [
+    "skeleton",
+    "archer",
+    "undead",
+    "mob",
+    "monster"
+  ],
+  "license": {
+    "type": "CC0-1.0",
+    "commercial_use": true
+  },
+  "provenance": {
+    "source": "mob_and_mount_builder",
+    "author": "Voxel Animation Studio",
+    "evidence_uri": "local://mob_and_mount_builder"
+  },
+  "archetype": "mail_infantry"
+}

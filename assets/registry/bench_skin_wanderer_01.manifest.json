@@ -1,0 +1,66 @@
+{
+  "asset_id": "bench_skin_wanderer_01",
+  "type": "character",
+  "version": "1.0.0",
+  "uri": "asset://characters/bench_skin_wanderer_01@1.0.0",
+  "file_path": "assets/characters/custom/bench_skin_wanderer_01/bench_skin_wanderer_01.blend",
+  "format": "blend",
+  "content_sha256": "b0a1db59c7d1e60469e7629f6516ca42c02cf63718e6d4b7a3d1a3059d1ce586",
+  "rig_profile": "voxel_humanoid_v2",
+  "archetype": "mail_infantry",
+  "bounds_m": [
+    0.75,
+    0.45,
+    1.82
+  ],
+  "capabilities": [
+    "locomotion",
+    "facial_rig",
+    "recessed_face_v2",
+    "viseme_shapekeys",
+    "weapon_sockets",
+    "articulated_hands",
+    "custom_skin_2layer"
+  ],
+  "dependencies": [],
+  "anchors": {
+    "hand_r": {
+      "bone": "forearm_r",
+      "position": [
+        0.34,
+        0.0,
+        0.68
+      ]
+    },
+    "hand_l": {
+      "bone": "forearm_l",
+      "position": [
+        -0.34,
+        0.0,
+        0.68
+      ]
+    },
+    "head": {
+      "bone": "head",
+      "position": [
+        0.0,
+        0.0,
+        1.58
+      ]
+    }
+  },
+  "tags": [
+    "lookdev",
+    "skin_to_rig_v2",
+    "civilian"
+  ],
+  "license": {
+    "type": "CC0-1.0",
+    "commercial_use": true
+  },
+  "provenance": {
+    "source": "skin_to_rig_factory_v1",
+    "author": "Voxel Animation Studio Skin Factory",
+    "evidence_uri": "skin://bench_skin_wanderer_01.png"
+  }
+}

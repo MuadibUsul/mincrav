@@ -1,0 +1,154 @@
+schema_version: "0.1.0"
+project_id: "red_door_p0_slice"
+film:
+  title: "The Red Door — P0 15s Vertical Slice"
+  fps: 24
+  duration_frames: 360
+  resolution: [1080, 1920]
+coordinate_system:
+  up_axis: Z
+  forward_axis: "+Y"
+  unit: meter
+render:
+  mode: preview
+  preview_resolution: [540, 960]
+  engine: eevee
+  bgm_asset: "horror_drone.wav"
+  bgm_volume: 0.22
+assets:
+  - id: boy
+    uri: "asset://characters/boy_explorer_001@1.0.0"
+    type: character
+    rig_profile: voxel_humanoid_v1
+  - id: cabin
+    uri: "asset://environments/cabin_wood_001@1.0.0"
+    type: environment
+shots:
+  - id: shot_001
+    range: [0, 120]
+    environment: cabin
+    camera:
+      projection: perspective
+      focal_length_mm: 35.0
+      position: [2.4, -7.2, 2.3]
+      look_at: [0.0, -1.6, 1.3]
+      dof_fstop: 2.8
+      movement:
+        type: dolly
+        to: [1.8, -5.0, 2.0]
+        easing: ease_in_out
+    lighting:
+      preset: night_rain
+      exposure: 0.1
+    characters:
+      - asset: boy
+        instance_id: actor_boy
+        position: [0.0, -4.2, 0.0]
+        move_to: [0.0, -1.1, 0.0]
+        yaw_deg: 0.0
+        actions:
+          - clip: walk
+            range: [0, 96]
+            blend_in: 4
+            blend_out: 6
+          - clip: idle
+            range: [96, 120]
+            blend_in: 6
+            blend_out: 4
+    events:
+      - frame: 10
+        kind: sfx
+        target: "footstep_stone.wav"
+        params: { volume: 0.75 }
+      - frame: 34
+        kind: sfx
+        target: "footstep_stone.wav"
+        params: { volume: 0.75 }
+      - frame: 58
+        kind: sfx
+        target: "footstep_stone.wav"
+        params: { volume: 0.75 }
+
+  - id: shot_002
+    range: [120, 240]
+    environment: cabin
+    camera:
+      projection: perspective
+      focal_length_mm: 48.0
+      position: [1.35, -2.55, 1.55]
+      look_at: [0.0, -0.55, 1.35]
+      dof_fstop: 2.4
+      movement:
+        type: dolly
+        to: [1.05, -2.05, 1.48]
+        easing: ease_in_out
+    lighting:
+      preset: night_rain
+      exposure: 0.15
+    characters:
+      - asset: boy
+        instance_id: actor_boy
+        position: [0.0, -0.90, 0.0]
+        yaw_deg: 0.0
+        actions:
+          - clip: look_at
+            range: [0, 56]
+            blend_in: 4
+            blend_out: 6
+          - clip: reach
+            range: [56, 120]
+            blend_in: 6
+            blend_out: 4
+            target_anchor: "cabin.door_handle"
+    events:
+      - frame: 8
+        kind: sfx
+        target: "heartbeat_tension.wav"
+        params: { volume: 0.85 }
+
+  - id: shot_003
+    range: [240, 360]
+    environment: cabin
+    camera:
+      projection: perspective
+      focal_length_mm: 40.0
+      position: [-1.45, -3.10, 1.65]
+      look_at: [0.0, 0.20, 1.25]
+      dof_fstop: 2.6
+      movement:
+        type: dolly
+        to: [-1.10, -2.40, 1.55]
+        easing: ease_in_out
+    lighting:
+      preset: interior_red_glow
+      exposure: 0.25
+    characters:
+      - asset: boy
+        instance_id: actor_boy
+        position: [0.0, -0.85, 0.0]
+        yaw_deg: 0.0
+        actions:
+          - clip: open_door
+            range: [0, 72]
+            blend_in: 4
+            blend_out: 6
+            target_anchor: "cabin.door_handle"
+          - clip: idle
+            range: [72, 120]
+            blend_in: 6
+            blend_out: 4
+    events:
+      - frame: 12
+        end_frame: 68
+        kind: door_open
+        target: "cabin.door_handle"
+        params: { angle_deg: -78.0 }
+      - frame: 12
+        end_frame: 90
+        kind: light_intensity
+        target: "cabin.door_handle"
+        params: { from_energy: 60.0, to_energy: 420.0 }
+      - frame: 18
+        kind: sfx
+        target: "thunder_crack.wav"
+        params: { volume: 0.70 }

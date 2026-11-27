@@ -1,0 +1,56 @@
+{
+  "asset_id": "prop_bench_wood_19",
+  "version": "1.0.0",
+  "uri": "asset://props/prop_bench_wood_19@1.0.0",
+  "content_sha256": "966842d8286a6e4431fd4d9ee7f2735ae7d0079e92be3ac909f8b5b2552ece39",
+  "file_path": "assets/props/interactive/prop_bench_wood_19.obj",
+  "type": "prop",
+  "format": "obj",
+  "rig_profile": null,
+  "tags": [
+    "prop",
+    "voxel",
+    "greedy_mesh",
+    "bench"
+  ],
+  "bounds_m": [
+    0.48,
+    0.48,
+    0.64
+  ],
+  "anchors": {
+    "interact": {
+      "position": [
+        0.0,
+        -0.32,
+        0.24
+      ]
+    }
+  },
+  "capabilities": [
+    "interact"
+  ],
+  "dependencies": [],
+  "license": {
+    "type": "CC0-1.0",
+    "commercial_use": true
+  },
+  "provenance": {
+    "source": "native_voxel_generator_v1",
+    "author": "voxel-animation-studio",
+    "evidence_uri": ""
+  },
+  "archetype": "generic",
+  "physics": {
+    "category": "heavy_2h",
+    "mass_kg": 2.65,
+    "com_dist_m": 0.179,
+    "length_m": 0.64,
+    "grip_hands": 1,
+    "restitution": 0.28,
+    "embeds_on_hit": false,
+    "fragile_shatter": false,
+    "default_strike_speed_m_s": 8.5,
+    "impact_impulse_multiplier": 1.0
+  }
+}

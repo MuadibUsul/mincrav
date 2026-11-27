@@ -1,0 +1,56 @@
+{
+  "asset_id": "prop_scroll_map_30",
+  "version": "1.0.0",
+  "uri": "asset://props/prop_scroll_map_30@1.0.0",
+  "content_sha256": "7eb5af507fd2468c124daee7977f653320fdc9b5b47ef09f6411f8994d70f194",
+  "file_path": "assets/props/interactive/prop_scroll_map_30.obj",
+  "type": "prop",
+  "format": "obj",
+  "rig_profile": null,
+  "tags": [
+    "prop",
+    "voxel",
+    "greedy_mesh",
+    "scroll"
+  ],
+  "bounds_m": [
+    0.48,
+    0.48,
+    0.48
+  ],
+  "anchors": {
+    "interact": {
+      "position": [
+        0.0,
+        -0.32,
+        0.16
+      ]
+    }
+  },
+  "capabilities": [
+    "interact"
+  ],
+  "dependencies": [],
+  "license": {
+    "type": "CC0-1.0",
+    "commercial_use": true
+  },
+  "provenance": {
+    "source": "native_voxel_generator_v1",
+    "author": "voxel-animation-studio",
+    "evidence_uri": ""
+  },
+  "archetype": "generic",
+  "physics": {
+    "category": "nuisance",
+    "mass_kg": 0.14,
+    "com_dist_m": 0.04,
+    "length_m": 0.2,
+    "grip_hands": 1,
+    "restitution": 0.28,
+    "embeds_on_hit": false,
+    "fragile_shatter": false,
+    "default_strike_speed_m_s": 6.0,
+    "impact_impulse_multiplier": 1.0
+  }
+}

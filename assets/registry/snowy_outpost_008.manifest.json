@@ -1,0 +1,61 @@
+{
+  "asset_id": "snowy_outpost_008",
+  "version": "1.0.0",
+  "uri": "asset://environments/snowy_outpost_008@1.0.0",
+  "content_sha256": "11536ecae01503c8ebe88773c6f278179ccb33736c8aced43fd57dff40a60b04",
+  "file_path": "assets/environments/buildings/snowy_outpost_008.blend",
+  "type": "environment",
+  "format": "blend",
+  "rig_profile": null,
+  "tags": [
+    "snow",
+    "winter",
+    "outpost",
+    "cabin",
+    "original"
+  ],
+  "bounds_m": [
+    30.0,
+    30.0,
+    4.5
+  ],
+  "anchors": {
+    "front_door": {
+      "position": [
+        0.0,
+        -1.2,
+        0.0
+      ],
+      "forward": [
+        0.0,
+        1.0,
+        0.0
+      ]
+    },
+    "door_handle": {
+      "position": [
+        0.34,
+        -0.05,
+        1.02
+      ],
+      "hinge_object": "prop_front_door",
+      "light_object": "Door_RedGlow_Light"
+    }
+  },
+  "capabilities": [
+    "open_front_door",
+    "interior_red_glow",
+    "front_door"
+  ],
+  "dependencies": [],
+  "license": {
+    "type": "CC0-1.0",
+    "commercial_use": true
+  },
+  "provenance": {
+    "source": "original_procedural_voxel",
+    "author": "voxel-animation-studio",
+    "evidence_uri": ""
+  },
+  "archetype": "wood_cabin"
+}

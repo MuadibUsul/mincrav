@@ -1,0 +1,73 @@
+{
+  "asset_id": "forest_clearing_002",
+  "version": "1.0.0",
+  "uri": "asset://environments/forest_clearing_002@1.0.0",
+  "content_sha256": "25c50f53c3ae75edaf6857f5fe9d8091981c25731c0d818829891ba6c1c6103c",
+  "file_path": "assets/environments/buildings/forest_clearing_002.blend",
+  "type": "environment",
+  "format": "blend",
+  "rig_profile": null,
+  "tags": [
+    "forest",
+    "clearing",
+    "mist",
+    "night",
+    "original"
+  ],
+  "bounds_m": [
+    30.0,
+    30.0,
+    4.5
+  ],
+  "anchors": {
+    "front_door": {
+      "position": [
+        0.0,
+        -0.85,
+        0.0
+      ],
+      "forward": [
+        0.0,
+        1.0,
+        0.0
+      ]
+    },
+    "door_handle": {
+      "position": [
+        0.34,
+        -0.05,
+        1.02
+      ],
+      "hinge_object": "prop_front_door",
+      "light_object": "Door_RedGlow_Light"
+    },
+    "lantern_post": {
+      "position": [
+        0.0,
+        -1.2,
+        0.0
+      ],
+      "forward": [
+        0.0,
+        1.0,
+        0.0
+      ]
+    }
+  },
+  "capabilities": [
+    "open_front_door",
+    "interior_red_glow",
+    "lantern_post"
+  ],
+  "dependencies": [],
+  "license": {
+    "type": "CC0-1.0",
+    "commercial_use": true
+  },
+  "provenance": {
+    "source": "original_procedural_voxel",
+    "author": "voxel-animation-studio",
+    "evidence_uri": ""
+  },
+  "archetype": "natural_terrain"
+}

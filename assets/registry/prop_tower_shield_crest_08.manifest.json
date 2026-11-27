@@ -1,0 +1,56 @@
+{
+  "asset_id": "prop_tower_shield_crest_08",
+  "type": "prop",
+  "version": "1.0.0",
+  "uri": "asset://props/prop_tower_shield_crest_08@1.0.0",
+  "file_path": "assets/props/prop_tower_shield_crest_08/prop_tower_shield_crest_08.blend",
+  "format": "blend",
+  "content_sha256": "2ba4846012b7c38bfff823152759747ba5c473f269d7c6bd4330ae09619d732d",
+  "bounds_m": [
+    0.18,
+    0.78,
+    1.38
+  ],
+  "capabilities": [
+    "hand_socket"
+  ],
+  "dependencies": [],
+  "anchors": {
+    "grip": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "tags": [
+    "shield",
+    "tower_shield",
+    "armor",
+    "crest",
+    "medieval"
+  ],
+  "license": {
+    "type": "CC0-1.0",
+    "commercial_use": true
+  },
+  "provenance": {
+    "source": "procedural_heroic_voxel",
+    "author": "Voxel Animation Studio",
+    "evidence_uri": "local://heroic_voxel_builder"
+  },
+  "archetype": "shield_blend",
+  "physics": {
+    "category": "shield_tower",
+    "mass_kg": 7.8,
+    "com_dist_m": 0.18,
+    "length_m": 1.34,
+    "grip_hands": 1,
+    "restitution": 0.2,
+    "embeds_on_hit": false,
+    "fragile_shatter": false,
+    "default_strike_speed_m_s": 5.5,
+    "impact_impulse_multiplier": 1.0
+  }
+}

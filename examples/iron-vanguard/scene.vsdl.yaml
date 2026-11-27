@@ -1,0 +1,172 @@
+schema_version: "0.2.0"
+project_id: "iron_vanguard_hd"
+film:
+  title: "《黑铁誓言 · Iron Vanguard》1080p 宽银幕电影样片"
+  fps: 24
+  duration_frames: 96
+  resolution: [1920, 1080]
+coordinate_system:
+  up_axis: "Z"
+  forward_axis: "+Y"
+  unit: "meter"
+assets:
+  - id: knight
+    uri: "asset://characters/iron_knight_006@1.0.0"
+    type: character
+    rig_profile: voxel_humanoid_v1
+  - id: greatsword
+    uri: "asset://props/prop_greatsword_iron_07@1.0.0"
+    type: prop
+  - id: shield
+    uri: "asset://props/prop_tower_shield_crest_08@1.0.0"
+    type: prop
+  - id: fortress
+    uri: "asset://environments/fortress_gate_011@1.0.0"
+    type: environment
+shots:
+  - id: shot_001
+    range: [0, 56]
+    environment: fortress
+    camera:
+      projection: perspective
+      focal_length_mm: 21.5
+      position: [-0.45, -5.05, 0.84]
+      look_at: [0.12, 2.20, 1.66]
+      dof_fstop: 5.6
+      handheld_sway: 0.10
+      movement:
+        type: dolly
+        to: [-0.28, -4.35, 0.82]
+        look_at_to: [0.10, 2.40, 1.62]
+        easing: ease_in_out
+    lighting:
+      preset: epic_godrays
+      exposure: 0.24
+      weather: clear
+    characters:
+      - asset: knight
+        instance_id: actor_knight
+        position: [0.02, -1.15, 0.0]
+        yaw_deg: 166.0
+        equipped_props:
+          - asset: greatsword
+            socket: hand_r
+            offset: [0.03, 0.04, 0.02]
+            rot_deg: [-44.0, 38.0, -52.0]
+            scale: 1.06
+          - asset: shield
+            socket: hand_l
+            offset: [-0.20, 0.14, 0.02]
+            rot_deg: [-6.0, 0.0, 46.0]
+            scale: 1.04
+        actions:
+          - clip: idle
+            range: [0, 56]
+            body_mask: full
+        keyframes:
+          - frame: 1
+            bone: leg_l
+            rot_deg: [4.0, 0.0, 9.0]
+            interp: bezier
+          - frame: 1
+            bone: leg_r
+            rot_deg: [-5.0, 0.0, -10.0]
+            interp: bezier
+          - frame: 1
+            bone: arm_r
+            rot_deg: [14.0, 0.0, -12.0]
+            interp: bezier
+          - frame: 1
+            bone: arm_l
+            rot_deg: [12.0, 0.0, 10.0]
+            interp: bezier
+          - frame: 28
+            bone: head
+            rot_deg: [-2.0, -8.0, 0.0]
+            interp: overshoot
+          - frame: 52
+            bone: head
+            rot_deg: [2.0, 4.0, 0.0]
+            interp: bezier
+        polish:
+          overlap_frames: 3
+          overshoot_factor: 0.12
+          breathing_intensity: 0.42
+    dialogue:
+      speaker: "黑铁守誓者"
+      text: "只要这座要塞仍在，黑夜就休想越过城门半步。"
+      emotion: "determined"
+      speaker_instance_id: "actor_knight"
+    events:
+      - frame: 4
+        kind: sfx
+        target: "impact_boom.wav"
+        params:
+          volume: 0.60
+
+  - id: shot_002
+    range: [56, 96]
+    environment: fortress
+    camera:
+      projection: perspective
+      focal_length_mm: 36.0
+      position: [-0.68, -2.85, 1.36]
+      look_at: [0.06, -0.85, 1.48]
+      dof_fstop: 2.8
+      handheld_sway: 0.14
+      movement:
+        type: dolly
+        to: [-0.52, -2.35, 1.42]
+        look_at_to: [0.08, -0.85, 1.52]
+        easing: ease_in_out
+    lighting:
+      preset: epic_godrays
+      exposure: 0.26
+      weather: embers
+    characters:
+      - asset: knight
+        instance_id: actor_knight
+        position: [0.02, -1.15, 0.0]
+        yaw_deg: 166.0
+        equipped_props:
+          - asset: greatsword
+            socket: hand_r
+            offset: [0.03, 0.04, 0.02]
+            rot_deg: [-44.0, 38.0, -52.0]
+            scale: 1.06
+          - asset: shield
+            socket: hand_l
+            offset: [-0.20, 0.14, 0.02]
+            rot_deg: [-6.0, 0.0, 46.0]
+            scale: 1.04
+        actions:
+          - clip: brace_wind
+            range: [0, 40]
+            body_mask: upper
+        keyframes:
+          - frame: 1
+            bone: leg_l
+            rot_deg: [4.0, 0.0, 9.0]
+            interp: bezier
+          - frame: 1
+            bone: leg_r
+            rot_deg: [-5.0, 0.0, -10.0]
+            interp: bezier
+          - frame: 22
+            bone: arm_r
+            rot_deg: [42.0, 0.0, -12.0]
+            interp: overshoot
+        polish:
+          overlap_frames: 2
+          overshoot_factor: 0.16
+          breathing_intensity: 0.42
+    dialogue:
+      speaker: "旁白"
+      text: "神光破云而出，重剑映照千钧誓言。"
+      emotion: "climax"
+render:
+  mode: final
+  preview_resolution: [960, 540]
+  engine: eevee
+  bgm_asset: "heartbeat_tension.wav"
+  bgm_volume: 0.22

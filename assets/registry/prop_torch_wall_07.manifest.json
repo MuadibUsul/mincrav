@@ -1,0 +1,56 @@
+{
+  "asset_id": "prop_torch_wall_07",
+  "version": "1.0.0",
+  "uri": "asset://props/prop_torch_wall_07@1.0.0",
+  "content_sha256": "982d9c8a2b904db104d9ea7999733c2f206f6c7f8d6767dcf3767e7b88b5b7a2",
+  "file_path": "assets/props/interactive/prop_torch_wall_07.obj",
+  "type": "prop",
+  "format": "obj",
+  "rig_profile": null,
+  "tags": [
+    "prop",
+    "voxel",
+    "greedy_mesh",
+    "torch"
+  ],
+  "bounds_m": [
+    0.084,
+    0.084,
+    0.42
+  ],
+  "anchors": {
+    "grip": {
+      "position": [
+        0.0,
+        0.0,
+        0.15
+      ]
+    }
+  },
+  "capabilities": [
+    "grip"
+  ],
+  "dependencies": [],
+  "license": {
+    "type": "CC0-1.0",
+    "commercial_use": true
+  },
+  "provenance": {
+    "source": "native_voxel_generator_v1",
+    "author": "voxel-animation-studio",
+    "evidence_uri": ""
+  },
+  "archetype": "torch_obj",
+  "physics": {
+    "category": "light_tool",
+    "mass_kg": 0.65,
+    "com_dist_m": 0.18,
+    "length_m": 0.42,
+    "grip_hands": 1,
+    "restitution": 0.26,
+    "embeds_on_hit": false,
+    "fragile_shatter": false,
+    "default_strike_speed_m_s": 8.0,
+    "impact_impulse_multiplier": 1.0
+  }
+}

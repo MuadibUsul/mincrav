@@ -1,0 +1,56 @@
+{
+  "asset_id": "prop_campfire_stone_08",
+  "version": "1.0.0",
+  "uri": "asset://props/prop_campfire_stone_08@1.0.0",
+  "content_sha256": "0368d19ef1368002684e3be91336f9aff1575c8f0c8f70660698418160ad201b",
+  "file_path": "assets/props/interactive/prop_campfire_stone_08.obj",
+  "type": "prop",
+  "format": "obj",
+  "rig_profile": null,
+  "tags": [
+    "prop",
+    "voxel",
+    "greedy_mesh",
+    "campfire"
+  ],
+  "bounds_m": [
+    0.8,
+    0.8,
+    0.48
+  ],
+  "anchors": {
+    "warmth_point": {
+      "position": [
+        0.0,
+        -0.48,
+        0.0
+      ]
+    }
+  },
+  "capabilities": [
+    "warmth_point"
+  ],
+  "dependencies": [],
+  "license": {
+    "type": "CC0-1.0",
+    "commercial_use": true
+  },
+  "provenance": {
+    "source": "native_voxel_generator_v1",
+    "author": "voxel-animation-studio",
+    "evidence_uri": ""
+  },
+  "archetype": "generic",
+  "physics": {
+    "category": "heavy_2h",
+    "mass_kg": 5.53,
+    "com_dist_m": 0.224,
+    "length_m": 0.8,
+    "grip_hands": 2,
+    "restitution": 0.28,
+    "embeds_on_hit": false,
+    "fragile_shatter": false,
+    "default_strike_speed_m_s": 8.5,
+    "impact_impulse_multiplier": 1.0
+  }
+}

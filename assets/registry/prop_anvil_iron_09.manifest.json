@@ -1,0 +1,56 @@
+{
+  "asset_id": "prop_anvil_iron_09",
+  "version": "1.0.0",
+  "uri": "asset://props/prop_anvil_iron_09@1.0.0",
+  "content_sha256": "803494f9d298c3b3be05084a1ac2036819b260a623180b4a63ffb8ea986b7815",
+  "file_path": "assets/props/interactive/prop_anvil_iron_09.obj",
+  "type": "prop",
+  "format": "obj",
+  "rig_profile": null,
+  "tags": [
+    "prop",
+    "voxel",
+    "greedy_mesh",
+    "anvil"
+  ],
+  "bounds_m": [
+    1.12,
+    0.48,
+    0.8
+  ],
+  "anchors": {
+    "strike_top": {
+      "position": [
+        0.0,
+        0.0,
+        0.72
+      ]
+    }
+  },
+  "capabilities": [
+    "strike_top"
+  ],
+  "dependencies": [],
+  "license": {
+    "type": "CC0-1.0",
+    "commercial_use": true
+  },
+  "provenance": {
+    "source": "native_voxel_generator_v1",
+    "author": "voxel-animation-studio",
+    "evidence_uri": ""
+  },
+  "archetype": "generic",
+  "physics": {
+    "category": "burden",
+    "mass_kg": 85.0,
+    "com_dist_m": 0.35,
+    "length_m": 0.8,
+    "grip_hands": 2,
+    "restitution": 0.12,
+    "embeds_on_hit": false,
+    "fragile_shatter": false,
+    "default_strike_speed_m_s": 4.5,
+    "impact_impulse_multiplier": 1.0
+  }
+}

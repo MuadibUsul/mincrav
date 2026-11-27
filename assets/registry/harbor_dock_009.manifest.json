@@ -1,0 +1,73 @@
+{
+  "asset_id": "harbor_dock_009",
+  "version": "1.0.0",
+  "uri": "asset://environments/harbor_dock_009@1.0.0",
+  "content_sha256": "03dad17cc5fba7d222ebc8101748c602f21160f240b14e0c103e11ccf749f2c4",
+  "file_path": "assets/environments/buildings/harbor_dock_009.blend",
+  "type": "environment",
+  "format": "blend",
+  "rig_profile": null,
+  "tags": [
+    "harbor",
+    "dock",
+    "pier",
+    "water",
+    "original"
+  ],
+  "bounds_m": [
+    30.0,
+    30.0,
+    4.5
+  ],
+  "anchors": {
+    "front_door": {
+      "position": [
+        0.0,
+        -0.85,
+        0.0
+      ],
+      "forward": [
+        0.0,
+        1.0,
+        0.0
+      ]
+    },
+    "door_handle": {
+      "position": [
+        0.34,
+        -0.05,
+        1.02
+      ],
+      "hinge_object": "prop_front_door",
+      "light_object": "Door_RedGlow_Light"
+    },
+    "pier_end": {
+      "position": [
+        0.0,
+        -1.2,
+        0.0
+      ],
+      "forward": [
+        0.0,
+        1.0,
+        0.0
+      ]
+    }
+  },
+  "capabilities": [
+    "open_front_door",
+    "interior_red_glow",
+    "pier_end"
+  ],
+  "dependencies": [],
+  "license": {
+    "type": "CC0-1.0",
+    "commercial_use": true
+  },
+  "provenance": {
+    "source": "original_procedural_voxel",
+    "author": "voxel-animation-studio",
+    "evidence_uri": ""
+  },
+  "archetype": "natural_terrain"
+}

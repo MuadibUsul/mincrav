@@ -1,0 +1,79 @@
+{
+  "asset_id": "veteran_hunter_v2",
+  "type": "character",
+  "version": "2.0.0",
+  "uri": "asset://characters/veteran_hunter_v2@2.0.0",
+  "file_path": "assets/characters/veteran_hunter_v2/veteran_hunter_v2.blend",
+  "format": "blend",
+  "content_sha256": "cc0ed78817072000204da0bd50f9a6856f2f7b62729c7b134a6daeb038a7a62c",
+  "rig_profile": "voxel_humanoid_v2",
+  "archetype": "ranger_agile",
+  "bounds_m": [
+    0.92,
+    0.62,
+    1.88
+  ],
+  "capabilities": [
+    "locomotion",
+    "facial_rig",
+    "recessed_face_v2",
+    "viseme_shapekeys",
+    "weapon_sockets",
+    "articulated_hands",
+    "spring_cape"
+  ],
+  "dependencies": [],
+  "anchors": {
+    "hand_r": {
+      "bone": "forearm_r",
+      "position": [
+        0.34,
+        0.0,
+        0.68
+      ]
+    },
+    "hand_l": {
+      "bone": "forearm_l",
+      "position": [
+        -0.34,
+        0.0,
+        0.68
+      ]
+    },
+    "back": {
+      "bone": "torso",
+      "position": [
+        0.0,
+        -0.14,
+        1.18
+      ]
+    },
+    "head": {
+      "bone": "head",
+      "position": [
+        0.0,
+        0.0,
+        1.6
+      ]
+    }
+  },
+  "tags": [
+    "hunter",
+    "woodsman",
+    "veteran",
+    "ranger",
+    "lore",
+    "v2",
+    "expressive",
+    "cape"
+  ],
+  "license": {
+    "type": "CC0-1.0",
+    "commercial_use": true
+  },
+  "provenance": {
+    "source": "herobrine_legend_v2_foundry",
+    "author": "Voxel Animation Studio",
+    "evidence_uri": "local://build_herobrine_cast_v2"
+  }
+}

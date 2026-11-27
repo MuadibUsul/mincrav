@@ -1,0 +1,49 @@
+{
+  "asset_id": "bench_vanilla_forest_01",
+  "version": "1.0.0",
+  "uri": "asset://environments/bench_vanilla_forest_01@1.0.0",
+  "content_sha256": "a9d298936c214dd0e1fcc5421e3080a36ad6a7b006c98109c501f6354d2ea078",
+  "file_path": "assets/environments/buildings/bench_vanilla_forest_01.blend",
+  "type": "environment",
+  "format": "blend",
+  "rig_profile": null,
+  "tags": [
+    "minecraft_import",
+    "anvil_mca",
+    "uv_atlas_16px",
+    "daylight_clear",
+    "normalized_zup"
+  ],
+  "bounds_m": [
+    25.0,
+    25.0,
+    13.0
+  ],
+  "anchors": {
+    "stand_point": {
+      "position": [
+        0.0,
+        -2.5,
+        0.0
+      ],
+      "forward": [
+        0.0,
+        1.0,
+        0.0
+      ]
+    }
+  },
+  "capabilities": [
+    "stand_point"
+  ],
+  "dependencies": [],
+  "license": {
+    "type": "CC0-1.0",
+    "commercial_use": true
+  },
+  "provenance": {
+    "source": "minecraft_anvil_importer",
+    "author": "bench_vanilla_forest_01",
+    "evidence_uri": ""
+  }
+}

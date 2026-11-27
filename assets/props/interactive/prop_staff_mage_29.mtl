@@ -1,0 +1,28 @@
+# Anthropometric Voxel Studio Material Library
+newmtl brass
+Kd 0.7600 0.5800 0.2400
+Ke 0.0000 0.0000 0.0000
+Ks 0.0800 0.0800 0.0800
+Ns 32.0
+d 1.0
+
+newmtl dark_timber
+Kd 0.2800 0.1700 0.0900
+Ke 0.0000 0.0000 0.0000
+Ks 0.0800 0.0800 0.0800
+Ns 32.0
+d 1.0
+
+newmtl leather_grip
+Kd 0.1900 0.1100 0.0700
+Ke 0.0000 0.0000 0.0000
+Ks 0.0800 0.0800 0.0800
+Ns 32.0
+d 1.0
+
+newmtl crystal_cyan
+Kd 0.3200 0.8600 1.0000
+Ke 0.2400 0.6450 0.7500
+Ks 0.0800 0.0800 0.0800
+Ns 32.0
+d 1.0

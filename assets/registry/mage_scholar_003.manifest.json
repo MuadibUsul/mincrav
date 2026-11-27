@@ -1,0 +1,64 @@
+{
+  "asset_id": "mage_scholar_003",
+  "version": "1.0.0",
+  "uri": "asset://characters/mage_scholar_003@1.0.0",
+  "content_sha256": "6bdcc26c446ab482d80c5b4de42b0ab31c2a2e73d17c850a6b5738a5186459a5",
+  "file_path": "assets/characters/humanoids/mage_scholar_003.blend",
+  "type": "character",
+  "format": "blend",
+  "rig_profile": "voxel_humanoid_v1",
+  "tags": [
+    "humanoid",
+    "mage",
+    "scholar",
+    "original"
+  ],
+  "bounds_m": [
+    0.75,
+    0.45,
+    1.8
+  ],
+  "anchors": {
+    "hand_r": {
+      "bone": "forearm_r",
+      "offset": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "hand_l": {
+      "bone": "forearm_l",
+      "offset": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "head_look": {
+      "bone": "head",
+      "offset": [
+        0.0,
+        0.22,
+        1.58
+      ]
+    }
+  },
+  "capabilities": [
+    "locomotion",
+    "door_interaction",
+    "prop_interaction",
+    "head_look"
+  ],
+  "dependencies": [],
+  "license": {
+    "type": "CC0-1.0",
+    "commercial_use": true
+  },
+  "provenance": {
+    "source": "original_procedural_voxel",
+    "author": "voxel-animation-studio",
+    "evidence_uri": ""
+  },
+  "archetype": "cloth_scholar"
+}

@@ -1,0 +1,22 @@
+{
+  "clear": {
+    "fog_density": 0.0,
+    "particles": null
+  },
+  "rain": {
+    "fog_density": 0.018,
+    "particles": "rain_streaks"
+  },
+  "fog": {
+    "fog_density": 0.035,
+    "particles": null
+  },
+  "snow": {
+    "fog_density": 0.02,
+    "particles": "snow_flakes"
+  },
+  "embers": {
+    "fog_density": 0.012,
+    "particles": "crimson_embers"
+  }
+}

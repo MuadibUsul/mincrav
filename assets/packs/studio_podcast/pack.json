@@ -1,0 +1,14 @@
+{
+  "pack_id": "studio_podcast",
+  "name": "3D Studio Podcast & Explainer",
+  "category": "studio_podcast",
+  "description": "Clean broadcast studio pack with soft 3-point lighting, host desk proxy, and multi-camera dialogue switching for explainers & podcasts.",
+  "coordinate_mode": "world_float",
+  "lighting_mood": "studio_soft",
+  "proxy_style": "podcast_host",
+  "default_scene": "broadcast_studio.blend",
+  "default_rigs": ["host_a.blend", "guest_b.blend"],
+  "default_actions": ["idle", "talk", "shock"],
+  "director_style_prompt": "Direct a crisp 2-person 3D studio podcast or tech explainer. Position Host and Guest cleanly across the desk using world_pos, alternate close_up and wide shots on the active speaker, and keep explanations clear and engaging.",
+  "subtitle_color": "&H00FFFFFF"
+}

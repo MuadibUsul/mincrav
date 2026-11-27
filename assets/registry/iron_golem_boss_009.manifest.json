@@ -1,0 +1,49 @@
+{
+  "asset_id": "iron_golem_boss_009",
+  "type": "character",
+  "version": "1.0.0",
+  "uri": "asset://characters/iron_golem_boss_009@1.0.0",
+  "file_path": "assets/characters/iron_golem_boss_009/iron_golem_boss_009.blend",
+  "format": "blend",
+  "content_sha256": "0a630b90a8ed9f09fe6837c1d478e6114a2f2ec56f2e8e23ccb80ef92c950f87",
+  "rig_profile": "voxel_giant_boss_v1",
+  "bounds_m": [
+    1.65,
+    0.95,
+    2.85
+  ],
+  "capabilities": [
+    "locomotion",
+    "heavy_slam",
+    "giant_boss"
+  ],
+  "dependencies": [],
+  "anchors": {
+    "head": {
+      "bone": "head",
+      "position": [
+        0.0,
+        0.0,
+        2.55
+      ]
+    }
+  },
+  "tags": [
+    "golem",
+    "boss",
+    "giant",
+    "guardian",
+    "iron",
+    "monster"
+  ],
+  "license": {
+    "type": "CC0-1.0",
+    "commercial_use": true
+  },
+  "provenance": {
+    "source": "mob_and_mount_builder",
+    "author": "Voxel Animation Studio",
+    "evidence_uri": "local://mob_and_mount_builder"
+  },
+  "archetype": "colossal_boss"
+}

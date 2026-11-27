@@ -1,0 +1,2013 @@
+{
+  "$defs": {
+    "VSDLActSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "act_id": {
+          "title": "Act Id",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "summary": {
+          "default": "",
+          "title": "Summary",
+          "type": "string"
+        },
+        "scene_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Scene Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "act_id",
+        "title"
+      ],
+      "title": "VSDLActSpec",
+      "type": "object"
+    },
+    "VSDLActionClip": {
+      "additionalProperties": false,
+      "properties": {
+        "clip": {
+          "minLength": 1,
+          "title": "Clip",
+          "type": "string"
+        },
+        "range": {
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "integer"
+            }
+          ],
+          "title": "Range",
+          "type": "array"
+        },
+        "layer": {
+          "default": 0,
+          "maximum": 8,
+          "minimum": 0,
+          "title": "Layer",
+          "type": "integer"
+        },
+        "weight": {
+          "default": 1.0,
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Weight",
+          "type": "number"
+        },
+        "blend_in": {
+          "default": 4,
+          "maximum": 60,
+          "minimum": 0,
+          "title": "Blend In",
+          "type": "integer"
+        },
+        "blend_out": {
+          "default": 4,
+          "maximum": 60,
+          "minimum": 0,
+          "title": "Blend Out",
+          "type": "integer"
+        },
+        "body_mask": {
+          "anyOf": [
+            {
+              "enum": [
+                "full",
+                "upper",
+                "lower"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Body Mask"
+        },
+        "foot_lock": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Foot Lock"
+        },
+        "target_anchor": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Target Anchor"
+        }
+      },
+      "required": [
+        "clip",
+        "range"
+      ],
+      "title": "VSDLActionClip",
+      "type": "object"
+    },
+    "VSDLAnimationPolish": {
+      "additionalProperties": false,
+      "description": "Disney 12-Principles procedural spline polish parameters per character instance.",
+      "properties": {
+        "overlap_frames": {
+          "default": 2,
+          "maximum": 8,
+          "minimum": 0,
+          "title": "Overlap Frames",
+          "type": "integer"
+        },
+        "overshoot_factor": {
+          "default": 0.14,
+          "maximum": 0.5,
+          "minimum": 0.0,
+          "title": "Overshoot Factor",
+          "type": "number"
+        },
+        "breathing_intensity": {
+          "default": 0.35,
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Breathing Intensity",
+          "type": "number"
+        }
+      },
+      "title": "VSDLAnimationPolish",
+      "type": "object"
+    },
+    "VSDLAssetRef": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "uri": {
+          "title": "Uri",
+          "type": "string"
+        },
+        "type": {
+          "enum": [
+            "character",
+            "environment",
+            "prop"
+          ],
+          "title": "Type",
+          "type": "string"
+        },
+        "rig_profile": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rig Profile"
+        }
+      },
+      "required": [
+        "id",
+        "uri",
+        "type"
+      ],
+      "title": "VSDLAssetRef",
+      "type": "object"
+    },
+    "VSDLBoneKeyframe": {
+      "additionalProperties": false,
+      "description": "Pose-to-pose bone K-frame supporting anticipation wind-up, spring overshoot & stepped blocking.",
+      "properties": {
+        "frame": {
+          "minimum": 0,
+          "title": "Frame",
+          "type": "integer"
+        },
+        "bone": {
+          "enum": [
+            "root",
+            "pelvis",
+            "torso",
+            "neck",
+            "head",
+            "arm_l",
+            "forearm_l",
+            "arm_r",
+            "forearm_r",
+            "fingers_l",
+            "thumb_l",
+            "fingers_r",
+            "thumb_r",
+            "leg_l",
+            "shin_l",
+            "leg_r",
+            "shin_r",
+            "brow_l",
+            "brow_outer_l",
+            "brow_r",
+            "brow_outer_r",
+            "eyelid_upper_l",
+            "eyelid_lower_l",
+            "eyelid_upper_r",
+            "eyelid_lower_r",
+            "eye_l",
+            "eye_r",
+            "mouth",
+            "cape_01",
+            "cape_02",
+            "cape_03",
+            "leg_fl",
+            "shin_fl",
+            "leg_fr",
+            "shin_fr",
+            "leg_bl",
+            "shin_bl",
+            "leg_br",
+            "shin_br",
+            "tail",
+            "saddle"
+          ],
+          "title": "Bone",
+          "type": "string"
+        },
+        "rot_deg": {
+          "anyOf": [
+            {
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rot Deg"
+        },
+        "loc": {
+          "anyOf": [
+            {
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Loc"
+        },
+        "scale": {
+          "anyOf": [
+            {
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Scale"
+        },
+        "interp": {
+          "default": "bezier",
+          "enum": [
+            "bezier",
+            "linear",
+            "stepped",
+            "overshoot",
+            "anticipation"
+          ],
+          "title": "Interp",
+          "type": "string"
+        },
+        "blend": {
+          "default": "additive",
+          "enum": [
+            "additive",
+            "absolute"
+          ],
+          "title": "Blend",
+          "type": "string"
+        }
+      },
+      "required": [
+        "frame",
+        "bone"
+      ],
+      "title": "VSDLBoneKeyframe",
+      "type": "object"
+    },
+    "VSDLCamera": {
+      "additionalProperties": false,
+      "properties": {
+        "projection": {
+          "default": "perspective",
+          "enum": [
+            "perspective",
+            "orthographic"
+          ],
+          "title": "Projection",
+          "type": "string"
+        },
+        "focal_length_mm": {
+          "default": 35.0,
+          "maximum": 250.0,
+          "minimum": 10.0,
+          "title": "Focal Length Mm",
+          "type": "number"
+        },
+        "position": {
+          "default": [
+            0.0,
+            -4.5,
+            1.55
+          ],
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Position",
+          "type": "array"
+        },
+        "look_at": {
+          "default": [
+            0.0,
+            0.0,
+            1.35
+          ],
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Look At",
+          "type": "array"
+        },
+        "roll_deg": {
+          "default": 0.0,
+          "maximum": 90.0,
+          "minimum": -90.0,
+          "title": "Roll Deg",
+          "type": "number"
+        },
+        "dof_fstop": {
+          "anyOf": [
+            {
+              "maximum": 32.0,
+              "minimum": 0.5,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": 2.8,
+          "title": "Dof Fstop"
+        },
+        "handheld_sway": {
+          "default": 0.18,
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Handheld Sway",
+          "type": "number"
+        },
+        "rig": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/VSDLCameraRig"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "movement": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/VSDLCameraMovement"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "keyframes": {
+          "items": {
+            "$ref": "#/$defs/VSDLCameraKeyframe"
+          },
+          "title": "Keyframes",
+          "type": "array"
+        }
+      },
+      "title": "VSDLCamera",
+      "type": "object"
+    },
+    "VSDLCameraKeyframe": {
+      "additionalProperties": false,
+      "description": "Explicit multi-point camera & lens K-frame (supports Whip-Dolly, Dutch Roll & Hitchcock Dolly-Zoom).",
+      "properties": {
+        "frame": {
+          "minimum": 0,
+          "title": "Frame",
+          "type": "integer"
+        },
+        "position": {
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Position",
+          "type": "array"
+        },
+        "look_at": {
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Look At",
+          "type": "array"
+        },
+        "focal_length_mm": {
+          "anyOf": [
+            {
+              "maximum": 250.0,
+              "minimum": 10.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Focal Length Mm"
+        },
+        "roll_deg": {
+          "default": 0.0,
+          "maximum": 90.0,
+          "minimum": -90.0,
+          "title": "Roll Deg",
+          "type": "number"
+        },
+        "dof_fstop": {
+          "anyOf": [
+            {
+              "maximum": 32.0,
+              "minimum": 0.5,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Dof Fstop"
+        },
+        "interp": {
+          "default": "ease_in_out",
+          "enum": [
+            "bezier",
+            "linear",
+            "stepped",
+            "ease_in",
+            "ease_out",
+            "ease_in_out",
+            "overshoot"
+          ],
+          "title": "Interp",
+          "type": "string"
+        }
+      },
+      "required": [
+        "frame",
+        "position",
+        "look_at"
+      ],
+      "title": "VSDLCameraKeyframe",
+      "type": "object"
+    },
+    "VSDLCameraMovement": {
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "default": "static",
+          "enum": [
+            "static",
+            "dolly",
+            "pan",
+            "shake",
+            "orbit",
+            "crane"
+          ],
+          "title": "Type",
+          "type": "string"
+        },
+        "to": {
+          "anyOf": [
+            {
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "To"
+        },
+        "look_at_to": {
+          "anyOf": [
+            {
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Look At To"
+        },
+        "orbit_deg": {
+          "anyOf": [
+            {
+              "maximum": 360.0,
+              "minimum": -360.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Orbit Deg"
+        },
+        "easing": {
+          "default": "ease_in_out",
+          "enum": [
+            "linear",
+            "ease_in",
+            "ease_out",
+            "ease_in_out"
+          ],
+          "title": "Easing",
+          "type": "string"
+        }
+      },
+      "title": "VSDLCameraMovement",
+      "type": "object"
+    },
+    "VSDLCameraRig": {
+      "additionalProperties": false,
+      "description": "Scene-agnostic Semantic Camera Rig & Physical Gimbal specification for scalable AI cinematography.",
+      "properties": {
+        "preset": {
+          "default": "lead_follow",
+          "enum": [
+            "establishing_dolly",
+            "lead_follow",
+            "follow_behind",
+            "ots_anchor",
+            "ots_dialogue",
+            "two_shot",
+            "portal_reveal_ots",
+            "close_up_reaction",
+            "orbit_hero"
+          ],
+          "title": "Preset",
+          "type": "string"
+        },
+        "subject": {
+          "default": "hero.head",
+          "title": "Subject",
+          "type": "string"
+        },
+        "secondary_target": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Secondary Target"
+        },
+        "axis_side": {
+          "default": "right",
+          "enum": [
+            "right",
+            "left"
+          ],
+          "title": "Axis Side",
+          "type": "string"
+        },
+        "shot_scale": {
+          "default": "MS",
+          "enum": [
+            "ELS",
+            "LS",
+            "MLS",
+            "MS",
+            "MCU",
+            "CU",
+            "ECU"
+          ],
+          "title": "Shot Scale",
+          "type": "string"
+        },
+        "focal_length_mm": {
+          "anyOf": [
+            {
+              "maximum": 250.0,
+              "minimum": 10.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Focal Length Mm"
+        },
+        "end_focal_length_mm": {
+          "anyOf": [
+            {
+              "maximum": 250.0,
+              "minimum": 10.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "End Focal Length Mm"
+        },
+        "dolly_push_m": {
+          "default": 0.35,
+          "maximum": 6.0,
+          "minimum": -4.0,
+          "title": "Dolly Push M",
+          "type": "number"
+        },
+        "elevation_m": {
+          "default": 0.06,
+          "maximum": 4.0,
+          "minimum": -2.5,
+          "title": "Elevation M",
+          "type": "number"
+        },
+        "damping_sec": {
+          "default": 0.34,
+          "maximum": 2.0,
+          "minimum": 0.03,
+          "title": "Damping Sec",
+          "type": "number"
+        },
+        "handheld_profile": {
+          "default": "steadicam",
+          "enum": [
+            "tripod",
+            "steadicam",
+            "handheld_organic",
+            "combat_kinetic"
+          ],
+          "title": "Handheld Profile",
+          "type": "string"
+        },
+        "screen_offset": {
+          "anyOf": [
+            {
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Screen Offset"
+        },
+        "rack_focus": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/VSDLRackFocus"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "title": "VSDLCameraRig",
+      "type": "object"
+    },
+    "VSDLCharacterInstance": {
+      "additionalProperties": false,
+      "properties": {
+        "asset": {
+          "title": "Asset",
+          "type": "string"
+        },
+        "instance_id": {
+          "title": "Instance Id",
+          "type": "string"
+        },
+        "position": {
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Position",
+          "type": "array"
+        },
+        "move_to": {
+          "anyOf": [
+            {
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Move To"
+        },
+        "yaw_deg": {
+          "default": 0.0,
+          "maximum": 360.0,
+          "minimum": -360.0,
+          "title": "Yaw Deg",
+          "type": "number"
+        },
+        "mounted_on": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Mounted On"
+        },
+        "composure": {
+          "anyOf": [
+            {
+              "enum": [
+                "stoic",
+                "normal",
+                "alert",
+                "timid"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Composure"
+        },
+        "causality_mode": {
+          "default": "auto_enforce",
+          "enum": [
+            "auto_enforce",
+            "directional_only",
+            "strict_script"
+          ],
+          "title": "Causality Mode",
+          "type": "string"
+        },
+        "equipped_props": {
+          "items": {
+            "$ref": "#/$defs/VSDLEquippedProp"
+          },
+          "title": "Equipped Props",
+          "type": "array"
+        },
+        "actions": {
+          "items": {
+            "$ref": "#/$defs/VSDLActionClip"
+          },
+          "minItems": 1,
+          "title": "Actions",
+          "type": "array"
+        },
+        "keyframes": {
+          "items": {
+            "$ref": "#/$defs/VSDLBoneKeyframe"
+          },
+          "title": "Keyframes",
+          "type": "array"
+        },
+        "polish": {
+          "$ref": "#/$defs/VSDLAnimationPolish"
+        }
+      },
+      "required": [
+        "asset",
+        "instance_id",
+        "position",
+        "actions"
+      ],
+      "title": "VSDLCharacterInstance",
+      "type": "object"
+    },
+    "VSDLConsoleEvent": {
+      "additionalProperties": false,
+      "description": "Native Minecraft Chat/Command-Line Console, Stack-Trace, Tooltip & F3 TPS HUD event.",
+      "properties": {
+        "frame": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Frame",
+          "type": "integer"
+        },
+        "end_frame": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "End Frame"
+        },
+        "mode": {
+          "default": "chat_log",
+          "enum": [
+            "command_type",
+            "chat_log",
+            "java_exception",
+            "kill_feed",
+            "item_tooltip",
+            "f3_tps_panel",
+            "system_banner"
+          ],
+          "title": "Mode",
+          "type": "string"
+        },
+        "text": {
+          "maxLength": 360,
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        },
+        "title": {
+          "default": "",
+          "maxLength": 120,
+          "title": "Title",
+          "type": "string"
+        },
+        "tps": {
+          "anyOf": [
+            {
+              "maximum": 20.0,
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Tps"
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "title": "VSDLConsoleEvent",
+      "type": "object"
+    },
+    "VSDLCoordinateSystem": {
+      "additionalProperties": false,
+      "properties": {
+        "up_axis": {
+          "const": "Z",
+          "default": "Z",
+          "title": "Up Axis",
+          "type": "string"
+        },
+        "forward_axis": {
+          "default": "+Y",
+          "enum": [
+            "-Y",
+            "+Y",
+            "Y"
+          ],
+          "title": "Forward Axis",
+          "type": "string"
+        },
+        "unit": {
+          "const": "meter",
+          "default": "meter",
+          "title": "Unit",
+          "type": "string"
+        }
+      },
+      "title": "VSDLCoordinateSystem",
+      "type": "object"
+    },
+    "VSDLDialogueLine": {
+      "additionalProperties": false,
+      "properties": {
+        "speaker": {
+          "maxLength": 64,
+          "minLength": 1,
+          "title": "Speaker",
+          "type": "string"
+        },
+        "text": {
+          "maxLength": 400,
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        },
+        "emotion": {
+          "default": "neutral",
+          "maxLength": 32,
+          "title": "Emotion",
+          "type": "string"
+        },
+        "speaker_instance_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Speaker Instance Id"
+        },
+        "voice_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Voice Id"
+        }
+      },
+      "required": [
+        "speaker",
+        "text"
+      ],
+      "title": "VSDLDialogueLine",
+      "type": "object"
+    },
+    "VSDLEquippedProp": {
+      "additionalProperties": false,
+      "description": "Rigid bone-socketed weapon, shield, lantern, or tool held in a character's hand/back (supports dynamic draw/sheathe!).",
+      "properties": {
+        "asset": {
+          "title": "Asset",
+          "type": "string"
+        },
+        "socket": {
+          "default": "hand_r",
+          "enum": [
+            "hand_r",
+            "hand_l",
+            "back",
+            "head"
+          ],
+          "title": "Socket",
+          "type": "string"
+        },
+        "from_socket": {
+          "anyOf": [
+            {
+              "enum": [
+                "hand_r",
+                "hand_l",
+                "back",
+                "head"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "From Socket"
+        },
+        "switch_at_frame": {
+          "anyOf": [
+            {
+              "maximum": 720,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Switch At Frame"
+        },
+        "two_handed": {
+          "default": false,
+          "title": "Two Handed",
+          "type": "boolean"
+        },
+        "offset": {
+          "default": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Offset",
+          "type": "array"
+        },
+        "rot_deg": {
+          "default": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Rot Deg",
+          "type": "array"
+        },
+        "scale": {
+          "default": 1.0,
+          "maximum": 5.0,
+          "minimum": 0.1,
+          "title": "Scale",
+          "type": "number"
+        }
+      },
+      "required": [
+        "asset"
+      ],
+      "title": "VSDLEquippedProp",
+      "type": "object"
+    },
+    "VSDLEvent": {
+      "additionalProperties": false,
+      "properties": {
+        "frame": {
+          "minimum": 0,
+          "title": "Frame",
+          "type": "integer"
+        },
+        "end_frame": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "End Frame"
+        },
+        "kind": {
+          "enum": [
+            "door_open",
+            "light_intensity",
+            "sfx",
+            "fade_out",
+            "throw_prop",
+            "chunk_collapse",
+            "digital_dissolve",
+            "beam_ray",
+            "world_code_vision",
+            "diegetic_holo_ui"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "target": {
+          "minLength": 1,
+          "title": "Target",
+          "type": "string"
+        },
+        "params": {
+          "additionalProperties": true,
+          "title": "Params",
+          "type": "object"
+        }
+      },
+      "required": [
+        "frame",
+        "kind",
+        "target"
+      ],
+      "title": "VSDLEvent",
+      "type": "object"
+    },
+    "VSDLFilmSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "fps": {
+          "default": 24,
+          "maximum": 60,
+          "minimum": 12,
+          "title": "Fps",
+          "type": "integer"
+        },
+        "duration_frames": {
+          "maximum": 216000,
+          "minimum": 1,
+          "title": "Duration Frames",
+          "type": "integer"
+        },
+        "resolution": {
+          "default": [
+            1080,
+            1920
+          ],
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "integer"
+            }
+          ],
+          "title": "Resolution",
+          "type": "array"
+        }
+      },
+      "required": [
+        "title",
+        "duration_frames"
+      ],
+      "title": "VSDLFilmSpec",
+      "type": "object"
+    },
+    "VSDLLighting": {
+      "additionalProperties": false,
+      "properties": {
+        "preset": {
+          "default": "night_rain",
+          "enum": [
+            "night_rain",
+            "daylight_clear",
+            "golden_hour",
+            "epic_godrays",
+            "interior_red_glow",
+            "snow_overcast",
+            "alpha_chiaroscuro",
+            "interior_lantern",
+            "nether_abyss",
+            "end_void"
+          ],
+          "title": "Preset",
+          "type": "string"
+        },
+        "exposure": {
+          "default": 0.0,
+          "maximum": 5.0,
+          "minimum": -5.0,
+          "title": "Exposure",
+          "type": "number"
+        },
+        "weather": {
+          "default": "clear",
+          "enum": [
+            "clear",
+            "rain",
+            "fog",
+            "snow",
+            "embers"
+          ],
+          "title": "Weather",
+          "type": "string"
+        }
+      },
+      "title": "VSDLLighting",
+      "type": "object"
+    },
+    "VSDLPropInstance": {
+      "additionalProperties": false,
+      "properties": {
+        "asset": {
+          "title": "Asset",
+          "type": "string"
+        },
+        "instance_id": {
+          "title": "Instance Id",
+          "type": "string"
+        },
+        "position": {
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Position",
+          "type": "array"
+        },
+        "yaw_deg": {
+          "default": 0.0,
+          "maximum": 360.0,
+          "minimum": -360.0,
+          "title": "Yaw Deg",
+          "type": "number"
+        },
+        "rot_deg": {
+          "default": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Rot Deg",
+          "type": "array"
+        },
+        "scale": {
+          "default": 1.0,
+          "maximum": 20.0,
+          "minimum": 0.05,
+          "title": "Scale",
+          "type": "number"
+        },
+        "keyframes": {
+          "items": {
+            "$ref": "#/$defs/VSDLPropKeyframe"
+          },
+          "title": "Keyframes",
+          "type": "array"
+        }
+      },
+      "required": [
+        "asset",
+        "instance_id",
+        "position"
+      ],
+      "title": "VSDLPropInstance",
+      "type": "object"
+    },
+    "VSDLPropKeyframe": {
+      "additionalProperties": false,
+      "description": "Explicit 3D prop transform & emission K-frame (supports Scavenger rings, glitch shards & flying blades).",
+      "properties": {
+        "frame": {
+          "minimum": 0,
+          "title": "Frame",
+          "type": "integer"
+        },
+        "position": {
+          "anyOf": [
+            {
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Position"
+        },
+        "rot_deg": {
+          "anyOf": [
+            {
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rot Deg"
+        },
+        "scale": {
+          "anyOf": [
+            {
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Scale"
+        },
+        "emission_strength": {
+          "anyOf": [
+            {
+              "maximum": 500.0,
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Emission Strength"
+        },
+        "interp": {
+          "default": "bezier",
+          "enum": [
+            "bezier",
+            "linear",
+            "stepped",
+            "overshoot"
+          ],
+          "title": "Interp",
+          "type": "string"
+        }
+      },
+      "required": [
+        "frame"
+      ],
+      "title": "VSDLPropKeyframe",
+      "type": "object"
+    },
+    "VSDLRackFocus": {
+      "additionalProperties": false,
+      "description": "Semantic optical focus shift between two scene targets (e.g. foreground lantern -> walking hero).",
+      "properties": {
+        "from_target": {
+          "title": "From Target",
+          "type": "string"
+        },
+        "to_target": {
+          "title": "To Target",
+          "type": "string"
+        },
+        "start_frame": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Start Frame",
+          "type": "integer"
+        },
+        "end_frame": {
+          "default": 48,
+          "minimum": 1,
+          "title": "End Frame",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "from_target",
+        "to_target"
+      ],
+      "title": "VSDLRackFocus",
+      "type": "object"
+    },
+    "VSDLRenderSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "mode": {
+          "default": "preview",
+          "enum": [
+            "preview",
+            "final"
+          ],
+          "title": "Mode",
+          "type": "string"
+        },
+        "preview_resolution": {
+          "default": [
+            540,
+            960
+          ],
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "integer"
+            }
+          ],
+          "title": "Preview Resolution",
+          "type": "array"
+        },
+        "engine": {
+          "default": "eevee",
+          "enum": [
+            "eevee",
+            "cycles"
+          ],
+          "title": "Engine",
+          "type": "string"
+        },
+        "bgm_asset": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Bgm Asset"
+        },
+        "bgm_volume": {
+          "default": 0.2,
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Bgm Volume",
+          "type": "number"
+        },
+        "score_theme": {
+          "default": "auto",
+          "enum": [
+            "auto",
+            "epic_vanguard",
+            "mystery_red_door",
+            "frost_alliance",
+            "none"
+          ],
+          "title": "Score Theme",
+          "type": "string"
+        },
+        "reverb_preset": {
+          "default": "auto",
+          "enum": [
+            "auto",
+            "courtyard_citadel",
+            "stone_dungeon",
+            "wood_cabin",
+            "forest_valley",
+            "snow_pass",
+            "none"
+          ],
+          "title": "Reverb Preset",
+          "type": "string"
+        },
+        "master_target_lufs": {
+          "default": -14.0,
+          "maximum": -8.0,
+          "minimum": -28.0,
+          "title": "Master Target Lufs",
+          "type": "number"
+        },
+        "auto_fit_dialogue_timing": {
+          "default": false,
+          "title": "Auto Fit Dialogue Timing",
+          "type": "boolean"
+        },
+        "burn_subtitles": {
+          "default": false,
+          "title": "Burn Subtitles",
+          "type": "boolean"
+        },
+        "prune_frames_after_encode": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Prune Frames After Encode"
+        },
+        "feature_versions": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "type": "integer"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Feature Versions"
+        }
+      },
+      "title": "VSDLRenderSpec",
+      "type": "object"
+    },
+    "VSDLSceneSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "scene_id": {
+          "title": "Scene Id",
+          "type": "string"
+        },
+        "act_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Act Id"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "environment": {
+          "title": "Environment",
+          "type": "string"
+        },
+        "frame_range": {
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "integer"
+            }
+          ],
+          "title": "Frame Range",
+          "type": "array"
+        },
+        "bgm_asset": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Bgm Asset"
+        },
+        "bgm_volume": {
+          "default": 0.2,
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Bgm Volume",
+          "type": "number"
+        },
+        "continuous_bout": {
+          "default": false,
+          "title": "Continuous Bout",
+          "type": "boolean"
+        },
+        "summary": {
+          "default": "",
+          "title": "Summary",
+          "type": "string"
+        }
+      },
+      "required": [
+        "scene_id",
+        "title",
+        "environment",
+        "frame_range"
+      ],
+      "title": "VSDLSceneSpec",
+      "type": "object"
+    },
+    "VSDLShot": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "scene_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Scene Id"
+        },
+        "range": {
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "integer"
+            }
+          ],
+          "title": "Range",
+          "type": "array"
+        },
+        "transition_in": {
+          "default": "cut",
+          "enum": [
+            "cut",
+            "dissolve",
+            "whip_pan",
+            "fade_in"
+          ],
+          "title": "Transition In",
+          "type": "string"
+        },
+        "environment": {
+          "title": "Environment",
+          "type": "string"
+        },
+        "camera": {
+          "$ref": "#/$defs/VSDLCamera"
+        },
+        "lighting": {
+          "$ref": "#/$defs/VSDLLighting"
+        },
+        "characters": {
+          "items": {
+            "$ref": "#/$defs/VSDLCharacterInstance"
+          },
+          "title": "Characters",
+          "type": "array"
+        },
+        "props": {
+          "items": {
+            "$ref": "#/$defs/VSDLPropInstance"
+          },
+          "title": "Props",
+          "type": "array"
+        },
+        "dialogue": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/VSDLDialogueLine"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "events": {
+          "items": {
+            "$ref": "#/$defs/VSDLEvent"
+          },
+          "title": "Events",
+          "type": "array"
+        },
+        "console_events": {
+          "items": {
+            "$ref": "#/$defs/VSDLConsoleEvent"
+          },
+          "title": "Console Events",
+          "type": "array"
+        },
+        "background_crowd": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Background Crowd",
+          "type": "array"
+        },
+        "horizon_vista": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Horizon Vista"
+        }
+      },
+      "required": [
+        "id",
+        "range",
+        "environment",
+        "camera"
+      ],
+      "title": "VSDLShot",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Top-level VSDL v0.1.0 / v0.2.0 Scene & Episodic Film Description Document.",
+  "properties": {
+    "schema_version": {
+      "default": "0.2.0",
+      "enum": [
+        "0.1.0",
+        "0.2.0"
+      ],
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "project_id": {
+      "title": "Project Id",
+      "type": "string"
+    },
+    "film": {
+      "$ref": "#/$defs/VSDLFilmSpec"
+    },
+    "coordinate_system": {
+      "$ref": "#/$defs/VSDLCoordinateSystem"
+    },
+    "assets": {
+      "items": {
+        "$ref": "#/$defs/VSDLAssetRef"
+      },
+      "minItems": 1,
+      "title": "Assets",
+      "type": "array"
+    },
+    "acts": {
+      "items": {
+        "$ref": "#/$defs/VSDLActSpec"
+      },
+      "title": "Acts",
+      "type": "array"
+    },
+    "scenes": {
+      "items": {
+        "$ref": "#/$defs/VSDLSceneSpec"
+      },
+      "title": "Scenes",
+      "type": "array"
+    },
+    "shots": {
+      "items": {
+        "$ref": "#/$defs/VSDLShot"
+      },
+      "minItems": 1,
+      "title": "Shots",
+      "type": "array"
+    },
+    "render": {
+      "$ref": "#/$defs/VSDLRenderSpec"
+    }
+  },
+  "required": [
+    "project_id",
+    "film",
+    "assets",
+    "shots"
+  ],
+  "title": "VSDLDocument",
+  "type": "object"
+}

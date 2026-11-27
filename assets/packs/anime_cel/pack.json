@@ -1,0 +1,14 @@
+{
+  "pack_id": "anime_cel",
+  "name": "Anime Cel-Shaded Story",
+  "category": "anime_cel",
+  "description": "Warm golden-hour cel-shaded anime storytelling pack with expressive stylized character proxies and dramatic framing.",
+  "coordinate_mode": "world_float",
+  "lighting_mood": "golden_hour",
+  "proxy_style": "anime_smooth",
+  "default_scene": "school_rooftop.blend",
+  "default_rigs": ["hero.blend", "rival.blend"],
+  "default_actions": ["idle", "walk", "talk", "shock"],
+  "director_style_prompt": "Direct an emotional anime-style scene with expressive character reactions. Use smooth world_pos [x, 0.0, z], alternate between close_up, over_shoulder, and slow_push_in, and emphasize emotional delivery.",
+  "subtitle_color": "&H00E8F8FF"
+}

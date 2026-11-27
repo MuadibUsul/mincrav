@@ -1,0 +1,72 @@
+{
+  "asset_id": "new_era_oak_forest_001",
+  "version": "1.0.0",
+  "uri": "asset://environments/new_era_oak_forest_001@1.0.0",
+  "content_sha256": "2618b3ecfbe3c95c7891af37bc123dfba43f013b30ec9212d7a9c8b6bbf09f88",
+  "file_path": "assets/environments/buildings/new_era_oak_forest_001.blend",
+  "type": "environment",
+  "format": "blend",
+  "rig_profile": null,
+  "archetype": "natural_terrain",
+  "tags": [
+    "forest",
+    "oak",
+    "leafless",
+    "uv_atlas_16px",
+    "daylight"
+  ],
+  "bounds_m": [
+    44.0,
+    44.0,
+    14.0
+  ],
+  "anchors": {
+    "front_door": {
+      "position": [
+        -1.0,
+        -2.0,
+        0.0
+      ],
+      "forward": [
+        0.0,
+        1.0,
+        0.0
+      ]
+    },
+    "door_handle": {
+      "position": [
+        -0.6,
+        -2.0,
+        1.05
+      ],
+      "hinge_object": "prop_front_door",
+      "light_object": "Door_RedGlow_Light"
+    },
+    "oak_trunk": {
+      "position": [
+        -0.6,
+        -2.0,
+        1.05
+      ],
+      "forward": [
+        -1.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "capabilities": [
+    "open_front_door",
+    "uv_atlas_16px"
+  ],
+  "dependencies": [],
+  "license": {
+    "type": "CC0-1.0",
+    "commercial_use": true
+  },
+  "provenance": {
+    "source": "baitong_ep01_v2_foundry",
+    "author": "Voxel Animation Studio",
+    "evidence_uri": "local://build_baitong_ep01_assets"
+  }
+}

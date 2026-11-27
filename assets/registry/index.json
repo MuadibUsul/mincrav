@@ -1,0 +1,6215 @@
+{
+  "version": "1.0.0",
+  "counts": {
+    "characters": 23,
+    "environments": 19,
+    "props": 61,
+    "total": 103
+  },
+  "assets": [
+    {
+      "asset_id": "boy_explorer_001",
+      "version": "1.0.0",
+      "uri": "asset://characters/boy_explorer_001@1.0.0",
+      "content_sha256": "88dbf23aa22813f39049c695df128dfe36b1b4461f4e78d890df2917f0ac1d18",
+      "file_path": "assets/characters/humanoids/boy_explorer_001.blend",
+      "type": "character",
+      "format": "blend",
+      "rig_profile": "voxel_humanoid_v1",
+      "tags": [
+        "humanoid",
+        "explorer",
+        "boy",
+        "protagonist",
+        "original"
+      ],
+      "bounds_m": [
+        0.75,
+        0.45,
+        1.8
+      ],
+      "anchors": {
+        "hand_r": {
+          "bone": "forearm_r",
+          "offset": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "hand_l": {
+          "bone": "forearm_l",
+          "offset": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "head_look": {
+          "bone": "head",
+          "offset": [
+            0.0,
+            0.22,
+            1.58
+          ]
+        }
+      },
+      "capabilities": [
+        "locomotion",
+        "door_interaction",
+        "prop_interaction",
+        "head_look"
+      ],
+      "dependencies": [],
+      "license": {
+        "type": "CC0-1.0",
+        "commercial_use": true
+      },
+      "provenance": {
+        "source": "original_procedural_voxel",
+        "author": "voxel-animation-studio",
+        "evidence_uri": ""
+      },
+      "archetype": "child_civilian"
+    },
+    {
+      "asset_id": "ranger_002",
+      "version": "1.0.0",
+      "uri": "asset://characters/ranger_002@1.0.0",
+      "content_sha256": "9bd74cf1b82db543585f11494714dd81b52b754c3ec5c43bbb3b0283ab2d6590",
+      "file_path": "assets/characters/humanoids/ranger_002.blend",
+      "type": "character",
+      "format": "blend",
+      "rig_profile": "voxel_humanoid_v1",
+      "tags": [
+        "humanoid",
+        "ranger",
+        "scout",
+        "original"
+      ],
+      "bounds_m": [
+        0.75,
+        0.45,
+        1.8
+      ],
+      "anchors": {
+        "hand_r": {
+          "bone": "forearm_r",
+          "offset": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "hand_l": {
+          "bone": "forearm_l",
+          "offset": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "head_look": {
+          "bone": "head",
+          "offset": [
+            0.0,
+            0.22,
+            1.58
+          ]
+        }
+      },
+      "capabilities": [
+        "locomotion",
+        "door_interaction",
+        "prop_interaction",
+        "head_look"
+      ],
+      "dependencies": [],
+      "license": {
+        "type": "CC0-1.0",
+        "commercial_use": true
+      },
+      "provenance": {
+        "source": "original_procedural_voxel",
+        "author": "voxel-animation-studio",
+        "evidence_uri": ""
+      },
+      "archetype": "light_ranger"
+    },
+    {
+      "asset_id": "mage_scholar_003",
+      "version": "1.0.0",
+      "uri": "asset://characters/mage_scholar_003@1.0.0",
+      "content_sha256": "6bdcc26c446ab482d80c5b4de42b0ab31c2a2e73d17c850a6b5738a5186459a5",
+      "file_path": "assets/characters/humanoids/mage_scholar_003.blend",
+      "type": "character",
+      "format": "blend",
+      "rig_profile": "voxel_humanoid_v1",
+      "tags": [
+        "humanoid",
+        "mage",
+        "scholar",
+        "original"
+      ],
+      "bounds_m": [
+        0.75,
+        0.45,
+        1.8
+      ],
+      "anchors": {
+        "hand_r": {
+          "bone": "forearm_r",
+          "offset": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "hand_l": {
+          "bone": "forearm_l",
+          "offset": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "head_look": {
+          "bone": "head",
+          "offset": [
+            0.0,
+            0.22,
+            1.58
+          ]
+        }
+      },
+      "capabilities": [
+        "locomotion",
+        "door_interaction",
+        "prop_interaction",
+        "head_look"
+      ],
+      "dependencies": [],
+      "license": {
+        "type": "CC0-1.0",
+        "commercial_use": true
+      },
+      "provenance": {
+        "source": "original_procedural_voxel",
+        "author": "voxel-animation-studio",
+        "evidence_uri": ""
+      },
+      "archetype": "cloth_scholar"
+    },
+    {
+      "asset_id": "blacksmith_004",
+      "version": "1.0.0",
+      "uri": "asset://characters/blacksmith_004@1.0.0",
+      "content_sha256": "5e86867e1dd3fbe4ded543a9bef17700f1f05a25a12d2e24cebfa863e8a5e10a",
+      "file_path": "assets/characters/humanoids/blacksmith_004.blend",
+      "type": "character",
+      "format": "blend",
+      "rig_profile": "voxel_humanoid_v1",
+      "tags": [
+        "humanoid",
+        "blacksmith",
+        "artisan",
+        "original"
+      ],
+      "bounds_m": [
+        0.75,
+        0.45,
+        1.8
+      ],
+      "anchors": {
+        "hand_r": {
+          "bone": "forearm_r",
+          "offset": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "hand_l": {
+          "bone": "forearm_l",
+          "offset": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "head_look": {
+          "bone": "head",
+          "offset": [
+            0.0,
+            0.22,
+            1.58
+          ]
+        }
+      },
+      "capabilities": [
+        "locomotion",
+        "door_interaction",
+        "prop_interaction",
+        "head_look"
+      ],
+      "dependencies": [],
+      "license": {
+        "type": "CC0-1.0",
+        "commercial_use": true
+      },
+      "provenance": {
+        "source": "original_procedural_voxel",
+        "author": "voxel-animation-studio",
+        "evidence_uri": ""
+      },
+      "archetype": "plate_vanguard"
+    },
+    {
+      "asset_id": "sentinel_guard_005",
+      "version": "1.0.0",
+      "uri": "asset://characters/sentinel_guard_005@1.0.0",
+      "content_sha256": "6322eb5a87027abc1c932889361e1b8bcfa9cd46a79bb8c43b528cd612b126bf",
+      "file_path": "assets/characters/humanoids/sentinel_guard_005.blend",
+      "type": "character",
+      "format": "blend",
+      "rig_profile": "voxel_humanoid_v1",
+      "tags": [
+        "humanoid",
+        "guard",
+        "knight",
+        "original"
+      ],
+      "bounds_m": [
+        0.75,
+        0.45,
+        1.8
+      ],
+      "anchors": {
+        "hand_r": {
+          "bone": "forearm_r",
+          "offset": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "hand_l": {
+          "bone": "forearm_l",
+          "offset": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "head_look": {
+          "bone": "head",
+          "offset": [
+            0.0,
+            0.22,
+            1.58
+          ]
+        }
+      },
+      "capabilities": [
+        "locomotion",
+        "door_interaction",
+        "prop_interaction",
+        "head_look"
+      ],
+      "dependencies": [],
+      "license": {
+        "type": "CC0-1.0",
+        "commercial_use": true
+      },
+      "provenance": {
+        "source": "original_procedural_voxel",
+        "author": "voxel-animation-studio",
+        "evidence_uri": ""
+      },
+      "archetype": "plate_vanguard"
+    },
+    {
+      "asset_id": "cabin_wood_001",
+      "version": "1.0.0",
+      "uri": "asset://environments/cabin_wood_001@1.0.0",
+      "content_sha256": "394c634432c5d25fbca557e6e9640409e0b09d867d47b044e1c07b53676708b2",
+      "file_path": "assets/environments/buildings/cabin_wood_001.blend",
+      "type": "environment",
+      "format": "blend",
+      "rig_profile": null,
+      "tags": [
+        "cabin",
+        "wooden",
+        "forest",
+        "red_door",
+        "original"
+      ],
+      "bounds_m": [
+        32.0,
+        32.0,
+        5.2
+      ],
+      "anchors": {
+        "front_door": {
+          "position": [
+            0.0,
+            -0.85,
+            0.0
+          ],
+          "forward": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        "door_handle": {
+          "position": [
+            0.34,
+            -0.05,
+            1.02
+          ],
+          "hinge_object": "prop_front_door",
+          "light_object": "Door_RedGlow_Light"
+        }
+      },
+      "capabilities": [
+        "open_front_door",
+        "interior_red_glow"
+      ],
+      "dependencies": [],
+      "license": {
+        "type": "CC0-1.0",
+        "commercial_use": true
+      },
+      "provenance": {
+        "source": "original_procedural_voxel",
+        "author": "voxel-animation-studio",
+        "evidence_uri": ""
+      },
+      "archetype": "wood_cabin"
+    },
+    {
+      "asset_id": "forest_clearing_002",
+      "version": "1.0.0",
+      "uri": "asset://environments/forest_clearing_002@1.0.0",
+      "content_sha256": "25c50f53c3ae75edaf6857f5fe9d8091981c25731c0d818829891ba6c1c6103c",
+      "file_path": "assets/environments/buildings/forest_clearing_002.blend",
+      "type": "environment",
+      "format": "blend",
+      "rig_profile": null,
+      "tags": [
+        "forest",
+        "clearing",
+        "mist",
+        "night",
+        "original"
+      ],
+      "bounds_m": [
+        30.0,
+        30.0,
+        4.5
+      ],
+      "anchors": {
+        "front_door": {
+          "position": [
+            0.0,
+            -0.85,
+            0.0
+          ],
+          "forward": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        "door_handle": {
+          "position": [
+            0.34,
+            -0.05,
+            1.02
+          ],
+          "hinge_object": "prop_front_door",
+          "light_object": "Door_RedGlow_Light"
+        },
+        "lantern_post": {
+          "position": [
+            0.0,
+            -1.2,
+            0.0
+          ],
+          "forward": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        }
+      },
+      "capabilities": [
+        "open_front_door",
+        "interior_red_glow",
+        "lantern_post"
+      ],
+      "dependencies": [],
+      "license": {
+        "type": "CC0-1.0",
+        "commercial_use": true
+      },
+      "provenance": {
+        "source": "original_procedural_voxel",
+        "author": "voxel-animation-studio",
+        "evidence_uri": ""
+      },
+      "archetype": "natural_terrain"
+    },
+    {
+      "asset_id": "stone_watchtower_003",
+      "version": "1.0.0",
+      "uri": "asset://environments/stone_watchtower_003@1.0.0",
+      "content_sha256": "7e6a9213b42b560ebb70a0f8ed1b2feb471d3fad28d32170d5dd9871bf8b1273",
+      "file_path": "assets/environments/buildings/stone_watchtower_003.blend",
+      "type": "environment",
+      "format": "blend",
+      "rig_profile": null,
+      "tags": [
+        "watchtower",
+        "castle",
+        "stone",
+        "gate",
+        "original"
+      ],
+      "bounds_m": [
+        30.0,
+        30.0,
+        4.5
+      ],
+      "anchors": {
+        "front_door": {
+          "position": [
+            0.0,
+            -0.85,
+            0.0
+          ],
+          "forward": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        "door_handle": {
+          "position": [
+            0.34,
+            -0.05,
+            1.02
+          ],
+          "hinge_object": "prop_front_door",
+          "light_object": "Door_RedGlow_Light"
+        },
+        "tower_gate": {
+          "position": [
+            0.0,
+            -1.2,
+            0.0
+          ],
+          "forward": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        }
+      },
+      "capabilities": [
+        "open_front_door",
+        "interior_red_glow",
+        "tower_gate"
+      ],
+      "dependencies": [],
+      "license": {
+        "type": "CC0-1.0",
+        "commercial_use": true
+      },
+      "provenance": {
+        "source": "original_procedural_voxel",
+        "author": "voxel-animation-studio",
+        "evidence_uri": ""
+      },
+      "archetype": "fortress_stone"
+    },
+    {
+      "asset_id": "village_square_004",
+      "version": "1.0.0",
+      "uri": "asset://environments/village_square_004@1.0.0",
+      "content_sha256": "477d7fa6146a818d99cc7c4164784ebf736298fe2d6ce5947a65ada45a242f3c",
+      "file_path": "assets/environments/buildings/village_square_004.blend",
+      "type": "environment",
+      "format": "blend",
+      "rig_profile": null,
+      "tags": [
+        "village",
+        "plaza",
+        "well",
+        "daylight",
+        "original"
+      ],
+      "bounds_m": [
+        30.0,
+        30.0,
+        4.5
+      ],
+      "anchors": {
+        "front_door": {
+          "position": [
+            0.0,
+            -0.85,
+            0.0
+          ],
+          "forward": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        "door_handle": {
+          "position": [
+            0.34,
+            -0.05,
+            1.02
+          ],
+          "hinge_object": "prop_front_door",
+          "light_object": "Door_RedGlow_Light"
+        },
+        "plaza_well": {
+          "position": [
+            0.0,
+            -1.2,
+            0.0
+          ],
+          "forward": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        }
+      },
+      "capabilities": [
+        "open_front_door",
+        "interior_red_glow",
+        "plaza_well"
+      ],
+      "dependencies": [],
+      "license": {
+        "type": "CC0-1.0",
+        "commercial_use": true
+      },
+      "provenance": {
+        "source": "original_procedural_voxel",
+        "author": "voxel-animation-studio",
+        "evidence_uri": ""
+      },
+      "archetype": "wood_cabin"
+    },
+    {
+      "asset_id": "ancient_ruins_005",
+      "version": "1.0.0",
+      "uri": "asset://environments/ancient_ruins_005@1.0.0",
+      "content_sha256": "08673e45defcb24b661e4605bb0ff228187b9c69d8cf2c7c2b8730a0fa3fc96b",
+      "file_path": "assets/environments/buildings/ancient_ruins_005.blend",
+      "type": "environment",
+      "format": "blend",
+      "rig_profile": null,
+      "tags": [
+        "ruins",
+        "altar",
+        "monolith",
+        "forest",
+        "original"
+      ],
+      "bounds_m": [
+        30.0,
+        30.0,
+        4.5
+      ],
+      "anchors": {
+        "front_door": {
+          "position": [
+            0.0,
+            -0.85,
+            0.0
+          ],
+          "forward": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        "door_handle": {
+          "position": [
+            0.34,
+            -0.05,
+            1.02
+          ],
+          "hinge_object": "prop_front_door",
+          "light_object": "Door_RedGlow_Light"
+        },
+        "altar_core": {
+          "position": [
+            0.0,
+            -1.2,
+            0.0
+          ],
+          "forward": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        }
+      },
+      "capabilities": [
+        "open_front_door",
+        "interior_red_glow",
+        "altar_core"
+      ],
+      "dependencies": [],
+      "license": {
+        "type": "CC0-1.0",
+        "commercial_use": true
+      },
+      "provenance": {
+        "source": "original_procedural_voxel",
+        "author": "voxel-animation-studio",
+        "evidence_uri": ""
+      },
+      "archetype": "fortress_stone"
+    },
+    {
+      "asset_id": "crimson_hall_006",
+      "version": "1.0.0",
+      "uri": "asset://environments/crimson_hall_006@1.0.0",
+      "content_sha256": "ae3197b18a4fc32b800f5a00a2f0e288c604e61ff238631f95470e029cf72493",
+      "file_path": "assets/environments/buildings/crimson_hall_006.blend",
+      "type": "environment",
+      "format": "blend",
+      "rig_profile": null,
+      "tags": [
+        "interior",
+        "crimson",
+        "hall",
+        "red_door",
+        "original"
+      ],
+      "bounds_m": [
+        30.0,
+        30.0,
+        4.5
+      ],
+      "anchors": {
+        "front_door": {
+          "position": [
+            0.0,
+            -0.85,
+            0.0
+          ],
+          "forward": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        "door_handle": {
+          "position": [
+            0.34,
+            -0.05,
+            1.02
+          ],
+          "hinge_object": "prop_front_door",
+          "light_object": "Door_RedGlow_Light"
+        },
+        "crimson_throne": {
+          "position": [
+            0.0,
+            -1.2,
+            0.0
+          ],
+          "forward": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        }
+      },
+      "capabilities": [
+        "open_front_door",
+        "interior_red_glow",
+        "crimson_throne"
+      ],
+      "dependencies": [],
+      "license": {
+        "type": "CC0-1.0",
+        "commercial_use": true
+      },
+      "provenance": {
+        "source": "original_procedural_voxel",
+        "author": "voxel-animation-studio",
+        "evidence_uri": ""
+      },
+      "archetype": "fortress_stone"
+    },
+    {
+      "asset_id": "wooden_bridge_ravine_007",
+      "version": "1.0.0",
+      "uri": "asset://environments/wooden_bridge_ravine_007@1.0.0",
+      "content_sha256": "0b2975f0bc86ef9c612cd89167e2241c843644e26d3411a42c410cdfe05f45ac",
+      "file_path": "assets/environments/buildings/wooden_bridge_ravine_007.blend",
+      "type": "environment",
+      "format": "blend",
+      "rig_profile": null,
+      "tags": [
+        "bridge",
+        "ravine",
+        "canyon",
+        "sunset",
+        "original"
+      ],
+      "bounds_m": [
+        30.0,
+        30.0,
+        4.5
+      ],
+      "anchors": {
+        "front_door": {
+          "position": [
+            0.0,
+            -0.85,
+            0.0
+          ],
+          "forward": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        "door_handle": {
+          "position": [
+            0.34,
+            -0.05,
+            1.02
+          ],
+          "hinge_object": "prop_front_door",
+          "light_object": "Door_RedGlow_Light"
+        },
+        "bridge_center": {
+          "position": [
+            0.0,
+            -1.2,
+            0.0
+          ],
+          "forward": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        }
+      },
+      "capabilities": [
+        "open_front_door",
+        "interior_red_glow",
+        "bridge_center"
+      ],
+      "dependencies": [],
+      "license": {
+        "type": "CC0-1.0",
+        "commercial_use": true
+      },
+      "provenance": {
+        "source": "original_procedural_voxel",
+        "author": "voxel-animation-studio",
+        "evidence_uri": ""
+      },
+      "archetype": "wood_cabin"
+    },
+    {
+      "asset_id": "snowy_outpost_008",
+      "version": "1.0.0",
+      "uri": "asset://environments/snowy_outpost_008@1.0.0",
+      "content_sha256": "11536ecae01503c8ebe88773c6f278179ccb33736c8aced43fd57dff40a60b04",
+      "file_path": "assets/environments/buildings/snowy_outpost_008.blend",
+      "type": "environment",
+      "format": "blend",
+      "rig_profile": null,
+      "tags": [
+        "snow",
+        "winter",
+        "outpost",
+        "cabin",
+        "original"
+      ],
+      "bounds_m": [
+        30.0,
+        30.0,
+        4.5
+      ],
+      "anchors": {
+        "front_door": {
+          "position": [
+            0.0,
+            -1.2,
+            0.0
+          ],
+          "forward": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        "door_handle": {
+          "position": [
+            0.34,
+            -0.05,
+            1.02
+          ],
+          "hinge_object": "prop_front_door",
+          "light_object": "Door_RedGlow_Light"
+        }
+      },
+      "capabilities": [
+        "open_front_door",
+        "interior_red_glow",
+        "front_door"
+      ],
+      "dependencies": [],
+      "license": {
+        "type": "CC0-1.0",
+        "commercial_use": true
+      },
+      "provenance": {
+        "source": "original_procedural_voxel",
+        "author": "voxel-animation-studio",
+        "evidence_uri": ""
+      },
+      "archetype": "wood_cabin"
+    },
+    {
+      "asset_id": "harbor_dock_009",
+      "version": "1.0.0",
+      "uri": "asset://environments/harbor_dock_009@1.0.0",
+      "content_sha256": "03dad17cc5fba7d222ebc8101748c602f21160f240b14e0c103e11ccf749f2c4",
+      "file_path": "assets/environments/buildings/harbor_dock_009.blend",
+      "type": "environment",
+      "format": "blend",
+      "rig_profile": null,
+      "tags": [
+        "harbor",
+        "dock",
+        "pier",
+        "water",
+        "original"
+      ],
+      "bounds_m": [
+        30.0,
+        30.0,
+        4.5
+      ],
+      "anchors": {
+        "front_door": {
+          "position": [
+            0.0,
+            -0.85,
+            0.0
+          ],
+          "forward": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        "door_handle": {
+          "position": [
+            0.34,
+            -0.05,
+            1.02
+          ],
+          "hinge_object": "prop_front_door",
+          "light_object": "Door_RedGlow_Light"
+        },
+        "pier_end": {
+          "position": [
+            0.0,
+            -1.2,
+            0.0
+          ],
+          "forward": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        }
+      },
+      "capabilities": [
+        "open_front_door",
+        "interior_red_glow",
+        "pier_end"
+      ],
+      "dependencies": [],
+      "license": {
+        "type": "CC0-1.0",
+        "commercial_use": true
+      },
+      "provenance": {
+        "source": "original_procedural_voxel",
+        "author": "voxel-animation-studio",
+        "evidence_uri": ""
+      },
+      "archetype": "natural_terrain"
+    },
+    {
+      "asset_id": "library_sanctum_010",
+      "version": "1.0.0",
+      "uri": "asset://environments/library_sanctum_010@1.0.0",
+      "content_sha256": "49239dea3c4aed8401e35e7133cf9f5a8b427fee1553cf90a0380310e514b862",
+      "file_path": "assets/environments/buildings/library_sanctum_010.blend",
+      "type": "environment",
+      "format": "blend",
+      "rig_profile": null,
+      "tags": [
+        "library",
+        "interior",
+        "books",
+        "warm",
+        "original"
+      ],
+      "bounds_m": [
+        30.0,
+        30.0,
+        4.5
+      ],
+      "anchors": {
+        "front_door": {
+          "position": [
+            0.0,
+            -0.85,
+            0.0
+          ],
+          "forward": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        "door_handle": {
+          "position": [
+            0.34,
+            -0.05,
+            1.02
+          ],
+          "hinge_object": "prop_front_door",
+          "light_object": "Door_RedGlow_Light"
+        },
+        "reading_desk": {
+          "position": [
+            0.0,
+            -1.2,
+            0.0
+          ],
+          "forward": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        }
+      },
+      "capabilities": [
+        "open_front_door",
+        "interior_red_glow",
+        "reading_desk"
+      ],
+      "dependencies": [],
+      "license": {
+        "type": "CC0-1.0",
+        "commercial_use": true
+      },
+      "provenance": {
+        "source": "original_procedural_voxel",
+        "author": "voxel-animation-studio",
+        "evidence_uri": ""
+      },
+      "archetype": "natural_terrain"
+    },
+    {
+      "asset_id": "prop_lantern_iron_01",
+      "version": "1.0.0",
+      "uri": "asset://props/prop_lantern_iron_01@1.0.0",
+      "content_sha256": "4d67414963a7c027d7856ebdbd039fa27c4fc7c6e9023dfc5613ec0e271b8f63",
+      "file_path": "assets/props/interactive/prop_lantern_iron_01.obj",
+      "type": "prop",
+      "format": "obj",
+      "rig_profile": null,
+      "tags": [
+        "prop",
+        "voxel",
+        "greedy_mesh",
+        "lantern"
+      ],
+      "bounds_m": [
+        0.17,
+        0.17,
+        0.28
+      ],
+      "anchors": {
+        "grip": {
+          "position": [
+            0.0,
+            0.0,
+            0.268
+          ]
+        }
+      },
+      "capabilities": [
+        "grip"
+      ],
+      "dependencies": [],
+      "license": {
+        "type": "CC0-1.0",
+        "commercial_use": true
+      },
+      "provenance": {
+        "source": "native_voxel_generator_v1",
+        "author": "voxel-animation-studio",
+        "evidence_uri": ""
+      },
+      "archetype": "lantern",
+      "physics": {
+        "category": "light_tool",
+        "mass_kg": 1.35,
+        "com_dist_m": 0.14,
+        "length_m": 0.28,
+        "grip_hands": 1,
+        "restitution": 0.26,
+        "embeds_on_hit": false,
+        "fragile_shatter": true,
+        "default_strike_speed_m_s": 8.0,
+        "impact_impulse_multiplier": 1.0
+      }
+    },
+    {
+      "asset_id": "prop_lantern_brass_02",
+      "version": "1.0.0",
+      "uri": "asset://props/prop_lantern_brass_02@1.0.0",
+      "content_sha256": "d55b8268ad8618ca0135d25325a0025aae929ac0c49e055cdc0fb98dcd82767b",
+      "file_path": "assets/props/interactive/prop_lantern_brass_02.obj",
+      "type": "prop",
+      "format": "obj",
+      "rig_profile": null,
+      "tags": [
+        "prop",
+        "voxel",
+        "greedy_mesh",
+        "lantern"
+      ],
+      "bounds_m": [
+        0.17,
+        0.17,
+        0.28
+      ],
+      "anchors": {
+        "grip": {
+          "position": [
+            0.0,
+            0.0,
+            0.268
+          ]
+        }
+      },
+      "capabilities": [
+        "grip"
+      ],
+      "dependencies": [],
+      "license": {
+        "type": "CC0-1.0",
+        "commercial_use": true
+      },
+      "provenance": {
+        "source": "native_voxel_generator_v1",
+        "author": "voxel-animation-studio",
+        "evidence_uri": ""
+      },
+      "archetype": "lantern",
+      "physics": {
+        "category": "light_tool",
+        "mass_kg": 1.45,
+        "com_dist_m": 0.14,
+        "length_m": 0.28,
+        "grip_hands": 1,
+        "restitution": 0.26,
+        "embeds_on_hit": false,
+        "fragile_shatter": true,
+        "default_strike_speed_m_s": 8.0,
+        "impact_impulse_multiplier": 1.0
+      }
+    },
+    {
+      "asset_id": "prop_chest_wood_03",
+      "version": "1.0.0",
+      "uri": "asset://props/prop_chest_wood_03@1.0.0",
+      "content_sha256": "dabd7da6daa3f6b4a962427c0c2274d877a4b3664c6b8c8ae82dc873599262ea",
+      "file_path": "assets/props/interactive/prop_chest_wood_03.obj",
+      "type": "prop",
+      "format": "obj",
+      "rig_profile": null,
+      "tags": [
+        "prop",
+        "voxel",
+        "greedy_mesh",
+        "chest"
+      ],
+      "bounds_m": [
+        0.8,
+        0.64,
+        0.64
+      ],
+      "anchors": {
+        "latch": {
+          "position": [
+            0.0,
+            -0.32,
+            0.32
+          ]
+        }
+      },
+      "capabilities": [
+        "latch"
+      ],
+      "dependencies": [],
+      "license": {
+        "type": "CC0-1.0",
+        "commercial_use": true
+      },
+      "provenance": {
+        "source": "native_voxel_generator_v1",
+        "author": "voxel-animation-studio",
+        "evidence_uri": ""
+      },
+      "archetype": "generic",
+      "physics": {
+        "category": "burden",
+        "mass_kg": 42.0,
+        "com_dist_m": 0.35,
+        "length_m": 0.8,
+        "grip_hands": 2,
+        "restitution": 0.12,
+        "embeds_on_hit": false,
+        "fragile_shatter": false,
+        "default_strike_speed_m_s": 4.5,
+        "impact_impulse_multiplier": 1.0
+      }
+    },
+    {
+      "asset_id": "prop_chest_iron_04",
+      "version": "1.0.0",
+      "uri": "asset://props/prop_chest_iron_04@1.0.0",
+      "content_sha256": "ebe2a128e3c085aec0f91377f42cf2d39d17e9c66b2997e81ce230b053a06d38",
+      "file_path": "assets/props/interactive/prop_chest_iron_04.obj",
+      "type": "prop",
+      "format": "obj",
+      "rig_profile": null,
+      "tags": [
+        "prop",
+        "voxel",
+        "greedy_mesh",
+        "chest"
+      ],
+      "bounds_m": [
+        0.8,
+        0.64,
+        0.64
+      ],
+      "anchors": {
+        "latch": {
+          "position": [
+            0.0,
+            -0.32,
+            0.32
+          ]
+        }
+      },
+      "capabilities": [
+        "latch"
+      ],
+      "dependencies": [],
+      "license": {
+        "type": "CC0-1.0",
+        "commercial_use": true
+      },
+      "provenance": {
+        "source": "native_voxel_generator_v1",
+        "author": "voxel-animation-studio",
+        "evidence_uri": ""
+      },
+      "archetype": "generic",
+      "physics": {
+        "category": "burden",
+        "mass_kg": 42.0,
+        "com_dist_m": 0.35,
+        "length_m": 0.8,
+        "grip_hands": 2,
+        "restitution": 0.12,
+        "embeds_on_hit": false,
+        "fragile_shatter": false,
+        "default_strike_speed_m_s": 4.5,
+        "impact_impulse_multiplier": 1.0
+      }
+    },
+    {
+      "asset_id": "prop_red_door_05",
+      "version": "1.0.0",
+      "uri": "asset://props/prop_red_door_05@1.0.0",
+      "content_sha256": "d1906bcc7ef58fe5846717417052dc86ed866739ed49721089452f3818cf7414",
+      "file_path": "assets/props/interactive/prop_red_door_05.obj",
+      "type": "prop",
+      "format": "obj",
+      "rig_profile": null,
+      "tags": [
+        "prop",
+        "voxel",
+        "greedy_mesh",
+        "red"
+      ],
+      "bounds_m": [
+        0.8,
+        0.32,
+        1.44
+      ],
+      "anchors": {
+        "door_handle": {
+          "position": [
+            0.24,
+            -0.16,
+            0.64
+          ]
+        }
+      },
+      "capabilities": [
+        "door_handle"
+      ],
+      "dependencies": [],
+      "license": {
+        "type": "CC0-1.0",
+        "commercial_use": true
+      },
+      "provenance": {
+        "source": "native_voxel_generator_v1",
+        "author": "voxel-animation-studio",
+        "evidence_uri": ""
+      },
+      "archetype": "generic",
+      "physics": {
+        "category": "heavy_2h",
+        "mass_kg": 6.64,
+        "com_dist_m": 0.403,
+        "length_m": 1.44,
+        "grip_hands": 2,
+        "restitution": 0.28,
+        "embeds_on_hit": false,
+        "fragile_shatter": false,
+        "default_strike_speed_m_s": 8.5,
+        "impact_impulse_multiplier": 1.0
+      }
+    },
+    {
+      "asset_id": "prop_oak_door_06",
+      "version": "1.0.0",
+      "uri": "asset://props/prop_oak_door_06@1.0.0",
+      "content_sha256": "b1391ffb8beb5bb5c1b0129e5deab11de9bb41716b00206cf8752bb659236c7d",
+      "file_path": "assets/props/interactive/prop_oak_door_06.obj",
+      "type": "prop",
+      "format": "obj",
+      "rig_profile": null,
+      "tags": [
+        "prop",
+        "voxel",
+        "greedy_mesh",
+        "oak"
+      ],
+      "bounds_m": [
+        0.8,
+        0.32,
+        1.44
+      ],
+      "anchors": {
+        "door_handle": {
+          "position": [
+            0.24,
+            -0.16,
+            0.64
+          ]
+        }
+      },
+      "capabilities": [
+        "door_handle"
+      ],
+      "dependencies": [],
+      "license": {
+        "type": "CC0-1.0",
+        "commercial_use": true
+      },
+      "provenance": {
+        "source": "native_voxel_generator_v1",
+        "author": "voxel-animation-studio",
+        "evidence_uri": ""
+      },
+      "archetype": "generic",
+      "physics": {
+        "category": "heavy_2h",
+        "mass_kg": 6.64,
+        "com_dist_m": 0.403,
+        "length_m": 1.44,
+        "grip_hands": 2,
+        "restitution": 0.28,
+        "embeds_on_hit": false,
+        "fragile_shatter": false,
+        "default_strike_speed_m_s": 8.5,
+        "impact_impulse_multiplier": 1.0
+      }
+    },
+    {
+      "asset_id": "prop_torch_wall_07",
+      "version": "1.0.0",
+      "uri": "asset://props/prop_torch_wall_07@1.0.0",
+      "content_sha256": "982d9c8a2b904db104d9ea7999733c2f206f6c7f8d6767dcf3767e7b88b5b7a2",
+      "file_path": "assets/props/interactive/prop_torch_wall_07.obj",
+      "type": "prop",
+      "format": "obj",
+      "rig_profile": null,
+      "tags": [
+        "prop",
+        "voxel",
+        "greedy_mesh",
+        "torch"
+      ],
+      "bounds_m": [
+        0.084,
+        0.084,
+        0.42
+      ],
+      "anchors": {
+        "grip": {
+          "position": [
+            0.0,
+            0.0,
+            0.15
+          ]
+        }
+      },
+      "capabilities": [
+        "grip"
+      ],
+      "dependencies": [],
+      "license": {
+        "type": "CC0-1.0",
+        "commercial_use": true
+      },
+      "provenance": {
+        "source": "native_voxel_generator_v1",
+        "author": "voxel-animation-studio",
+        "evidence_uri": ""
+      },
+      "archetype": "torch_obj",
+      "physics": {
+        "category": "light_tool",
+        "mass_kg": 0.65,
+        "com_dist_m": 0.18,
+        "length_m": 0.42,
+        "grip_hands": 1,
+        "restitution": 0.26,
+        "embeds_on_hit": false,
+        "fragile_shatter": false,
+        "default_strike_speed_m_s": 8.0,
+        "impact_impulse_multiplier": 1.0
+      }
+    },
+    {
+      "asset_id": "prop_campfire_stone_08",
+      "version": "1.0.0",
+      "uri": "asset://props/prop_campfire_stone_08@1.0.0",
+      "content_sha256": "0368d19ef1368002684e3be91336f9aff1575c8f0c8f70660698418160ad201b",
+      "file_path": "assets/props/interactive/prop_campfire_stone_08.obj",
+      "type": "prop",
+      "format": "obj",
+      "rig_profile": null,
+      "tags": [
+        "prop",
+        "voxel",
+        "greedy_mesh",
+        "campfire"
+      ],
+      "bounds_m": [
+        0.8,
+        0.8,
+        0.48
+      ],
+      "anchors": {
+        "warmth_point": {
+          "position": [
+            0.0,
+            -0.48,
+            0.0
+          ]
+        }
+      },
+      "capabilities": [
+        "warmth_point"
+      ],
+      "dependencies": [],
+      "license": {
+        "type": "CC0-1.0",
+        "commercial_use": true
+      },
+      "provenance": {
+        "source": "native_voxel_generator_v1",
+        "author": "voxel-animation-studio",
+        "evidence_uri": ""
+      },
+      "archetype": "generic",
+      "physics": {
+        "category": "heavy_2h",
+        "mass_kg": 5.53,
+        "com_dist_m": 0.224,
+        "length_m": 0.8,
+        "grip_hands": 2,
+        "restitution": 0.28,
+        "embeds_on_hit": false,
+        "fragile_shatter": false,
+        "default_strike_speed_m_s": 8.5,
+        "impact_impulse_multiplier": 1.0
+      }
+    },
+    {
+      "asset_id": "prop_anvil_iron_09",
+      "version": "1.0.0",
+      "uri": "asset://props/prop_anvil_iron_09@1.0.0",
+      "content_sha256": "803494f9d298c3b3be05084a1ac2036819b260a623180b4a63ffb8ea986b7815",
+      "file_path": "assets/props/interactive/prop_anvil_iron_09.obj",
+      "type": "prop",
+      "format": "obj",
+      "rig_profile": null,
+      "tags": [
+        "prop",
+        "voxel",
+        "greedy_mesh",
+        "anvil"
+      ],
+      "bounds_m": [
+        1.12,
+        0.48,
+        0.8
+      ],
+      "anchors": {
+        "strike_top": {
+          "position": [
+            0.0,
+            0.0,
+            0.72
+          ]
+        }
+      },
+      "capabilities": [
+        "strike_top"
+      ],
+      "dependencies": [],
+      "license": {
+        "type": "CC0-1.0",
+        "commercial_use": true
+      },
+      "provenance": {
+        "source": "native_voxel_generator_v1",
+        "author": "voxel-animation-studio",
+        "evidence_uri": ""
+      },
+      "archetype": "generic",
+      "physics": {
+        "category": "burden",
+        "mass_kg": 85.0,
+        "com_dist_m": 0.35,
+        "length_m": 0.8,
+        "grip_hands": 2,
+        "restitution": 0.12,
+        "embeds_on_hit": false,
+        "fragile_shatter": false,
+        "default_strike_speed_m_s": 4.5,
+        "impact_impulse_multiplier": 1.0
+      }
+    },
+    {
+      "asset_id": "prop_bookshelf_oak_10",
+      "version": "1.0.0",
+      "uri": "asset://props/prop_bookshelf_oak_10@1.0.0",
+      "content_sha256": "e9e7c9d1a8c15920fe8f43a29da0346f0e922e4867c2271e2a667ea8594b2057",
+      "file_path": "assets/props/interactive/prop_bookshelf_oak_10.obj",
+      "type": "prop",
+      "format": "obj",
+      "rig_profile": null,
+      "tags": [
+        "prop",
+        "voxel",
+        "greedy_mesh",
+        "bookshelf"
+      ],
+      "bounds_m": [
+        1.12,
+        0.48,
+        1.28
+      ],
+      "anchors": {
+        "shelf_mid": {
+          "position": [
+            0.0,
+            -0.24,
+            0.64
+          ]
+        }
+      },
+      "capabilities": [
+        "shelf_mid"
+      ],
+      "dependencies": [],
+      "license": {
+        "type": "CC0-1.0",
+        "commercial_use": true
+      },
+      "provenance": {
+        "source": "native_voxel_generator_v1",
+        "author": "voxel-animation-studio",
+        "evidence_uri": ""
+      },
+      "archetype": "generic",
+      "physics": {
+        "category": "nuisance",
+        "mass_kg": 0.65,
+        "com_dist_m": 0.04,
+        "length_m": 0.2,
+        "grip_hands": 1,
+        "restitution": 0.28,
+        "embeds_on_hit": false,
+        "fragile_shatter": false,
+        "default_strike_speed_m_s": 6.0,
+        "impact_impulse_multiplier": 1.0
+      }
+    },
+    {
+      "asset_id": "prop_workbench_oak_11",
+      "version": "1.0.0",
+      "uri": "asset://props/prop_workbench_oak_11@1.0.0",
+      "content_sha256": "17b600614cb31873ff69b9a2d1123deb6be68ca9ab12f38e04d764b699c523b7",
+      "file_path": "assets/props/interactive/prop_workbench_oak_11.obj",
+      "type": "prop",
+      "format": "obj",
+      "rig_profile": null,
+      "tags": [
+        "prop",
+        "voxel",
+        "greedy_mesh",
+        "workbench"
+      ],
+      "bounds_m": [
+        0.8,
+        0.48,
+        0.96
+      ],
+      "anchors": {
+        "interact": {
+          "position": [
+            0.0,
+            -0.32,
+            0.4
+          ]
+        }
+      },
+      "capabilities": [
+        "interact"
+      ],
+      "dependencies": [],
+      "license": {
+        "type": "CC0-1.0",
+        "commercial_use": true
+      },
+      "provenance": {
+        "source": "native_voxel_generator_v1",
+        "author": "voxel-animation-studio",
+        "evidence_uri": ""
+      },
+      "archetype": "generic",
+      "physics": {
+        "category": "heavy_2h",
+        "mass_kg": 6.64,
+        "com_dist_m": 0.269,
+        "length_m": 0.96,
+        "grip_hands": 2,
+        "restitution": 0.28,
+        "embeds_on_hit": false,
+        "fragile_shatter": false,
+        "default_strike_speed_m_s": 8.5,
+        "impact_impulse_multiplier": 1.0
+      }
+    },
+    {
+      "asset_id": "prop_crate_small_12",
+      "version": "1.0.0",
+      "uri": "asset://props/prop_crate_small_12@1.0.0",
+      "content_sha256": "1b28281dab1c3f42d36517be29ca223ffdb39ce4924ae4ff342734dca316f8d2",
+      "file_path": "assets/props/interactive/prop_crate_small_12.obj",
+      "type": "prop",
+      "format": "obj",
+      "rig_profile": null,
+      "tags": [
+        "prop",
+        "voxel",
+        "greedy_mesh",
+        "crate"
+      ],
+      "bounds_m": [
+        1.12,
+        0.8,
+        0.48
+      ],
+      "anchors": {
+        "interact": {
+          "position": [
+            0.0,
+            -0.48,
+            0.16
+          ]
+        }
+      },
+      "capabilities": [
+        "interact"
+      ],
+      "dependencies": [],
+      "license": {
+        "type": "CC0-1.0",
+        "commercial_use": true
+      },
+      "provenance": {
+        "source": "native_voxel_generator_v1",
+        "author": "voxel-animation-studio",
+        "evidence_uri": ""
+      },
+      "archetype": "generic",
+      "physics": {
+        "category": "burden",
+        "mass_kg": 42.0,
+        "com_dist_m": 0.35,
+        "length_m": 0.8,
+        "grip_hands": 2,
+        "restitution": 0.12,
+        "embeds_on_hit": false,
+        "fragile_shatter": false,
+        "default_strike_speed_m_s": 4.5,
+        "impact_impulse_multiplier": 1.0
+      }
+    },
+    {
+      "asset_id": "prop_crate_large_13",
+      "version": "1.0.0",
+      "uri": "asset://props/prop_crate_large_13@1.0.0",
+      "content_sha256": "7c6c430ce3aefc101d18ff818ea4efa1ca572207d751cb7b90c80edf9d9ce287",
+      "file_path": "assets/props/interactive/prop_crate_large_13.obj",
+      "type": "prop",
+      "format": "obj",
+      "rig_profile": null,
+      "tags": [
+        "prop",
+        "voxel",
+        "greedy_mesh",
+        "crate"
+      ],
+      "bounds_m": [
+        0.48,
+        0.48,
+        0.96
+      ],
+      "anchors": {
+        "interact": {
+          "position": [
+            0.0,
+            -0.32,
+            0.4
+          ]
+        }
+      },
+      "capabilities": [
+        "interact"
+      ],
+      "dependencies": [],
+      "license": {
+        "type": "CC0-1.0",
+        "commercial_use": true
+      },
+      "provenance": {
+        "source": "native_voxel_generator_v1",
+        "author": "voxel-animation-studio",
+        "evidence_uri": ""
+      },
+      "archetype": "generic",
+      "physics": {
+        "category": "burden",
+        "mass_kg": 42.0,
+        "com_dist_m": 0.35,
+        "length_m": 0.8,
+        "grip_hands": 2,
+        "restitution": 0.12,
+        "embeds_on_hit": false,
+        "fragile_shatter": false,
+        "default_strike_speed_m_s": 4.5,
+        "impact_impulse_multiplier": 1.0
+      }
+    },
+    {
+      "asset_id": "prop_barrel_oak_14",
+      "version": "1.0.0",
+      "uri": "asset://props/prop_barrel_oak_14@1.0.0",
+      "content_sha256": "6a7b187f80723455907286a4d1c0abd545045c3ca8832c747a0525d268af4815",
+      "file_path": "assets/props/interactive/prop_barrel_oak_14.obj",
+      "type": "prop",
+      "format": "obj",
+      "rig_profile": null,
+      "tags": [
+        "prop",
+        "voxel",
+        "greedy_mesh",
+        "barrel"
+      ],
+      "bounds_m": [
+        0.8,
+        0.8,
+        0.96
+      ],
+      "anchors": {
+        "interact": {
+          "position": [
+            0.0,
+            -0.48,
+            0.4
+          ]
+        }
+      },
+      "capabilities": [
+        "interact"
+      ],
+      "dependencies": [],
+      "license": {
+        "type": "CC0-1.0",
+        "commercial_use": true
+      },
+      "provenance": {
+        "source": "native_voxel_generator_v1",
+        "author": "voxel-animation-studio",
+        "evidence_uri": ""
+      },
+      "archetype": "generic",
+      "physics": {
+        "category": "burden",
+        "mass_kg": 42.0,
+        "com_dist_m": 0.35,
+        "length_m": 0.8,
+        "grip_hands": 2,
+        "restitution": 0.12,
+        "embeds_on_hit": false,
+        "fragile_shatter": false,
+        "default_strike_speed_m_s": 4.5,
+        "impact_impulse_multiplier": 1.0
+      }
+    },
+    {
+      "asset_id": "prop_fence_oak_15",
+      "version": "1.0.0",
+      "uri": "asset://props/prop_fence_oak_15@1.0.0",
+      "content_sha256": "3d0c766ff8bfe1209761e28c1e8efd70ce536f879b670a880e2c98e93ff3fa8b",
+      "file_path": "assets/props/interactive/prop_fence_oak_15.obj",
+      "type": "prop",
+      "format": "obj",
+      "rig_profile": null,
+      "tags": [
+        "prop",
+        "voxel",
+        "greedy_mesh",
+        "fence"
+      ],
+      "bounds_m": [
+        0.48,
+        0.8,
+        0.96
+      ],
+      "anchors": {
+        "interact": {
+          "position": [
+            0.0,
+            -0.48,
+            0.4
+          ]
+        }
+      },
+      "capabilities": [
+        "interact"
+      ],
+      "dependencies": [],
+      "license": {
+        "type": "CC0-1.0",
+        "commercial_use": true
+      },
+      "provenance": {
+        "source": "native_voxel_generator_v1",
+        "author": "voxel-animation-studio",
+        "evidence_uri": ""
+      },
+      "archetype": "generic",
+      "physics": {
+        "category": "heavy_2h",
+        "mass_kg": 6.64,
+        "com_dist_m": 0.269,
+        "length_m": 0.96,
+        "grip_hands": 2,
+        "restitution": 0.28,
+        "embeds_on_hit": false,
+        "fragile_shatter": false,
+        "default_strike_speed_m_s": 8.5,
+        "impact_impulse_multiplier": 1.0
+      }
+    },
+    {
+      "asset_id": "prop_fence_stone_16",
+      "version": "1.0.0",
+      "uri": "asset://props/prop_fence_stone_16@1.0.0",
+      "content_sha256": "2b55b300da5629529d54dce72d920299ab026ae5ef34f3127da9cc68c5f8e6b6",
+      "file_path": "assets/props/interactive/prop_fence_stone_16.obj",
+      "type": "prop",
+      "format": "obj",
+      "rig_profile": null,
+      "tags": [
+        "prop",
+        "voxel",
+        "greedy_mesh",
+        "fence"
+      ],
+      "bounds_m": [
+        0.8,
+        0.8,
+        0.64
+      ],
+      "anchors": {
+        "interact": {
+          "position": [
+            0.0,
+            -0.48,
+            0.24
+          ]
+        }
+      },
+      "capabilities": [
+        "interact"
+      ],
+      "dependencies": [],
+      "license": {
+        "type": "CC0-1.0",
+        "commercial_use": true
+      },
+      "provenance": {
+        "source": "native_voxel_generator_v1",
+        "author": "voxel-animation-studio",
+        "evidence_uri": ""
+      },
+      "archetype": "generic",
+      "physics": {
+        "category": "heavy_2h",
+        "mass_kg": 7.37,
+        "com_dist_m": 0.224,
+        "length_m": 0.8,
+        "grip_hands": 2,
+        "restitution": 0.28,
+        "embeds_on_hit": false,
+        "fragile_shatter": false,
+        "default_strike_speed_m_s": 8.5,
+        "impact_impulse_multiplier": 1.0
+      }
+    },
+    {
+      "asset_id": "prop_signpost_wood_17",
+      "version": "1.0.0",
+      "uri": "asset://props/prop_signpost_wood_17@1.0.0",
+      "content_sha256": "8bd9f41c68aca693e7401f7795a9b559cf0b40dd084cea02f0b822a388dca4a4",
+      "file_path": "assets/props/interactive/prop_signpost_wood_17.obj",
+      "type": "prop",
+      "format": "obj",
+      "rig_profile": null,
+      "tags": [
+        "prop",
+        "voxel",
+        "greedy_mesh",
+        "signpost"
+      ],
+      "bounds_m": [
+        0.48,
+        0.8,
+        0.48
+      ],
+      "anchors": {
+        "interact": {
+          "position": [
+            0.0,
+            -0.48,
+            0.16
+          ]
+        }
+      },
+      "capabilities": [
+        "interact"
+      ],
+      "dependencies": [],
+      "license": {
+        "type": "CC0-1.0",
+        "commercial_use": true
+      },
+      "provenance": {
+        "source": "native_voxel_generator_v1",
+        "author": "voxel-animation-studio",
+        "evidence_uri": ""
+      },
+      "archetype": "generic",
+      "physics": {
+        "category": "heavy_2h",
+        "mass_kg": 3.32,
+        "com_dist_m": 0.224,
+        "length_m": 0.8,
+        "grip_hands": 2,
+        "restitution": 0.28,
+        "embeds_on_hit": false,
+        "fragile_shatter": false,
+        "default_strike_speed_m_s": 8.5,
+        "impact_impulse_multiplier": 1.0
+      }
+    },
+    {
+      "asset_id": "prop_well_stone_18",
+      "version": "1.0.0",
+      "uri": "asset://props/prop_well_stone_18@1.0.0",
+      "content_sha256": "704eed35d9ea40acd43595e41f7d0e5a0df6c45a54a4180c497cf86f2d8c6d0c",
+      "file_path": "assets/props/interactive/prop_well_stone_18.obj",
+      "type": "prop",
+      "format": "obj",
+      "rig_profile": null,
+      "tags": [
+        "prop",
+        "voxel",
+        "greedy_mesh",
+        "well"
+      ],
+      "bounds_m": [
+        0.8,
+        0.8,
+        0.8
+      ],
+      "anchors": {
+        "interact": {
+          "position": [
+            0.0,
+            -0.48,
+            0.32
+          ]
+        }
+      },
+      "capabilities": [
+        "interact"
+      ],
+      "dependencies": [],
+      "license": {
+        "type": "CC0-1.0",
+        "commercial_use": true
+      },
+      "provenance": {
+        "source": "native_voxel_generator_v1",
+        "author": "voxel-animation-studio",
+        "evidence_uri": ""
+      },
+      "archetype": "generic",
+      "physics": {
+        "category": "heavy_2h",
+        "mass_kg": 9.22,
+        "com_dist_m": 0.224,
+        "length_m": 0.8,
+        "grip_hands": 2,
+        "restitution": 0.28,
+        "embeds_on_hit": false,
+        "fragile_shatter": false,
+        "default_strike_speed_m_s": 8.5,
+        "impact_impulse_multiplier": 1.0
+      }
+    },
+    {
+      "asset_id": "prop_bench_wood_19",
+      "version": "1.0.0",
+      "uri": "asset://props/prop_bench_wood_19@1.0.0",
+      "content_sha256": "966842d8286a6e4431fd4d9ee7f2735ae7d0079e92be3ac909f8b5b2552ece39",
+      "file_path": "assets/props/interactive/prop_bench_wood_19.obj",
+      "type": "prop",
+      "format": "obj",
+      "rig_profile": null,
+      "tags": [
+        "prop",
+        "voxel",
+        "greedy_mesh",
+        "bench"
+      ],
+      "bounds_m": [
+        0.48,
+        0.48,
+        0.64
+      ],
+      "anchors": {
+        "interact": {
+          "position": [
+            0.0,
+            -0.32,
+            0.24
+          ]
+        }
+      },
+      "capabilities": [
+        "interact"
+      ],
+      "dependencies": [],
+      "license": {
+        "type": "CC0-1.0",
+        "commercial_use": true
+      },
+      "provenance": {
+        "source": "native_voxel_generator_v1",
+        "author": "voxel-animation-studio",
+        "evidence_uri": ""
+      },
+      "archetype": "generic",
+      "physics": {
+        "category": "heavy_2h",
+        "mass_kg": 2.65,
+        "com_dist_m": 0.179,
+        "length_m": 0.64,
+        "grip_hands": 1,
+        "restitution": 0.28,
+        "embeds_on_hit": false,
+        "fragile_shatter": false,
+        "default_strike_speed_m_s": 8.5,
+        "impact_impulse_multiplier": 1.0
+      }
+    },
+    {
+      "asset_id": "prop_table_oak_20",
+      "version": "1.0.0",
+      "uri": "asset://props/prop_table_oak_20@1.0.0",
+      "content_sha256": "2d9dfa6f8a2eeb5115fef7d2700925b769cbd05481c9fa76a5b8b4e6d14de541",
+      "file_path": "assets/props/interactive/prop_table_oak_20.obj",
+      "type": "prop",
+      "format": "obj",
+      "rig_profile": null,
+      "tags": [
+        "prop",
+        "voxel",
+        "greedy_mesh",
+        "table"
+      ],
+      "bounds_m": [
+        0.8,
+        0.48,
+        0.8
+      ],
+      "anchors": {
+        "interact": {
+          "position": [
+            0.0,
+            -0.32,
+            0.32
+          ]
+        }
+      },
+      "capabilities": [
+        "interact"
+      ],
+      "dependencies": [],
+      "license": {
+        "type": "CC0-1.0",
+        "commercial_use": true
+      },
+      "provenance": {
+        "source": "native_voxel_generator_v1",
+        "author": "voxel-animation-studio",
+        "evidence_uri": ""
+      },
+      "archetype": "generic",
+      "physics": {
+        "category": "heavy_2h",
+        "mass_kg": 5.53,
+        "com_dist_m": 0.224,
+        "length_m": 0.8,
+        "grip_hands": 2,
+        "restitution": 0.28,
+        "embeds_on_hit": false,
+        "fragile_shatter": false,
+        "default_strike_speed_m_s": 8.5,
+        "impact_impulse_multiplier": 1.0
+      }
+    },
+    {
+      "asset_id": "prop_chair_oak_21",
+      "version": "1.0.0",
+      "uri": "asset://props/prop_chair_oak_21@1.0.0",
+      "content_sha256": "9473c3d8e650edeaa545681ad23c9eb154ee313ae0f755b9ecdb95c331e5a8b0",
+      "file_path": "assets/props/interactive/prop_chair_oak_21.obj",
+      "type": "prop",
+      "format": "obj",
+      "rig_profile": null,
+      "tags": [
+        "prop",
+        "voxel",
+        "greedy_mesh",
+        "chair"
+      ],
+      "bounds_m": [
+        0.8,
+        0.8,
+        0.64
+      ],
+      "anchors": {
+        "interact": {
+          "position": [
+            0.0,
+            -0.48,
+            0.24
+          ]
+        }
+      },
+      "capabilities": [
+        "interact"
+      ],
+      "dependencies": [],
+      "license": {
+        "type": "CC0-1.0",
+        "commercial_use": true
+      },
+      "provenance": {
+        "source": "native_voxel_generator_v1",
+        "author": "voxel-animation-studio",
+        "evidence_uri": ""
+      },
+      "archetype": "generic",
+      "physics": {
+        "category": "heavy_2h",
+        "mass_kg": 7.37,
+        "com_dist_m": 0.224,
+        "length_m": 0.8,
+        "grip_hands": 2,
+        "restitution": 0.28,
+        "embeds_on_hit": false,
+        "fragile_shatter": false,
+        "default_strike_speed_m_s": 8.5,
+        "impact_impulse_multiplier": 1.0
+      }
+    },
+    {
+      "asset_id": "prop_bed_crimson_22",
+      "version": "1.0.0",
+      "uri": "asset://props/prop_bed_crimson_22@1.0.0",
+      "content_sha256": "88cc5337594fe93fb40d29820dfb8fc7813c44e119769f0cde29281cf32d6f43",
+      "file_path": "assets/props/interactive/prop_bed_crimson_22.obj",
+      "type": "prop",
+      "format": "obj",
+      "rig_profile": null,
+      "tags": [
+        "prop",
+        "voxel",
+        "greedy_mesh",
+        "bed"
+      ],
+      "bounds_m": [
+        0.8,
+        0.8,
+        0.8
+      ],
+      "anchors": {
+        "interact": {
+          "position": [
+            0.0,
+            -0.48,
+            0.32
+          ]
+        }
+      },
+      "capabilities": [
+        "interact"
+      ],
+      "dependencies": [],
+      "license": {
+        "type": "CC0-1.0",
+        "commercial_use": true
+      },
+      "provenance": {
+        "source": "native_voxel_generator_v1",
+        "author": "voxel-animation-studio",
+        "evidence_uri": ""
+      },
+      "archetype": "generic",
+      "physics": {
+        "category": "heavy_2h",
+        "mass_kg": 9.22,
+        "com_dist_m": 0.224,
+        "length_m": 0.8,
+        "grip_hands": 2,
+        "restitution": 0.28,
+        "embeds_on_hit": false,
+        "fragile_shatter": false,
+        "default_strike_speed_m_s": 8.5,
+        "impact_impulse_multiplier": 1.0
+      }
+    },
+    {
+      "asset_id": "prop_altar_obsidian_23",
+      "version": "1.0.0",
+      "uri": "asset://props/prop_altar_obsidian_23@1.0.0",
+      "content_sha256": "ce9775974bd67b9b968895a3959033c4057d5303c3e9671c2f897ddc60a68cc0",
+      "file_path": "assets/props/interactive/prop_altar_obsidian_23.obj",
+      "type": "prop",
+      "format": "obj",
+      "rig_profile": null,
+      "tags": [
+        "prop",
+        "voxel",
+        "greedy_mesh",
+        "altar"
+      ],
+      "bounds_m": [
+        0.48,
+        0.8,
+        0.64
+      ],
+      "anchors": {
+        "interact": {
+          "position": [
+            0.0,
+            -0.48,
+            0.24
+          ]
+        }
+      },
+      "capabilities": [
+        "interact"
+      ],
+      "dependencies": [],
+      "license": {
+        "type": "CC0-1.0",
+        "commercial_use": true
+      },
+      "provenance": {
+        "source": "native_voxel_generator_v1",
+        "author": "voxel-animation-studio",
+        "evidence_uri": ""
+      },
+      "archetype": "generic",
+      "physics": {
+        "category": "heavy_2h",
+        "mass_kg": 4.42,
+        "com_dist_m": 0.224,
+        "length_m": 0.8,
+        "grip_hands": 2,
+        "restitution": 0.28,
+        "embeds_on_hit": false,
+        "fragile_shatter": false,
+        "default_strike_speed_m_s": 8.5,
+        "impact_impulse_multiplier": 1.0
+      }
+    },
+    {
+      "asset_id": "prop_crystal_red_24",
+      "version": "1.0.0",
+      "uri": "asset://props/prop_crystal_red_24@1.0.0",
+      "content_sha256": "35dd6f3046a6cff669da8b3c612e256fe85fa1bc26928397ca5b043ffaabe648",
+      "file_path": "assets/props/interactive/prop_crystal_red_24.obj",
+      "type": "prop",
+      "format": "obj",
+      "rig_profile": null,
+      "tags": [
+        "prop",
+        "voxel",
+        "greedy_mesh",
+        "crystal"
+      ],
+      "bounds_m": [
+        0.48,
+        0.48,
+        0.8
+      ],
+      "anchors": {
+        "pickup": {
+          "position": [
+            0.0,
+            0.0,
+            0.32
+          ]
+        }
+      },
+      "capabilities": [
+        "pickup"
+      ],
+      "dependencies": [],
+      "license": {
+        "type": "CC0-1.0",
+        "commercial_use": true
+      },
+      "provenance": {
+        "source": "native_voxel_generator_v1",
+        "author": "voxel-animation-studio",
+        "evidence_uri": ""
+      },
+      "archetype": "generic",
+      "physics": {
+        "category": "heavy_2h",
+        "mass_kg": 3.32,
+        "com_dist_m": 0.224,
+        "length_m": 0.8,
+        "grip_hands": 2,
+        "restitution": 0.28,
+        "embeds_on_hit": false,
+        "fragile_shatter": false,
+        "default_strike_speed_m_s": 8.5,
+        "impact_impulse_multiplier": 1.0
+      }
+    },
+    {
+      "asset_id": "prop_crystal_blue_25",
+      "version": "1.0.0",
+      "uri": "asset://props/prop_crystal_blue_25@1.0.0",
+      "content_sha256": "7f04cd343531cfd329752b5bdd22839ddfde15fac3bca7cc78ca3a1fc6080d4c",
+      "file_path": "assets/props/interactive/prop_crystal_blue_25.obj",
+      "type": "prop",
+      "format": "obj",
+      "rig_profile": null,
+      "tags": [
+        "prop",
+        "voxel",
+        "greedy_mesh",
+        "crystal"
+      ],
+      "bounds_m": [
+        0.48,
+        0.48,
+        0.8
+      ],
+      "anchors": {
+        "pickup": {
+          "position": [
+            0.0,
+            0.0,
+            0.32
+          ]
+        }
+      },
+      "capabilities": [
+        "pickup"
+      ],
+      "dependencies": [],
+      "license": {
+        "type": "CC0-1.0",
+        "commercial_use": true
+      },
+      "provenance": {
+        "source": "native_voxel_generator_v1",
+        "author": "voxel-animation-studio",
+        "evidence_uri": ""
+      },
+      "archetype": "generic",
+      "physics": {
+        "category": "heavy_2h",
+        "mass_kg": 3.32,
+        "com_dist_m": 0.224,
+        "length_m": 0.8,
+        "grip_hands": 2,
+        "restitution": 0.28,
+        "embeds_on_hit": false,
+        "fragile_shatter": false,
+        "default_strike_speed_m_s": 8.5,
+        "impact_impulse_multiplier": 1.0
+      }
+    },
+    {
+      "asset_id": "prop_sword_iron_26",
+      "version": "1.0.0",
+      "uri": "asset://props/prop_sword_iron_26@1.0.0",
+      "content_sha256": "c2873a740b82cc32e5d77e155b5c808e6791dcaba031903027077413ad606220",
+      "file_path": "assets/props/interactive/prop_sword_iron_26.obj",
+      "type": "prop",
+      "format": "obj",
+      "rig_profile": null,
+      "tags": [
+        "prop",
+        "voxel",
+        "greedy_mesh",
+        "sword"
+      ],
+      "bounds_m": [
+        0.24,
+        0.048,
+        0.92
+      ],
+      "anchors": {
+        "grip": {
+          "position": [
+            0.0,
+            0.0,
+            0.12
+          ]
+        }
+      },
+      "capabilities": [
+        "grip"
+      ],
+      "dependencies": [],
+      "license": {
+        "type": "CC0-1.0",
+        "commercial_use": true
+      },
+      "provenance": {
+        "source": "native_voxel_generator_v1",
+        "author": "voxel-animation-studio",
+        "evidence_uri": ""
+      },
+      "archetype": "blade_obj",
+      "physics": {
+        "category": "balanced_1h",
+        "mass_kg": 1.4,
+        "com_dist_m": 0.28,
+        "length_m": 0.92,
+        "grip_hands": 1,
+        "restitution": 0.16,
+        "embeds_on_hit": false,
+        "fragile_shatter": false,
+        "default_strike_speed_m_s": 13.0,
+        "impact_impulse_multiplier": 1.0
+      }
+    },
+    {
+      "asset_id": "prop_pickaxe_iron_27",
+      "version": "1.0.0",
+      "uri": "asset://props/prop_pickaxe_iron_27@1.0.0",
+      "content_sha256": "4957a29cbf74b0d878e5a45eb701d3edda1dd374c30629d7c0f222d44fb4cd51",
+      "file_path": "assets/props/interactive/prop_pickaxe_iron_27.obj",
+      "type": "prop",
+      "format": "obj",
+      "rig_profile": null,
+      "tags": [
+        "prop",
+        "voxel",
+        "greedy_mesh",
+        "pickaxe"
+      ],
+      "bounds_m": [
+        0.38,
+        0.054,
+        0.76
+      ],
+      "anchors": {
+        "grip": {
+          "position": [
+            0.0,
+            0.0,
+            0.26
+          ]
+        }
+      },
+      "capabilities": [
+        "grip"
+      ],
+      "dependencies": [],
+      "license": {
+        "type": "CC0-1.0",
+        "commercial_use": true
+      },
+      "provenance": {
+        "source": "native_voxel_generator_v1",
+        "author": "voxel-animation-studio",
+        "evidence_uri": ""
+      },
+      "archetype": "blade_obj",
+      "physics": {
+        "category": "heavy_2h",
+        "mass_kg": 2.45,
+        "com_dist_m": 0.42,
+        "length_m": 0.76,
+        "grip_hands": 2,
+        "restitution": 0.18,
+        "embeds_on_hit": false,
+        "fragile_shatter": false,
+        "default_strike_speed_m_s": 11.0,
+        "impact_impulse_multiplier": 1.0
+      }
+    },
+    {
+      "asset_id": "prop_shield_crest_28",
+      "version": "1.0.0",
+      "uri": "asset://props/prop_shield_crest_28@1.0.0",
+      "content_sha256": "ad5db01887db70801b2bd61a20887936e36251cf6c2f2c40d948fe793055d9ee",
+      "file_path": "assets/props/interactive/prop_shield_crest_28.obj",
+      "type": "prop",
+      "format": "obj",
+      "rig_profile": null,
+      "tags": [
+        "prop",
+        "voxel",
+        "greedy_mesh",
+        "shield"
+      ],
+      "bounds_m": [
+        0.58,
+        0.11,
+        0.72
+      ],
+      "anchors": {
+        "grip": {
+          "position": [
+            0.0,
+            -0.04,
+            0.4
+          ]
+        },
+        "interact": {
+          "position": [
+            0.0,
+            -0.04,
+            0.4
+          ]
+        }
+      },
+      "capabilities": [
+        "interact"
+      ],
+      "dependencies": [],
+      "license": {
+        "type": "CC0-1.0",
+        "commercial_use": true
+      },
+      "provenance": {
+        "source": "native_voxel_generator_v1",
+        "author": "voxel-animation-studio",
+        "evidence_uri": ""
+      },
+      "archetype": "shield_obj",
+      "physics": {
+        "category": "shield_light",
+        "mass_kg": 4.2,
+        "com_dist_m": 0.36,
+        "length_m": 0.72,
+        "grip_hands": 1,
+        "restitution": 0.2,
+        "embeds_on_hit": false,
+        "fragile_shatter": false,
+        "default_strike_speed_m_s": 5.5,
+        "impact_impulse_multiplier": 1.0
+      }
+    },
+    {
+      "asset_id": "prop_staff_mage_29",
+      "version": "1.0.0",
+      "uri": "asset://props/prop_staff_mage_29@1.0.0",
+      "content_sha256": "7877ec095998a6b146a8db38ae44d66393e59e95004a5aed717b72c1504b7b7f",
+      "file_path": "assets/props/interactive/prop_staff_mage_29.obj",
+      "type": "prop",
+      "format": "obj",
+      "rig_profile": null,
+      "tags": [
+        "prop",
+        "voxel",
+        "greedy_mesh",
+        "staff"
+      ],
+      "bounds_m": [
+        0.176,
+        0.084,
+        1.32
+      ],
+      "anchors": {
+        "grip": {
+          "position": [
+            0.0,
+            0.0,
+            0.62
+          ]
+        }
+      },
+      "capabilities": [
+        "grip"
+      ],
+      "dependencies": [],
+      "license": {
+        "type": "CC0-1.0",
+        "commercial_use": true
+      },
+      "provenance": {
+        "source": "native_voxel_generator_v1",
+        "author": "voxel-animation-studio",
+        "evidence_uri": ""
+      },
+      "archetype": "staff_obj",
+      "physics": {
+        "category": "balanced_1h",
+        "mass_kg": 1.85,
+        "com_dist_m": 0.56,
+        "length_m": 1.32,
+        "grip_hands": 1,
+        "restitution": 0.22,
+        "embeds_on_hit": false,
+        "fragile_shatter": false,
+        "default_strike_speed_m_s": 12.5,
+        "impact_impulse_multiplier": 1.0
+      }
+    },
+    {
+      "asset_id": "prop_scroll_map_30",
+      "version": "1.0.0",
+      "uri": "asset://props/prop_scroll_map_30@1.0.0",
+      "content_sha256": "7eb5af507fd2468c124daee7977f653320fdc9b5b47ef09f6411f8994d70f194",
+      "file_path": "assets/props/interactive/prop_scroll_map_30.obj",
+      "type": "prop",
+      "format": "obj",
+      "rig_profile": null,
+      "tags": [
+        "prop",
+        "voxel",
+        "greedy_mesh",
+        "scroll"
+      ],
+      "bounds_m": [
+        0.48,
+        0.48,
+        0.48
+      ],
+      "anchors": {
+        "interact": {
+          "position": [
+            0.0,
+            -0.32,
+            0.16
+          ]
+        }
+      },
+      "capabilities": [
+        "interact"
+      ],
+      "dependencies": [],
+      "license": {
+        "type": "CC0-1.0",
+        "commercial_use": true
+      },
+      "provenance": {
+        "source": "native_voxel_generator_v1",
+        "author": "voxel-animation-studio",
+        "evidence_uri": ""
+      },
+      "archetype": "generic",
+      "physics": {
+        "category": "nuisance",
+        "mass_kg": 0.14,
+        "com_dist_m": 0.04,
+        "length_m": 0.2,
+        "grip_hands": 1,
+        "restitution": 0.28,
+        "embeds_on_hit": false,
+        "fragile_shatter": false,
+        "default_strike_speed_m_s": 6.0,
+        "impact_impulse_multiplier": 1.0
+      }
+    },
+    {
+      "asset_id": "prop_potion_red_31",
+      "version": "1.0.0",
+      "uri": "asset://props/prop_potion_red_31@1.0.0",
+      "content_sha256": "46196c344ebaf13523e8af6055cc2e53cc47a55fec3a38c5582558476ba89c3e",
+      "file_path": "assets/props/interactive/prop_potion_red_31.obj",
+      "type": "prop",
+      "format": "obj",
+      "rig_profile": null,
+      "tags": [
+        "prop",
+        "voxel",
+        "greedy_mesh",
+        "potion"
+      ],
+      "bounds_m": [
+        0.11,
+        0.11,
+        0.172
+      ],
+      "anchors": {
+        "grip": {
+          "position": [
+            0.0,
+            0.0,
+            0.08
+          ]
+        },
+        "pickup": {
+          "position": [
+            0.0,
+            0.0,
+            0.08
+          ]
+        }
+      },
+      "capabilities": [
+        "pickup"
+      ],
+      "dependencies": [],
+      "license": {
+        "type": "CC0-1.0",
+        "commercial_use": true
+      },
+      "provenance": {
+        "source": "native_voxel_generator_v1",
+        "author": "voxel-animation-studio",
+        "evidence_uri": ""
+      },
+      "archetype": "generic",
+      "physics": {
+        "category": "nuisance",
+        "mass_kg": 0.42,
+        "com_dist_m": 0.07,
+        "length_m": 0.17,
+        "grip_hands": 1,
+        "restitution": 0.34,
+        "embeds_on_hit": false,
+        "fragile_shatter": true,
+        "default_strike_speed_m_s": 6.5,
+        "impact_impulse_multiplier": 1.0
+      }
+    },
+    {
+      "asset_id": "prop_potion_blue_32",
+      "version": "1.0.0",
+      "uri": "asset://props/prop_potion_blue_32@1.0.0",
+      "content_sha256": "a00654d59d6524d14b7ced21071c1524568ad124f49dab8e544b3a23b344546d",
+      "file_path": "assets/props/interactive/prop_potion_blue_32.obj",
+      "type": "prop",
+      "format": "obj",
+      "rig_profile": null,
+      "tags": [
+        "prop",
+        "voxel",
+        "greedy_mesh",
+        "potion"
+      ],
+      "bounds_m": [
+        0.11,
+        0.11,
+        0.172
+      ],
+      "anchors": {
+        "grip": {
+          "position": [
+            0.0,
+            0.0,
+            0.08
+          ]
+        },
+        "pickup": {
+          "position": [
+            0.0,
+            0.0,
+            0.08
+          ]
+        }
+      },
+      "capabilities": [
+        "pickup"
+      ],
+      "dependencies": [],
+      "license": {
+        "type": "CC0-1.0",
+        "commercial_use": true
+      },
+      "provenance": {
+        "source": "native_voxel_generator_v1",
+        "author": "voxel-animation-studio",
+        "evidence_uri": ""
+      },
+      "archetype": "generic",
+      "physics": {
+        "category": "nuisance",
+        "mass_kg": 0.42,
+        "com_dist_m": 0.07,
+        "length_m": 0.17,
+        "grip_hands": 1,
+        "restitution": 0.34,
+        "embeds_on_hit": false,
+        "fragile_shatter": true,
+        "default_strike_speed_m_s": 6.5,
+        "impact_impulse_multiplier": 1.0
+      }
+    },
+    {
+      "asset_id": "prop_key_brass_33",
+      "version": "1.0.0",
+      "uri": "asset://props/prop_key_brass_33@1.0.0",
+      "content_sha256": "9b39ee8bf9ac317ed0b61acbf0f6ee37e76d27d3d407064675affbdd1a521dfa",
+      "file_path": "assets/props/interactive/prop_key_brass_33.obj",
+      "type": "prop",
+      "format": "obj",
+      "rig_profile": null,
+      "tags": [
+        "prop",
+        "voxel",
+        "greedy_mesh",
+        "key"
+      ],
+      "bounds_m": [
+        0.48,
+        0.8,
+        0.64
+      ],
+      "anchors": {
+        "interact": {
+          "position": [
+            0.0,
+            -0.48,
+            0.24
+          ]
+        }
+      },
+      "capabilities": [
+        "interact"
+      ],
+      "dependencies": [],
+      "license": {
+        "type": "CC0-1.0",
+        "commercial_use": true
+      },
+      "provenance": {
+        "source": "native_voxel_generator_v1",
+        "author": "voxel-animation-studio",
+        "evidence_uri": ""
+      },
+      "archetype": "generic",
+      "physics": {
+        "category": "nuisance",
+        "mass_kg": 0.14,
+        "com_dist_m": 0.04,
+        "length_m": 0.2,
+        "grip_hands": 1,
+        "restitution": 0.28,
+        "embeds_on_hit": false,
+        "fragile_shatter": false,
+        "default_strike_speed_m_s": 6.0,
+        "impact_impulse_multiplier": 1.0
+      }
+    },
+    {
+      "asset_id": "prop_lever_wall_34",
+      "version": "1.0.0",
+      "uri": "asset://props/prop_lever_wall_34@1.0.0",
+      "content_sha256": "2f40a640fa4817dd664ccc14d3c1b7a28c6980dbb7c2d91bd262731b43f7fc6d",
+      "file_path": "assets/props/interactive/prop_lever_wall_34.obj",
+      "type": "prop",
+      "format": "obj",
+      "rig_profile": null,
+      "tags": [
+        "prop",
+        "voxel",
+        "greedy_mesh",
+        "lever"
+      ],
+      "bounds_m": [
+        0.48,
+        0.8,
+        0.8
+      ],
+      "anchors": {
+        "interact": {
+          "position": [
+            0.0,
+            -0.48,
+            0.32
+          ]
+        }
+      },
+      "capabilities": [
+        "interact"
+      ],
+      "dependencies": [],
+      "license": {
+        "type": "CC0-1.0",
+        "commercial_use": true
+      },
+      "provenance": {
+        "source": "native_voxel_generator_v1",
+        "author": "voxel-animation-studio",
+        "evidence_uri": ""
+      },
+      "archetype": "generic",
+      "physics": {
+        "category": "heavy_2h",
+        "mass_kg": 5.53,
+        "com_dist_m": 0.224,
+        "length_m": 0.8,
+        "grip_hands": 2,
+        "restitution": 0.28,
+        "embeds_on_hit": false,
+        "fragile_shatter": false,
+        "default_strike_speed_m_s": 8.5,
+        "impact_impulse_multiplier": 1.0
+      }
+    },
+    {
+      "asset_id": "prop_button_stone_35",
+      "version": "1.0.0",
+      "uri": "asset://props/prop_button_stone_35@1.0.0",
+      "content_sha256": "4a576a8c3e7ef6062f6724be26b380c83c167423b4e9b6bac845616ad0d38e38",
+      "file_path": "assets/props/interactive/prop_button_stone_35.obj",
+      "type": "prop",
+      "format": "obj",
+      "rig_profile": null,
+      "tags": [
+        "prop",
+        "voxel",
+        "greedy_mesh",
+        "button"
+      ],
+      "bounds_m": [
+        1.12,
+        0.8,
+        0.8
+      ],
+      "anchors": {
+        "interact": {
+          "position": [
+            0.0,
+            -0.48,
+            0.32
+          ]
+        }
+      },
+      "capabilities": [
+        "interact"
+      ],
+      "dependencies": [],
+      "license": {
+        "type": "CC0-1.0",
+        "commercial_use": true
+      },
+      "provenance": {
+        "source": "native_voxel_generator_v1",
+        "author": "voxel-animation-studio",
+        "evidence_uri": ""
+      },
+      "archetype": "generic",
+      "physics": {
+        "category": "heavy_2h",
+        "mass_kg": 12.9,
+        "com_dist_m": 0.314,
+        "length_m": 1.12,
+        "grip_hands": 2,
+        "restitution": 0.28,
+        "embeds_on_hit": false,
+        "fragile_shatter": false,
+        "default_strike_speed_m_s": 8.5,
+        "impact_impulse_multiplier": 1.0
+      }
+    },
+    {
+      "asset_id": "prop_banner_crimson_36",
+      "version": "1.0.0",
+      "uri": "asset://props/prop_banner_crimson_36@1.0.0",
+      "content_sha256": "293223e72455547deb75cbec15f7a795691a38f1dd9be01d9733d9e1d89c27c4",
+      "file_path": "assets/props/interactive/prop_banner_crimson_36.obj",
+      "type": "prop",
+      "format": "obj",
+      "rig_profile": null,
+      "tags": [
+        "prop",
+        "voxel",
+        "greedy_mesh",
+        "banner"
+      ],
+      "bounds_m": [
+        0.8,
+        0.48,
+        0.48
+      ],
+      "anchors": {
+        "interact": {
+          "position": [
+            0.0,
+            -0.32,
+            0.16
+          ]
+        }
+      },
+      "capabilities": [
+        "interact"
+      ],
+      "dependencies": [],
+      "license": {
+        "type": "CC0-1.0",
+        "commercial_use": true
+      },
+      "provenance": {
+        "source": "native_voxel_generator_v1",
+        "author": "voxel-animation-studio",
+        "evidence_uri": ""
+      },
+      "archetype": "generic",
+      "physics": {
+        "category": "heavy_2h",
+        "mass_kg": 3.32,
+        "com_dist_m": 0.224,
+        "length_m": 0.8,
+        "grip_hands": 2,
+        "restitution": 0.28,
+        "embeds_on_hit": false,
+        "fragile_shatter": false,
+        "default_strike_speed_m_s": 8.5,
+        "impact_impulse_multiplier": 1.0
+      }
+    },
+    {
+      "asset_id": "prop_banner_emerald_37",
+      "version": "1.0.0",
+      "uri": "asset://props/prop_banner_emerald_37@1.0.0",
+      "content_sha256": "9f1d9c7e61f7cb33ee6c3a553771d2703a78cdb986afa69dde59a8170f370e2e",
+      "file_path": "assets/props/interactive/prop_banner_emerald_37.obj",
+      "type": "prop",
+      "format": "obj",
+      "rig_profile": null,
+      "tags": [
+        "prop",
+        "voxel",
+        "greedy_mesh",
+        "banner"
+      ],
+      "bounds_m": [
+        1.12,
+        0.48,
+        0.48
+      ],
+      "anchors": {
+        "interact": {
+          "position": [
+            0.0,
+            -0.32,
+            0.16
+          ]
+        }
+      },
+      "capabilities": [
+        "interact"
+      ],
+      "dependencies": [],
+      "license": {
+        "type": "CC0-1.0",
+        "commercial_use": true
+      },
+      "provenance": {
+        "source": "native_voxel_generator_v1",
+        "author": "voxel-animation-studio",
+        "evidence_uri": ""
+      },
+      "archetype": "generic",
+      "physics": {
+        "category": "heavy_2h",
+        "mass_kg": 4.64,
+        "com_dist_m": 0.314,
+        "length_m": 1.12,
+        "grip_hands": 2,
+        "restitution": 0.28,
+        "embeds_on_hit": false,
+        "fragile_shatter": false,
+        "default_strike_speed_m_s": 8.5,
+        "impact_impulse_multiplier": 1.0
+      }
+    },
+    {
+      "asset_id": "prop_tree_pine_38",
+      "version": "1.0.0",
+      "uri": "asset://props/prop_tree_pine_38@1.0.0",
+      "content_sha256": "082b5f7d4fd389de26a5bbfb7bd6941555858a193d6db8850ab4923679d43646",
+      "file_path": "assets/props/interactive/prop_tree_pine_38.obj",
+      "type": "prop",
+      "format": "obj",
+      "rig_profile": null,
+      "tags": [
+        "prop",
+        "voxel",
+        "greedy_mesh",
+        "tree"
+      ],
+      "bounds_m": [
+        0.8,
+        0.8,
+        1.44
+      ],
+      "anchors": {
+        "base": {
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "capabilities": [
+        "base"
+      ],
+      "dependencies": [],
+      "license": {
+        "type": "CC0-1.0",
+        "commercial_use": true
+      },
+      "provenance": {
+        "source": "native_voxel_generator_v1",
+        "author": "voxel-animation-studio",
+        "evidence_uri": ""
+      },
+      "archetype": "generic",
+      "physics": {
+        "category": "heavy_2h",
+        "mass_kg": 16.59,
+        "com_dist_m": 0.403,
+        "length_m": 1.44,
+        "grip_hands": 2,
+        "restitution": 0.28,
+        "embeds_on_hit": false,
+        "fragile_shatter": false,
+        "default_strike_speed_m_s": 8.5,
+        "impact_impulse_multiplier": 1.0
+      }
+    },
+    {
+      "asset_id": "prop_tree_oak_39",
+      "version": "1.0.0",
+      "uri": "asset://props/prop_tree_oak_39@1.0.0",
+      "content_sha256": "7729d82e5be73cdd4317805afc44fc197db4bb594bfb2f9ded27abb308df4fae",
+      "file_path": "assets/props/interactive/prop_tree_oak_39.obj",
+      "type": "prop",
+      "format": "obj",
+      "rig_profile": null,
+      "tags": [
+        "prop",
+        "voxel",
+        "greedy_mesh",
+        "tree"
+      ],
+      "bounds_m": [
+        0.8,
+        0.8,
+        1.44
+      ],
+      "anchors": {
+        "base": {
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "capabilities": [
+        "base"
+      ],
+      "dependencies": [],
+      "license": {
+        "type": "CC0-1.0",
+        "commercial_use": true
+      },
+      "provenance": {
+        "source": "native_voxel_generator_v1",
+        "author": "voxel-animation-studio",
+        "evidence_uri": ""
+      },
+      "archetype": "generic",
+      "physics": {
+        "category": "heavy_2h",
+        "mass_kg": 16.59,
+        "com_dist_m": 0.403,
+        "length_m": 1.44,
+        "grip_hands": 2,
+        "restitution": 0.28,
+        "embeds_on_hit": false,
+        "fragile_shatter": false,
+        "default_strike_speed_m_s": 8.5,
+        "impact_impulse_multiplier": 1.0
+      }
+    },
+    {
+      "asset_id": "prop_bush_berry_40",
+      "version": "1.0.0",
+      "uri": "asset://props/prop_bush_berry_40@1.0.0",
+      "content_sha256": "94aae220bb244ccd7d770eddc6ab8b8c7e55e2a6d1769f3013257b56296bbac2",
+      "file_path": "assets/props/interactive/prop_bush_berry_40.obj",
+      "type": "prop",
+      "format": "obj",
+      "rig_profile": null,
+      "tags": [
+        "prop",
+        "voxel",
+        "greedy_mesh",
+        "bush"
+      ],
+      "bounds_m": [
+        0.8,
+        0.8,
+        0.96
+      ],
+      "anchors": {
+        "interact": {
+          "position": [
+            0.0,
+            -0.48,
+            0.4
+          ]
+        }
+      },
+      "capabilities": [
+        "interact"
+      ],
+      "dependencies": [],
+      "license": {
+        "type": "CC0-1.0",
+        "commercial_use": true
+      },
+      "provenance": {
+        "source": "native_voxel_generator_v1",
+        "author": "voxel-animation-studio",
+        "evidence_uri": ""
+      },
+      "archetype": "generic",
+      "physics": {
+        "category": "heavy_2h",
+        "mass_kg": 11.06,
+        "com_dist_m": 0.269,
+        "length_m": 0.96,
+        "grip_hands": 2,
+        "restitution": 0.28,
+        "embeds_on_hit": false,
+        "fragile_shatter": false,
+        "default_strike_speed_m_s": 8.5,
+        "impact_impulse_multiplier": 1.0
+      }
+    },
+    {
+      "asset_id": "prop_rock_mossy_41",
+      "version": "1.0.0",
+      "uri": "asset://props/prop_rock_mossy_41@1.0.0",
+      "content_sha256": "635e4db5bf989782c7ea7fbacce0b5ff535c714cb9c3b33bf223320b9fa3b4dc",
+      "file_path": "assets/props/interactive/prop_rock_mossy_41.obj",
+      "type": "prop",
+      "format": "obj",
+      "rig_profile": null,
+      "tags": [
+        "prop",
+        "voxel",
+        "greedy_mesh",
+        "rock"
+      ],
+      "bounds_m": [
+        1.12,
+        0.48,
+        0.48
+      ],
+      "anchors": {
+        "interact": {
+          "position": [
+            0.0,
+            -0.32,
+            0.16
+          ]
+        }
+      },
+      "capabilities": [
+        "interact"
+      ],
+      "dependencies": [],
+      "license": {
+        "type": "CC0-1.0",
+        "commercial_use": true
+      },
+      "provenance": {
+        "source": "native_voxel_generator_v1",
+        "author": "voxel-animation-studio",
+        "evidence_uri": ""
+      },
+      "archetype": "generic",
+      "physics": {
+        "category": "heavy_2h",
+        "mass_kg": 4.64,
+        "com_dist_m": 0.314,
+        "length_m": 1.12,
+        "grip_hands": 2,
+        "restitution": 0.28,
+        "embeds_on_hit": false,
+        "fragile_shatter": false,
+        "default_strike_speed_m_s": 8.5,
+        "impact_impulse_multiplier": 1.0
+      }
+    },
+    {
+      "asset_id": "prop_boulder_granite_42",
+      "version": "1.0.0",
+      "uri": "asset://props/prop_boulder_granite_42@1.0.0",
+      "content_sha256": "1e457d5fa2f7201629567981e01d2c754b8338700652af6a9e2424ea4aa09fd4",
+      "file_path": "assets/props/interactive/prop_boulder_granite_42.obj",
+      "type": "prop",
+      "format": "obj",
+      "rig_profile": null,
+      "tags": [
+        "prop",
+        "voxel",
+        "greedy_mesh",
+        "boulder"
+      ],
+      "bounds_m": [
+        0.48,
+        0.8,
+        0.8
+      ],
+      "anchors": {
+        "interact": {
+          "position": [
+            0.0,
+            -0.48,
+            0.32
+          ]
+        }
+      },
+      "capabilities": [
+        "interact"
+      ],
+      "dependencies": [],
+      "license": {
+        "type": "CC0-1.0",
+        "commercial_use": true
+      },
+      "provenance": {
+        "source": "native_voxel_generator_v1",
+        "author": "voxel-animation-studio",
+        "evidence_uri": ""
+      },
+      "archetype": "generic",
+      "physics": {
+        "category": "burden",
+        "mass_kg": 42.0,
+        "com_dist_m": 0.35,
+        "length_m": 0.8,
+        "grip_hands": 2,
+        "restitution": 0.12,
+        "embeds_on_hit": false,
+        "fragile_shatter": false,
+        "default_strike_speed_m_s": 4.5,
+        "impact_impulse_multiplier": 1.0
+      }
+    },
+    {
+      "asset_id": "prop_mushroom_glow_43",
+      "version": "1.0.0",
+      "uri": "asset://props/prop_mushroom_glow_43@1.0.0",
+      "content_sha256": "3f1c4c87af2cb58e7c716a48986e9d9b247f7de777f1c735a8b34b0594e829bd",
+      "file_path": "assets/props/interactive/prop_mushroom_glow_43.obj",
+      "type": "prop",
+      "format": "obj",
+      "rig_profile": null,
+      "tags": [
+        "prop",
+        "voxel",
+        "greedy_mesh",
+        "mushroom"
+      ],
+      "bounds_m": [
+        0.8,
+        0.48,
+        0.8
+      ],
+      "anchors": {
+        "interact": {
+          "position": [
+            0.0,
+            -0.32,
+            0.32
+          ]
+        }
+      },
+      "capabilities": [
+        "interact"
+      ],
+      "dependencies": [],
+      "license": {
+        "type": "CC0-1.0",
+        "commercial_use": true
+      },
+      "provenance": {
+        "source": "native_voxel_generator_v1",
+        "author": "voxel-animation-studio",
+        "evidence_uri": ""
+      },
+      "archetype": "generic",
+      "physics": {
+        "category": "heavy_2h",
+        "mass_kg": 5.53,
+        "com_dist_m": 0.224,
+        "length_m": 0.8,
+        "grip_hands": 2,
+        "restitution": 0.28,
+        "embeds_on_hit": false,
+        "fragile_shatter": false,
+        "default_strike_speed_m_s": 8.5,
+        "impact_impulse_multiplier": 1.0
+      }
+    },
+    {
+      "asset_id": "prop_gravestone_moss_44",
+      "version": "1.0.0",
+      "uri": "asset://props/prop_gravestone_moss_44@1.0.0",
+      "content_sha256": "82506ad944a7df763f60856d1834c9aeffef4f9575942276b4655656b95a757b",
+      "file_path": "assets/props/interactive/prop_gravestone_moss_44.obj",
+      "type": "prop",
+      "format": "obj",
+      "rig_profile": null,
+      "tags": [
+        "prop",
+        "voxel",
+        "greedy_mesh",
+        "gravestone"
+      ],
+      "bounds_m": [
+        0.48,
+        0.48,
+        0.96
+      ],
+      "anchors": {
+        "interact": {
+          "position": [
+            0.0,
+            -0.32,
+            0.4
+          ]
+        }
+      },
+      "capabilities": [
+        "interact"
+      ],
+      "dependencies": [],
+      "license": {
+        "type": "CC0-1.0",
+        "commercial_use": true
+      },
+      "provenance": {
+        "source": "native_voxel_generator_v1",
+        "author": "voxel-animation-studio",
+        "evidence_uri": ""
+      },
+      "archetype": "generic",
+      "physics": {
+        "category": "heavy_2h",
+        "mass_kg": 3.98,
+        "com_dist_m": 0.269,
+        "length_m": 0.96,
+        "grip_hands": 2,
+        "restitution": 0.28,
+        "embeds_on_hit": false,
+        "fragile_shatter": false,
+        "default_strike_speed_m_s": 8.5,
+        "impact_impulse_multiplier": 1.0
+      }
+    },
+    {
+      "asset_id": "prop_cart_wooden_45",
+      "version": "1.0.0",
+      "uri": "asset://props/prop_cart_wooden_45@1.0.0",
+      "content_sha256": "01d9f247fac3c2510e6de62f709e148ecb2b737fda0740baa0ec4a8b49f4eff9",
+      "file_path": "assets/props/interactive/prop_cart_wooden_45.obj",
+      "type": "prop",
+      "format": "obj",
+      "rig_profile": null,
+      "tags": [
+        "prop",
+        "voxel",
+        "greedy_mesh",
+        "cart"
+      ],
+      "bounds_m": [
+        1.12,
+        0.8,
+        0.96
+      ],
+      "anchors": {
+        "interact": {
+          "position": [
+            0.0,
+            -0.48,
+            0.4
+          ]
+        }
+      },
+      "capabilities": [
+        "interact"
+      ],
+      "dependencies": [],
+      "license": {
+        "type": "CC0-1.0",
+        "commercial_use": true
+      },
+      "provenance": {
+        "source": "native_voxel_generator_v1",
+        "author": "voxel-animation-studio",
+        "evidence_uri": ""
+      },
+      "archetype": "generic",
+      "physics": {
+        "category": "heavy_2h",
+        "mass_kg": 15.48,
+        "com_dist_m": 0.314,
+        "length_m": 1.12,
+        "grip_hands": 2,
+        "restitution": 0.28,
+        "embeds_on_hit": false,
+        "fragile_shatter": false,
+        "default_strike_speed_m_s": 8.5,
+        "impact_impulse_multiplier": 1.0
+      }
+    },
+    {
+      "asset_id": "prop_ladder_wood_46",
+      "version": "1.0.0",
+      "uri": "asset://props/prop_ladder_wood_46@1.0.0",
+      "content_sha256": "15b0a8d3e6e7773eb26cf7848b1dda2746de675e0395ebbb0dae155c15b17548",
+      "file_path": "assets/props/interactive/prop_ladder_wood_46.obj",
+      "type": "prop",
+      "format": "obj",
+      "rig_profile": null,
+      "tags": [
+        "prop",
+        "voxel",
+        "greedy_mesh",
+        "ladder"
+      ],
+      "bounds_m": [
+        1.12,
+        0.48,
+        0.96
+      ],
+      "anchors": {
+        "interact": {
+          "position": [
+            0.0,
+            -0.32,
+            0.4
+          ]
+        }
+      },
+      "capabilities": [
+        "interact"
+      ],
+      "dependencies": [],
+      "license": {
+        "type": "CC0-1.0",
+        "commercial_use": true
+      },
+      "provenance": {
+        "source": "native_voxel_generator_v1",
+        "author": "voxel-animation-studio",
+        "evidence_uri": ""
+      },
+      "archetype": "generic",
+      "physics": {
+        "category": "heavy_2h",
+        "mass_kg": 9.29,
+        "com_dist_m": 0.314,
+        "length_m": 1.12,
+        "grip_hands": 2,
+        "restitution": 0.28,
+        "embeds_on_hit": false,
+        "fragile_shatter": false,
+        "default_strike_speed_m_s": 8.5,
+        "impact_impulse_multiplier": 1.0
+      }
+    },
+    {
+      "asset_id": "prop_window_frame_47",
+      "version": "1.0.0",
+      "uri": "asset://props/prop_window_frame_47@1.0.0",
+      "content_sha256": "bbb4bdd83d7003ebcf6ee5a758fedd4daf93ad993e54198cf5c2a0f39b955ccd",
+      "file_path": "assets/props/interactive/prop_window_frame_47.obj",
+      "type": "prop",
+      "format": "obj",
+      "rig_profile": null,
+      "tags": [
+        "prop",
+        "voxel",
+        "greedy_mesh",
+        "window"
+      ],
+      "bounds_m": [
+        0.8,
+        0.48,
+        0.8
+      ],
+      "anchors": {
+        "interact": {
+          "position": [
+            0.0,
+            -0.32,
+            0.32
+          ]
+        }
+      },
+      "capabilities": [
+        "interact"
+      ],
+      "dependencies": [],
+      "license": {
+        "type": "CC0-1.0",
+        "commercial_use": true
+      },
+      "provenance": {
+        "source": "native_voxel_generator_v1",
+        "author": "voxel-animation-studio",
+        "evidence_uri": ""
+      },
+      "archetype": "generic",
+      "physics": {
+        "category": "heavy_2h",
+        "mass_kg": 5.53,
+        "com_dist_m": 0.224,
+        "length_m": 0.8,
+        "grip_hands": 2,
+        "restitution": 0.28,
+        "embeds_on_hit": false,
+        "fragile_shatter": false,
+        "default_strike_speed_m_s": 8.5,
+        "impact_impulse_multiplier": 1.0
+      }
+    },
+    {
+      "asset_id": "prop_chimney_brick_48",
+      "version": "1.0.0",
+      "uri": "asset://props/prop_chimney_brick_48@1.0.0",
+      "content_sha256": "6884501f4ac75ed8d1064fe0e1885a87064f1247d7700893fd98139f2a3aad76",
+      "file_path": "assets/props/interactive/prop_chimney_brick_48.obj",
+      "type": "prop",
+      "format": "obj",
+      "rig_profile": null,
+      "tags": [
+        "prop",
+        "voxel",
+        "greedy_mesh",
+        "chimney"
+      ],
+      "bounds_m": [
+        0.48,
+        0.8,
+        0.8
+      ],
+      "anchors": {
+        "interact": {
+          "position": [
+            0.0,
+            -0.48,
+            0.32
+          ]
+        }
+      },
+      "capabilities": [
+        "interact"
+      ],
+      "dependencies": [],
+      "license": {
+        "type": "CC0-1.0",
+        "commercial_use": true
+      },
+      "provenance": {
+        "source": "native_voxel_generator_v1",
+        "author": "voxel-animation-studio",
+        "evidence_uri": ""
+      },
+      "archetype": "generic",
+      "physics": {
+        "category": "heavy_2h",
+        "mass_kg": 5.53,
+        "com_dist_m": 0.224,
+        "length_m": 0.8,
+        "grip_hands": 2,
+        "restitution": 0.28,
+        "embeds_on_hit": false,
+        "fragile_shatter": false,
+        "default_strike_speed_m_s": 8.5,
+        "impact_impulse_multiplier": 1.0
+      }
+    },
+    {
+      "asset_id": "prop_pillar_stone_49",
+      "version": "1.0.0",
+      "uri": "asset://props/prop_pillar_stone_49@1.0.0",
+      "content_sha256": "85ab07931bc1debff46238c31d60045421eccc9d2d2e57dd9cc547bde1b8f9d6",
+      "file_path": "assets/props/interactive/prop_pillar_stone_49.obj",
+      "type": "prop",
+      "format": "obj",
+      "rig_profile": null,
+      "tags": [
+        "prop",
+        "voxel",
+        "greedy_mesh",
+        "pillar"
+      ],
+      "bounds_m": [
+        1.12,
+        0.48,
+        0.96
+      ],
+      "anchors": {
+        "interact": {
+          "position": [
+            0.0,
+            -0.32,
+            0.4
+          ]
+        }
+      },
+      "capabilities": [
+        "interact"
+      ],
+      "dependencies": [],
+      "license": {
+        "type": "CC0-1.0",
+        "commercial_use": true
+      },
+      "provenance": {
+        "source": "native_voxel_generator_v1",
+        "author": "voxel-animation-studio",
+        "evidence_uri": ""
+      },
+      "archetype": "generic",
+      "physics": {
+        "category": "heavy_2h",
+        "mass_kg": 9.29,
+        "com_dist_m": 0.314,
+        "length_m": 1.12,
+        "grip_hands": 2,
+        "restitution": 0.28,
+        "embeds_on_hit": false,
+        "fragile_shatter": false,
+        "default_strike_speed_m_s": 8.5,
+        "impact_impulse_multiplier": 1.0
+      }
+    },
+    {
+      "asset_id": "prop_bell_bronze_50",
+      "version": "1.0.0",
+      "uri": "asset://props/prop_bell_bronze_50@1.0.0",
+      "content_sha256": "6e4e3ea17dfa598a6e2b802e736a740acab7a13accc08ee36a5edc63cfebe13e",
+      "file_path": "assets/props/interactive/prop_bell_bronze_50.obj",
+      "type": "prop",
+      "format": "obj",
+      "rig_profile": null,
+      "tags": [
+        "prop",
+        "voxel",
+        "greedy_mesh",
+        "bell"
+      ],
+      "bounds_m": [
+        0.8,
+        0.8,
+        0.48
+      ],
+      "anchors": {
+        "interact": {
+          "position": [
+            0.0,
+            -0.48,
+            0.16
+          ]
+        }
+      },
+      "capabilities": [
+        "interact"
+      ],
+      "dependencies": [],
+      "license": {
+        "type": "CC0-1.0",
+        "commercial_use": true
+      },
+      "provenance": {
+        "source": "native_voxel_generator_v1",
+        "author": "voxel-animation-studio",
+        "evidence_uri": ""
+      },
+      "archetype": "generic",
+      "physics": {
+        "category": "heavy_2h",
+        "mass_kg": 5.53,
+        "com_dist_m": 0.224,
+        "length_m": 0.8,
+        "grip_hands": 2,
+        "restitution": 0.28,
+        "embeds_on_hit": false,
+        "fragile_shatter": false,
+        "default_strike_speed_m_s": 8.5,
+        "impact_impulse_multiplier": 1.0
+      }
+    },
+    {
+      "asset_id": "iron_knight_006",
+      "type": "character",
+      "version": "1.0.0",
+      "uri": "asset://characters/iron_knight_006@1.0.0",
+      "file_path": "assets/characters/iron_knight_006/iron_knight_006.blend",
+      "format": "blend",
+      "content_sha256": "9a2426c6746aed902085ed3873b20e2042c825420257fc003fb2ad0738009a29",
+      "rig_profile": "voxel_humanoid_v1",
+      "bounds_m": [
+        0.95,
+        0.62,
+        1.92
+      ],
+      "capabilities": [
+        "locomotion",
+        "facial_rig",
+        "weapon_sockets",
+        "layered_armor_3d"
+      ],
+      "dependencies": [],
+      "anchors": {
+        "hand_r": {
+          "bone": "forearm_r",
+          "position": [
+            0.36,
+            0.0,
+            0.72
+          ]
+        },
+        "hand_l": {
+          "bone": "forearm_l",
+          "position": [
+            -0.36,
+            0.0,
+            0.72
+          ]
+        },
+        "head": {
+          "bone": "head",
+          "position": [
+            0.0,
+            0.0,
+            1.62
+          ]
+        }
+      },
+      "tags": [
+        "knight",
+        "armor",
+        "heroic",
+        "iron",
+        "warrior",
+        "medieval"
+      ],
+      "license": {
+        "type": "CC0-1.0",
+        "commercial_use": true
+      },
+      "provenance": {
+        "source": "procedural_heroic_voxel",
+        "author": "Voxel Animation Studio",
+        "evidence_uri": "local://heroic_voxel_builder"
+      },
+      "archetype": "plate_vanguard"
+    },
+    {
+      "asset_id": "prop_greatsword_iron_07",
+      "type": "prop",
+      "version": "1.0.0",
+      "uri": "asset://props/prop_greatsword_iron_07@1.0.0",
+      "file_path": "assets/props/prop_greatsword_iron_07/prop_greatsword_iron_07.blend",
+      "format": "blend",
+      "content_sha256": "709b35565babc3e4c6eaf3d9fa3ed4474629b4b5cecbce783abb162e24c25394",
+      "bounds_m": [
+        0.12,
+        1.68,
+        0.44
+      ],
+      "capabilities": [
+        "hand_socket"
+      ],
+      "dependencies": [],
+      "anchors": {
+        "grip": {
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "tags": [
+        "sword",
+        "greatsword",
+        "weapon",
+        "iron",
+        "medieval"
+      ],
+      "license": {
+        "type": "CC0-1.0",
+        "commercial_use": true
+      },
+      "provenance": {
+        "source": "procedural_heroic_voxel",
+        "author": "Voxel Animation Studio",
+        "evidence_uri": "local://heroic_voxel_builder"
+      },
+      "archetype": "greatsword_blend",
+      "physics": {
+        "category": "heavy_2h",
+        "mass_kg": 4.4,
+        "com_dist_m": 0.48,
+        "length_m": 1.58,
+        "grip_hands": 2,
+        "restitution": 0.15,
+        "embeds_on_hit": false,
+        "fragile_shatter": false,
+        "default_strike_speed_m_s": 13.5,
+        "impact_impulse_multiplier": 1.0
+      }
+    },
+    {
+      "asset_id": "prop_tower_shield_crest_08",
+      "type": "prop",
+      "version": "1.0.0",
+      "uri": "asset://props/prop_tower_shield_crest_08@1.0.0",
+      "file_path": "assets/props/prop_tower_shield_crest_08/prop_tower_shield_crest_08.blend",
+      "format": "blend",
+      "content_sha256": "2ba4846012b7c38bfff823152759747ba5c473f269d7c6bd4330ae09619d732d",
+      "bounds_m": [
+        0.18,
+        0.78,
+        1.38
+      ],
+      "capabilities": [
+        "hand_socket"
+      ],
+      "dependencies": [],
+      "anchors": {
+        "grip": {
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "tags": [
+        "shield",
+        "tower_shield",
+        "armor",
+        "crest",
+        "medieval"
+      ],
+      "license": {
+        "type": "CC0-1.0",
+        "commercial_use": true
+      },
+      "provenance": {
+        "source": "procedural_heroic_voxel",
+        "author": "Voxel Animation Studio",
+        "evidence_uri": "local://heroic_voxel_builder"
+      },
+      "archetype": "shield_blend",
+      "physics": {
+        "category": "shield_tower",
+        "mass_kg": 7.8,
+        "com_dist_m": 0.18,
+        "length_m": 1.34,
+        "grip_hands": 1,
+        "restitution": 0.2,
+        "embeds_on_hit": false,
+        "fragile_shatter": false,
+        "default_strike_speed_m_s": 5.5,
+        "impact_impulse_multiplier": 1.0
+      }
+    },
+    {
+      "asset_id": "fortress_gate_011",
+      "type": "environment",
+      "version": "1.0.0",
+      "uri": "asset://environments/fortress_gate_011@1.0.0",
+      "file_path": "assets/environments/fortress_gate_011/fortress_gate_011.blend",
+      "format": "blend",
+      "content_sha256": "5c144af64575e3d5d794e163923e678bd4409addb1db583470709c96cdacc5c6",
+      "bounds_m": [
+        42.0,
+        44.0,
+        14.0
+      ],
+      "capabilities": [
+        "door_open",
+        "godrays_ready",
+        "practical_lanterns"
+      ],
+      "dependencies": [],
+      "anchors": {
+        "front_door": {
+          "position": [
+            0.4,
+            7.2,
+            2.2
+          ]
+        },
+        "door_handle": {
+          "position": [
+            0.4,
+            11.9,
+            1.05
+          ],
+          "hinge_object": "prop_front_door"
+        },
+        "courtyard_center": {
+          "position": [
+            0.0,
+            -1.5,
+            0.0
+          ]
+        },
+        "interior_focal": {
+          "position": [
+            0.4,
+            14.5,
+            1.8
+          ]
+        }
+      },
+      "tags": [
+        "fortress",
+        "castle",
+        "citadel",
+        "gatehouse",
+        "medieval",
+        "towers"
+      ],
+      "license": {
+        "type": "CC0-1.0",
+        "commercial_use": true
+      },
+      "provenance": {
+        "source": "procedural_heroic_voxel",
+        "author": "Voxel Animation Studio",
+        "evidence_uri": "local://heroic_voxel_builder"
+      },
+      "archetype": "fortress_stone"
+    },
+    {
+      "asset_id": "warhorse_mount_001",
+      "type": "character",
+      "version": "1.0.0",
+      "uri": "asset://characters/warhorse_mount_001@1.0.0",
+      "file_path": "assets/characters/warhorse_mount_001/warhorse_mount_001.blend",
+      "format": "blend",
+      "content_sha256": "1d2c55ad0e9957a368df0ceb792afbea9e42be2ef3ac75e317e3c491b26006d8",
+      "rig_profile": "voxel_quadruped_v1",
+      "bounds_m": [
+        0.65,
+        1.55,
+        1.72
+      ],
+      "capabilities": [
+        "locomotion",
+        "mount_saddle"
+      ],
+      "dependencies": [],
+      "anchors": {
+        "saddle": {
+          "bone": "saddle",
+          "position": [
+            0.0,
+            -0.06,
+            1.28
+          ]
+        }
+      },
+      "tags": [
+        "horse",
+        "warhorse",
+        "mount",
+        "steed",
+        "quadruped",
+        "medieval"
+      ],
+      "license": {
+        "type": "CC0-1.0",
+        "commercial_use": true
+      },
+      "provenance": {
+        "source": "mob_and_mount_builder",
+        "author": "Voxel Animation Studio",
+        "evidence_uri": "local://mob_and_mount_builder"
+      },
+      "archetype": "quadruped_mount"
+    },
+    {
+      "asset_id": "skeleton_archer_007",
+      "type": "character",
+      "version": "1.0.0",
+      "uri": "asset://characters/skeleton_archer_007@1.0.0",
+      "file_path": "assets/characters/skeleton_archer_007/skeleton_archer_007.blend",
+      "format": "blend",
+      "content_sha256": "1a6ce9b83160b1d5be8bdb59b2e3f573b62a9e1ec7a536bed46fbb2d64b3b13c",
+      "rig_profile": "voxel_humanoid_v1",
+      "bounds_m": [
+        0.72,
+        0.45,
+        1.82
+      ],
+      "capabilities": [
+        "locomotion",
+        "weapon_sockets",
+        "undead_mob"
+      ],
+      "dependencies": [],
+      "anchors": {
+        "hand_r": {
+          "bone": "forearm_r",
+          "position": [
+            0.32,
+            0.0,
+            0.68
+          ]
+        },
+        "hand_l": {
+          "bone": "forearm_l",
+          "position": [
+            -0.32,
+            0.0,
+            0.68
+          ]
+        }
+      },
+      "tags": [
+        "skeleton",
+        "archer",
+        "undead",
+        "mob",
+        "monster"
+      ],
+      "license": {
+        "type": "CC0-1.0",
+        "commercial_use": true
+      },
+      "provenance": {
+        "source": "mob_and_mount_builder",
+        "author": "Voxel Animation Studio",
+        "evidence_uri": "local://mob_and_mount_builder"
+      },
+      "archetype": "mail_infantry"
+    },
+    {
+      "asset_id": "enderman_shadow_008",
+      "type": "character",
+      "version": "1.0.0",
+      "uri": "asset://characters/enderman_shadow_008@1.0.0",
+      "file_path": "assets/characters/enderman_shadow_008/enderman_shadow_008.blend",
+      "format": "blend",
+      "content_sha256": "df1e25f20d1477ac30ebb922aec9b164590e124c42eac6bb749be6c587c48654",
+      "rig_profile": "voxel_humanoid_v1",
+      "bounds_m": [
+        0.75,
+        0.45,
+        2.48
+      ],
+      "capabilities": [
+        "locomotion",
+        "facial_rig",
+        "void_mob"
+      ],
+      "dependencies": [],
+      "anchors": {
+        "head": {
+          "bone": "head",
+          "position": [
+            0.0,
+            0.0,
+            2.15
+          ]
+        }
+      },
+      "tags": [
+        "enderman",
+        "void",
+        "shadow",
+        "mob",
+        "monster"
+      ],
+      "license": {
+        "type": "CC0-1.0",
+        "commercial_use": true
+      },
+      "provenance": {
+        "source": "mob_and_mount_builder",
+        "author": "Voxel Animation Studio",
+        "evidence_uri": "local://mob_and_mount_builder"
+      },
+      "archetype": "colossal_boss"
+    },
+    {
+      "asset_id": "iron_golem_boss_009",
+      "type": "character",
+      "version": "1.0.0",
+      "uri": "asset://characters/iron_golem_boss_009@1.0.0",
+      "file_path": "assets/characters/iron_golem_boss_009/iron_golem_boss_009.blend",
+      "format": "blend",
+      "content_sha256": "0a630b90a8ed9f09fe6837c1d478e6114a2f2ec56f2e8e23ccb80ef92c950f87",
+      "rig_profile": "voxel_giant_boss_v1",
+      "bounds_m": [
+        1.65,
+        0.95,
+        2.85
+      ],
+      "capabilities": [
+        "locomotion",
+        "heavy_slam",
+        "giant_boss"
+      ],
+      "dependencies": [],
+      "anchors": {
+        "head": {
+          "bone": "head",
+          "position": [
+            0.0,
+            0.0,
+            2.55
+          ]
+        }
+      },
+      "tags": [
+        "golem",
+        "boss",
+        "giant",
+        "guardian",
+        "iron",
+        "monster"
+      ],
+      "license": {
+        "type": "CC0-1.0",
+        "commercial_use": true
+      },
+      "provenance": {
+        "source": "mob_and_mount_builder",
+        "author": "Voxel Animation Studio",
+        "evidence_uri": "local://mob_and_mount_builder"
+      },
+      "archetype": "colossal_boss"
+    },
+    {
+      "asset_id": "prop_recurve_bow_09",
+      "type": "prop",
+      "version": "1.0.0",
+      "uri": "asset://props/prop_recurve_bow_09@1.0.0",
+      "file_path": "assets/props/prop_recurve_bow_09/prop_recurve_bow_09.blend",
+      "format": "blend",
+      "content_sha256": "3a1d52174a181c7a9052023106515b6dde0f62d2c08750a7cd21ba81f15208db",
+      "bounds_m": [
+        0.12,
+        0.85,
+        1.18
+      ],
+      "capabilities": [
+        "hand_socket"
+      ],
+      "dependencies": [],
+      "anchors": {
+        "grip": {
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "tags": [
+        "bow",
+        "arrow",
+        "weapon",
+        "archer",
+        "ranged"
+      ],
+      "license": {
+        "type": "CC0-1.0",
+        "commercial_use": true
+      },
+      "provenance": {
+        "source": "mob_and_mount_builder",
+        "author": "Voxel Animation Studio",
+        "evidence_uri": "local://mob_and_mount_builder"
+      },
+      "archetype": "bow",
+      "physics": {
+        "category": "projectile_sharp",
+        "mass_kg": 0.068,
+        "com_dist_m": 0.34,
+        "length_m": 0.82,
+        "grip_hands": 1,
+        "restitution": 0.08,
+        "embeds_on_hit": true,
+        "fragile_shatter": false,
+        "default_strike_speed_m_s": 52.0,
+        "impact_impulse_multiplier": 2.6
+      }
+    },
+    {
+      "asset_id": "custom_crown_hero_01",
+      "type": "character",
+      "version": "1.0.0",
+      "uri": "asset://characters/custom_crown_hero_01@1.0.0",
+      "file_path": "assets/characters/custom/custom_crown_hero_01/custom_crown_hero_01.blend",
+      "format": "blend",
+      "content_sha256": "508a9428008fa9291a86d7cea54bc7e1d7631fe0c4e66b8900f3b49fdb4f8b5a",
+      "rig_profile": "voxel_humanoid_v1",
+      "bounds_m": [
+        0.75,
+        0.45,
+        1.82
+      ],
+      "capabilities": [
+        "locomotion",
+        "facial_rig",
+        "weapon_sockets",
+        "custom_skin_2layer"
+      ],
+      "dependencies": [],
+      "anchors": {
+        "hand_r": {
+          "bone": "forearm_r",
+          "position": [
+            0.34,
+            0.0,
+            0.68
+          ]
+        },
+        "hand_l": {
+          "bone": "forearm_l",
+          "position": [
+            -0.34,
+            0.0,
+            0.68
+          ]
+        },
+        "head": {
+          "bone": "head",
+          "position": [
+            0.0,
+            0.0,
+            1.58
+          ]
+        }
+      },
+      "tags": [
+        "custom_skin",
+        "dual_layer"
+      ],
+      "license": {
+        "type": "CC0-1.0",
+        "commercial_use": true
+      },
+      "provenance": {
+        "source": "skin_to_rig_factory_v1",
+        "author": "Voxel Animation Studio Skin Factory",
+        "evidence_uri": "skin://custom_crown_hero_01.png"
+      },
+      "archetype": "civilian_cloth"
+    },
+    {
+      "asset_id": "test_dual_skin_hero",
+      "type": "character",
+      "version": "1.0.0",
+      "uri": "asset://characters/test_dual_skin_hero@1.0.0",
+      "file_path": "assets/characters/custom/test_dual_skin_hero/test_dual_skin_hero.blend",
+      "format": "blend",
+      "content_sha256": "d7e354a6fdbc3abe39bdd12ea923e20c31b143de7e7e16e7f211ebeb20a80d0e",
+      "rig_profile": "voxel_humanoid_v2",
+      "bounds_m": [
+        0.75,
+        0.45,
+        1.82
+      ],
+      "capabilities": [
+        "locomotion",
+        "facial_rig",
+        "recessed_face_v2",
+        "viseme_shapekeys",
+        "weapon_sockets",
+        "articulated_hands",
+        "custom_skin_2layer"
+      ],
+      "dependencies": [],
+      "anchors": {
+        "hand_r": {
+          "bone": "forearm_r",
+          "position": [
+            0.34,
+            0.0,
+            0.68
+          ]
+        },
+        "hand_l": {
+          "bone": "forearm_l",
+          "position": [
+            -0.34,
+            0.0,
+            0.68
+          ]
+        },
+        "head": {
+          "bone": "head",
+          "position": [
+            0.0,
+            0.0,
+            1.58
+          ]
+        }
+      },
+      "tags": [
+        "custom_skin",
+        "dual_layer"
+      ],
+      "license": {
+        "type": "CC0-1.0",
+        "commercial_use": true
+      },
+      "provenance": {
+        "source": "skin_to_rig_factory_v1",
+        "author": "Voxel Animation Studio Skin Factory",
+        "evidence_uri": "skin://test_dual_skin_hero.png"
+      },
+      "archetype": "civilian_cloth"
+    },
+    {
+      "asset_id": "prop_delete_beam_01",
+      "version": "1.0.0",
+      "uri": "asset://props/prop_delete_beam_01@1.0.0",
+      "content_sha256": "ec017f4f490f4bf9feafd999f64b377840c81c1e3cb35fa50c8928fb8d1e1222",
+      "file_path": "assets/props/interactive/prop_delete_beam_01.blend",
+      "type": "prop",
+      "format": "blend",
+      "rig_profile": null,
+      "archetype": "vfx_prop",
+      "tags": [
+        "beam",
+        "delete",
+        "laser",
+        "scavenger"
+      ],
+      "bounds_m": [
+        0.85,
+        4.6,
+        0.85
+      ],
+      "anchors": {
+        "grip": {
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "capabilities": [
+        "prop_interaction"
+      ],
+      "dependencies": [],
+      "license": {
+        "type": "CC0-1.0",
+        "commercial_use": true
+      },
+      "provenance": {
+        "source": "baitong_ep01_procedural_foundry",
+        "author": "Voxel Animation Studio",
+        "evidence_uri": "local://build_baitong_ep01_assets"
+      }
+    },
+    {
+      "asset_id": "prop_beam_deflect_01",
+      "version": "1.0.0",
+      "uri": "asset://props/prop_beam_deflect_01@1.0.0",
+      "content_sha256": "29db4c5338e515e936b5ef9b7eb4b2064aea99836268304ebf918f03b657259e",
+      "file_path": "assets/props/interactive/prop_beam_deflect_01.blend",
+      "type": "prop",
+      "format": "blend",
+      "rig_profile": null,
+      "archetype": "vfx_prop",
+      "tags": [
+        "beam",
+        "deflect",
+        "null_pointer",
+        "glitch"
+      ],
+      "bounds_m": [
+        2.4,
+        4.2,
+        1.2
+      ],
+      "anchors": {
+        "grip": {
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "capabilities": [
+        "prop_interaction"
+      ],
+      "dependencies": [],
+      "license": {
+        "type": "CC0-1.0",
+        "commercial_use": true
+      },
+      "provenance": {
+        "source": "baitong_ep01_procedural_foundry",
+        "author": "Voxel Animation Studio",
+        "evidence_uri": "local://build_baitong_ep01_assets"
+      }
+    },
+    {
+      "asset_id": "bench_vanilla_forest_01",
+      "version": "1.0.0",
+      "uri": "asset://environments/bench_vanilla_forest_01@1.0.0",
+      "content_sha256": "a9d298936c214dd0e1fcc5421e3080a36ad6a7b006c98109c501f6354d2ea078",
+      "file_path": "assets/environments/buildings/bench_vanilla_forest_01.blend",
+      "type": "environment",
+      "format": "blend",
+      "rig_profile": null,
+      "tags": [
+        "minecraft_import",
+        "anvil_mca",
+        "uv_atlas_16px",
+        "daylight_clear",
+        "normalized_zup"
+      ],
+      "bounds_m": [
+        25.0,
+        25.0,
+        13.0
+      ],
+      "anchors": {
+        "stand_point": {
+          "position": [
+            0.0,
+            -2.5,
+            0.0
+          ],
+          "forward": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        }
+      },
+      "capabilities": [
+        "stand_point"
+      ],
+      "dependencies": [],
+      "license": {
+        "type": "CC0-1.0",
+        "commercial_use": true
+      },
+      "provenance": {
+        "source": "minecraft_anvil_importer",
+        "author": "bench_vanilla_forest_01",
+        "evidence_uri": ""
+      }
+    },
+    {
+      "asset_id": "entity_000_v2",
+      "type": "character",
+      "version": "2.0.0",
+      "uri": "asset://characters/entity_000_v2@2.0.0",
+      "file_path": "assets/characters/entity_000_v2/entity_000_v2.blend",
+      "format": "blend",
+      "content_sha256": "5ee6bea288602a521d2eefdd717f2b46b03c54d9c618142c90470cf3630a36f6",
+      "rig_profile": "voxel_humanoid_v2",
+      "archetype": "explorer_hero",
+      "bounds_m": [
+        0.88,
+        0.56,
+        1.86
+      ],
+      "capabilities": [
+        "locomotion",
+        "facial_rig",
+        "recessed_face_v2",
+        "viseme_shapekeys",
+        "weapon_sockets",
+        "articulated_hands"
+      ],
+      "dependencies": [],
+      "anchors": {
+        "hand_r": {
+          "bone": "forearm_r",
+          "position": [
+            0.34,
+            0.0,
+            0.68
+          ]
+        },
+        "hand_l": {
+          "bone": "forearm_l",
+          "position": [
+            -0.34,
+            0.0,
+            0.68
+          ]
+        },
+        "back": {
+          "bone": "torso",
+          "position": [
+            0.0,
+            -0.14,
+            1.18
+          ]
+        },
+        "head": {
+          "bone": "head",
+          "position": [
+            0.0,
+            0.0,
+            1.6
+          ]
+        }
+      },
+      "tags": [
+        "entity_000",
+        "him_origin",
+        "alpha",
+        "vanilla_clean",
+        "v2"
+      ],
+      "license": {
+        "type": "CC0-1.0",
+        "commercial_use": true
+      },
+      "provenance": {
+        "source": "baitong_ep01_v2_foundry",
+        "author": "Voxel Animation Studio",
+        "evidence_uri": "local://build_baitong_ep01_assets"
+      }
+    },
+    {
+      "asset_id": "entity_000_glitch_v2",
+      "type": "character",
+      "version": "2.0.0",
+      "uri": "asset://characters/entity_000_glitch_v2@2.0.0",
+      "file_path": "assets/characters/entity_000_glitch_v2/entity_000_glitch_v2.blend",
+      "format": "blend",
+      "content_sha256": "9e11cc31207931d2ac996c098859cb268ab56bd80fba3263cc1fa56c51a5c8b6",
+      "rig_profile": "voxel_humanoid_v2",
+      "archetype": "mythic_entity",
+      "bounds_m": [
+        0.88,
+        0.56,
+        1.86
+      ],
+      "capabilities": [
+        "locomotion",
+        "facial_rig",
+        "recessed_face_v2",
+        "viseme_shapekeys",
+        "weapon_sockets",
+        "articulated_hands"
+      ],
+      "dependencies": [],
+      "anchors": {
+        "hand_r": {
+          "bone": "forearm_r",
+          "position": [
+            0.34,
+            0.0,
+            0.68
+          ]
+        },
+        "hand_l": {
+          "bone": "forearm_l",
+          "position": [
+            -0.34,
+            0.0,
+            0.68
+          ]
+        },
+        "back": {
+          "bone": "torso",
+          "position": [
+            0.0,
+            -0.14,
+            1.18
+          ]
+        },
+        "head": {
+          "bone": "head",
+          "position": [
+            0.0,
+            0.0,
+            1.6
+          ]
+        }
+      },
+      "tags": [
+        "entity_000",
+        "glitch",
+        "null_pointer",
+        "vanilla_clean",
+        "v2"
+      ],
+      "license": {
+        "type": "CC0-1.0",
+        "commercial_use": true
+      },
+      "provenance": {
+        "source": "baitong_ep01_v2_foundry",
+        "author": "Voxel Animation Studio",
+        "evidence_uri": "local://build_baitong_ep01_assets"
+      }
+    },
+    {
+      "asset_id": "system_scavenger_v2",
+      "type": "character",
+      "version": "2.0.0",
+      "uri": "asset://characters/system_scavenger_v2@2.0.0",
+      "file_path": "assets/characters/system_scavenger_v2/system_scavenger_v2.blend",
+      "format": "blend",
+      "content_sha256": "e89385ada78ae721d861f1f404bcb25ead6b9388b4954271f15744f8edd54807",
+      "rig_profile": "voxel_humanoid_v2",
+      "archetype": "mythic_entity",
+      "bounds_m": [
+        0.88,
+        0.56,
+        1.86
+      ],
+      "capabilities": [
+        "locomotion",
+        "facial_rig",
+        "recessed_face_v2",
+        "viseme_shapekeys",
+        "weapon_sockets",
+        "articulated_hands"
+      ],
+      "dependencies": [],
+      "anchors": {
+        "hand_r": {
+          "bone": "forearm_r",
+          "position": [
+            0.34,
+            0.0,
+            0.68
+          ]
+        },
+        "hand_l": {
+          "bone": "forearm_l",
+          "position": [
+            -0.34,
+            0.0,
+            0.68
+          ]
+        },
+        "back": {
+          "bone": "torso",
+          "position": [
+            0.0,
+            -0.14,
+            1.18
+          ]
+        },
+        "head": {
+          "bone": "head",
+          "position": [
+            0.0,
+            0.0,
+            1.6
+          ]
+        }
+      },
+      "tags": [
+        "scavenger",
+        "system",
+        "purge",
+        "geometric",
+        "v2"
+      ],
+      "license": {
+        "type": "CC0-1.0",
+        "commercial_use": true
+      },
+      "provenance": {
+        "source": "baitong_ep01_v2_foundry",
+        "author": "Voxel Animation Studio",
+        "evidence_uri": "local://build_baitong_ep01_assets"
+      }
+    },
+    {
+      "asset_id": "alpha_dead_world_001",
+      "version": "1.0.0",
+      "uri": "asset://environments/alpha_dead_world_001@1.0.0",
+      "content_sha256": "0cacaadf8abebb6981217ae0441cf0d09c4a5369906b0ae08e35353d82d96a3c",
+      "file_path": "assets/environments/buildings/alpha_dead_world_001.blend",
+      "type": "environment",
+      "format": "blend",
+      "rig_profile": null,
+      "archetype": "wood_cabin",
+      "tags": [
+        "alpha",
+        "dead_world",
+        "cabin",
+        "uv_atlas_16px",
+        "strata"
+      ],
+      "bounds_m": [
+        40.0,
+        40.0,
+        14.0
+      ],
+      "anchors": {
+        "front_door": {
+          "position": [
+            -3.0,
+            -9.5,
+            0.0
+          ],
+          "forward": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        "door_handle": {
+          "position": [
+            1.2,
+            2.8,
+            0.55
+          ],
+          "hinge_object": "prop_front_door",
+          "light_object": "Door_RedGlow_Light"
+        },
+        "glitch_node": {
+          "position": [
+            1.2,
+            2.8,
+            0.45
+          ],
+          "forward": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        }
+      },
+      "capabilities": [
+        "open_front_door",
+        "uv_atlas_16px"
+      ],
+      "dependencies": [],
+      "license": {
+        "type": "CC0-1.0",
+        "commercial_use": true
+      },
+      "provenance": {
+        "source": "baitong_ep01_v2_foundry",
+        "author": "Voxel Animation Studio",
+        "evidence_uri": "local://build_baitong_ep01_assets"
+      }
+    },
+    {
+      "asset_id": "alpha_void_island_001",
+      "version": "1.0.0",
+      "uri": "asset://environments/alpha_void_island_001@1.0.0",
+      "content_sha256": "c1bd9973df83116a3fc9a82a4a1478c7e9756560d403c11c3c5ab156293e2208",
+      "file_path": "assets/environments/buildings/alpha_void_island_001.blend",
+      "type": "environment",
+      "format": "blend",
+      "rig_profile": null,
+      "archetype": "natural_terrain",
+      "tags": [
+        "void",
+        "island",
+        "strata",
+        "uv_atlas_16px"
+      ],
+      "bounds_m": [
+        12.0,
+        12.0,
+        10.0
+      ],
+      "anchors": {
+        "front_door": {
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "forward": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        "door_handle": {
+          "position": [
+            0.0,
+            3.5,
+            0.5
+          ],
+          "hinge_object": "prop_front_door",
+          "light_object": "Door_RedGlow_Light"
+        },
+        "island_edge": {
+          "position": [
+            0.0,
+            2.5,
+            0.0
+          ],
+          "forward": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        }
+      },
+      "capabilities": [
+        "open_front_door",
+        "uv_atlas_16px"
+      ],
+      "dependencies": [],
+      "license": {
+        "type": "CC0-1.0",
+        "commercial_use": true
+      },
+      "provenance": {
+        "source": "baitong_ep01_v2_foundry",
+        "author": "Voxel Animation Studio",
+        "evidence_uri": "local://build_baitong_ep01_assets"
+      }
+    },
+    {
+      "asset_id": "code_vision_void_001",
+      "version": "1.0.0",
+      "uri": "asset://environments/code_vision_void_001@1.0.0",
+      "content_sha256": "ef9cd80683c70a8a07e38625405476356c64412e35ce7b976d26437110a25f5c",
+      "file_path": "assets/environments/buildings/code_vision_void_001.blend",
+      "type": "environment",
+      "format": "blend",
+      "rig_profile": null,
+      "archetype": "fortress_stone",
+      "tags": [
+        "code",
+        "matrix",
+        "wireframe",
+        "rift"
+      ],
+      "bounds_m": [
+        40.0,
+        40.0,
+        12.0
+      ],
+      "anchors": {
+        "front_door": {
+          "position": [
+            0.0,
+            7.8,
+            0.0
+          ],
+          "forward": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        "door_handle": {
+          "position": [
+            0.0,
+            8.2,
+            1.6
+          ],
+          "hinge_object": "code_vision_void_001_RiftCore_1",
+          "light_object": "code_vision_void_001_RiftLight"
+        },
+        "rift_core": {
+          "position": [
+            0.0,
+            8.3,
+            1.8
+          ],
+          "forward": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        }
+      },
+      "capabilities": [
+        "open_front_door",
+        "uv_atlas_16px"
+      ],
+      "dependencies": [],
+      "license": {
+        "type": "CC0-1.0",
+        "commercial_use": true
+      },
+      "provenance": {
+        "source": "baitong_ep01_v2_foundry",
+        "author": "Voxel Animation Studio",
+        "evidence_uri": "local://build_baitong_ep01_assets"
+      }
+    },
+    {
+      "asset_id": "new_era_oak_forest_001",
+      "version": "1.0.0",
+      "uri": "asset://environments/new_era_oak_forest_001@1.0.0",
+      "content_sha256": "2618b3ecfbe3c95c7891af37bc123dfba43f013b30ec9212d7a9c8b6bbf09f88",
+      "file_path": "assets/environments/buildings/new_era_oak_forest_001.blend",
+      "type": "environment",
+      "format": "blend",
+      "rig_profile": null,
+      "archetype": "natural_terrain",
+      "tags": [
+        "forest",
+        "oak",
+        "leafless",
+        "uv_atlas_16px",
+        "daylight"
+      ],
+      "bounds_m": [
+        44.0,
+        44.0,
+        14.0
+      ],
+      "anchors": {
+        "front_door": {
+          "position": [
+            -1.0,
+            -2.0,
+            0.0
+          ],
+          "forward": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        "door_handle": {
+          "position": [
+            -0.6,
+            -2.0,
+            1.05
+          ],
+          "hinge_object": "prop_front_door",
+          "light_object": "Door_RedGlow_Light"
+        },
+        "oak_trunk": {
+          "position": [
+            -0.6,
+            -2.0,
+            1.05
+          ],
+          "forward": [
+            -1.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "capabilities": [
+        "open_front_door",
+        "uv_atlas_16px"
+      ],
+      "dependencies": [],
+      "license": {
+        "type": "CC0-1.0",
+        "commercial_use": true
+      },
+      "provenance": {
+        "source": "baitong_ep01_v2_foundry",
+        "author": "Voxel Animation Studio",
+        "evidence_uri": "local://build_baitong_ep01_assets"
+      }
+    },
+    {
+      "asset_id": "prop_glitch_dirt_01",
+      "version": "1.0.0",
+      "uri": "asset://props/prop_glitch_dirt_01@1.0.0",
+      "content_sha256": "f3aafd7c530906926a57132065cddd1311d881bde0acbbbd716f7f6bd9bb376a",
+      "file_path": "assets/props/interactive/prop_glitch_dirt_01.blend",
+      "type": "prop",
+      "format": "blend",
+      "rig_profile": null,
+      "archetype": "handheld_orb",
+      "tags": [
+        "glitch",
+        "missing_texture",
+        "gu"
+      ],
+      "bounds_m": [
+        0.4,
+        0.4,
+        0.4
+      ],
+      "anchors": {
+        "grip": {
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "capabilities": [
+        "prop_interaction"
+      ],
+      "dependencies": [],
+      "license": {
+        "type": "CC0-1.0",
+        "commercial_use": true
+      },
+      "provenance": {
+        "source": "baitong_ep01_v2_foundry",
+        "author": "Voxel Animation Studio",
+        "evidence_uri": "local://build_baitong_ep01_assets"
+      }
+    },
+    {
+      "asset_id": "prop_scavenger_halo_01",
+      "version": "1.0.0",
+      "uri": "asset://props/prop_scavenger_halo_01@1.0.0",
+      "content_sha256": "a51c580d8a158be34901f736e206204e414ada62b8755a81384d715f39c010d9",
+      "file_path": "assets/props/interactive/prop_scavenger_halo_01.blend",
+      "type": "prop",
+      "format": "blend",
+      "rig_profile": null,
+      "archetype": "vfx_prop",
+      "tags": [
+        "halo",
+        "scavenger",
+        "purge"
+      ],
+      "bounds_m": [
+        6.4,
+        6.4,
+        1.3
+      ],
+      "anchors": {
+        "grip": {
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "capabilities": [
+        "prop_interaction"
+      ],
+      "dependencies": [],
+      "license": {
+        "type": "CC0-1.0",
+        "commercial_use": true
+      },
+      "provenance": {
+        "source": "baitong_ep01_v2_foundry",
+        "author": "Voxel Animation Studio",
+        "evidence_uri": "local://build_baitong_ep01_assets"
+      }
+    },
+    {
+      "asset_id": "prop_filter_eye_shard_01",
+      "version": "1.0.0",
+      "uri": "asset://props/prop_filter_eye_shard_01@1.0.0",
+      "content_sha256": "3412c01af7b6e91d14b493655ffacb5893c09eacc3beb9a88940b050389d095d",
+      "file_path": "assets/props/interactive/prop_filter_eye_shard_01.blend",
+      "type": "prop",
+      "format": "blend",
+      "rig_profile": null,
+      "archetype": "handheld_orb",
+      "tags": [
+        "shard",
+        "eye",
+        "filter"
+      ],
+      "bounds_m": [
+        0.28,
+        0.18,
+        0.28
+      ],
+      "anchors": {
+        "grip": {
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "capabilities": [
+        "prop_interaction"
+      ],
+      "dependencies": [],
+      "license": {
+        "type": "CC0-1.0",
+        "commercial_use": true
+      },
+      "provenance": {
+        "source": "baitong_ep01_v2_foundry",
+        "author": "Voxel Animation Studio",
+        "evidence_uri": "local://build_baitong_ep01_assets"
+      }
+    },
+    {
+      "asset_id": "prop_green_digit_stream_01",
+      "version": "1.0.0",
+      "uri": "asset://props/prop_green_digit_stream_01@1.0.0",
+      "content_sha256": "f49c9ba04a7ce8d71950429aeeca6c329d77d46885614ac36ef277f1563f0df2",
+      "file_path": "assets/props/interactive/prop_green_digit_stream_01.blend",
+      "type": "prop",
+      "format": "blend",
+      "rig_profile": null,
+      "archetype": "vfx_prop",
+      "tags": [
+        "pig",
+        "creature",
+        "dissolve"
+      ],
+      "bounds_m": [
+        0.55,
+        1.05,
+        0.82
+      ],
+      "anchors": {
+        "grip": {
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "capabilities": [
+        "prop_interaction"
+      ],
+      "dependencies": [],
+      "license": {
+        "type": "CC0-1.0",
+        "commercial_use": true
+      },
+      "provenance": {
+        "source": "baitong_ep01_v2_foundry",
+        "author": "Voxel Animation Studio",
+        "evidence_uri": "local://build_baitong_ep01_assets"
+      }
+    },
+    {
+      "asset_id": "ardonia_knight_v2",
+      "type": "character",
+      "version": "2.0.0",
+      "uri": "asset://characters/ardonia_knight_v2@2.0.0",
+      "file_path": "assets/characters/ardonia_knight_v2/ardonia_knight_v2.blend",
+      "format": "blend",
+      "content_sha256": "55ffddb5e53d48cd940c8c05cb9d282059bc41df8b518bb813f1258796d936ce",
+      "rig_profile": "voxel_humanoid_v2",
+      "bounds_m": [
+        0.92,
+        0.62,
+        1.88
+      ],
+      "capabilities": [
+        "locomotion",
+        "facial_rig",
+        "recessed_face_v2",
+        "viseme_shapekeys",
+        "weapon_sockets",
+        "articulated_hands",
+        "spring_cape"
+      ],
+      "dependencies": [],
+      "anchors": {
+        "hand_r": {
+          "bone": "forearm_r",
+          "position": [
+            0.34,
+            0.0,
+            0.68
+          ]
+        },
+        "hand_l": {
+          "bone": "forearm_l",
+          "position": [
+            -0.34,
+            0.0,
+            0.68
+          ]
+        },
+        "back": {
+          "bone": "torso",
+          "position": [
+            0.0,
+            -0.14,
+            1.18
+          ]
+        },
+        "head": {
+          "bone": "head",
+          "position": [
+            0.0,
+            0.0,
+            1.6
+          ]
+        }
+      },
+      "tags": [
+        "knight",
+        "hero",
+        "ardonia",
+        "v2",
+        "expressive",
+        "cape"
+      ],
+      "license": {
+        "type": "CC0-1.0",
+        "commercial_use": true
+      },
+      "provenance": {
+        "source": "recessed_face_v2_foundry",
+        "author": "Voxel Animation Studio",
+        "evidence_uri": "local://recessed_face_v2"
+      }
+    },
+    {
+      "asset_id": "crimson_champion_v2",
+      "type": "character",
+      "version": "2.0.0",
+      "uri": "asset://characters/crimson_champion_v2@2.0.0",
+      "file_path": "assets/characters/crimson_champion_v2/crimson_champion_v2.blend",
+      "format": "blend",
+      "content_sha256": "f89f143b8295fde59c4c496d216edaac5d4a6a652ab2dfa750da5c01e0d29643",
+      "rig_profile": "voxel_humanoid_v2",
+      "bounds_m": [
+        0.92,
+        0.62,
+        1.88
+      ],
+      "capabilities": [
+        "locomotion",
+        "facial_rig",
+        "recessed_face_v2",
+        "viseme_shapekeys",
+        "weapon_sockets",
+        "articulated_hands",
+        "spring_cape"
+      ],
+      "dependencies": [],
+      "anchors": {
+        "hand_r": {
+          "bone": "forearm_r",
+          "position": [
+            0.34,
+            0.0,
+            0.68
+          ]
+        },
+        "hand_l": {
+          "bone": "forearm_l",
+          "position": [
+            -0.34,
+            0.0,
+            0.68
+          ]
+        },
+        "back": {
+          "bone": "torso",
+          "position": [
+            0.0,
+            -0.14,
+            1.18
+          ]
+        },
+        "head": {
+          "bone": "head",
+          "position": [
+            0.0,
+            0.0,
+            1.6
+          ]
+        }
+      },
+      "tags": [
+        "warlord",
+        "champion",
+        "crimson",
+        "villain",
+        "v2",
+        "expressive",
+        "cape"
+      ],
+      "license": {
+        "type": "CC0-1.0",
+        "commercial_use": true
+      },
+      "provenance": {
+        "source": "recessed_face_v2_foundry",
+        "author": "Voxel Animation Studio",
+        "evidence_uri": "local://recessed_face_v2"
+      }
+    },
+    {
+      "asset_id": "elven_ranger_v2",
+      "type": "character",
+      "version": "2.0.0",
+      "uri": "asset://characters/elven_ranger_v2@2.0.0",
+      "file_path": "assets/characters/elven_ranger_v2/elven_ranger_v2.blend",
+      "format": "blend",
+      "content_sha256": "7c09236c7567df7fb5320b558fefed3ab0e224cda7061bfe8f944709afb69746",
+      "rig_profile": "voxel_humanoid_v2",
+      "bounds_m": [
+        0.92,
+        0.62,
+        1.88
+      ],
+      "capabilities": [
+        "locomotion",
+        "facial_rig",
+        "recessed_face_v2",
+        "viseme_shapekeys",
+        "weapon_sockets",
+        "articulated_hands",
+        "spring_cape"
+      ],
+      "dependencies": [],
+      "anchors": {
+        "hand_r": {
+          "bone": "forearm_r",
+          "position": [
+            0.34,
+            0.0,
+            0.68
+          ]
+        },
+        "hand_l": {
+          "bone": "forearm_l",
+          "position": [
+            -0.34,
+            0.0,
+            0.68
+          ]
+        },
+        "back": {
+          "bone": "torso",
+          "position": [
+            0.0,
+            -0.14,
+            1.18
+          ]
+        },
+        "head": {
+          "bone": "head",
+          "position": [
+            0.0,
+            0.0,
+            1.6
+          ]
+        }
+      },
+      "tags": [
+        "ranger",
+        "archer",
+        "elf",
+        "female",
+        "v2",
+        "expressive"
+      ],
+      "license": {
+        "type": "CC0-1.0",
+        "commercial_use": true
+      },
+      "provenance": {
+        "source": "recessed_face_v2_foundry",
+        "author": "Voxel Animation Studio",
+        "evidence_uri": "local://recessed_face_v2"
+      }
+    },
+    {
+      "asset_id": "arcane_sage_v2",
+      "type": "character",
+      "version": "2.0.0",
+      "uri": "asset://characters/arcane_sage_v2@2.0.0",
+      "file_path": "assets/characters/arcane_sage_v2/arcane_sage_v2.blend",
+      "format": "blend",
+      "content_sha256": "52d68e252c42a2b971c86c4ffd8597101cb35e802132799d737e8781cad4c1f2",
+      "rig_profile": "voxel_humanoid_v2",
+      "bounds_m": [
+        0.92,
+        0.62,
+        1.88
+      ],
+      "capabilities": [
+        "locomotion",
+        "facial_rig",
+        "recessed_face_v2",
+        "viseme_shapekeys",
+        "weapon_sockets",
+        "articulated_hands",
+        "spring_cape"
+      ],
+      "dependencies": [],
+      "anchors": {
+        "hand_r": {
+          "bone": "forearm_r",
+          "position": [
+            0.34,
+            0.0,
+            0.68
+          ]
+        },
+        "hand_l": {
+          "bone": "forearm_l",
+          "position": [
+            -0.34,
+            0.0,
+            0.68
+          ]
+        },
+        "back": {
+          "bone": "torso",
+          "position": [
+            0.0,
+            -0.14,
+            1.18
+          ]
+        },
+        "head": {
+          "bone": "head",
+          "position": [
+            0.0,
+            0.0,
+            1.6
+          ]
+        }
+      },
+      "tags": [
+        "mage",
+        "sage",
+        "scholar",
+        "arcane",
+        "v2",
+        "expressive"
+      ],
+      "license": {
+        "type": "CC0-1.0",
+        "commercial_use": true
+      },
+      "provenance": {
+        "source": "recessed_face_v2_foundry",
+        "author": "Voxel Animation Studio",
+        "evidence_uri": "local://recessed_face_v2"
+      }
+    },
+    {
+      "asset_id": "prop_recurve_bow_v2",
+      "type": "prop",
+      "version": "2.0.0",
+      "uri": "asset://props/prop_recurve_bow_v2@2.0.0",
+      "file_path": "assets/props/prop_recurve_bow_v2/prop_recurve_bow_v2.blend",
+      "format": "blend",
+      "content_sha256": "0ab5f0f5a7c41822faf967097526f0e778567788daf7ff4ad8d3bbbf11b99867",
+      "bounds_m": [
+        0.08,
+        0.38,
+        1.18
+      ],
+      "capabilities": [
+        "hand_socket",
+        "deforming_bowstring"
+      ],
+      "dependencies": [],
+      "anchors": {
+        "grip": {
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "tags": [
+        "bow",
+        "recurve",
+        "archery",
+        "v2"
+      ],
+      "license": {
+        "type": "CC0-1.0",
+        "commercial_use": true
+      },
+      "provenance": {
+        "source": "recessed_face_v2_foundry",
+        "author": "Voxel Animation Studio",
+        "evidence_uri": "local://recessed_face_v2"
+      }
+    },
+    {
+      "asset_id": "prop_voxel_arrow_10",
+      "type": "prop",
+      "version": "2.0.0",
+      "uri": "asset://props/prop_voxel_arrow_10@2.0.0",
+      "file_path": "assets/props/prop_voxel_arrow_10/prop_voxel_arrow_10.blend",
+      "format": "blend",
+      "content_sha256": "a78cca7e28cb1b0fc633585258653866410e3d82d2cb596707fda05745dba562",
+      "bounds_m": [
+        0.09,
+        0.94,
+        0.09
+      ],
+      "capabilities": [
+        "hand_socket",
+        "ballistic_projectile"
+      ],
+      "dependencies": [],
+      "anchors": {
+        "grip": {
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "tags": [
+        "arrow",
+        "projectile",
+        "archery"
+      ],
+      "license": {
+        "type": "CC0-1.0",
+        "commercial_use": true
+      },
+      "provenance": {
+        "source": "recessed_face_v2_foundry",
+        "author": "Voxel Animation Studio",
+        "evidence_uri": "local://recessed_face_v2"
+      }
+    },
+    {
+      "asset_id": "herobrine_him_v2",
+      "type": "character",
+      "version": "2.0.0",
+      "uri": "asset://characters/herobrine_him_v2@2.0.0",
+      "file_path": "assets/characters/herobrine_him_v2/herobrine_him_v2.blend",
+      "format": "blend",
+      "content_sha256": "51d636ef49a29ca1ebd79fa3c26a2c344a42f682c83bff202d1952b43a2f9501",
+      "rig_profile": "voxel_humanoid_v2",
+      "archetype": "mythic_entity",
+      "bounds_m": [
+        0.92,
+        0.62,
+        1.88
+      ],
+      "capabilities": [
+        "locomotion",
+        "facial_rig",
+        "recessed_face_v2",
+        "viseme_shapekeys",
+        "weapon_sockets",
+        "articulated_hands",
+        "spring_cape",
+        "emissive_eyes"
+      ],
+      "dependencies": [],
+      "anchors": {
+        "hand_r": {
+          "bone": "forearm_r",
+          "position": [
+            0.34,
+            0.0,
+            0.68
+          ]
+        },
+        "hand_l": {
+          "bone": "forearm_l",
+          "position": [
+            -0.34,
+            0.0,
+            0.68
+          ]
+        },
+        "back": {
+          "bone": "torso",
+          "position": [
+            0.0,
+            -0.14,
+            1.18
+          ]
+        },
+        "head": {
+          "bone": "head",
+          "position": [
+            0.0,
+            0.0,
+            1.6
+          ]
+        }
+      },
+      "tags": [
+        "herobrine",
+        "him",
+        "legend",
+        "boss",
+        "entity",
+        "glowing_eyes",
+        "v2",
+        "expressive",
+        "cape"
+      ],
+      "license": {
+        "type": "CC0-1.0",
+        "commercial_use": true
+      },
+      "provenance": {
+        "source": "herobrine_legend_v2_foundry",
+        "author": "Voxel Animation Studio",
+        "evidence_uri": "local://build_herobrine_cast_v2"
+      }
+    },
+    {
+      "asset_id": "steve_miner_v2",
+      "type": "character",
+      "version": "2.0.0",
+      "uri": "asset://characters/steve_miner_v2@2.0.0",
+      "file_path": "assets/characters/steve_miner_v2/steve_miner_v2.blend",
+      "format": "blend",
+      "content_sha256": "975af871e04bb0f75bf87350f54ede6ecce6f4492c3ed71d867b23304d020795",
+      "rig_profile": "voxel_humanoid_v2",
+      "archetype": "explorer_hero",
+      "bounds_m": [
+        0.92,
+        0.62,
+        1.88
+      ],
+      "capabilities": [
+        "locomotion",
+        "facial_rig",
+        "recessed_face_v2",
+        "viseme_shapekeys",
+        "weapon_sockets",
+        "articulated_hands"
+      ],
+      "dependencies": [],
+      "anchors": {
+        "hand_r": {
+          "bone": "forearm_r",
+          "position": [
+            0.34,
+            0.0,
+            0.68
+          ]
+        },
+        "hand_l": {
+          "bone": "forearm_l",
+          "position": [
+            -0.34,
+            0.0,
+            0.68
+          ]
+        },
+        "back": {
+          "bone": "torso",
+          "position": [
+            0.0,
+            -0.14,
+            1.18
+          ]
+        },
+        "head": {
+          "bone": "head",
+          "position": [
+            0.0,
+            0.0,
+            1.6
+          ]
+        }
+      },
+      "tags": [
+        "steve",
+        "miner",
+        "explorer",
+        "protagonist",
+        "hero",
+        "v2",
+        "expressive"
+      ],
+      "license": {
+        "type": "CC0-1.0",
+        "commercial_use": true
+      },
+      "provenance": {
+        "source": "herobrine_legend_v2_foundry",
+        "author": "Voxel Animation Studio",
+        "evidence_uri": "local://build_herobrine_cast_v2"
+      }
+    },
+    {
+      "asset_id": "veteran_hunter_v2",
+      "type": "character",
+      "version": "2.0.0",
+      "uri": "asset://characters/veteran_hunter_v2@2.0.0",
+      "file_path": "assets/characters/veteran_hunter_v2/veteran_hunter_v2.blend",
+      "format": "blend",
+      "content_sha256": "cc0ed78817072000204da0bd50f9a6856f2f7b62729c7b134a6daeb038a7a62c",
+      "rig_profile": "voxel_humanoid_v2",
+      "archetype": "ranger_agile",
+      "bounds_m": [
+        0.92,
+        0.62,
+        1.88
+      ],
+      "capabilities": [
+        "locomotion",
+        "facial_rig",
+        "recessed_face_v2",
+        "viseme_shapekeys",
+        "weapon_sockets",
+        "articulated_hands",
+        "spring_cape"
+      ],
+      "dependencies": [],
+      "anchors": {
+        "hand_r": {
+          "bone": "forearm_r",
+          "position": [
+            0.34,
+            0.0,
+            0.68
+          ]
+        },
+        "hand_l": {
+          "bone": "forearm_l",
+          "position": [
+            -0.34,
+            0.0,
+            0.68
+          ]
+        },
+        "back": {
+          "bone": "torso",
+          "position": [
+            0.0,
+            -0.14,
+            1.18
+          ]
+        },
+        "head": {
+          "bone": "head",
+          "position": [
+            0.0,
+            0.0,
+            1.6
+          ]
+        }
+      },
+      "tags": [
+        "hunter",
+        "woodsman",
+        "veteran",
+        "ranger",
+        "lore",
+        "v2",
+        "expressive",
+        "cape"
+      ],
+      "license": {
+        "type": "CC0-1.0",
+        "commercial_use": true
+      },
+      "provenance": {
+        "source": "herobrine_legend_v2_foundry",
+        "author": "Voxel Animation Studio",
+        "evidence_uri": "local://build_herobrine_cast_v2"
+      }
+    },
+    {
+      "asset_id": "bench_mw_sanctum_01",
+      "version": "1.0.0",
+      "uri": "asset://environments/bench_mw_sanctum_01@1.0.0",
+      "content_sha256": "3b4299f812ef7a9f638084318446cb6d0b7f70fe8f3c2150809dfed27a9e7553",
+      "file_path": "assets/environments/buildings/bench_mw_sanctum_01.blend",
+      "type": "environment",
+      "format": "blend",
+      "rig_profile": null,
+      "tags": [
+        "minecraft_import",
+        "mineways_obj",
+        "interior_lantern",
+        "normalized_zup"
+      ],
+      "bounds_m": [
+        25.0,
+        25.0,
+        14.0
+      ],
+      "anchors": {
+        "stand_point": {
+          "position": [
+            0.0,
+            -2.0,
+            0.0
+          ],
+          "forward": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        "front_door": {
+          "position": [
+            0.0,
+            -0.85,
+            0.0
+          ],
+          "forward": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        "door_handle": {
+          "position": [
+            0.35,
+            -0.1,
+            1.0
+          ],
+          "hinge_object": "prop_front_door",
+          "light_object": "Door_RedGlow_Light"
+        }
+      },
+      "capabilities": [
+        "door_handle",
+        "front_door",
+        "stand_point"
+      ],
+      "dependencies": [],
+      "license": {
+        "type": "minecraft-fan-content-noncommercial",
+        "commercial_use": true
+      },
+      "provenance": {
+        "source": "minecraft_world_importer",
+        "author": "user_imported_world",
+        "evidence_uri": ""
+      }
+    },
+    {
+      "asset_id": "bench_mw_cabin_01",
+      "version": "1.0.0",
+      "uri": "asset://environments/bench_mw_cabin_01@1.0.0",
+      "content_sha256": "1e3a1a1d5cd2417266163c1a044ca57e0381810cacbfb8b7fbbc065057bcf1b1",
+      "file_path": "assets/environments/buildings/bench_mw_cabin_01.blend",
+      "type": "environment",
+      "format": "blend",
+      "rig_profile": null,
+      "tags": [
+        "minecraft_import",
+        "mineways_obj",
+        "interior_lantern",
+        "normalized_zup"
+      ],
+      "bounds_m": [
+        21.0,
+        21.0,
+        14.5
+      ],
+      "anchors": {
+        "stand_point": {
+          "position": [
+            0.0,
+            -2.0,
+            0.0
+          ],
+          "forward": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        "front_door": {
+          "position": [
+            0.0,
+            -0.85,
+            0.0
+          ],
+          "forward": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        "door_handle": {
+          "position": [
+            0.35,
+            -0.1,
+            1.0
+          ],
+          "hinge_object": "prop_front_door",
+          "light_object": "Door_RedGlow_Light"
+        }
+      },
+      "capabilities": [
+        "door_handle",
+        "front_door",
+        "stand_point"
+      ],
+      "dependencies": [],
+      "license": {
+        "type": "minecraft-fan-content-noncommercial",
+        "commercial_use": true
+      },
+      "provenance": {
+        "source": "minecraft_world_importer",
+        "author": "user_imported_world",
+        "evidence_uri": ""
+      }
+    },
+    {
+      "asset_id": "bench_skin_wanderer_01",
+      "type": "character",
+      "version": "1.0.0",
+      "uri": "asset://characters/bench_skin_wanderer_01@1.0.0",
+      "file_path": "assets/characters/custom/bench_skin_wanderer_01/bench_skin_wanderer_01.blend",
+      "format": "blend",
+      "content_sha256": "b0a1db59c7d1e60469e7629f6516ca42c02cf63718e6d4b7a3d1a3059d1ce586",
+      "rig_profile": "voxel_humanoid_v2",
+      "archetype": "mail_infantry",
+      "bounds_m": [
+        0.75,
+        0.45,
+        1.82
+      ],
+      "capabilities": [
+        "locomotion",
+        "facial_rig",
+        "recessed_face_v2",
+        "viseme_shapekeys",
+        "weapon_sockets",
+        "articulated_hands",
+        "custom_skin_2layer"
+      ],
+      "dependencies": [],
+      "anchors": {
+        "hand_r": {
+          "bone": "forearm_r",
+          "position": [
+            0.34,
+            0.0,
+            0.68
+          ]
+        },
+        "hand_l": {
+          "bone": "forearm_l",
+          "position": [
+            -0.34,
+            0.0,
+            0.68
+          ]
+        },
+        "head": {
+          "bone": "head",
+          "position": [
+            0.0,
+            0.0,
+            1.58
+          ]
+        }
+      },
+      "tags": [
+        "lookdev",
+        "skin_to_rig_v2",
+        "civilian"
+      ],
+      "license": {
+        "type": "CC0-1.0",
+        "commercial_use": true
+      },
+      "provenance": {
+        "source": "skin_to_rig_factory_v1",
+        "author": "Voxel Animation Studio Skin Factory",
+        "evidence_uri": "skin://bench_skin_wanderer_01.png"
+      }
+    },
+    {
+      "asset_id": "bench_mw_watchtower_01",
+      "version": "1.0.0",
+      "uri": "asset://environments/bench_mw_watchtower_01@1.0.0",
+      "content_sha256": "00489d0e3c1fa4946af196daadb4d9c4a3cac5c40554bc8be31dde15e3d582e9",
+      "file_path": "assets/environments/buildings/bench_mw_watchtower_01.blend",
+      "type": "environment",
+      "format": "blend",
+      "rig_profile": null,
+      "tags": [
+        "minecraft_import",
+        "mineways_obj",
+        "golden_hour",
+        "normalized_zup"
+      ],
+      "bounds_m": [
+        25.0,
+        25.0,
+        13.0
+      ],
+      "anchors": {
+        "stand_point": {
+          "position": [
+            0.0,
+            -2.0,
+            0.0
+          ],
+          "forward": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        "front_door": {
+          "position": [
+            0.0,
+            -0.85,
+            0.0
+          ],
+          "forward": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        "door_handle": {
+          "position": [
+            0.35,
+            -0.1,
+            1.0
+          ],
+          "hinge_object": "prop_front_door",
+          "light_object": "Door_RedGlow_Light"
+        }
+      },
+      "capabilities": [
+        "door_handle",
+        "front_door",
+        "stand_point"
+      ],
+      "dependencies": [],
+      "license": {
+        "type": "minecraft-fan-content-noncommercial",
+        "commercial_use": true
+      },
+      "provenance": {
+        "source": "minecraft_world_importer",
+        "author": "user_imported_world",
+        "evidence_uri": ""
+      }
+    }
+  ]
+}

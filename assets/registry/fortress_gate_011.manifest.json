@@ -1,0 +1,69 @@
+{
+  "asset_id": "fortress_gate_011",
+  "type": "environment",
+  "version": "1.0.0",
+  "uri": "asset://environments/fortress_gate_011@1.0.0",
+  "file_path": "assets/environments/fortress_gate_011/fortress_gate_011.blend",
+  "format": "blend",
+  "content_sha256": "5c144af64575e3d5d794e163923e678bd4409addb1db583470709c96cdacc5c6",
+  "bounds_m": [
+    42.0,
+    44.0,
+    14.0
+  ],
+  "capabilities": [
+    "door_open",
+    "godrays_ready",
+    "practical_lanterns"
+  ],
+  "dependencies": [],
+  "anchors": {
+    "front_door": {
+      "position": [
+        0.4,
+        7.2,
+        2.2
+      ]
+    },
+    "door_handle": {
+      "position": [
+        0.4,
+        11.9,
+        1.05
+      ],
+      "hinge_object": "prop_front_door"
+    },
+    "courtyard_center": {
+      "position": [
+        0.0,
+        -1.5,
+        0.0
+      ]
+    },
+    "interior_focal": {
+      "position": [
+        0.4,
+        14.5,
+        1.8
+      ]
+    }
+  },
+  "tags": [
+    "fortress",
+    "castle",
+    "citadel",
+    "gatehouse",
+    "medieval",
+    "towers"
+  ],
+  "license": {
+    "type": "CC0-1.0",
+    "commercial_use": true
+  },
+  "provenance": {
+    "source": "procedural_heroic_voxel",
+    "author": "Voxel Animation Studio",
+    "evidence_uri": "local://heroic_voxel_builder"
+  },
+  "archetype": "fortress_stone"
+}

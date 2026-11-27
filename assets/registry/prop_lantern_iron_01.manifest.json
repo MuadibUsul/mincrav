@@ -1,0 +1,56 @@
+{
+  "asset_id": "prop_lantern_iron_01",
+  "version": "1.0.0",
+  "uri": "asset://props/prop_lantern_iron_01@1.0.0",
+  "content_sha256": "4d67414963a7c027d7856ebdbd039fa27c4fc7c6e9023dfc5613ec0e271b8f63",
+  "file_path": "assets/props/interactive/prop_lantern_iron_01.obj",
+  "type": "prop",
+  "format": "obj",
+  "rig_profile": null,
+  "tags": [
+    "prop",
+    "voxel",
+    "greedy_mesh",
+    "lantern"
+  ],
+  "bounds_m": [
+    0.17,
+    0.17,
+    0.28
+  ],
+  "anchors": {
+    "grip": {
+      "position": [
+        0.0,
+        0.0,
+        0.268
+      ]
+    }
+  },
+  "capabilities": [
+    "grip"
+  ],
+  "dependencies": [],
+  "license": {
+    "type": "CC0-1.0",
+    "commercial_use": true
+  },
+  "provenance": {
+    "source": "native_voxel_generator_v1",
+    "author": "voxel-animation-studio",
+    "evidence_uri": ""
+  },
+  "archetype": "lantern",
+  "physics": {
+    "category": "light_tool",
+    "mass_kg": 1.35,
+    "com_dist_m": 0.14,
+    "length_m": 0.28,
+    "grip_hands": 1,
+    "restitution": 0.26,
+    "embeds_on_hit": false,
+    "fragile_shatter": true,
+    "default_strike_speed_m_s": 8.0,
+    "impact_impulse_multiplier": 1.0
+  }
+}

@@ -1,0 +1,18 @@
+# Native Voxel Generator Material Library
+newmtl cloth_blue
+Kd 0.1800 0.3200 0.6800
+Ks 0.0500 0.0500 0.0500
+Ns 20.0
+d 1.0
+
+newmtl cloth_red
+Kd 0.7200 0.1600 0.1800
+Ks 0.0500 0.0500 0.0500
+Ns 20.0
+d 1.0
+
+newmtl oak_plank
+Kd 0.4600 0.3100 0.1800
+Ks 0.0500 0.0500 0.0500
+Ns 20.0
+d 1.0

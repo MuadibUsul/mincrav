@@ -1,0 +1,56 @@
+{
+  "asset_id": "prop_recurve_bow_09",
+  "type": "prop",
+  "version": "1.0.0",
+  "uri": "asset://props/prop_recurve_bow_09@1.0.0",
+  "file_path": "assets/props/prop_recurve_bow_09/prop_recurve_bow_09.blend",
+  "format": "blend",
+  "content_sha256": "3a1d52174a181c7a9052023106515b6dde0f62d2c08750a7cd21ba81f15208db",
+  "bounds_m": [
+    0.12,
+    0.85,
+    1.18
+  ],
+  "capabilities": [
+    "hand_socket"
+  ],
+  "dependencies": [],
+  "anchors": {
+    "grip": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "tags": [
+    "bow",
+    "arrow",
+    "weapon",
+    "archer",
+    "ranged"
+  ],
+  "license": {
+    "type": "CC0-1.0",
+    "commercial_use": true
+  },
+  "provenance": {
+    "source": "mob_and_mount_builder",
+    "author": "Voxel Animation Studio",
+    "evidence_uri": "local://mob_and_mount_builder"
+  },
+  "archetype": "bow",
+  "physics": {
+    "category": "projectile_sharp",
+    "mass_kg": 0.068,
+    "com_dist_m": 0.34,
+    "length_m": 0.82,
+    "grip_hands": 1,
+    "restitution": 0.08,
+    "embeds_on_hit": true,
+    "fragile_shatter": false,
+    "default_strike_speed_m_s": 52.0,
+    "impact_impulse_multiplier": 2.6
+  }
+}

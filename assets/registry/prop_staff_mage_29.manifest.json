@@ -1,0 +1,56 @@
+{
+  "asset_id": "prop_staff_mage_29",
+  "version": "1.0.0",
+  "uri": "asset://props/prop_staff_mage_29@1.0.0",
+  "content_sha256": "7877ec095998a6b146a8db38ae44d66393e59e95004a5aed717b72c1504b7b7f",
+  "file_path": "assets/props/interactive/prop_staff_mage_29.obj",
+  "type": "prop",
+  "format": "obj",
+  "rig_profile": null,
+  "tags": [
+    "prop",
+    "voxel",
+    "greedy_mesh",
+    "staff"
+  ],
+  "bounds_m": [
+    0.176,
+    0.084,
+    1.32
+  ],
+  "anchors": {
+    "grip": {
+      "position": [
+        0.0,
+        0.0,
+        0.62
+      ]
+    }
+  },
+  "capabilities": [
+    "grip"
+  ],
+  "dependencies": [],
+  "license": {
+    "type": "CC0-1.0",
+    "commercial_use": true
+  },
+  "provenance": {
+    "source": "native_voxel_generator_v1",
+    "author": "voxel-animation-studio",
+    "evidence_uri": ""
+  },
+  "archetype": "staff_obj",
+  "physics": {
+    "category": "balanced_1h",
+    "mass_kg": 1.85,
+    "com_dist_m": 0.56,
+    "length_m": 1.32,
+    "grip_hands": 1,
+    "restitution": 0.22,
+    "embeds_on_hit": false,
+    "fragile_shatter": false,
+    "default_strike_speed_m_s": 12.5,
+    "impact_impulse_multiplier": 1.0
+  }
+}

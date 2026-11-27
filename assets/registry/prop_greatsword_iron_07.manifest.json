@@ -1,0 +1,56 @@
+{
+  "asset_id": "prop_greatsword_iron_07",
+  "type": "prop",
+  "version": "1.0.0",
+  "uri": "asset://props/prop_greatsword_iron_07@1.0.0",
+  "file_path": "assets/props/prop_greatsword_iron_07/prop_greatsword_iron_07.blend",
+  "format": "blend",
+  "content_sha256": "709b35565babc3e4c6eaf3d9fa3ed4474629b4b5cecbce783abb162e24c25394",
+  "bounds_m": [
+    0.12,
+    1.68,
+    0.44
+  ],
+  "capabilities": [
+    "hand_socket"
+  ],
+  "dependencies": [],
+  "anchors": {
+    "grip": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "tags": [
+    "sword",
+    "greatsword",
+    "weapon",
+    "iron",
+    "medieval"
+  ],
+  "license": {
+    "type": "CC0-1.0",
+    "commercial_use": true
+  },
+  "provenance": {
+    "source": "procedural_heroic_voxel",
+    "author": "Voxel Animation Studio",
+    "evidence_uri": "local://heroic_voxel_builder"
+  },
+  "archetype": "greatsword_blend",
+  "physics": {
+    "category": "heavy_2h",
+    "mass_kg": 4.4,
+    "com_dist_m": 0.48,
+    "length_m": 1.58,
+    "grip_hands": 2,
+    "restitution": 0.15,
+    "embeds_on_hit": false,
+    "fragile_shatter": false,
+    "default_strike_speed_m_s": 13.5,
+    "impact_impulse_multiplier": 1.0
+  }
+}

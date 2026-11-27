@@ -1,0 +1,84 @@
+schema_version: "0.1.0"
+project_id: "red_door_1080p_master"
+film:
+  title: "The Red Door — 1080x1920 Final Master Check"
+  fps: 24
+  duration_frames: 48
+  resolution: [1080, 1920]
+coordinate_system:
+  up_axis: "Z"
+  forward_axis: "+Y"
+  unit: "meter"
+assets:
+  - id: boy
+    uri: "asset://characters/boy_explorer_001@1.0.0"
+    type: character
+    rig_profile: voxel_humanoid_v1
+  - id: cabin
+    uri: "asset://environments/cabin_wood_001@1.0.0"
+    type: environment
+shots:
+  - id: shot_001
+    range: [0, 48]
+    environment: cabin
+    camera:
+      projection: perspective
+      focal_length_mm: 32.0
+      roll_deg: 1.4
+      dof_fstop: 2.8
+      handheld_sway: 0.18
+      rig:
+        preset: portal_reveal_ots
+        subject: actor_boy.head
+        secondary_target: cabin.interior_focal
+        axis_side: right
+        shot_scale: MS
+        focal_length_mm: 32.0
+        end_focal_length_mm: 28.0
+        dolly_push_m: 0.55
+        elevation_m: -0.02
+        damping_sec: 0.36
+        handheld_profile: steadicam
+    lighting:
+      preset: interior_red_glow
+      exposure: 0.28
+      weather: embers
+    characters:
+      - asset: boy
+        instance_id: actor_boy
+        position: [-0.28, -0.82, 0.0]
+        yaw_deg: -10.0
+        actions:
+          - clip: open_door
+            range: [0, 48]
+            body_mask: upper
+            target_anchor: "cabin.door_handle"
+    dialogue:
+      speaker: "旁白"
+      text: "当红门开启，未知的世界随之苏醒。"
+      emotion: "climax"
+    events:
+      - frame: 2
+        kind: sfx
+        target: "door_creak_open.wav"
+        params:
+          volume: 0.85
+      - frame: 4
+        end_frame: 44
+        kind: door_open
+        target: "cabin.door_handle"
+        params:
+          angle_deg: 78.0
+      - frame: 4
+        end_frame: 48
+        kind: light_intensity
+        target: "cabin.door_handle"
+        params:
+          from_energy: 220.0
+          to_energy: 680.0
+render:
+  mode: final
+  preview_resolution: [540, 960]
+  engine: eevee
+  bgm_asset: "heartbeat_tension.wav"
+  bgm_volume: 0.20

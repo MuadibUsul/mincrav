@@ -1,0 +1,149 @@
+{
+  "version": "1.1.0",
+  "description": "Data-driven procedural motion curve profiles evaluated at 24fps by organic_synthesizer.py. Includes dark-epic xianxia & Minecraft narrative acting.",
+  "clips": {
+    "stalk_menace": {
+      "description": "Eerie motionless Herobrine silhouette watcher pose with subtle uncanny head tilt",
+      "channels": {
+        "pelvis.1": { "base": 0.0, "sway_gain": 0.8 },
+        "torso.0": { "base": -3.2, "breath_gain": -0.4, "effort_lean_scale": 0.5 },
+        "torso.1": { "base": 0.0, "sway_gain": -1.2 },
+        "head.0": { "base": -6.5, "sin_freq": 0.55, "sin_amp": 1.4, "sin_phase": 0.2 },
+        "head.1": { "base": 0.0, "sin_freq": 0.42, "sin_amp": 4.2, "sin_phase": 0.0 },
+        "head.2": { "base": 4.5, "sin_freq": 0.35, "sin_amp": 1.8, "sin_phase": 1.1 },
+        "arm_l.0": { "base": 7.5, "sin_freq": 0.85, "sin_amp": 1.2 },
+        "arm_l.2": { "base": 8.0 },
+        "forearm_l.0": { "base": 11.0 },
+        "arm_r.0": { "base": 7.5, "sin_freq": 0.85, "sin_amp": 1.2, "sin_phase": 3.14 },
+        "arm_r.2": { "base": -8.0 },
+        "forearm_r.0": { "base": 11.0 }
+      }
+    },
+    "ominous_levitate": {
+      "description": "Mythic arcane hover / power surge with arms spread and head tilted back-down",
+      "stance": "airborne",
+      "min_env_clearance_m": 0.66,
+      "channels": {
+        "torso.0": { "base": 8.0, "whip": { "peak": 0.48, "anticipation": 0.20, "gain": -12.0 } },
+        "head.0": { "base": -8.0, "whip": { "peak": 0.48, "anticipation": 0.15, "gain": 12.0 } },
+        "arm_l.0": { "base": 22.0, "whip": { "peak": 0.46, "anticipation": 0.22, "gain": 34.0 } },
+        "arm_l.2": { "base": 20.0, "sin_freq": 1.6, "sin_amp": 8.0 },
+        "forearm_l.0": { "base": 22.0, "whip": { "peak": 0.46, "anticipation": 0.18, "gain": -8.0 } },
+        "arm_r.0": { "base": 22.0, "whip": { "peak": 0.46, "anticipation": 0.22, "gain": 34.0 } },
+        "arm_r.2": { "base": -20.0, "sin_freq": 1.6, "sin_amp": -8.0 },
+        "forearm_r.0": { "base": 22.0, "whip": { "peak": 0.46, "anticipation": 0.18, "gain": -8.0 } }
+      }
+    },
+    "lantern_scan": {
+      "description": "Holding a lantern forward while cautiously scanning left and right without turning face away from camera",
+      "channels": {
+        "pelvis.1": { "base": 0.0, "sin_freq": 0.75, "sin_amp": 4.0 },
+        "torso.0": { "base": -4.5, "breath_gain": -1.6, "effort_lean_scale": 0.5 },
+        "torso.1": { "base": 0.0, "sin_freq": 0.75, "sin_amp": 7.5 },
+        "head.0": { "base": -2.0, "sin_freq": 1.2, "sin_amp": 2.5 },
+        "head.1": { "base": 0.0, "sin_freq": 0.75, "sin_amp": 11.0, "sin_phase": 0.30 },
+        "arm_r.0": { "base": 58.0, "sin_freq": 0.75, "sin_amp": 5.0 },
+        "arm_r.2": { "base": -6.0, "sin_freq": 0.75, "sin_amp": -4.0 },
+        "forearm_r.0": { "base": 36.0, "sin_freq": 1.5, "sin_amp": 3.5 },
+        "arm_l.0": { "base": 14.0, "sin_freq": 1.1, "sin_amp": 4.0 },
+        "arm_l.2": { "base": 7.5 },
+        "forearm_l.0": { "base": 20.0 }
+      }
+    },
+    "sit_cabin_floor": {
+      "description": "Sitting quietly beside a wooden chest on the cabin floor, slowly raising head to watch the crumbling roof",
+      "stance": "seated",
+      "pelvis_offset_z_m": -0.21,
+      "min_env_clearance_m": 0.66,
+      "channels": {
+        "torso.0": { "base": -6.0, "breath_gain": -1.2 },
+        "head.0": { "base": 12.0, "sin_freq": 0.45, "sin_amp": 6.5, "sin_phase": -0.6 },
+        "head.1": { "base": -6.0, "sin_freq": 0.38, "sin_amp": 5.0 },
+        "leg_l.0": { "base": 70.0 },
+        "leg_l.2": { "base": 10.0 },
+        "shin_l.0": { "base": -34.0 },
+        "leg_r.0": { "base": 68.0 },
+        "leg_r.2": { "base": -10.0 },
+        "shin_r.0": { "base": -30.0 },
+        "arm_l.0": { "base": 32.0 },
+        "arm_l.2": { "base": 12.0 },
+        "forearm_l.0": { "base": 28.0 },
+        "arm_r.0": { "base": 28.0 },
+        "arm_r.2": { "base": -12.0 },
+        "forearm_r.0": { "base": 24.0 }
+      }
+    },
+    "hands_clasped_walk": {
+      "description": "Sovereign xianxia demon-lord posture: hands clasped calmly behind lower back while striding or standing",
+      "channels": {
+        "torso.0": { "base": 2.5, "breath_gain": -0.8 },
+        "torso.1": { "base": 0.0, "sin_freq": 0.85, "sin_amp": 3.2 },
+        "head.0": { "base": -3.5, "sin_freq": 0.5, "sin_amp": 1.2 },
+        "arm_l.0": { "base": -48.0 },
+        "arm_l.1": { "base": -12.0 },
+        "arm_l.2": { "base": 4.0 },
+        "forearm_l.0": { "base": 26.0 },
+        "arm_r.0": { "base": -48.0 },
+        "arm_r.1": { "base": 12.0 },
+        "arm_r.2": { "base": -4.0 },
+        "forearm_r.0": { "base": 26.0 }
+      }
+    },
+    "chop_tree_loop": {
+      "description": "Happy rookie player rhythmically swinging right arm to punch/chop an oak tree trunk",
+      "stance": "grounded",
+      "min_env_clearance_m": 0.78,
+      "channels": {
+        "torso.0": { "base": -10.0, "sin_freq": 2.8, "sin_amp": 8.0 },
+        "torso.1": { "base": -6.0, "sin_freq": 2.8, "sin_amp": 16.0 },
+        "head.0": { "base": 6.0, "sin_freq": 2.8, "sin_amp": 4.0 },
+        "arm_r.0": { "base": 72.0, "sin_freq": 2.8, "sin_amp": 46.0 },
+        "arm_r.2": { "base": 14.0 },
+        "forearm_r.0": { "base": 28.0, "sin_freq": 2.8, "sin_amp": 18.0 },
+        "arm_l.0": { "base": 26.0, "sin_freq": 2.8, "sin_amp": -12.0 },
+        "forearm_l.0": { "base": 24.0 }
+      }
+    },
+    "plunge_absorb_glitch": {
+      "description": "Plunge right hand into missing-texture block, rip out error cluster, and slam against outer chest",
+      "stance": "grounded",
+      "min_env_clearance_m": 0.70,
+      "channels": {
+        "torso.0": { "base": -14.0, "whip": { "peak": 0.55, "anticipation": 0.25, "gain": 22.0 } },
+        "torso.1": { "base": 8.0, "whip": { "peak": 0.52, "anticipation": 0.22, "gain": -16.0 } },
+        "head.0": { "base": -8.0, "whip": { "peak": 0.58, "anticipation": 0.20, "gain": 20.0 } },
+        "arm_r.0": { "base": 58.0, "whip": { "peak": 0.54, "anticipation": 0.28, "gain": -22.0 } },
+        "arm_r.2": { "base": 6.0 },
+        "forearm_r.0": { "base": 46.0, "whip": { "peak": 0.56, "anticipation": 0.20, "gain": 12.0 } },
+        "arm_l.0": { "base": 28.0, "whip": { "peak": 0.56, "anticipation": 0.20, "gain": 20.0 } }
+      }
+    },
+    "inspect_glitch_hands": {
+      "description": "Hold both glitching hands up before chest, inspect pixel decay, and give a cold faint laugh",
+      "channels": {
+        "torso.0": { "base": -6.0, "sin_freq": 1.6, "sin_amp": 2.2 },
+        "head.0": { "base": -14.0, "sin_freq": 1.4, "sin_amp": 3.5 },
+        "head.2": { "base": 4.0 },
+        "arm_l.0": { "base": 62.0, "sin_freq": 3.2, "sin_amp": 2.4 },
+        "arm_l.2": { "base": -10.0 },
+        "forearm_l.0": { "base": 54.0 },
+        "arm_r.0": { "base": 64.0, "sin_freq": 3.4, "sin_amp": 2.6 },
+        "arm_r.2": { "base": 10.0 },
+        "forearm_r.0": { "base": 56.0 }
+      }
+    },
+    "gouge_eyes_recoil": {
+      "description": "Surge both hands up beside eyes, wrench filter shards outward, and arch back as white eyes ignite",
+      "channels": {
+        "torso.0": { "base": -8.0, "whip": { "peak": 0.45, "anticipation": 0.22, "gain": 26.0 } },
+        "head.0": { "base": -6.0, "whip": { "peak": 0.48, "anticipation": 0.18, "gain": 28.0 } },
+        "arm_l.0": { "base": 82.0, "whip": { "peak": 0.46, "anticipation": 0.20, "gain": -28.0 } },
+        "arm_l.2": { "base": -8.0, "whip": { "peak": 0.48, "anticipation": 0.15, "gain": -22.0 } },
+        "forearm_l.0": { "base": 44.0 },
+        "arm_r.0": { "base": 82.0, "whip": { "peak": 0.46, "anticipation": 0.20, "gain": -28.0 } },
+        "arm_r.2": { "base": 8.0, "whip": { "peak": 0.48, "anticipation": 0.15, "gain": 22.0 } },
+        "forearm_r.0": { "base": 44.0 }
+      }
+    }
+  }
+}

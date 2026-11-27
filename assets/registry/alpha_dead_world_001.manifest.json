@@ -1,0 +1,72 @@
+{
+  "asset_id": "alpha_dead_world_001",
+  "version": "1.0.0",
+  "uri": "asset://environments/alpha_dead_world_001@1.0.0",
+  "content_sha256": "0cacaadf8abebb6981217ae0441cf0d09c4a5369906b0ae08e35353d82d96a3c",
+  "file_path": "assets/environments/buildings/alpha_dead_world_001.blend",
+  "type": "environment",
+  "format": "blend",
+  "rig_profile": null,
+  "archetype": "wood_cabin",
+  "tags": [
+    "alpha",
+    "dead_world",
+    "cabin",
+    "uv_atlas_16px",
+    "strata"
+  ],
+  "bounds_m": [
+    40.0,
+    40.0,
+    14.0
+  ],
+  "anchors": {
+    "front_door": {
+      "position": [
+        -3.0,
+        -9.5,
+        0.0
+      ],
+      "forward": [
+        0.0,
+        1.0,
+        0.0
+      ]
+    },
+    "door_handle": {
+      "position": [
+        1.2,
+        2.8,
+        0.55
+      ],
+      "hinge_object": "prop_front_door",
+      "light_object": "Door_RedGlow_Light"
+    },
+    "glitch_node": {
+      "position": [
+        1.2,
+        2.8,
+        0.45
+      ],
+      "forward": [
+        0.0,
+        1.0,
+        0.0
+      ]
+    }
+  },
+  "capabilities": [
+    "open_front_door",
+    "uv_atlas_16px"
+  ],
+  "dependencies": [],
+  "license": {
+    "type": "CC0-1.0",
+    "commercial_use": true
+  },
+  "provenance": {
+    "source": "baitong_ep01_v2_foundry",
+    "author": "Voxel Animation Studio",
+    "evidence_uri": "local://build_baitong_ep01_assets"
+  }
+}

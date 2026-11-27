@@ -1,0 +1,56 @@
+{
+  "asset_id": "prop_rock_mossy_41",
+  "version": "1.0.0",
+  "uri": "asset://props/prop_rock_mossy_41@1.0.0",
+  "content_sha256": "635e4db5bf989782c7ea7fbacce0b5ff535c714cb9c3b33bf223320b9fa3b4dc",
+  "file_path": "assets/props/interactive/prop_rock_mossy_41.obj",
+  "type": "prop",
+  "format": "obj",
+  "rig_profile": null,
+  "tags": [
+    "prop",
+    "voxel",
+    "greedy_mesh",
+    "rock"
+  ],
+  "bounds_m": [
+    1.12,
+    0.48,
+    0.48
+  ],
+  "anchors": {
+    "interact": {
+      "position": [
+        0.0,
+        -0.32,
+        0.16
+      ]
+    }
+  },
+  "capabilities": [
+    "interact"
+  ],
+  "dependencies": [],
+  "license": {
+    "type": "CC0-1.0",
+    "commercial_use": true
+  },
+  "provenance": {
+    "source": "native_voxel_generator_v1",
+    "author": "voxel-animation-studio",
+    "evidence_uri": ""
+  },
+  "archetype": "generic",
+  "physics": {
+    "category": "heavy_2h",
+    "mass_kg": 4.64,
+    "com_dist_m": 0.314,
+    "length_m": 1.12,
+    "grip_hands": 2,
+    "restitution": 0.28,
+    "embeds_on_hit": false,
+    "fragile_shatter": false,
+    "default_strike_speed_m_s": 8.5,
+    "impact_impulse_multiplier": 1.0
+  }
+}

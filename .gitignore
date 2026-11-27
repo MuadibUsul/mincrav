@@ -1,0 +1,16 @@
+.env
+.env.*
+!.env.example
+__pycache__/
+.pytest_cache/
+*.py[cod]
+*.blend1
+*.blend2
+runtime/
+output/
+mineways.zip
+**/node_modules/
+assets/bgm/stems/auto_*.wav
+assets/environments/anvil_saves/
+assets/environments/imported/
+assets/environments/terrain/

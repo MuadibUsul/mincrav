@@ -1,0 +1,43 @@
+"""VSDL (Voxel Scene Description Language) v0.1.0 contracts and loaders."""
+
+from backend.vsdl.models import (
+    AssetLicenseSpec,
+    AssetManifestModel,
+    AssetProvenanceSpec,
+    VSDLActionClip,
+    VSDLAssetRef,
+    VSDLCamera,
+    VSDLCameraMovement,
+    VSDLCharacterInstance,
+    VSDLCoordinateSystem,
+    VSDLDocument,
+    VSDLEvent,
+    VSDLFilmSpec,
+    VSDLLighting,
+    VSDLRenderSpec,
+    VSDLShot,
+    export_json_schemas,
+    load_vsdl_file,
+    parse_vsdl_text,
+)
+
+__all__ = [
+    "AssetLicenseSpec",
+    "AssetManifestModel",
+    "AssetProvenanceSpec",
+    "VSDLActionClip",
+    "VSDLAssetRef",
+    "VSDLCamera",
+    "VSDLCameraMovement",
+    "VSDLCharacterInstance",
+    "VSDLCoordinateSystem",
+    "VSDLDocument",
+    "VSDLEvent",
+    "VSDLFilmSpec",
+    "VSDLLighting",
+    "VSDLRenderSpec",
+    "VSDLShot",
+    "export_json_schemas",
+    "load_vsdl_file",
+    "parse_vsdl_text",
+]

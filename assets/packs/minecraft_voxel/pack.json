@@ -1,0 +1,14 @@
+{
+  "pack_id": "minecraft_voxel",
+  "name": "Minecraft Voxel Adventure",
+  "category": "voxel",
+  "description": "Classic integer-voxel Minecraft 3D animation pack with blocky character rigs, bright daylight sky, and pixel subtitles.",
+  "coordinate_mode": "voxel_int",
+  "lighting_mood": "daylight",
+  "proxy_style": "minecraft_blocky",
+  "default_scene": "misty_village.blend",
+  "default_rigs": ["herobrine.blend", "steve.blend", "alex.blend", "villager.blend", "zombie.blend", "knight.blend"],
+  "default_actions": ["idle", "walk", "talk", "swing_sword", "shock"],
+  "director_style_prompt": "Direct a fast-paced Minecraft voxel story. Place all actors on integer grid_pos [x, 0, z], use punchy wide/close_up/shake transitions, and keep dialogue energetic and humorous.",
+  "subtitle_color": "&H00FFFFFF"
+}

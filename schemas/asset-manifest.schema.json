@@ -1,0 +1,266 @@
+{
+  "$defs": {
+    "AssetLicenseSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "minLength": 1,
+          "title": "Type",
+          "type": "string"
+        },
+        "commercial_use": {
+          "default": false,
+          "title": "Commercial Use",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "title": "AssetLicenseSpec",
+      "type": "object"
+    },
+    "AssetPhysicsSpec": {
+      "additionalProperties": false,
+      "description": "Optional real-world physical mass, CoM lever arm & restitution metadata.",
+      "properties": {
+        "category": {
+          "default": "balanced_1h",
+          "title": "Category",
+          "type": "string"
+        },
+        "mass_kg": {
+          "default": 1.0,
+          "exclusiveMinimum": 0.0,
+          "maximum": 5000.0,
+          "title": "Mass Kg",
+          "type": "number"
+        },
+        "com_dist_m": {
+          "default": 0.2,
+          "maximum": 5.0,
+          "minimum": 0.0,
+          "title": "Com Dist M",
+          "type": "number"
+        },
+        "length_m": {
+          "default": 0.8,
+          "exclusiveMinimum": 0.0,
+          "maximum": 20.0,
+          "title": "Length M",
+          "type": "number"
+        },
+        "grip_hands": {
+          "default": 1,
+          "enum": [
+            1,
+            2
+          ],
+          "title": "Grip Hands",
+          "type": "integer"
+        },
+        "restitution": {
+          "default": 0.25,
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Restitution",
+          "type": "number"
+        },
+        "embeds_on_hit": {
+          "default": false,
+          "title": "Embeds On Hit",
+          "type": "boolean"
+        },
+        "fragile_shatter": {
+          "default": false,
+          "title": "Fragile Shatter",
+          "type": "boolean"
+        },
+        "default_strike_speed_m_s": {
+          "default": 10.0,
+          "exclusiveMinimum": 0.0,
+          "maximum": 200.0,
+          "title": "Default Strike Speed M S",
+          "type": "number"
+        },
+        "impact_impulse_multiplier": {
+          "default": 1.0,
+          "exclusiveMinimum": 0.0,
+          "maximum": 20.0,
+          "title": "Impact Impulse Multiplier",
+          "type": "number"
+        }
+      },
+      "title": "AssetPhysicsSpec",
+      "type": "object"
+    },
+    "AssetProvenanceSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "source": {
+          "minLength": 1,
+          "title": "Source",
+          "type": "string"
+        },
+        "author": {
+          "default": "unknown",
+          "title": "Author",
+          "type": "string"
+        },
+        "evidence_uri": {
+          "default": "",
+          "title": "Evidence Uri",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source"
+      ],
+      "title": "AssetProvenanceSpec",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Immutable versioned asset registry record (`assets/registry/*.manifest.json`).",
+  "properties": {
+    "asset_id": {
+      "title": "Asset Id",
+      "type": "string"
+    },
+    "version": {
+      "title": "Version",
+      "type": "string"
+    },
+    "uri": {
+      "title": "Uri",
+      "type": "string"
+    },
+    "content_sha256": {
+      "title": "Content Sha256",
+      "type": "string"
+    },
+    "file_path": {
+      "title": "File Path",
+      "type": "string"
+    },
+    "type": {
+      "enum": [
+        "character",
+        "environment",
+        "prop"
+      ],
+      "title": "Type",
+      "type": "string"
+    },
+    "format": {
+      "enum": [
+        "blend",
+        "glb",
+        "obj"
+      ],
+      "title": "Format",
+      "type": "string"
+    },
+    "rig_profile": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Rig Profile"
+    },
+    "archetype": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Archetype"
+    },
+    "tags": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Tags",
+      "type": "array"
+    },
+    "bounds_m": {
+      "maxItems": 3,
+      "minItems": 3,
+      "prefixItems": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "number"
+        },
+        {
+          "type": "number"
+        }
+      ],
+      "title": "Bounds M",
+      "type": "array"
+    },
+    "anchors": {
+      "additionalProperties": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "title": "Anchors",
+      "type": "object"
+    },
+    "capabilities": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Capabilities",
+      "type": "array"
+    },
+    "dependencies": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Dependencies",
+      "type": "array"
+    },
+    "license": {
+      "$ref": "#/$defs/AssetLicenseSpec"
+    },
+    "provenance": {
+      "$ref": "#/$defs/AssetProvenanceSpec"
+    },
+    "physics": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/AssetPhysicsSpec"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    }
+  },
+  "required": [
+    "asset_id",
+    "version",
+    "uri",
+    "content_sha256",
+    "file_path",
+    "type",
+    "format",
+    "bounds_m",
+    "license",
+    "provenance"
+  ],
+  "title": "AssetManifestModel",
+  "type": "object"
+}

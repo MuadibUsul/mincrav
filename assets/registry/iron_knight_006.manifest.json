@@ -1,0 +1,66 @@
+{
+  "asset_id": "iron_knight_006",
+  "type": "character",
+  "version": "1.0.0",
+  "uri": "asset://characters/iron_knight_006@1.0.0",
+  "file_path": "assets/characters/iron_knight_006/iron_knight_006.blend",
+  "format": "blend",
+  "content_sha256": "9a2426c6746aed902085ed3873b20e2042c825420257fc003fb2ad0738009a29",
+  "rig_profile": "voxel_humanoid_v1",
+  "bounds_m": [
+    0.95,
+    0.62,
+    1.92
+  ],
+  "capabilities": [
+    "locomotion",
+    "facial_rig",
+    "weapon_sockets",
+    "layered_armor_3d"
+  ],
+  "dependencies": [],
+  "anchors": {
+    "hand_r": {
+      "bone": "forearm_r",
+      "position": [
+        0.36,
+        0.0,
+        0.72
+      ]
+    },
+    "hand_l": {
+      "bone": "forearm_l",
+      "position": [
+        -0.36,
+        0.0,
+        0.72
+      ]
+    },
+    "head": {
+      "bone": "head",
+      "position": [
+        0.0,
+        0.0,
+        1.62
+      ]
+    }
+  },
+  "tags": [
+    "knight",
+    "armor",
+    "heroic",
+    "iron",
+    "warrior",
+    "medieval"
+  ],
+  "license": {
+    "type": "CC0-1.0",
+    "commercial_use": true
+  },
+  "provenance": {
+    "source": "procedural_heroic_voxel",
+    "author": "Voxel Animation Studio",
+    "evidence_uri": "local://heroic_voxel_builder"
+  },
+  "archetype": "plate_vanguard"
+}

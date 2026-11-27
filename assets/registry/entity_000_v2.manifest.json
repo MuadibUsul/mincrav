@@ -1,0 +1,75 @@
+{
+  "asset_id": "entity_000_v2",
+  "type": "character",
+  "version": "2.0.0",
+  "uri": "asset://characters/entity_000_v2@2.0.0",
+  "file_path": "assets/characters/entity_000_v2/entity_000_v2.blend",
+  "format": "blend",
+  "content_sha256": "5ee6bea288602a521d2eefdd717f2b46b03c54d9c618142c90470cf3630a36f6",
+  "rig_profile": "voxel_humanoid_v2",
+  "archetype": "explorer_hero",
+  "bounds_m": [
+    0.88,
+    0.56,
+    1.86
+  ],
+  "capabilities": [
+    "locomotion",
+    "facial_rig",
+    "recessed_face_v2",
+    "viseme_shapekeys",
+    "weapon_sockets",
+    "articulated_hands"
+  ],
+  "dependencies": [],
+  "anchors": {
+    "hand_r": {
+      "bone": "forearm_r",
+      "position": [
+        0.34,
+        0.0,
+        0.68
+      ]
+    },
+    "hand_l": {
+      "bone": "forearm_l",
+      "position": [
+        -0.34,
+        0.0,
+        0.68
+      ]
+    },
+    "back": {
+      "bone": "torso",
+      "position": [
+        0.0,
+        -0.14,
+        1.18
+      ]
+    },
+    "head": {
+      "bone": "head",
+      "position": [
+        0.0,
+        0.0,
+        1.6
+      ]
+    }
+  },
+  "tags": [
+    "entity_000",
+    "him_origin",
+    "alpha",
+    "vanilla_clean",
+    "v2"
+  ],
+  "license": {
+    "type": "CC0-1.0",
+    "commercial_use": true
+  },
+  "provenance": {
+    "source": "baitong_ep01_v2_foundry",
+    "author": "Voxel Animation Studio",
+    "evidence_uri": "local://build_baitong_ep01_assets"
+  }
+}

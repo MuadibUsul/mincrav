@@ -1,0 +1,62 @@
+{
+  "asset_id": "custom_crown_hero_01",
+  "type": "character",
+  "version": "1.0.0",
+  "uri": "asset://characters/custom_crown_hero_01@1.0.0",
+  "file_path": "assets/characters/custom/custom_crown_hero_01/custom_crown_hero_01.blend",
+  "format": "blend",
+  "content_sha256": "508a9428008fa9291a86d7cea54bc7e1d7631fe0c4e66b8900f3b49fdb4f8b5a",
+  "rig_profile": "voxel_humanoid_v1",
+  "bounds_m": [
+    0.75,
+    0.45,
+    1.82
+  ],
+  "capabilities": [
+    "locomotion",
+    "facial_rig",
+    "weapon_sockets",
+    "custom_skin_2layer"
+  ],
+  "dependencies": [],
+  "anchors": {
+    "hand_r": {
+      "bone": "forearm_r",
+      "position": [
+        0.34,
+        0.0,
+        0.68
+      ]
+    },
+    "hand_l": {
+      "bone": "forearm_l",
+      "position": [
+        -0.34,
+        0.0,
+        0.68
+      ]
+    },
+    "head": {
+      "bone": "head",
+      "position": [
+        0.0,
+        0.0,
+        1.58
+      ]
+    }
+  },
+  "tags": [
+    "custom_skin",
+    "dual_layer"
+  ],
+  "license": {
+    "type": "CC0-1.0",
+    "commercial_use": true
+  },
+  "provenance": {
+    "source": "skin_to_rig_factory_v1",
+    "author": "Voxel Animation Studio Skin Factory",
+    "evidence_uri": "skin://custom_crown_hero_01.png"
+  },
+  "archetype": "civilian_cloth"
+}

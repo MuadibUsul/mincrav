@@ -1,0 +1,77 @@
+{
+  "asset_id": "crimson_champion_v2",
+  "type": "character",
+  "version": "2.0.0",
+  "uri": "asset://characters/crimson_champion_v2@2.0.0",
+  "file_path": "assets/characters/crimson_champion_v2/crimson_champion_v2.blend",
+  "format": "blend",
+  "content_sha256": "f89f143b8295fde59c4c496d216edaac5d4a6a652ab2dfa750da5c01e0d29643",
+  "rig_profile": "voxel_humanoid_v2",
+  "bounds_m": [
+    0.92,
+    0.62,
+    1.88
+  ],
+  "capabilities": [
+    "locomotion",
+    "facial_rig",
+    "recessed_face_v2",
+    "viseme_shapekeys",
+    "weapon_sockets",
+    "articulated_hands",
+    "spring_cape"
+  ],
+  "dependencies": [],
+  "anchors": {
+    "hand_r": {
+      "bone": "forearm_r",
+      "position": [
+        0.34,
+        0.0,
+        0.68
+      ]
+    },
+    "hand_l": {
+      "bone": "forearm_l",
+      "position": [
+        -0.34,
+        0.0,
+        0.68
+      ]
+    },
+    "back": {
+      "bone": "torso",
+      "position": [
+        0.0,
+        -0.14,
+        1.18
+      ]
+    },
+    "head": {
+      "bone": "head",
+      "position": [
+        0.0,
+        0.0,
+        1.6
+      ]
+    }
+  },
+  "tags": [
+    "warlord",
+    "champion",
+    "crimson",
+    "villain",
+    "v2",
+    "expressive",
+    "cape"
+  ],
+  "license": {
+    "type": "CC0-1.0",
+    "commercial_use": true
+  },
+  "provenance": {
+    "source": "recessed_face_v2_foundry",
+    "author": "Voxel Animation Studio",
+    "evidence_uri": "local://recessed_face_v2"
+  }
+}

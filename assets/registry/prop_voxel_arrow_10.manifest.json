@@ -1,0 +1,42 @@
+{
+  "asset_id": "prop_voxel_arrow_10",
+  "type": "prop",
+  "version": "2.0.0",
+  "uri": "asset://props/prop_voxel_arrow_10@2.0.0",
+  "file_path": "assets/props/prop_voxel_arrow_10/prop_voxel_arrow_10.blend",
+  "format": "blend",
+  "content_sha256": "a78cca7e28cb1b0fc633585258653866410e3d82d2cb596707fda05745dba562",
+  "bounds_m": [
+    0.09,
+    0.94,
+    0.09
+  ],
+  "capabilities": [
+    "hand_socket",
+    "ballistic_projectile"
+  ],
+  "dependencies": [],
+  "anchors": {
+    "grip": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "tags": [
+    "arrow",
+    "projectile",
+    "archery"
+  ],
+  "license": {
+    "type": "CC0-1.0",
+    "commercial_use": true
+  },
+  "provenance": {
+    "source": "recessed_face_v2_foundry",
+    "author": "Voxel Animation Studio",
+    "evidence_uri": "local://recessed_face_v2"
+  }
+}

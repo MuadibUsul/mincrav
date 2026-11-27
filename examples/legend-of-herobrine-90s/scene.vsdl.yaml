@@ -1,0 +1,1040 @@
+schema_version: "0.2.0"
+project_id: legend_of_herobrine_90s
+film:
+  title: "《HIM 的传说 · The Legend of Herobrine》"
+  fps: 24
+  duration_frames: 2160
+  resolution: [1920, 1080]
+coordinate_system:
+  up_axis: Z
+  forward_axis: "+Y"
+  unit: meter
+assets:
+  - id: env_forest
+    uri: asset://environments/forest_clearing_002@1.0.0
+    type: environment
+  - id: env_ruins
+    uri: asset://environments/ancient_ruins_005@1.0.0
+    type: environment
+  - id: env_hall
+    uri: asset://environments/crimson_hall_006@1.0.0
+    type: environment
+  - id: env_fortress
+    uri: asset://environments/fortress_gate_011@1.0.0
+    type: environment
+  - id: steve_hero
+    uri: asset://characters/steve_miner_v2@2.0.0
+    type: character
+    rig_profile: voxel_humanoid_v2
+  - id: veteran_hunter
+    uri: asset://characters/veteran_hunter_v2@2.0.0
+    type: character
+    rig_profile: voxel_humanoid_v2
+  - id: him_entity
+    uri: asset://characters/herobrine_him_v2@2.0.0
+    type: character
+    rig_profile: voxel_humanoid_v2
+  - id: iron_lantern
+    uri: asset://props/prop_lantern_iron_01@1.0.0
+    type: prop
+  - id: iron_pickaxe
+    uri: asset://props/prop_pickaxe_iron_27@1.0.0
+    type: prop
+  - id: greatsword_iron
+    uri: asset://props/prop_greatsword_iron_07@1.0.0
+    type: prop
+  - id: crest_shield
+    uri: asset://props/prop_tower_shield_crest_08@1.0.0
+    type: prop
+  - id: recurve_bow_v2
+    uri: asset://props/prop_recurve_bow_v2@2.0.0
+    type: prop
+  - id: red_potion
+    uri: asset://props/prop_potion_red_31@1.0.0
+    type: prop
+acts:
+  - act_id: act_01_mist
+    title: "第一幕：迷雾低语 (Whispers in the Mist)"
+    summary: "老猎人与年轻矿工史蒂夫夜行迷雾松林，篝火传说的无瞳白眼悄然出现在远方雾影之中。"
+    scene_ids: [scene_01_forest_trail]
+  - act_id: act_02_ruins
+    title: "第二幕：尘封遗迹与苏醒 (The Sealed Ruins)"
+    summary: "诡异的 2x2 人工甬道与熄灭红石引向古老遗迹封印门，史蒂夫推门惊醒深红祭坛上的 HIM。"
+    scene_ids: [scene_02_ancient_seal, scene_03_crimson_awakening]
+  - act_id: act_03_clash
+    title: "第三幕：异常神威与因果交锋 (Clash Against the Anomaly)"
+    summary: "药水瓶在 HIM 胸前碎裂却毫无反应；史蒂夫与老猎人联手拔剑弯弓、举盾硬抗重剑劈斩与奥术风暴。"
+    scene_ids: [scene_04_sanctum_skirmish, scene_05_storm_citadel]
+  - act_id: act_04_dawn
+    title: "第四幕：破晓散尽与永恒守望 (Dawn & The Eternal Watcher)"
+    summary: "晨光刺破风暴，要塞归于寂静；然而在迷雾尽头，那双纯白之眼依旧静静注视着生成的方块世界。"
+    scene_ids: [scene_06_dawn_aftermath, scene_07_epilogue_mist]
+scenes:
+  - scene_id: scene_01_forest_trail
+    act_id: act_01_mist
+    title: "场次一：松林夜雾与无声窥视"
+    environment: env_forest
+    frame_range: [0, 528]
+    bgm_asset: herobrine_act12_score_el.wav
+    bgm_volume: 0.25
+    summary: "老猎人提灯讲述迷雾传说，HIM 在远景树影中浮现又在希区柯克变焦瞬间消失。"
+  - scene_id: scene_02_ancient_seal
+    act_id: act_02_ruins
+    title: "场次二：诡异甬道与推开封印门"
+    environment: env_ruins
+    frame_range: [528, 816]
+    bgm_asset: herobrine_act12_score_el.wav
+    bgm_volume: 0.25
+    summary: "两人勘察遗迹入口并合力推开沉重封印门，赤白微光自门缝涌出。"
+  - scene_id: scene_03_crimson_awakening
+    act_id: act_02_ruins
+    title: "场次三：深红大殿的纯白双眸"
+    environment: env_hall
+    frame_range: [816, 1104]
+    bgm_asset: herobrine_act12_score_el.wav
+    bgm_volume: 0.25
+    summary: "HIM 自祭坛缓步回眸，史蒂夫骇然退步并从背后拔出重剑。"
+  - scene_id: scene_04_sanctum_skirmish
+    act_id: act_03_clash
+    title: "场次四：碎瓶试探与初次交锋"
+    environment: env_hall
+    frame_range: [1104, 1236]
+    bgm_asset: herobrine_act34_score_el.wav
+    bgm_volume: 0.26
+    summary: "投掷药水瓶碎裂飞溅却无法撼动 HIM 分毫，近身挥砍被单手格挡震退。"
+  - scene_id: scene_05_storm_citadel
+    act_id: act_03_clash
+    title: "场次五：要塞飞箭、重劈举盾与悬浮神威"
+    environment: env_fortress
+    frame_range: [1236, 1728]
+    bgm_asset: herobrine_act34_score_el.wav
+    bgm_volume: 0.26
+    summary: "老猎人弯弓射箭掩护，史蒂夫高举塔盾斜顶格挡 HIM 泰山压顶重劈，两人在奥术狂风中并肩死守。"
+  - scene_id: scene_06_dawn_aftermath
+    act_id: act_04_dawn
+    title: "场次六：风暴过后的破晓远眺"
+    environment: env_fortress
+    frame_range: [1728, 2016]
+    bgm_asset: herobrine_act34_score_el.wav
+    bgm_volume: 0.26
+    summary: "金色丁达尔晨光洒满城门，两人立剑远眺群山，感悟传说的真意。"
+  - scene_id: scene_07_epilogue_mist
+    act_id: act_04_dawn
+    title: "场次七：尾声·迷雾尽头的守望者"
+    environment: env_forest
+    frame_range: [2016, 2160]
+    bgm_asset: herobrine_act34_score_el.wav
+    bgm_volume: 0.26
+    summary: "镜头缓缓拉远，HIM 伫立于迷雾暗角凝视银幕，伴随心跳声淡入黑场。"
+shots:
+  # ============================================================================
+  # ACT I: WHISPERS IN THE MIST (Frames 0 - 528 | 0.0s - 22.0s)
+  # ============================================================================
+  - id: shot_001_campfire_warning
+    scene_id: scene_01_forest_trail
+    range: [0, 144]
+    transition_in: fade_in
+    environment: env_forest
+    camera:
+      focal_length_mm: 32.0
+      position: [-1.45, -5.85, 1.52]
+      look_at: [-0.15, -2.65, 1.42]
+      dof_fstop: 2.6
+      handheld_sway: 0.16
+      movement:
+        type: dolly
+        to: [-1.15, -4.95, 1.48]
+        look_at_to: [-0.10, -2.05, 1.42]
+        easing: ease_in_out
+    lighting:
+      preset: night_rain
+      exposure: 0.22
+      weather: fog
+    characters:
+      - asset: veteran_hunter
+        instance_id: hunter
+        position: [-0.45, -1.65, 0.0]
+        move_to: [-0.40, -2.55, 0.0]
+        yaw_deg: 172.0
+        equipped_props:
+          - asset: iron_lantern
+            socket: hand_r
+          - asset: recurve_bow_v2
+            socket: back
+        actions:
+          - clip: walk_slow
+            range: [0, 92]
+            foot_lock: true
+          - clip: lantern_scan
+            range: [92, 144]
+      - asset: steve_hero
+        instance_id: steve
+        position: [0.55, -1.25, 0.0]
+        move_to: [0.50, -2.15, 0.0]
+        yaw_deg: 186.0
+        equipped_props:
+          - asset: iron_pickaxe
+            socket: hand_r
+          - asset: greatsword_iron
+            socket: back
+        actions:
+          - clip: walk_slow
+            range: [0, 96]
+            foot_lock: true
+          - clip: idle
+            range: [96, 144]
+    dialogue:
+      speaker: "老猎人"
+      speaker_instance_id: hunter
+      voice_id: blacksmith_heavy
+      emotion: serious
+      text: "[seriously] 老矿工们常说…… [whispers] 起雾的松林里，总有一双没有瞳孔的白眼在死死盯着你。"
+    events:
+      - frame: 8
+        kind: sfx
+        target: rain_ambience.wav
+        params: {volume: 0.36}
+
+  - id: shot_002_steve_skeptic
+    scene_id: scene_01_forest_trail
+    range: [144, 276]
+    transition_in: cut
+    environment: env_forest
+    camera:
+      focal_length_mm: 50.0
+      position: [1.18, -4.55, 1.54]
+      look_at: [0.45, -2.15, 1.48]
+      dof_fstop: 2.0
+      handheld_sway: 0.14
+      movement:
+        type: dolly
+        to: [0.98, -4.20, 1.52]
+        look_at_to: [0.45, -2.15, 1.48]
+        easing: ease_out
+    lighting:
+      preset: night_rain
+      exposure: 0.24
+      weather: fog
+    characters:
+      - asset: steve_hero
+        instance_id: steve
+        position: [0.48, -2.15, 0.0]
+        yaw_deg: 168.0
+        equipped_props:
+          - asset: iron_pickaxe
+            socket: hand_r
+          - asset: greatsword_iron
+            socket: back
+        actions:
+          - clip: shake_head
+            range: [144, 184]
+          - clip: talk_gesture
+            range: [184, 276]
+      - asset: veteran_hunter
+        instance_id: hunter
+        position: [-0.55, -2.55, 0.0]
+        yaw_deg: 145.0
+        equipped_props:
+          - asset: iron_lantern
+            socket: hand_r
+          - asset: recurve_bow_v2
+            socket: back
+        actions:
+          - clip: hold_lantern
+            range: [144, 276]
+    dialogue:
+      speaker: "史蒂夫"
+      speaker_instance_id: steve
+      voice_id: hero_young
+      emotion: smirk
+      text: "[chuckles] 那只是篝火旁吓唬新人的传说罢了，这片矿脉除了石头什么都没有！"
+
+  - id: shot_003_eyes_in_fog
+    scene_id: scene_01_forest_trail
+    range: [276, 408]
+    transition_in: dissolve
+    environment: env_forest
+    camera:
+      focal_length_mm: 28.0
+      position: [-1.55, -5.45, 1.46]
+      look_at: [0.35, -1.65, 1.42]
+      roll_deg: -1.5
+      dof_fstop: 3.2
+      handheld_sway: 0.15
+      movement:
+        type: dolly
+        to: [-1.35, -4.85, 1.44]
+        look_at_to: [0.45, -1.25, 1.44]
+        easing: ease_in_out
+    lighting:
+      preset: night_rain
+      exposure: 0.18
+      weather: fog
+    characters:
+      - asset: steve_hero
+        instance_id: steve
+        position: [-0.25, -2.10, 0.0]
+        move_to: [-0.20, -2.85, 0.0]
+        yaw_deg: 185.0
+        equipped_props:
+          - asset: iron_pickaxe
+            socket: hand_r
+          - asset: greatsword_iron
+            socket: back
+        actions:
+          - clip: walk_slow
+            range: [276, 408]
+            foot_lock: true
+      - asset: him_entity
+        instance_id: herobrine
+        position: [1.38, 1.45, 0.0]
+        yaw_deg: 196.0
+        composure: stoic
+        actions:
+          - clip: stalk_menace
+            range: [276, 408]
+    events:
+      - frame: 284
+        kind: sfx
+        target: him_fog_whisper_el.wav
+        params: {volume: 0.72}
+      - frame: 318
+        kind: sfx
+        target: heartbeat_tension.wav
+        params: {volume: 0.62}
+
+  - id: shot_004_vertigo_vanish
+    scene_id: scene_01_forest_trail
+    range: [408, 528]
+    transition_in: cut
+    environment: env_forest
+    camera:
+      focal_length_mm: 28.0
+      position: [-0.85, -4.65, 1.50]
+      look_at: [-0.20, -2.85, 1.46]
+      dof_fstop: 2.4
+      handheld_sway: 0.22
+      keyframes:
+        - frame: 408
+          position: [-0.85, -4.65, 1.50]
+          look_at: [-0.20, -2.85, 1.46]
+          focal_length_mm: 28.0
+          roll_deg: 0.0
+          interp: ease_in
+        - frame: 468
+          position: [-1.15, -5.65, 1.54]
+          look_at: [-0.15, -2.80, 1.48]
+          focal_length_mm: 46.0
+          roll_deg: 2.6
+          interp: overshoot
+        - frame: 528
+          position: [-1.10, -5.55, 1.52]
+          look_at: [-0.15, -2.80, 1.48]
+          focal_length_mm: 44.0
+          roll_deg: 1.0
+          interp: ease_out
+    lighting:
+      preset: night_rain
+      exposure: 0.20
+      weather: fog
+    characters:
+      - asset: steve_hero
+        instance_id: steve
+        position: [-0.20, -2.85, 0.0]
+        yaw_deg: 175.0
+        equipped_props:
+          - asset: iron_pickaxe
+            socket: hand_r
+          - asset: greatsword_iron
+            socket: back
+        actions:
+          - clip: startle
+            range: [408, 438]
+          - clip: look_back
+            range: [438, 488]
+          - clip: hesitate
+            range: [488, 528]
+    dialogue:
+      speaker: "史蒂夫"
+      speaker_instance_id: steve
+      voice_id: hero_young
+      emotion: startled
+      text: "[gasps] 等等…… [trembling] 刚才树影后面，是不是站着一个人？！"
+    events:
+      - frame: 412
+        kind: sfx
+        target: thunder_crack.wav
+        params: {volume: 0.45}
+
+  # ============================================================================
+  # ACT II: THE SEALED RUINS & AWAKENING (Frames 528 - 1104 | 22.0s - 46.0s)
+  # ============================================================================
+  - id: shot_005_unnatural_tunnel
+    scene_id: scene_02_ancient_seal
+    range: [528, 672]
+    transition_in: dissolve
+    environment: env_ruins
+    camera:
+      focal_length_mm: 42.0
+      position: [-1.45, -5.65, 1.50]
+      look_at: [0.02, -1.95, 1.40]
+      dof_fstop: 2.8
+      handheld_sway: 0.14
+      movement:
+        type: dolly
+        to: [-1.15, -4.85, 1.48]
+        look_at_to: [0.02, -1.85, 1.42]
+        easing: ease_in_out
+    lighting:
+      preset: night_rain
+      exposure: 0.24
+      weather: fog
+    characters:
+      - asset: veteran_hunter
+        instance_id: hunter
+        position: [-0.68, -2.02, 0.0]
+        yaw_deg: 162.0
+        equipped_props:
+          - asset: iron_lantern
+            socket: hand_r
+          - asset: recurve_bow_v2
+            socket: back
+        actions:
+          - clip: hold_lantern
+            range: [528, 596]
+          - clip: point_forward
+            range: [596, 672]
+      - asset: steve_hero
+        instance_id: steve
+        position: [0.66, -1.88, 0.0]
+        yaw_deg: 196.0
+        equipped_props:
+          - asset: iron_pickaxe
+            socket: hand_r
+          - asset: greatsword_iron
+            socket: back
+        actions:
+          - clip: lantern_scan
+            range: [528, 672]
+    dialogue:
+      speaker: "老猎人"
+      speaker_instance_id: hunter
+      voice_id: blacksmith_heavy
+      emotion: serious
+      text: "[tense] 看这些整齐得诡异的二乘二甬道，还有全部熄灭的红石火把…… [whispers] 绝不是自然生成的。"
+
+  - id: shot_006_red_seal_door
+    scene_id: scene_02_ancient_seal
+    range: [672, 816]
+    transition_in: cut
+    environment: env_ruins
+    camera:
+      focal_length_mm: 35.0
+      position: [-1.25, -3.15, 1.48]
+      look_at: [0.15, -0.45, 1.28]
+      dof_fstop: 2.4
+      handheld_sway: 0.18
+      movement:
+        type: dolly
+        to: [-0.95, -2.65, 1.44]
+        look_at_to: [0.20, -0.25, 1.32]
+        easing: ease_in_out
+    lighting:
+      preset: interior_red_glow
+      exposure: 0.20
+      weather: fog
+    characters:
+      - asset: steve_hero
+        instance_id: steve
+        position: [0.12, -0.92, 0.0]
+        yaw_deg: 12.0
+        equipped_props:
+          - asset: greatsword_iron
+            socket: back
+        actions:
+          - clip: reach
+            range: [672, 716]
+            target_anchor: env_ruins.door_handle
+          - clip: open_door
+            range: [716, 784]
+            target_anchor: env_ruins.door_handle
+          - clip: step_back
+            range: [784, 816]
+      - asset: veteran_hunter
+        instance_id: hunter
+        position: [1.15, -1.65, 0.0]
+        yaw_deg: -24.0
+        equipped_props:
+          - asset: iron_lantern
+            socket: hand_r
+          - asset: recurve_bow_v2
+            socket: back
+        actions:
+          - clip: hold_lantern
+            range: [672, 816]
+    dialogue:
+      speaker: "史蒂夫"
+      speaker_instance_id: steve
+      voice_id: hero_young
+      emotion: determined
+      text: "[firmly] 既然已经走到了这扇封印门前—— [shouting] 我倒要亲眼看看真相！"
+    events:
+      - frame: 718
+        end_frame: 786
+        kind: door_open
+        target: env_ruins.door_handle
+        params: {angle_deg: 82.0, door_mass_kg: 135.0}
+      - frame: 718
+        kind: sfx
+        target: ancient_seal_door_el.wav
+        params: {volume: 0.84}
+      - frame: 722
+        end_frame: 810
+        kind: light_intensity
+        target: env_ruins.door_handle
+        params: {from_energy: 220.0, to_energy: 920.0}
+
+  - id: shot_007_him_altar_reveal
+    scene_id: scene_03_crimson_awakening
+    range: [816, 960]
+    transition_in: dissolve
+    environment: env_hall
+    camera:
+      focal_length_mm: 34.0
+      position: [-1.15, -3.35, 1.32]
+      look_at: [0.0, -0.45, 1.48]
+      roll_deg: -2.0
+      dof_fstop: 2.2
+      handheld_sway: 0.14
+      movement:
+        type: dolly
+        to: [-0.72, -2.55, 1.38]
+        look_at_to: [0.0, -0.45, 1.52]
+        easing: ease_out
+    lighting:
+      preset: interior_red_glow
+      exposure: 0.18
+      weather: embers
+    characters:
+      - asset: him_entity
+        instance_id: herobrine
+        position: [0.0, -0.45, 0.0]
+        yaw_deg: 176.0
+        composure: stoic
+        equipped_props:
+          - asset: greatsword_iron
+            socket: back
+        actions:
+          - clip: stalk_menace
+            range: [816, 864]
+          - clip: sow_dramatic_monologue
+            range: [864, 960]
+    dialogue:
+      speaker: "HIM"
+      speaker_instance_id: herobrine
+      voice_id: warlord_deep
+      emotion: cold
+      text: "[coldly] 你掘开了不该触碰的底层记忆…… [whispers] 年轻的矿工。"
+    events:
+      - frame: 818
+        kind: sfx
+        target: him_altar_awaken_el.wav
+        params: {volume: 0.80}
+      - frame: 836
+        kind: sfx
+        target: impact_braaam_hit.wav
+        params: {volume: 0.68}
+
+  - id: shot_008_steve_draws_blade
+    scene_id: scene_03_crimson_awakening
+    range: [960, 1104]
+    transition_in: cut
+    environment: env_hall
+    camera:
+      focal_length_mm: 52.0
+      position: [-0.55, -3.55, 1.52]
+      look_at: [0.02, -1.35, 1.48]
+      dof_fstop: 2.1
+      handheld_sway: 0.16
+      movement:
+        type: dolly
+        to: [-0.68, -3.85, 1.50]
+        look_at_to: [0.04, -1.45, 1.46]
+        easing: ease_in_out
+    lighting:
+      preset: interior_red_glow
+      exposure: 0.22
+      weather: embers
+    characters:
+      - asset: steve_hero
+        instance_id: steve
+        position: [0.0, -1.35, 0.0]
+        yaw_deg: 172.0
+        equipped_props:
+          - asset: greatsword_iron
+            from_socket: back
+            socket: hand_r
+            switch_at_frame: 52
+            two_handed: true
+        actions:
+          - clip: step_back
+            range: [960, 996]
+          - clip: sow_draw_greatsword
+            range: [996, 1104]
+            layer: 1
+            body_mask: upper
+    dialogue:
+      speaker: "史蒂夫"
+      speaker_instance_id: steve
+      voice_id: hero_young
+      emotion: angry
+      text: "[gasps] 和史蒂夫一模一样的脸…… [shouting] 你就是传说里的 HIM？！"
+
+  # ============================================================================
+  # ACT III: CLASH AGAINST THE ANOMALY (Frames 1104 - 1728 | 46.0s - 72.0s)
+  # ============================================================================
+  - id: shot_009_futile_bottle_and_slash
+    scene_id: scene_04_sanctum_skirmish
+    range: [1104, 1236]
+    transition_in: whip_pan
+    environment: env_hall
+    camera:
+      focal_length_mm: 32.0
+      position: [-2.85, -2.55, 1.46]
+      look_at: [0.0, -0.10, 1.26]
+      roll_deg: 2.2
+      dof_fstop: 2.8
+      handheld_sway: 0.26
+      movement:
+        type: dolly
+        to: [-2.45, -1.95, 1.42]
+        look_at_to: [0.0, 0.05, 1.24]
+        easing: ease_out
+    lighting:
+      preset: interior_red_glow
+      exposure: 0.22
+      weather: embers
+    characters:
+      - asset: steve_hero
+        instance_id: steve
+        position: [0.0, -1.42, 0.0]
+        yaw_deg: 0.0
+        equipped_props:
+          - asset: greatsword_iron
+            socket: hand_r
+            two_handed: true
+        actions:
+          - clip: idle
+            range: [1104, 1142]
+          - clip: sword_slash_combo
+            range: [1142, 1236]
+      - asset: him_entity
+        instance_id: herobrine
+        position: [0.0, 0.95, 0.0]
+        yaw_deg: 180.0
+        composure: stoic
+        equipped_props:
+          - asset: greatsword_iron
+            socket: hand_r
+        actions:
+          - clip: stalk_menace
+            range: [1104, 1142]
+          - clip: parry_riposte
+            range: [1142, 1236]
+    events:
+      - frame: 1110
+        end_frame: 1126
+        kind: throw_prop
+        target: herobrine
+        params:
+          prop_asset: red_potion
+          from_position: [-0.85, -2.10, 1.32]
+          speed_m_s: 9.5
+
+  - id: shot_010_hunter_arrow_deflect
+    scene_id: scene_05_storm_citadel
+    range: [1236, 1368]
+    transition_in: whip_pan
+    environment: env_fortress
+    camera:
+      focal_length_mm: 32.0
+      position: [-2.65, -4.15, 1.48]
+      look_at: [-0.15, -0.35, 1.28]
+      dof_fstop: 3.0
+      handheld_sway: 0.20
+      movement:
+        type: pan
+        look_at_to: [0.22, 1.35, 1.22]
+        easing: ease_in_out
+    lighting:
+      preset: night_rain
+      exposure: 0.22
+      weather: rain
+    characters:
+      - asset: veteran_hunter
+        instance_id: hunter
+        position: [-0.68, -2.10, 0.0]
+        yaw_deg: -14.0
+        equipped_props:
+          - asset: recurve_bow_v2
+            socket: hand_l
+        actions:
+          - clip: draw_bow_aim
+            range: [1236, 1272]
+          - clip: shoot_arrow
+            range: [1272, 1368]
+      - asset: him_entity
+        instance_id: herobrine
+        position: [0.28, 1.65, 0.0]
+        yaw_deg: 166.0
+        composure: stoic
+        equipped_props:
+          - asset: greatsword_iron
+            socket: hand_r
+          - asset: crest_shield
+            socket: hand_l
+        actions:
+          - clip: shield_block_impact
+            range: [1236, 1368]
+    dialogue:
+      speaker: "老猎人"
+      speaker_instance_id: hunter
+      voice_id: blacksmith_heavy
+      emotion: angry
+      text: "[shouting] 史蒂夫，快退后！普通铁剑伤不了这股异常代码！"
+
+  - id: shot_011_overhead_roof_block
+    scene_id: scene_05_storm_citadel
+    range: [1368, 1500]
+    transition_in: whip_pan
+    environment: env_fortress
+    camera:
+      focal_length_mm: 34.0
+      position: [-2.95, -1.85, 1.44]
+      look_at: [0.0, -0.45, 1.28]
+      roll_deg: -3.2
+      dof_fstop: 2.8
+      handheld_sway: 0.28
+      movement:
+        type: dolly
+        to: [-2.55, -1.25, 1.38]
+        look_at_to: [0.0, -0.35, 1.30]
+        easing: ease_out
+    lighting:
+      preset: night_rain
+      exposure: 0.24
+      weather: rain
+    characters:
+      - asset: him_entity
+        instance_id: herobrine
+        position: [0.0, -1.44, 0.0]
+        yaw_deg: 0.0
+        composure: stoic
+        equipped_props:
+          - asset: greatsword_iron
+            socket: hand_r
+            two_handed: true
+        actions:
+          - clip: heavy_overhead_strike
+            range: [1368, 1500]
+      - asset: steve_hero
+        instance_id: steve
+        position: [0.0, 0.0, 0.0]
+        yaw_deg: 180.0
+        composure: alert
+        equipped_props:
+          - asset: greatsword_iron
+            socket: hand_r
+          - asset: crest_shield
+            socket: hand_l
+        actions:
+          - clip: shield_block_impact
+            range: [1368, 1500]
+    events:
+      - frame: 1412
+        kind: sfx
+        target: greatsword_roof_clash_el.wav
+        params: {volume: 0.88}
+
+  - id: shot_012_him_levitate_monologue
+    scene_id: scene_05_storm_citadel
+    range: [1500, 1620]
+    transition_in: cut
+    environment: env_fortress
+    camera:
+      focal_length_mm: 28.0
+      position: [-1.05, -3.45, 1.18]
+      look_at: [0.0, -0.65, 1.62]
+      roll_deg: -3.0
+      dof_fstop: 2.4
+      handheld_sway: 0.20
+      movement:
+        type: crane
+        to: [-0.75, -2.95, 1.34]
+        look_at_to: [0.0, -0.65, 1.68]
+        easing: ease_in_out
+    lighting:
+      preset: night_rain
+      exposure: 0.24
+      weather: embers
+    characters:
+      - asset: him_entity
+        instance_id: herobrine
+        position: [0.0, -0.65, 0.18]
+        yaw_deg: 175.0
+        composure: stoic
+        actions:
+          - clip: ominous_levitate
+            range: [1500, 1554]
+          - clip: cast_arcane_spell
+            range: [1554, 1620]
+    dialogue:
+      speaker: "HIM"
+      speaker_instance_id: herobrine
+      voice_id: warlord_deep
+      emotion: solemn
+      text: "[coldly] 世界在不断生成与遗忘……而我，是被抹去却永远醒着的残影。"
+    events:
+      - frame: 1506
+        kind: sfx
+        target: him_arcane_vortex_el.wav
+        params: {volume: 0.82}
+      - frame: 1558
+        kind: sfx
+        target: arcane_blast_surge.wav
+        params: {volume: 0.75}
+
+  - id: shot_013_heroes_brace_gale
+    scene_id: scene_05_storm_citadel
+    range: [1620, 1728]
+    transition_in: cut
+    environment: env_fortress
+    camera:
+      focal_length_mm: 35.0
+      position: [-1.15, -4.15, 1.38]
+      look_at: [-0.15, -1.35, 1.42]
+      roll_deg: 2.0
+      dof_fstop: 2.6
+      handheld_sway: 0.26
+      movement:
+        type: dolly
+        to: [-0.85, -3.55, 1.34]
+        look_at_to: [-0.12, -1.35, 1.46]
+        easing: ease_out
+    lighting:
+      preset: night_rain
+      exposure: 0.26
+      weather: embers
+    characters:
+      - asset: steve_hero
+        instance_id: steve
+        position: [0.35, -1.30, 0.0]
+        yaw_deg: 172.0
+        equipped_props:
+          - asset: greatsword_iron
+            socket: hand_r
+          - asset: crest_shield
+            socket: hand_l
+        actions:
+          - clip: brace_wind
+            range: [1620, 1676]
+          - clip: sow_rally_war_cry
+            range: [1676, 1728]
+      - asset: veteran_hunter
+        instance_id: hunter
+        position: [-0.65, -1.48, 0.0]
+        yaw_deg: 164.0
+        equipped_props:
+          - asset: recurve_bow_v2
+            socket: hand_l
+        actions:
+          - clip: brace_wind
+            range: [1620, 1728]
+    dialogue:
+      speaker: "史蒂夫"
+      speaker_instance_id: steve
+      voice_id: hero_young
+      emotion: climax
+      text: "[tense] 哪怕只是万千存档里的一粒方块—— [shouting] 我们也绝不会向恐惧低头！"
+    events:
+      - frame: 1624
+        kind: sfx
+        target: sub_bass_drop.wav
+        params: {volume: 0.72}
+
+  # ============================================================================
+  # ACT IV: DAWN & THE ETERNAL WATCHER (Frames 1728 - 2160 | 72.0s - 90.0s)
+  # ============================================================================
+  - id: shot_014_dawn_empty_courtyard
+    scene_id: scene_06_dawn_aftermath
+    range: [1728, 1872]
+    transition_in: fade_in
+    environment: env_fortress
+    horizon_vista: true
+    camera:
+      focal_length_mm: 32.0
+      position: [-1.65, -4.45, 1.44]
+      look_at: [0.05, -1.25, 1.38]
+      dof_fstop: 3.0
+      handheld_sway: 0.12
+      movement:
+        type: dolly
+        to: [-1.25, -3.85, 1.46]
+        look_at_to: [0.08, -1.25, 1.42]
+        easing: ease_in_out
+    lighting:
+      preset: epic_godrays
+      exposure: 0.12
+      weather: clear
+    characters:
+      - asset: steve_hero
+        instance_id: steve
+        position: [0.28, -1.25, 0.0]
+        yaw_deg: 170.0
+        equipped_props:
+          - asset: greatsword_iron
+            socket: hand_r
+            two_handed: true
+        actions:
+          - clip: sigh
+            range: [1728, 1784]
+          - clip: look_at
+            range: [1784, 1872]
+      - asset: veteran_hunter
+        instance_id: hunter
+        position: [-0.68, -1.45, 0.0]
+        yaw_deg: 158.0
+        equipped_props:
+          - asset: recurve_bow_v2
+            socket: hand_l
+        actions:
+          - clip: idle
+            range: [1728, 1872]
+    dialogue:
+      speaker: "史蒂夫"
+      speaker_instance_id: steve
+      voice_id: hero_young
+      emotion: relieved
+      text: "[sighs] 风暴停了…… [softly] 他真的消失了吗？"
+    events:
+      - frame: 1734
+        kind: sfx
+        target: forest_breeze_birds.wav
+        params: {volume: 0.45}
+
+  - id: shot_015_horizon_reflection
+    scene_id: scene_06_dawn_aftermath
+    range: [1872, 2016]
+    transition_in: dissolve
+    environment: env_fortress
+    horizon_vista: true
+    camera:
+      focal_length_mm: 36.0
+      position: [-0.85, -4.35, 1.26]
+      look_at: [-0.18, -1.30, 1.46]
+      dof_fstop: 2.6
+      handheld_sway: 0.12
+      movement:
+        type: crane
+        to: [-0.52, -3.85, 1.44]
+        look_at_to: [-0.15, -1.30, 1.50]
+        easing: ease_out
+    lighting:
+      preset: epic_godrays
+      exposure: 0.14
+      weather: clear
+    characters:
+      - asset: veteran_hunter
+        instance_id: hunter
+        position: [-0.62, -1.38, 0.0]
+        yaw_deg: 166.0
+        equipped_props:
+          - asset: recurve_bow_v2
+            socket: hand_l
+        actions:
+          - clip: talk_gesture
+            range: [1872, 1956]
+          - clip: nod
+            range: [1956, 2016]
+      - asset: steve_hero
+        instance_id: steve
+        position: [0.34, -1.20, 0.0]
+        yaw_deg: 174.0
+        equipped_props:
+          - asset: greatsword_iron
+            socket: hand_r
+            two_handed: true
+        actions:
+          - clip: sow_sword_plant_oath
+            range: [1872, 2016]
+    dialogue:
+      speaker: "老猎人"
+      speaker_instance_id: hunter
+      voice_id: blacksmith_heavy
+      emotion: calm
+      text: "[sighs] 不，他从不属于死亡。只要这个世界还在向远方生成，传说就不会终结。"
+
+  - id: shot_016_epilogue_watcher_in_mist
+    scene_id: scene_07_epilogue_mist
+    range: [2016, 2160]
+    transition_in: dissolve
+    environment: env_forest
+    camera:
+      focal_length_mm: 42.0
+      position: [-0.62, -3.35, 1.46]
+      look_at: [0.0, -1.15, 1.52]
+      dof_fstop: 2.0
+      handheld_sway: 0.12
+      movement:
+        type: dolly
+        to: [-0.95, -4.45, 1.50]
+        look_at_to: [0.0, -1.15, 1.50]
+        easing: ease_in_out
+    lighting:
+      preset: night_rain
+      exposure: 0.16
+      weather: fog
+    characters:
+      - asset: him_entity
+        instance_id: herobrine
+        position: [0.0, -1.15, 0.0]
+        yaw_deg: 176.0
+        composure: stoic
+        actions:
+          - clip: stalk_menace
+            range: [2016, 2160]
+    dialogue:
+      speaker: "HIM"
+      speaker_instance_id: herobrine
+      voice_id: warlord_deep
+      emotion: mysterious
+      text: "[whispers] 下次起雾的时候……回头看看你的身后。"
+    events:
+      - frame: 2020
+        kind: sfx
+        target: him_fog_whisper_el.wav
+        params: {volume: 0.66}
+      - frame: 2048
+        kind: sfx
+        target: heartbeat_tension.wav
+        params: {volume: 0.70}
+      - frame: 2116
+        end_frame: 2160
+        kind: fade_out
+        target: camera
+        params: {to_exposure: -9.0}
+
+render:
+  mode: final
+  preview_resolution: [960, 540]
+  engine: eevee
+  bgm_asset: herobrine_act12_score_el.wav
+  bgm_volume: 0.25
+  score_theme: none
+  reverb_preset: auto
+  master_target_lufs: -14.0
+  burn_subtitles: true
+  prune_frames_after_encode: false
+  feature_versions:
+    prop_ergonomics: 3
+    causality: 2

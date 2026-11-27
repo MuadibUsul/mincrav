@@ -1,0 +1,81 @@
+{
+  "asset_id": "herobrine_him_v2",
+  "type": "character",
+  "version": "2.0.0",
+  "uri": "asset://characters/herobrine_him_v2@2.0.0",
+  "file_path": "assets/characters/herobrine_him_v2/herobrine_him_v2.blend",
+  "format": "blend",
+  "content_sha256": "51d636ef49a29ca1ebd79fa3c26a2c344a42f682c83bff202d1952b43a2f9501",
+  "rig_profile": "voxel_humanoid_v2",
+  "archetype": "mythic_entity",
+  "bounds_m": [
+    0.92,
+    0.62,
+    1.88
+  ],
+  "capabilities": [
+    "locomotion",
+    "facial_rig",
+    "recessed_face_v2",
+    "viseme_shapekeys",
+    "weapon_sockets",
+    "articulated_hands",
+    "spring_cape",
+    "emissive_eyes"
+  ],
+  "dependencies": [],
+  "anchors": {
+    "hand_r": {
+      "bone": "forearm_r",
+      "position": [
+        0.34,
+        0.0,
+        0.68
+      ]
+    },
+    "hand_l": {
+      "bone": "forearm_l",
+      "position": [
+        -0.34,
+        0.0,
+        0.68
+      ]
+    },
+    "back": {
+      "bone": "torso",
+      "position": [
+        0.0,
+        -0.14,
+        1.18
+      ]
+    },
+    "head": {
+      "bone": "head",
+      "position": [
+        0.0,
+        0.0,
+        1.6
+      ]
+    }
+  },
+  "tags": [
+    "herobrine",
+    "him",
+    "legend",
+    "boss",
+    "entity",
+    "glowing_eyes",
+    "v2",
+    "expressive",
+    "cape"
+  ],
+  "license": {
+    "type": "CC0-1.0",
+    "commercial_use": true
+  },
+  "provenance": {
+    "source": "herobrine_legend_v2_foundry",
+    "author": "Voxel Animation Studio",
+    "evidence_uri": "local://build_herobrine_cast_v2"
+  }
+}
