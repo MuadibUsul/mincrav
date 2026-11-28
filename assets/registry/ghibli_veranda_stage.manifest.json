@@ -1,0 +1,64 @@
+{
+  "asset_id": "ghibli_veranda_stage",
+  "type": "environment",
+  "version": "1.0.0",
+  "uri": "asset://environments/ghibli_veranda_stage@1.0.0",
+  "file_path": "assets/environments/stage_25d/ghibli_veranda_stage/ghibli_veranda_stage.blend",
+  "format": "blend",
+  "content_sha256": "c0f5d5fc4d14d97de9d4de258f695d02e7df4fed63b6cc709756509a41ace53a",
+  "rig_profile": null,
+  "archetype": "stage_25d",
+  "bounds_m": [
+    22.0,
+    18.0,
+    10.0
+  ],
+  "anchors": {
+    "center_stage": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "facing_yaw_deg": 0.0
+    },
+    "veranda_left": {
+      "position": [
+        -1.8,
+        0.5,
+        0.0
+      ],
+      "facing_yaw_deg": -25.0
+    },
+    "garden_right": {
+      "position": [
+        1.8,
+        0.5,
+        0.0
+      ],
+      "facing_yaw_deg": 25.0
+    }
+  },
+  "capabilities": [
+    "stage_25d",
+    "shadow_catcher",
+    "multiplane_parallax"
+  ],
+  "dependencies": [],
+  "tags": [
+    "2.5d",
+    "watercolor",
+    "ghibli",
+    "stage_25d",
+    "ghibli_veranda_stage"
+  ],
+  "license": {
+    "type": "CC0-1.0",
+    "commercial_use": true
+  },
+  "provenance": {
+    "source": "multiplane_25d_stage_builder",
+    "author": "MC-AutoStudio 2.5D Stage Forge",
+    "evidence_uri": "ghibli_veranda_bg.png"
+  }
+}

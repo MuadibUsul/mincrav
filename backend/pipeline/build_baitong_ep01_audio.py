@@ -102,6 +102,63 @@ def apply_scavenger_robotic_dsp(wav_path: Path) -> None:
         wfo.writeframes(pcm.tobytes())
 
 
+def apply_glitch_bitcrush_dsp(wav_path: Path, crush_mix: float = 0.09) -> None:
+    """Apply `3d.md` 五.3 Stage-2 `5% - 10%` subtle Bitcrusher electronic erosion to S12 retort."""
+    if not wav_path.is_file():
+        return
+    with wave.open(str(wav_path), "rb") as wf:
+        nch = wf.getnchannels()
+        sr = wf.getframerate()
+        raw = wf.readframes(wf.getnframes())
+    arr = np.frombuffer(raw, dtype="<i2").astype(np.float64) / 32768.0
+    mono = arr.reshape(-1, nch).mean(axis=1) if nch > 1 else arr
+    # 5-bit amplitude quantization + 3x sample hold mixed at 9%
+    held = np.repeat(mono[::3], 3)[: len(mono)]
+    quant = np.round(held * 24.0) / 24.0
+    y = (1.0 - crush_mix) * mono + crush_mix * np.tanh(quant * 1.6)
+    pk = max(float(np.max(np.abs(y))), 1e-6)
+    pcm = np.clip((y / pk) * 0.86 * 32767.0, -32767.0, 32767.0).astype("<i2")
+    with wave.open(str(wav_path), "wb") as wfo:
+        wfo.setnchannels(1)
+        wfo.setsampwidth(2)
+        wfo.setframerate(sr)
+        wfo.writeframes(pcm.tobytes())
+
+
+def apply_awakened_him_void_dsp(wav_path: Path, epilogue_whisper: bool = False) -> None:
+    """Apply `3d.md` 五.3 Stage-3 proximity chest warmth (`-0.5` semitone feel) + cold hall/void reverb."""
+    if not wav_path.is_file():
+        return
+    with wave.open(str(wav_path), "rb") as wf:
+        nch = wf.getnchannels()
+        sr = wf.getframerate()
+        raw = wf.readframes(wf.getnframes())
+    arr = np.frombuffer(raw, dtype="<i2").astype(np.float64) / 32768.0
+    mono = arr.reshape(-1, nch).mean(axis=1) if nch > 1 else arr
+    # Subtle -3% pitch/formant deepen via linear resample + low-mid proximity boost + cold Schroeder taps
+    n_out = int(round(len(mono) * 1.028))
+    x_old = np.linspace(0.0, 1.0, len(mono))
+    x_new = np.linspace(0.0, 1.0, n_out)
+    deep = np.interp(x_new, x_old, mono)
+    nyq = 0.5 * sr
+    low_boost = signal.sosfilt(signal.butter(2, min(0.9, 240.0 / nyq), btype="lowpass", output="sos"), deep)
+    base = deep + 0.28 * low_boost
+    tail_pad = np.zeros(int(sr * (0.65 if epilogue_whisper else 0.32)), dtype=np.float64)
+    wet = np.concatenate([base, tail_pad])
+    taps = ((0.037, 0.16), (0.071, 0.12), (0.119, 0.09), (0.193, 0.07)) if epilogue_whisper else ((0.031, 0.11), (0.067, 0.08), (0.113, 0.05))
+    for d_s, g in taps:
+        dn = int(round(d_s * sr))
+        if dn < len(wet):
+            wet[dn : dn + len(base)] += g * base
+    pk = max(float(np.max(np.abs(wet))), 1e-6)
+    pcm = np.clip((wet / pk) * 0.86 * 32767.0, -32767.0, 32767.0).astype("<i2")
+    with wave.open(str(wav_path), "wb") as wfo:
+        wfo.setnchannels(1)
+        wfo.setsampwidth(2)
+        wfo.setframerate(sr)
+        wfo.writeframes(pcm.tobytes())
+
+
 def build_ep01_sfx_and_bgm() -> None:
     rng = np.random.default_rng(1001)
     SFX_DIR.mkdir(parents=True, exist_ok=True)
@@ -254,6 +311,28 @@ def build_ep01_sfx_and_bgm() -> None:
     sub_beat = 0.32 * np.sin(2 * np.pi * 32.7 * t2) * (0.6 + 0.4 * np.cos(2 * np.pi * 1.0 * t2))
     fade2 = np.minimum(1.0, t2 / 1.2) * np.minimum(1.0, (d2 - t2) / 2.0)
     _save_stereo_wav(BGM_DIR / "ep01_awakening_cello_score.wav", (c_lead + cyber_pulse + sub_beat) * fade2, (c_lead * 0.96 + np.roll(cyber_pulse, 120) + sub_beat) * fade2, 0.78)
+
+    # 11. Additional `3d.md` Cue SFX: `ep01_pig_shriek_dissolve.wav`, `ep01_lockon_beep.wav`, `ep01_cold_laugh_breath.wav`, `ep01_sys_error_chime.wav`
+    t_pig = np.linspace(0.0, 2.2, int(SR * 2.2), endpoint=False)
+    squeal = np.sin(2 * np.pi * (620.0 + 340.0 * np.sin(2 * np.pi * 6.5 * t_pig)) * t_pig) * (t_pig < 0.42) * np.exp(-t_pig * 2.8) * 0.48
+    shred = _bp(rng.standard_normal(len(t_pig)), 1800.0, 7600.0) * (t_pig >= 0.36) * np.exp(-np.maximum(0.0, t_pig - 0.36) * 2.4) * 0.65
+    _save_stereo_wav(SFX_DIR / "ep01_pig_shriek_dissolve.wav", squeal + shred, squeal * 0.9 - shred * 0.85, 0.82)
+
+    t_lk = np.linspace(0.0, 1.6, int(SR * 1.6), endpoint=False)
+    beep = (
+        ((t_lk < 0.14) | ((t_lk >= 0.24) & (t_lk < 0.38))) * np.sin(2 * np.pi * 1760.0 * t_lk) * 0.55
+        + ((t_lk >= 0.48) & (t_lk < 1.25)) * np.sin(2 * np.pi * 2637.0 * t_lk) * np.exp(-np.maximum(0.0, t_lk - 0.48) * 2.2) * 0.62
+    )
+    _save_stereo_wav(SFX_DIR / "ep01_lockon_beep.wav", beep, beep * 0.95, 0.80)
+
+    t_lg = np.linspace(0.0, 1.5, int(SR * 1.5), endpoint=False)
+    exhale = _bp(rng.standard_normal(len(t_lg)), 240.0, 1450.0) * np.exp(-((t_lg - 0.32) ** 2) / 0.045) * 0.45
+    vocal_hum = (0.35 * np.sin(2 * np.pi * 124.0 * t_lg) + 0.18 * np.sin(2 * np.pi * 248.0 * t_lg)) * np.exp(-((t_lg - 0.28) ** 2) / 0.022)
+    _save_stereo_wav(SFX_DIR / "ep01_cold_laugh_breath.wav", exhale + vocal_hum, (exhale + vocal_hum) * 0.94, 0.72)
+
+    t_ch = np.linspace(0.0, 1.4, int(SR * 1.4), endpoint=False)
+    chime = (0.55 * np.sin(2 * np.pi * 987.77 * t_ch) + 0.48 * np.sin(2 * np.pi * 659.25 * t_ch)) * np.exp(-t_ch * 5.2)
+    _save_stereo_wav(SFX_DIR / "ep01_sys_error_chime.wav", chime, chime * 0.96, 0.84)
     print("BAITONG_EP01_SFX_AND_BGM_READY", flush=True)
 
 

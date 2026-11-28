@@ -1,0 +1,62 @@
+{
+  "asset_id": "cat_uncle_kitchen_moho",
+  "type": "character",
+  "version": "1.0.0",
+  "uri": "asset://characters/cat_uncle_kitchen_moho@1.0.0",
+  "file_path": "assets/characters/cat_uncle_kitchen_moho/cat_uncle_kitchen_moho.moho",
+  "format": "moho",
+  "content_sha256": "81429cd97405a0038d6fd4295bb5a0264b9129a8300807d66f649550a8c11767",
+  "rig_profile": "moho_rig_2d",
+  "archetype": "fat_orange_cat_2d",
+  "bounds_m": [
+    0.9,
+    0.35,
+    1.65
+  ],
+  "capabilities": [
+    "moho_rig_2d",
+    "locomotion",
+    "moho_switch_layers"
+  ],
+  "dependencies": [],
+  "anchors": {
+    "head": {
+      "bone": "head",
+      "position": [
+        0.0,
+        0.0,
+        1.35
+      ]
+    },
+    "moho_bones": {
+      "layers": []
+    },
+    "face_states": {
+      "options": [
+        "pose_idle",
+        "pose_45",
+        "pose_side",
+        "pose_sit",
+        "pose_flail",
+        "pose_roar",
+        "pose_fall"
+      ]
+    }
+  },
+  "tags": [
+    "moho",
+    "2d",
+    "imported_rig",
+    "fat_orange_cat_2d",
+    "cat_uncle_kitchen_moho"
+  ],
+  "license": {
+    "type": "CC0-1.0",
+    "commercial_use": true
+  },
+  "provenance": {
+    "source": "moho_import_rig",
+    "author": "User Moho Pro Project",
+    "evidence_uri": "moho://cat_uncle_kitchen_moho.moho"
+  }
+}

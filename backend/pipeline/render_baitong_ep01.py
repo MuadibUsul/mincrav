@@ -1,14 +1,13 @@
-"""End-to-End Director Build & Storyboard Gate Pipeline for 《白瞳逆命录》 Episode 1: 《死档逃生：白瞳初醒》.
+"""End-to-End Director Build & Storyboard Gate Pipeline for 《白瞳逆命录》 EP01 (`3d.md` 25-Shot Spec).
 
-Usage:
-    # 1. Run 15-Second Full-Film Storyboard Triptych Gate (`[Start | Mid | End]` + MC Command Console HUD):
-    python backend/pipeline/render_baitong_ep01.py --storyboard-gate
-
-    # 2. Render full 16:9 preview film (`960x540`) + burn MC Command Console, `§k` Scramble & Cinema Subtitles:
-    python backend/pipeline/render_baitong_ep01.py --mode preview
-
-    # 3. Upgrade to full 1080p master (`1920x1080`):
-    python backend/pipeline/render_baitong_ep01.py --mode final
+Guarantees:
+1. Synthesizes 3-stage HIM voiceovers (`Awakening S02-S05` -> `Bitcrushed Retort S12` -> `Awakened Void S19/S20/S25`)
+   + icy mechanical `System Scavenger` (`S09`), with elastic timeline retiming.
+2. Enforces user's visual contract:
+   - World-system diegetic UI ENABLED (top centered crimson-bordered delete countdown `00:03:00 -> 00:00:00` shatter,
+     `S09` red pixel lock-on reticle, `S13` overlapping `NULL POINTER` popups, `S22` hex crash transition,
+     `S25` pure-black typewriter warning).
+   - Bottom spoken dialogue subtitles STRICTLY DISABLED (`subtitles_enabled=False`, `include_subtitles=False`).
 """
 
 from __future__ import annotations
@@ -38,9 +37,13 @@ from backend.audio_v2.providers import MultiVendorDialogueEngine
 from backend.ber.worker import BERWorker
 from backend.compiler.scene_compiler import CompilationOutput, SceneCompiler
 from backend.config import load_config
-from backend.pipeline.build_baitong_ep01_audio import apply_scavenger_robotic_dsp
+from backend.pipeline.build_baitong_ep01_audio import (
+    apply_awakened_him_void_dsp,
+    apply_glitch_bitcrush_dsp,
+    apply_scavenger_robotic_dsp,
+)
 from backend.pipeline.storyboard_gate import run_storyboard_triptych_gate
-from backend.ui.mc_console_overlay import ass_ts, build_mc_console_ass_overlay
+from backend.ui.mc_console_overlay import _ass_rect_draw, ass_ts, build_mc_console_ass_overlay
 from backend.vsdl.models import VSDLDocument, load_vsdl_file
 
 
@@ -49,11 +52,12 @@ def prepare_ep01_voices_and_retimed_doc(
     build_dir: Path,
     render_mode: str = "preview",
 ) -> Tuple[VSDLDocument, Dict[str, Path]]:
-    """Load cached or synthesize locked-timbre HIM voiceovers + robotic Scavenger voice, and elastically retime VSDL."""
+    """Synthesize locked-timbre 3-stage HIM voiceovers + mechanical Scavenger voice, and elastically retime VSDL."""
     cfg = load_config(root=PROJECT_ROOT)
     doc = load_vsdl_file(src_vsdl)
     raw_d = doc.model_dump(mode="python")
     raw_d["render"]["mode"] = render_mode
+    raw_d["render"]["subtitles_enabled"] = False
     raw_d["render"]["burn_subtitles"] = False
     doc = VSDLDocument.model_validate(raw_d)
 
@@ -74,7 +78,16 @@ def prepare_ep01_voices_and_retimed_doc(
                 speaker="清道夫",
                 role_archetype="scholar_mage",
                 emotion="cold",
-                speed_multiplier=0.96,
+                speed_multiplier=0.95,
+                pitch_semitones=-1.0,
+            )
+        elif shot.id in ("s19_pov_sphere_code_peel", "s20_zoom_rift_him_profile", "s25_black_screen_epilogue"):
+            b_mod = dataclasses.replace(
+                b,
+                speaker="HIM",
+                role_archetype="abyssal_antagonist",
+                emotion="solemn" if shot.id == "s19_pov_sphere_code_peel" else "mysterious",
+                speed_multiplier=0.93,
                 pitch_semitones=-1.0,
             )
         else:
@@ -97,16 +110,29 @@ def prepare_ep01_voices_and_retimed_doc(
     wav_map: Dict[str, Path] = {}
     dur_map: Dict[str, float] = {}
     for sid, res in synth_res.items():
-        if sid == "shot_009_scavenger_verdict":
-            rob_wav = v2_audio_dir / "shot_009_scavenger_robotic.wav"
-            if not rob_wav.is_file():
-                shutil.copy2(res.wav_path, rob_wav)
-                apply_scavenger_robotic_dsp(rob_wav)
+        if sid == "s09_scavenger_lockon_verdict":
+            rob_wav = v2_audio_dir / f"{sid}_robotic.wav"
+            shutil.copy2(res.wav_path, rob_wav)
+            apply_scavenger_robotic_dsp(rob_wav)
             wav_map[sid] = rob_wav
+        elif sid == "s12_mouth_noise_cold_retort":
+            bc_wav = v2_audio_dir / f"{sid}_bitcrush.wav"
+            shutil.copy2(res.wav_path, bc_wav)
+            apply_glitch_bitcrush_dsp(bc_wav, crush_mix=0.085)
+            wav_map[sid] = bc_wav
+        elif sid in ("s19_pov_sphere_code_peel", "s20_zoom_rift_him_profile", "s25_black_screen_epilogue"):
+            aw_wav = v2_audio_dir / f"{sid}_awakened_void.wav"
+            shutil.copy2(res.wav_path, aw_wav)
+            apply_awakened_him_void_dsp(aw_wav, epilogue_whisper=(sid == "s25_black_screen_epilogue"))
+            wav_map[sid] = aw_wav
         else:
             wav_map[sid] = res.wav_path
-        dur_map[sid] = res.duration_sec
-        print(f"VOICE_READY: {sid} -> provider={res.provider_used} dur={res.duration_sec:.2f}s", flush=True)
+
+        import wave as _wv
+
+        with _wv.open(str(wav_map[sid]), "rb") as _wf:
+            dur_map[sid] = round(_wf.getnframes() / float(max(1, _wf.getframerate())), 3)
+        print(f"VOICE_READY: {sid} -> provider={res.provider_used} dur={dur_map[sid]:.2f}s", flush=True)
 
     retimed_doc = retime_vsdl_for_spoken_durations(doc, dur_map, lead_pad_sec=0.22, tail_pad_sec=0.38)
     build_dir.mkdir(parents=True, exist_ok=True)
@@ -119,8 +145,28 @@ def prepare_ep01_voices_and_retimed_doc(
     return retimed_doc, wav_map
 
 
+def _append_top_countdown_tick(
+    extra: List[str],
+    t0: float,
+    t1: float,
+    rem_sec: int,
+    critical_red: bool = False,
+) -> None:
+    mm, ss = divmod(max(0, rem_sec), 60)
+    bx0, by0, bx1, by1 = 445, 22, 1475, 72
+    brd_col = "&H1818FF&" if critical_red else "&H2C22CC&"
+    extra.append(_ass_rect_draw(bx0 - 2, by0 - 2, bx1 + 2, by1 + 2, brd_col, "16", 3, t0, t1))
+    extra.append(_ass_rect_draw(bx0, by0, bx1, by1, "&H08080C&", "38", 4, t0, t1))
+    txt_col = r"\c&H004848FF&" if critical_red else r"\c&H00E4ECF8&"
+    extra.append(
+        f"Dialogue: 5,{ass_ts(t0)},{ass_ts(t1)},McConsole,,0,0,0,,"
+        f"{{\\an5\\pos(960,47)\\fs26{txt_col}}}"
+        f"检测到废弃存档：World_001，正在执行彻底清除（倒计时 00:{mm:02d}:{ss:02d}）"
+    )
+
+
 def build_ep01_extra_hud_events(comp: CompilationOutput) -> List[str]:
-    """Generate global ticking Archive Purge Countdown & Ending Stark-White Warning Card `.ass` lines."""
+    """Generate `3d.md` 三.3.1 Global Top Archive-Purge Countdown (`S01..S21`) with Exact Checkpoints & `00:00:00` Shatter!"""
     fps = float(comp.timeline_ir.fps)
     shot_sec: Dict[str, Tuple[float, float]] = {}
     cur_f = 0
@@ -131,50 +177,49 @@ def build_ep01_extra_hud_events(comp: CompilationOutput) -> List[str]:
 
     extra: List[str] = []
 
-    # 1. Scene 1–2 Live Ticking Archive Purge Countdown (`00:03:00` ticking down across Shots 1–12)
-    t_sc1_start = shot_sec["shot_001_alpha_graveyard_wide"][0] + 0.35
-    t_sc2_end = shot_sec["shot_012_entity_cold_retort"][1]
-    cur_t = t_sc1_start
-    rem_sec = 180
-    while cur_t < t_sc2_end - 0.2 and rem_sec >= 60:
-        nxt_t = min(t_sc2_end, cur_t + 1.0)
-        mm, ss = divmod(rem_sec, 60)
-        extra.append(
-            f"Dialogue: 3,{ass_ts(cur_t)},{ass_ts(nxt_t)},McBanner,,0,0,0,,"
-            f"检测到废弃存档：World_001，正在执行彻底清除（倒计时 00:{mm:02d}:{ss:02d}）"
-        )
-        cur_t = nxt_t
-        rem_sec -= 1
+    # Segment A (`S01 .. S05`): `00:03:00` (180s) -> `00:02:16` (136s), passing `00:02:52` right at S02!
+    if "s01_alpha_graveyard_wide" in shot_sec and "s05_eyes_closeup_stand" in shot_sec:
+        ta0 = shot_sec["s01_alpha_graveyard_wide"][0] + 0.25
+        ta1 = shot_sec["s05_eyes_closeup_stand"][1]
+        n_ticks_a = 45  # 180 -> 136
+        dt_a = (ta1 - ta0) / float(n_ticks_a)
+        for i in range(n_ticks_a):
+            _append_top_countdown_tick(extra, ta0 + i * dt_a, ta0 + (i + 1) * dt_a, 180 - i, critical_red=False)
 
-    # 2. Scene 3 Final 30-Second Critical Countdown (`00:00:30` -> `00:00:04` across Shots 13–16)
-    s13_0 = shot_sec["shot_013_last_island_halo_merge"][0]
-    s16_1 = shot_sec["shot_016_blazing_white_eyes_erupt"][1]
-    span_13_16 = max(1.0, s16_1 - s13_0)
-    for k_sec in range(30, 4, -1):
-        u0 = (30 - k_sec) / 26.0
-        u1 = (31 - k_sec) / 26.0
-        ts0 = s13_0 + u0 * span_13_16
-        ts1 = s13_0 + u1 * span_13_16
-        extra.append(
-            f"Dialogue: 3,{ass_ts(ts0)},{ass_ts(ts1)},McBanner,,0,0,0,,"
-            f"{{\\c&H005858FF&}}检测到废弃存档：World_001，正在执行彻底清除（倒计时 00:00:{k_sec:02d}）"
-        )
+    # Segment B (`S06 .. S13`): `00:02:15` (135s) -> `00:00:31` (31s)
+    if "s06_scavengers_dive_purge" in shot_sec and "s13_jagged_beam_null_popups" in shot_sec:
+        tb0 = shot_sec["s06_scavengers_dive_purge"][0]
+        tb1 = shot_sec["s13_jagged_beam_null_popups"][1]
+        n_steps_b = max(12, int(round(tb1 - tb0)))
+        dt_b = (tb1 - tb0) / float(n_steps_b)
+        for i in range(n_steps_b):
+            rem_b = int(round(135 - (104.0 * i / float(max(1, n_steps_b - 1)))))
+            _append_top_countdown_tick(extra, tb0 + i * dt_b, tb0 + (i + 1) * dt_b, rem_b, critical_red=False)
 
-    # 3. Version Rift Glitch Cut Burst (`shot_020` -> `shot_021` boundary)
-    cut_t = shot_sec["shot_020_halo_slam_and_glitch_leap"][1]
-    for g0, g1, gtxt in (
-        (cut_t - 0.20, cut_t - 0.08, r"{\an5\pos(960,420)\fs44\c&H00F028FF&}0xFF00FF ▒▒ CHUNK_MIGRATE_OVERFLOW :: [ENTITY_NULL -> WORLD_NEW] ▒▒"),
-        (cut_t - 0.08, cut_t + 0.06, r"{\an5\pos(960,540)\fs46\c&H0066FF33&}▓▓▓ SYS_MEM_CORRUPT 01001000 01001001 01001101 ▓▓▓"),
-        (cut_t + 0.06, cut_t + 0.18, r"{\an5\pos(960,650)\fs42\c&H00FFFFFF&}▒▒ RELOCATING_SECTOR >> SEED_transfer_ok [WARN: UNTRACKED_PTR] ▒▒"),
-    ):
-        extra.append(f"Dialogue: 8,{ass_ts(g0)},{ass_ts(g1)},McConsole,,0,0,0,,{gtxt}")
+    # Segment C (`S14 .. S20`): Critical Red Flashing `00:00:30` -> `00:00:01` (`S20` hits `00:00:05`)!
+    if "s14_void_island_halo_merge" in shot_sec and "s20_zoom_rift_him_profile" in shot_sec:
+        tc0 = shot_sec["s14_void_island_halo_merge"][0]
+        tc1 = shot_sec["s20_zoom_rift_him_profile"][1]
+        dt_c = (tc1 - tc0) / 30.0
+        for i in range(30):
+            rem_c = 30 - i
+            _append_top_countdown_tick(extra, tc0 + i * dt_c, tc0 + (i + 1) * dt_c, rem_c, critical_red=True)
 
-    # 4. Ending Black-Screen Stark White Warning Card (`shot_023`)
-    s23_0, s23_1 = shot_sec["shot_023_black_screen_white_eyes_epilogue"]
-    extra.append(
-        f"Dialogue: 8,{ass_ts(s23_0 + 0.35)},{ass_ts(s23_1 - 0.15)},SubDefault,,0,0,0,,"
-        r"{\fad(450,600)\an5\pos(960,210)\fs42\b1}警告：未知数据已随区块迁移至当前世界。"
-    )
+    # Segment D (`S21`): Hits `00:00:00`, holds 0.55s, and SHATTERS into scattered glitch shards!
+    if "s21_halo_slam_rift_leap" in shot_sec:
+        td0, td1 = shot_sec["s21_halo_slam_rift_leap"]
+        t_shatter = min(td1 - 0.4, td0 + 0.65)
+        _append_top_countdown_tick(extra, td0, t_shatter, 0, critical_red=True)
+        for ox, oy, rot_z, frag in (
+            (650, 38, -9, "检测到废弃存档：World_001 ["),
+            (980, 62, 11, "00:00:00 :: PURGE_EXEC"),
+            (1290, 34, -14, ">> SHATTERED_0xFF]"),
+        ):
+            extra.append(
+                f"Dialogue: 6,{ass_ts(t_shatter)},{ass_ts(min(td1, t_shatter + 1.15))},McConsole,,0,0,0,,"
+                f"{{\\an5\\move({ox},48,{ox + rot_z * 4},{oy + 42})\\frz{rot_z}\\fad(0,380)\\fs25\\c&H003838FF&}}{frag}"
+            )
+
     return extra
 
 
@@ -222,8 +267,8 @@ def run_full_ep01_build(doc: VSDLDocument, build_dir: Path, wav_map: Dict[str, P
 
     from backend.ber.daemon_pool import get_shared_blender_daemon_pool
 
-    pool = get_shared_blender_daemon_pool(PROJECT_ROOT, max_workers=3)
-    worker = BERWorker(project_root=PROJECT_ROOT, max_parallel_shots=3, use_daemon_pool=True)
+    pool = get_shared_blender_daemon_pool(PROJECT_ROOT, max_workers=2)
+    worker = BERWorker(project_root=PROJECT_ROOT, max_parallel_shots=2, use_daemon_pool=True)
     orig_prep = worker._prepare_dialogue_audio
 
     def _inject_prebuilt_voices(
@@ -263,6 +308,7 @@ def run_full_ep01_build(doc: VSDLDocument, build_dir: Path, wav_map: Dict[str, P
         dialogue_schedule=sched,
         ass_path=build_dir / "ep01_cinema_hud.ass",
         extra_ass_events=build_ep01_extra_hud_events(comp),
+        include_subtitles=False,
     )
     burn_ass_onto_final_mp4(
         ffmpeg_exe=worker.ffmpeg_exe,
@@ -292,8 +338,8 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--vsdl", default=str(PROJECT_ROOT / "examples" / "baitong-niminglu-ep01" / "scene.vsdl.yaml"))
     ap.add_argument("--out-dir", default=str(PROJECT_ROOT / "output" / "projects" / "baitong_niminglu_ep01"))
-    ap.add_argument("--mode", choices=["preview", "final"], default="preview")
-    ap.add_argument("--storyboard-gate", action="store_true", help="Run 15s full-film [Start|Mid|End] Storyboard Gate")
+    ap.add_argument("--mode", choices=["preview", "final"], default="final")
+    ap.add_argument("--storyboard-gate", action="store_true", help="Run full-film [Start|Mid|End] Storyboard Gate")
     ap.add_argument("--allow-gate-warnings", action="store_true", help="Bypass non-passing storyboard gate report")
     args = ap.parse_args()
 
@@ -309,8 +355,8 @@ def main() -> int:
             build_dir=out_dir,
             wav_map=wav_map,
             extra_ass_events=extra_ev,
-            max_workers=3,
-            rows_per_sheet=8,
+            max_workers=2,
+            rows_per_sheet=9,
         )
         print("STORYBOARD_GATE_SUMMARY:", json.dumps({k: v for k, v in report.items() if k != "shots"}, ensure_ascii=False, indent=2), flush=True)
         return 0
@@ -319,20 +365,7 @@ def main() -> int:
     if gate_rep_path.is_file() and not args.allow_gate_warnings:
         g_rep = json.loads(gate_rep_path.read_text(encoding="utf-8"))
         if not g_rep.get("gate_passed", False):
-            print(
-                "STORYBOARD_GATE_BLOCKED:",
-                json.dumps(
-                    {
-                        "bvh_env_shots": g_rep.get("bvh_env_shots", []),
-                        "cam_obstructed_shots": g_rep.get("cam_obstructed_shots", []),
-                        "occluded_lead_shots": g_rep.get("occluded_lead_shots", []),
-                        "dead_fx_shots": g_rep.get("dead_fx_shots", []),
-                    },
-                    ensure_ascii=False,
-                ),
-                flush=True,
-            )
-            return 2
+            raise RuntimeError("Storyboard Gate has unresolved warnings; pass --allow-gate-warnings to override.")
 
     run_full_ep01_build(doc, out_dir, wav_map)
     return 0

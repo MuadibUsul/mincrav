@@ -1,22 +1,25 @@
-"""Studio Character Voice Bank & Zero-Shot Reference Anchor Registry (`voice_bank.py`).
+"""Studio Character Voice Bank, Persistent Casting Registry & Zero-Shot Reference Anchors (`voice_bank.py`).
 
-Provides deterministic, cross-shot & cross-episode vocal identity locking for `Doubao-Seed-TTS-3.0`:
-1. **Official `Doubao-Seed-TTS-3.0` (`uranus_bigtts`) Speaker Cast**:
-   - Maps dramatic anime/cinema archetypes (`scarred_mentor`, `abyssal_antagonist`, `fierce_heroine`, `scholar_mage`,
-     `narrator_epic`) to native 3.0 `uranus_bigtts` voices via `references=[{"speaker": ...}]`.
-2. **Zero-Shot Reference Audio Anchors (`references=[{"audio_data": <base64>}]`)**:
-   - Any `.mp3` or `.wav` placed in `assets/voices/<key>.(mp3|wav)` (such as `shonen_protagonist.mp3` or a custom
-     character voice sample `<speaker_id>.wav`) locks 100% of that actor's vocal-cord timbre across whispers, gasps,
-     sighs, smirks, and full-throated battle roars on `seed-tts-3.0`—without requiring paid Voice Cloning 2.0 slots!
+Provides deterministic, cross-shot & cross-project vocal identity locking for `Doubao-Seed-TTS-3.0`:
+1. **Persistent Character Voice Binding Registry (`assets/voices/character_bindings.json`)**:
+   - Binds any Speaker Name (e.g. `"史蒂夫"`, `"老猎人"`, `"Boss Cat"`, `"影刃"`) or Character Asset ID
+     (e.g. `"steve_miner_v2"`, `"boss_orange_cat"`, `"shonen_swordsman_vrm"`) to an official `uranus_bigtts`
+     speaker OR a zero-shot reference audio sample (`anchor:<stem>`).
+2. **Official `Doubao-Seed-TTS-3.0` (`uranus_bigtts`) Speaker Catalog**:
+   - Verified 3.0 voices via `references=[{"speaker": ...}]`.
+3. **Zero-Shot Reference Audio Anchors (`references=[{"audio_data": <base64>}]`)**:
+   - Any `.mp3` or `.wav` placed in `assets/voices/<key>.(mp3|wav)` locks 100% of that actor's vocal timbre.
 """
 
 from __future__ import annotations
 
 import base64
+import json
 import re
 from dataclasses import dataclass
+from datetime import datetime, timezone
 from pathlib import Path
-from typing import Dict, List, Optional, Tuple
+from typing import Any, Dict, List, Optional, Tuple
 
 # Official `Doubao-Seed-TTS-3.0` (`POST /api/v3/tts/create`) verified `uranus_bigtts` speaker cast
 DEFAULT_SEED_TTS_V3_SPEAKER_MAP: Dict[str, str] = {
@@ -27,6 +30,37 @@ DEFAULT_SEED_TTS_V3_SPEAKER_MAP: Dict[str, str] = {
     "scholar_mage": "zh_male_ruyayichen_uranus_bigtts",
     "narrator_epic": "zh_male_m191_uranus_bigtts",
 }
+
+OFFICIAL_SEED_TTS_V3_CATALOG: List[Dict[str, str]] = [
+    {
+        "voice_id": "zh_male_taocheng_uranus_bigtts",
+        "label": "陶成 · 阳光清朗青年男声",
+        "gender": "male",
+        "archetype": "shonen_protagonist",
+        "tags": "主角, 少年, 坚毅, 3D/2D通用",
+    },
+    {
+        "voice_id": "zh_male_m191_uranus_bigtts",
+        "label": "M191 · 浑厚沧桑历战男低音",
+        "gender": "male",
+        "archetype": "scarred_mentor",
+        "tags": "长者, 导师, 橘猫老大, 史诗旁白",
+    },
+    {
+        "voice_id": "zh_male_ruyayichen_uranus_bigtts",
+        "label": "儒雅逸辰 · 低沉磁性反派/智者",
+        "gender": "male",
+        "archetype": "abyssal_antagonist",
+        "tags": "反派, HIM, 剑客, 奥术学者",
+    },
+    {
+        "voice_id": "zh_female_vv_uranus_bigtts",
+        "label": "VV · 清亮干练女主声线",
+        "gender": "female",
+        "archetype": "fierce_heroine",
+        "tags": "女主, 精灵游侠, 飒爽少女",
+    },
+]
 
 _B64_CACHE: Dict[str, Tuple[float, str]] = {}
 
@@ -48,7 +82,7 @@ class ResolvedVoiceReference:
 
 
 class CharacterVoiceBank:
-    """Manages Studio voice anchors (`assets/voices/`) and official `Doubao-Seed-TTS-3.0` speaker bindings."""
+    """Manages Studio voice anchors (`assets/voices/`), character bindings, and `Doubao-Seed-TTS-3.0` speakers."""
 
     def __init__(
         self,
@@ -58,6 +92,7 @@ class CharacterVoiceBank:
         self.project_root = project_root.resolve()
         self.voices_dir = self.project_root / "assets" / "voices"
         self.minted_dir = self.project_root / "output" / ".voice_anchors"
+        self.bindings_file = self.voices_dir / "character_bindings.json"
         self.voices_dir.mkdir(parents=True, exist_ok=True)
         self.minted_dir.mkdir(parents=True, exist_ok=True)
         self.v3_speaker_map: Dict[str, str] = {
@@ -79,8 +114,73 @@ class CharacterVoiceBank:
                             found.append(p.stem)
         return found
 
+    def list_bindings(self) -> Dict[str, Dict[str, Any]]:
+        if not self.bindings_file.is_file():
+            return {}
+        try:
+            data = json.loads(self.bindings_file.read_text(encoding="utf-8"))
+            raw_b = data.get("bindings", data) if isinstance(data, dict) else {}
+            return {str(k): dict(v) for k, v in raw_b.items() if isinstance(v, dict)}
+        except Exception:
+            return {}
+
+    def set_binding(
+        self,
+        character_key: str,
+        target_voice: str,
+        default_emotion: str = "determined",
+        character_asset_id: Optional[str] = None,
+        notes: str = "",
+    ) -> Dict[str, Any]:
+        key = (character_key or "").strip()
+        target = (target_voice or "").strip()
+        if not key or not target:
+            raise ValueError("character_key and target_voice are required")
+        bindings = self.list_bindings()
+        entry = {
+            "character_key": key,
+            "target_voice": target,
+            "default_emotion": (default_emotion or "neutral").strip(),
+            "character_asset_id": (character_asset_id or "").strip() or None,
+            "notes": (notes or "").strip(),
+            "updated_at": datetime.now(timezone.utc).isoformat(),
+        }
+        bindings[key] = entry
+        self.bindings_file.write_text(
+            json.dumps({"version": "1.0", "bindings": bindings}, ensure_ascii=False, indent=2),
+            encoding="utf-8",
+        )
+        return entry
+
+    def delete_binding(self, character_key: str) -> bool:
+        bindings = self.list_bindings()
+        key = (character_key or "").strip()
+        if key not in bindings:
+            return False
+        del bindings[key]
+        self.bindings_file.write_text(
+            json.dumps({"version": "1.0", "bindings": bindings}, ensure_ascii=False, indent=2),
+            encoding="utf-8",
+        )
+        return True
+
+    def resolve_bound_target(self, speaker_name: str) -> Optional[str]:
+        if not speaker_name:
+            return None
+        bindings = self.list_bindings()
+        spk = speaker_name.strip()
+        if spk in bindings:
+            return str(bindings[spk].get("target_voice") or "").strip() or None
+        # Case-insensitive / sanitized fallback match
+        spk_lower = spk.lower()
+        for k, val in bindings.items():
+            if k.lower() == spk_lower or (val.get("character_asset_id") or "").lower() == spk_lower:
+                return str(val.get("target_voice") or "").strip() or None
+        return None
+
     def _load_anchor_b64(self, key: str) -> Optional[Tuple[str, str]]:
-        safe = sanitize_voice_key(key)
+        raw_k = key[len("anchor:") :] if key.startswith("anchor:") else key
+        safe = sanitize_voice_key(raw_k)
         for base_dir in (self.voices_dir, self.minted_dir):
             for suffix in (".mp3", ".wav"):
                 cand = base_dir / f"{safe}{suffix}"
@@ -95,34 +195,46 @@ class CharacterVoiceBank:
                     return cand.stem, b64
         return None
 
+    def _resolve_target_string(self, target: str) -> Optional[ResolvedVoiceReference]:
+        ev = (target or "").strip()
+        if not ev:
+            return None
+        if ev.endswith("_uranus_bigtts") or ev.startswith(("S_", "ICL_")):
+            return ResolvedVoiceReference(
+                mode="speaker",
+                voice_label=ev,
+                reference_obj={"speaker": ev},
+            )
+        hit = self._load_anchor_b64(ev)
+        if hit is not None:
+            return ResolvedVoiceReference(
+                mode="audio_data",
+                voice_label=f"anchor:{hit[0]}",
+                reference_obj={"audio_data": hit[1]},
+            )
+        return None
+
     def resolve_v3_reference(
         self,
         role_archetype: str,
         speaker_name: str = "",
         explicit_voice_id: Optional[str] = None,
     ) -> ResolvedVoiceReference:
-        """Resolve optimal `references[0]` for `Doubao-Seed-TTS-3.0` (`audio_data` anchor -> `uranus_bigtts` speaker)."""
-        ev = (explicit_voice_id or "").strip()
+        """Resolve optimal `references[0]` for `Doubao-Seed-TTS-3.0` (Explicit -> Bound -> Local Anchor -> Preset)."""
+        # 1. Explicit voice override on the shot/call
+        if explicit_voice_id:
+            res_ev = self._resolve_target_string(explicit_voice_id)
+            if res_ev is not None:
+                return res_ev
 
-        # 1. Explicit `uranus_bigtts` speaker ID or `S_*` / `ICL_*` custom cloned speaker ID
-        if ev and (ev.endswith("_uranus_bigtts") or ev.startswith(("S_", "ICL_"))):
-            return ResolvedVoiceReference(
-                mode="speaker",
-                voice_label=ev,
-                reference_obj={"speaker": ev},
-            )
+        # 2. Persistent Character Voice Binding (`assets/voices/character_bindings.json`)
+        bound_target = self.resolve_bound_target(speaker_name)
+        if bound_target:
+            res_bound = self._resolve_target_string(bound_target)
+            if res_bound is not None:
+                return res_bound
 
-        # 2. Explicit custom voice anchor file in `assets/voices/<explicit_voice_id>.(mp3|wav)`
-        if ev:
-            hit_ev = self._load_anchor_b64(ev)
-            if hit_ev is not None:
-                return ResolvedVoiceReference(
-                    mode="audio_data",
-                    voice_label=f"anchor:{hit_ev[0]}",
-                    reference_obj={"audio_data": hit_ev[1]},
-                )
-
-        # 3. Character-name specific anchor in `assets/voices/<speaker_name>.(mp3|wav)`
+        # 3. Direct character-name audio file in `assets/voices/<speaker_name>.(mp3|wav)`
         if speaker_name:
             hit_spk = self._load_anchor_b64(speaker_name)
             if hit_spk is not None:
@@ -133,7 +245,6 @@ class CharacterVoiceBank:
                 )
 
         # 4. Role-archetype studio voice anchor in `assets/voices/<role_archetype>.(mp3|wav)`
-        #    (e.g. `assets/voices/shonen_protagonist.mp3` locks our clean 23yo movie-actor voice with zero tail hiss!)
         hit_arch = self._load_anchor_b64(role_archetype)
         if hit_arch is not None:
             return ResolvedVoiceReference(

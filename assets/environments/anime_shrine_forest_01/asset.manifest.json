@@ -1,0 +1,61 @@
+{
+  "asset_id": "anime_shrine_forest_01",
+  "type": "environment",
+  "version": "1.0.0",
+  "uri": "asset://environments/anime_shrine_forest_01@1.0.0",
+  "file_path": "assets/environments/anime_shrine_forest_01/anime_shrine_forest_01.blend",
+  "format": "blend",
+  "content_sha256": "c3987fc1bff336c51018d10d9e92e70f53e887476f120c9849296dcf4994b80d",
+  "bounds_m": [
+    28.0,
+    28.0,
+    12.0
+  ],
+  "capabilities": [
+    "anime_3d_stylized",
+    "torii_shrine",
+    "cel_shaded"
+  ],
+  "dependencies": [],
+  "anchors": {
+    "duel_center": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "torii_gate": {
+      "position": [
+        0.0,
+        5.6,
+        0.0
+      ]
+    },
+    "path_entry": {
+      "position": [
+        0.0,
+        -3.5,
+        0.0
+      ]
+    }
+  },
+  "tags": [
+    "anime",
+    "shonen",
+    "shrine",
+    "torii",
+    "forest",
+    "3d_stylized",
+    "cel"
+  ],
+  "license": {
+    "type": "CC0-1.0",
+    "commercial_use": true
+  },
+  "provenance": {
+    "source": "anime_3d_scene_builder",
+    "author": "MC-AutoStudio Anime 3D Scene Builder",
+    "evidence_uri": "procedural://anime_shrine_forest_01"
+  }
+}

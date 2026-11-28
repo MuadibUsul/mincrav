@@ -1,0 +1,68 @@
+{
+  "asset_id": "shonen_swordsman_vrm",
+  "type": "character",
+  "version": "1.0.0",
+  "uri": "asset://characters/shonen_swordsman_vrm@1.0.0",
+  "file_path": "assets/characters/shonen_swordsman_vrm/shonen_swordsman_vrm.blend",
+  "format": "blend",
+  "content_sha256": "ef0a8c217875934b7e3c0103c07393aed25ecb75c7f198608a43b0239af67c57",
+  "rig_profile": "npr_biped_v1",
+  "archetype": "anime_shonen_swordsman",
+  "bounds_m": [
+    0.75,
+    0.45,
+    1.74
+  ],
+  "capabilities": [
+    "locomotion",
+    "vrm_blendshapes",
+    "anime_cel_v2",
+    "lineart_ready",
+    "weapon_sockets"
+  ],
+  "dependencies": [],
+  "anchors": {
+    "hand_r": {
+      "bone": "forearm_r",
+      "position": [
+        0.36,
+        0.02,
+        0.92
+      ]
+    },
+    "hand_l": {
+      "bone": "forearm_l",
+      "position": [
+        -0.36,
+        0.02,
+        0.92
+      ]
+    },
+    "head": {
+      "bone": "head",
+      "position": [
+        0.0,
+        0.0,
+        1.531
+      ]
+    }
+  },
+  "tags": [
+    "anime",
+    "vrm",
+    "shonen",
+    "humanoid",
+    "cel_v2",
+    "lineart",
+    "shonen_swordsman_vrm"
+  ],
+  "license": {
+    "type": "CC0-1.0",
+    "commercial_use": true
+  },
+  "provenance": {
+    "source": "vrm_anime_importer",
+    "author": "VRoid CC0 Sample / MC-AutoStudio",
+    "evidence_uri": "vrm://Sakurada_Fumiriya.vrm"
+  }
+}

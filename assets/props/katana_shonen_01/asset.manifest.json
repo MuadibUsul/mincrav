@@ -1,0 +1,55 @@
+{
+  "asset_id": "katana_shonen_01",
+  "type": "prop",
+  "version": "1.0.0",
+  "uri": "asset://props/katana_shonen_01@1.0.0",
+  "file_path": "assets/props/katana_shonen_01/katana_shonen_01.blend",
+  "format": "blend",
+  "content_sha256": "af77071d9628c18c04f28727f6d2626e45abe6ae506f33a494f932b90df3b19d",
+  "bounds_m": [
+    0.09,
+    0.12,
+    1.12
+  ],
+  "capabilities": [
+    "handheld_weapon",
+    "katana",
+    "cel_shaded"
+  ],
+  "dependencies": [],
+  "anchors": {
+    "grip": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "tags": [
+    "anime",
+    "shonen",
+    "katana",
+    "sword",
+    "weapon",
+    "cel"
+  ],
+  "archetype": "sword",
+  "physics": {
+    "category": "balanced_1h",
+    "mass_kg": 1.1,
+    "com_dist_m": 0.28,
+    "length_m": 1.12,
+    "grip_hands": 1,
+    "default_strike_speed_m_s": 16.0
+  },
+  "license": {
+    "type": "CC0-1.0",
+    "commercial_use": true
+  },
+  "provenance": {
+    "source": "anime_3d_scene_builder",
+    "author": "MC-AutoStudio Anime 3D Scene Builder",
+    "evidence_uri": "procedural://katana_shonen_01"
+  }
+}

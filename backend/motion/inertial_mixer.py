@@ -42,7 +42,7 @@ UPPER_MASK_BONES = {
     "fingers_l", "thumb_l", "fingers_r", "thumb_r",
     "brow_l", "brow_outer_l", "brow_r", "brow_outer_r",
     "eyelid_upper_l", "eyelid_lower_l", "eyelid_upper_r", "eyelid_lower_r",
-    "eye_l", "eye_r", "mouth", "cape_01", "cape_02", "cape_03",
+    "eye_l", "eye_r", "mouth", "ear_l", "ear_r", "cape_01", "cape_02", "cape_03",
 }
 
 
@@ -391,6 +391,227 @@ def layer_explicit_kframes(
             dst_b[ax] = [cur[i] * (1.0 - wgt[i]) + tgt[i] * wgt[i] for i in range(frame_end)]
 
 
+def _bake_25d_puppet_action(
+    bpy_mod: Any,
+    arm_obj: Any,
+    ch_manifest: Dict[str, Any],
+    root_positions: Sequence[Tuple[float, float, float]],
+    fps: int,
+    frame_end: int,
+    new_fcurve_fn: Callable[[Any, str, int], Any],
+    bind_object_action_fn: Callable[[Any, Any], None],
+) -> None:
+    """In-plane XZ deformable 2.5D puppet synthesizer (`rig_25d_deform_v1`) with curved limbs,
+    S-wave 3-bone tail, emotion ears, squash-and-stretch, and 2nd-order spring bounce."""
+    from backend.motion.spring_secondary import SPRING_PROFILES, simulate_spring_overlay_1d
+
+    inst_id = str(ch_manifest["instance_id"])
+    ordered_actions = sorted(
+        ch_manifest.get("actions") or [],
+        key=lambda a: (int(a.get("layer", 0)), int(a["local_range"][0])),
+    )
+    bone_rot_z: Dict[str, List[float]] = {b: [0.0] * frame_end for b in arm_obj.pose.bones.keys()}
+    bone_loc_z: Dict[str, List[float]] = {"pelvis": [0.0] * frame_end}
+    bone_scl: Dict[str, Dict[int, List[float]]] = {
+        "torso": {0: [1.0] * frame_end, 1: [1.0] * frame_end},
+        "head": {0: [1.0] * frame_end, 1: [1.0] * frame_end},
+    }
+
+    # Base idle breathing + lazy S-wave tail
+    for i in range(frame_end):
+        t_s = i / float(max(12, fps))
+        breath = math.sin(t_s * 2.4)
+        bone_scl["torso"][1][i] = 1.0 + 0.022 * breath
+        bone_scl["torso"][0][i] = 1.0 - 0.014 * breath
+        bone_rot_z["torso"][i] = 1.6 * math.sin(t_s * 1.3)
+        bone_rot_z["head"][i] = -2.0 * math.sin(t_s * 1.3 - 0.4)
+        bone_rot_z["arm_r"][i] = 3.0 * math.sin(t_s * 1.8)
+        bone_rot_z["forearm_r"][i] = 6.0 + 4.0 * math.sin(t_s * 1.8 - 0.5)
+        bone_rot_z["arm_l"][i] = -3.0 * math.sin(t_s * 1.8)
+        bone_rot_z["forearm_l"][i] = -6.0 - 4.0 * math.sin(t_s * 1.8 - 0.5)
+        for t_idx, tb in enumerate(("tail_1", "tail_2", "tail_3")):
+            if tb in bone_rot_z:
+                bone_rot_z[tb][i] = (14.0, 12.0, 10.0)[t_idx] + (5.5 + 2.5 * t_idx) * math.sin(t_s * 2.6 - t_idx * 0.75)
+
+    # Blend VSDL action clips in-plane with C2 inertial crossfades
+    for act_cfg in ordered_actions:
+        clip = str(act_cfg["clip"])
+        loc_s = max(1, int(act_cfg["local_range"][0]))
+        loc_e = min(frame_end, int(act_cfg["local_range"][1]))
+        span = max(2, loc_e - loc_s + 1)
+        b_in = max(3, int(act_cfg.get("blend_in", 5)))
+        b_out = max(3, int(act_cfg.get("blend_out", 5)))
+        w_act = float(act_cfg.get("weight", 1.0))
+
+        clip_z: Dict[str, List[float]] = {}
+        clip_pz = [0.0] * span
+        for k in range(span):
+            t = k / float(max(12, fps))
+            u = k / float(max(1, span - 1))
+            if clip == "talk_gesture":
+                sway = math.sin(t * 4.2)
+                clip_z.setdefault("torso", []).append(3.2 * sway)
+                clip_z.setdefault("head", []).append(-4.5 * sway)
+                # Expressive curved right-paw bragging gesture (`-32..-55 deg` out, `+28 deg` forearm bend)
+                clip_z.setdefault("arm_r", []).append(-28.0 - 16.0 * math.sin(t * 5.2))
+                clip_z.setdefault("forearm_r", []).append(26.0 + 18.0 * math.sin(t * 5.2 - 0.7))
+                clip_z.setdefault("arm_l", []).append(-6.0 + 4.0 * sway)
+                clip_z.setdefault("forearm_l", []).append(-10.0 - 5.0 * sway)
+                clip_pz[k] = 0.012 * abs(math.sin(t * 4.2))
+            elif clip in ("sword_slash_combo", "heavy_overhead_strike"):
+                # Aggressive 2-beat curved boss claw swipes (`arm_r` + `forearm_r` arc!)
+                cycle = (t * 1.45) % 1.0
+                if cycle < 0.28:
+                    # Wind-up back
+                    p = min_jerk(cycle / 0.28)
+                    ar = 12.0 * p
+                    fr = 28.0 * p
+                    tor = -6.0 * p
+                elif cycle < 0.56:
+                    # Explosive slash out & across
+                    p = min_jerk((cycle - 0.28) / 0.28)
+                    ar = 12.0 - 102.0 * p
+                    fr = 28.0 + 14.0 * p
+                    tor = -6.0 + 16.0 * p
+                else:
+                    # Recoil & guard hold
+                    p = min_jerk((cycle - 0.56) / 0.44)
+                    ar = -90.0 + 52.0 * p
+                    fr = 42.0 - 18.0 * p
+                    tor = 10.0 - 10.0 * p
+                clip_z.setdefault("arm_r", []).append(ar)
+                clip_z.setdefault("forearm_r", []).append(fr)
+                clip_z.setdefault("arm_l", []).append(18.0 + 8.0 * math.sin(t * 8.0))
+                clip_z.setdefault("forearm_l", []).append(-24.0)
+                clip_z.setdefault("torso", []).append(tor)
+                clip_z.setdefault("head", []).append(-tor * 0.45)
+                clip_pz[k] = 0.025 * math.sin(cycle * math.pi)
+            elif clip == "startle":
+                hop = math.sin(min(1.0, u * 1.4) * math.pi)
+                clip_z.setdefault("torso", []).append(4.0 * math.sin(u * math.pi * 2.0))
+                clip_z.setdefault("head", []).append(-6.0 * hop)
+                clip_z.setdefault("arm_r", []).append(-34.0 * hop)
+                clip_z.setdefault("forearm_r", []).append(32.0 * hop)
+                clip_z.setdefault("arm_l", []).append(34.0 * hop)
+                clip_z.setdefault("forearm_l", []).append(-32.0 * hop)
+                clip_pz[k] = 0.065 * hop
+            elif clip == "cheer":
+                # Adorable belly-tucked happy food-compromise wiggle (never blocks face!)
+                wag = math.sin(t * 6.5)
+                clip_z.setdefault("torso", []).append(4.5 * wag)
+                clip_z.setdefault("head", []).append(6.5 * math.sin(t * 6.5 - 0.4))
+                clip_z.setdefault("arm_r", []).append(22.0 + 6.0 * wag)
+                clip_z.setdefault("forearm_r", []).append(34.0 + 8.0 * math.sin(t * 6.5 - 0.5))
+                clip_z.setdefault("arm_l", []).append(-22.0 + 6.0 * wag)
+                clip_z.setdefault("forearm_l", []).append(-34.0 + 8.0 * math.sin(t * 6.5 - 0.5))
+                clip_pz[k] = 0.028 * abs(wag)
+            elif clip in ("walk", "walk_slow", "run"):
+                spd = 7.2 if clip == "walk" else (11.0 if clip == "run" else 4.8)
+                st = math.sin(t * spd)
+                ct = math.cos(t * spd)
+                clip_z.setdefault("leg_r", []).append(16.0 * st)
+                clip_z.setdefault("shin_r", []).append(-14.0 * max(0.0, ct))
+                clip_z.setdefault("leg_l", []).append(-16.0 * st)
+                clip_z.setdefault("shin_l", []).append(14.0 * max(0.0, -ct))
+                clip_z.setdefault("torso", []).append(3.5 * ct)
+                clip_z.setdefault("head", []).append(-2.5 * ct)
+                clip_z.setdefault("arm_r", []).append(-12.0 * st - 6.0)
+                clip_z.setdefault("forearm_r", []).append(16.0 + 8.0 * ct)
+                clip_z.setdefault("arm_l", []).append(-12.0 * st + 6.0)
+                clip_z.setdefault("forearm_l", []).append(-16.0 + 8.0 * ct)
+                clip_pz[k] = 0.032 * abs(st)
+
+        for bname, arr in clip_z.items():
+            if bname in bone_rot_z:
+                _inertial_blend_series(bone_rot_z[bname], arr, loc_s - 1, loc_e - 1, b_in, b_out, w_act)
+        _inertial_blend_series(bone_loc_z["pelvis"], clip_pz, loc_s - 1, loc_e - 1, b_in, b_out, w_act)
+
+    # Lip-sync micro head bounce when speaking
+    amps = ch_manifest.get("lip_sync_frames") or []
+    for i in range(frame_end):
+        a_idx = i - 6
+        if 0 <= a_idx < len(amps):
+            amp = max(0.0, min(1.0, float(amps[a_idx])))
+            bone_scl["head"][1][i] += 0.035 * amp
+            bone_scl["head"][0][i] -= 0.018 * amp
+
+    # Emotion-matched ears & dynamic 3-bone S-wave tail
+    expr_kfs = sorted(
+        [(max(1, int(item[0])), str(item[1]).strip().lower()) for item in (ch_manifest.get("expression_keyframes") or []) if len(item) >= 2],
+        key=lambda kv: kv[0],
+    )
+    for i in range(frame_end):
+        t_s = i / float(max(12, fps))
+        f_cur = i + 1
+        expr_now = "glare"
+        for kf_f, kf_e in expr_kfs:
+            if f_cur >= kf_f:
+                expr_now = kf_e
+        if expr_now in ("roar", "roar_fangs", "angry", "furious"):
+            ear_delta, tail_amp, tail_spd = 36.0, 22.0, 9.5
+        elif expr_now in ("food_love", "happy", "joy", "love"):
+            ear_delta, tail_amp, tail_spd = -14.0, 16.0, 6.2
+        elif expr_now in ("shock", "surprised", "startle"):
+            ear_delta, tail_amp, tail_spd = -20.0, 6.0, 14.0
+        else:
+            ear_delta, tail_amp, tail_spd = 4.0, 7.0, 2.8
+        if "ear_r" in bone_rot_z:
+            bone_rot_z["ear_r"][i] += ear_delta
+        if "ear_l" in bone_rot_z:
+            bone_rot_z["ear_l"][i] -= ear_delta
+        for t_idx, tb in enumerate(("tail_1", "tail_2", "tail_3")):
+            if tb in bone_rot_z:
+                bone_rot_z[tb][i] += tail_amp * (0.55, 0.9, 1.2)[t_idx] * math.sin(t_s * tail_spd - t_idx * 0.72)
+
+    # Layer explicit K-frames (`keyframes[]`) if supplied
+    for kf in ch_manifest.get("keyframes") or []:
+        bname = str(kf["bone"])
+        f_k = max(1, min(frame_end, int(kf["local_frame"]))) - 1
+        if kf.get("rot_deg") is not None and bname in bone_rot_z:
+            bone_rot_z[bname][f_k] += float(kf["rot_deg"][2])
+
+    # 2nd-Order spring follow-through on forearms, ears & curved tail
+    for b_dst, b_drv, prof_name, sc in (
+        ("forearm_r", "arm_r", "light_limb", 0.55),
+        ("forearm_l", "arm_l", "light_limb", 0.55),
+        ("ear_r", "head", "cat_ear", 0.45),
+        ("ear_l", "head", "cat_ear", 0.45),
+        ("tail_2", "tail_1", "cat_tail", 0.55),
+        ("tail_3", "tail_2", "cat_tail", 0.70),
+    ):
+        if b_dst in bone_rot_z and b_drv in bone_rot_z:
+            ov = simulate_spring_overlay_1d(bone_rot_z[b_drv], fps=fps, profile=SPRING_PROFILES[prof_name])
+            bone_rot_z[b_dst] = [round(bone_rot_z[b_dst][k] + ov[k] * sc, 4) for k in range(frame_end)]
+
+    for pb in arm_obj.pose.bones:
+        pb.rotation_mode = "XYZ"
+
+    act = bpy_mod.data.actions.new(name=f"VAS_25DPuppet_{inst_id}")
+    for bname, vals in bone_rot_z.items():
+        if bname not in arm_obj.pose.bones or not any(abs(v) > 1e-4 for v in vals):
+            continue
+        fc = new_fcurve_fn(act, f'pose.bones["{bname}"].rotation_euler', 2)
+        for f_i, deg in enumerate(vals):
+            fc.keyframe_points.insert(float(f_i + 1), math.radians(deg)).interpolation = "LINEAR"
+
+    if any(abs(v) > 1e-5 for v in bone_loc_z["pelvis"]):
+        fc_pz = new_fcurve_fn(act, 'pose.bones["pelvis"].location', 1)
+        for f_i, mv in enumerate(bone_loc_z["pelvis"]):
+            fc_pz.keyframe_points.insert(float(f_i + 1), mv).interpolation = "LINEAR"
+
+    for bname, axes in bone_scl.items():
+        if bname not in arm_obj.pose.bones:
+            continue
+        for ax, vals in axes.items():
+            if not any(abs(v - 1.0) > 1e-4 for v in vals):
+                continue
+            fc_s = new_fcurve_fn(act, f'pose.bones["{bname}"].scale', ax)
+            for f_i, sv in enumerate(vals):
+                fc_s.keyframe_points.insert(float(f_i + 1), sv).interpolation = "LINEAR"
+
+    bind_object_action_fn(arm_obj, act)
+
+
 def bake_unified_organic_character_action(
     bpy_mod: Any,
     root_obj: Any,
@@ -401,6 +622,7 @@ def bake_unified_organic_character_action(
     new_fcurve_fn: Callable[[Any, str, int], Any],
     bind_object_action_fn: Callable[[Any, Any], None],
     project_root: Path = PROJECT_ROOT,
+    anime_step_mode: str = "smooth_24",
 ) -> None:
     """Bake 5-Layer Organic Motion (`Mocap/Synth + Foot IK/CoM + Whip Cascade + Spring + Inertial Blend`)."""
     inst_id = str(ch_manifest["instance_id"])
@@ -460,6 +682,20 @@ def bake_unified_organic_character_action(
             kp_y = fc_yaw.keyframe_points.insert(float(f_i + 1), math.radians(root_yaws[f_i]))
             kp_y.interpolation = "LINEAR"
         bind_object_action_fn(root_obj, r_act)
+
+    # 1b. Dedicated 2.5D Deformable Hand-Drawn Puppet Path (`rig_25d_deform_v1`)
+    if arm_obj.get("rig_profile") == "rig_25d_deform_v1" or ch_manifest.get("rig_profile") == "rig_25d_deform_v1":
+        _bake_25d_puppet_action(
+            bpy_mod=bpy_mod,
+            arm_obj=arm_obj,
+            ch_manifest=ch_manifest,
+            root_positions=root_positions,
+            fps=fps,
+            frame_end=frame_end,
+            new_fcurve_fn=new_fcurve_fn,
+            bind_object_action_fn=bind_object_action_fn,
+        )
+        return
 
     # 2. Quadruped Mount Path (`warhorse_mount_001`): smooth 4-leg gallop + spine/head/tail spring!
     if is_quadruped:
@@ -687,6 +923,38 @@ def bake_unified_organic_character_action(
         polish=ch_manifest.get("polish") or {},
     )
 
+    # 5b. NPR Character Emotion Ear & Tail Pose Layer (flattened airplane ears on roar, happy wag on food_love!)
+    if "ear_l" in arm_obj.pose.bones or "tail_1" in arm_obj.pose.bones:
+        expr_kfs = sorted(
+            [(max(1, int(item[0])), str(item[1]).strip().lower()) for item in (ch_manifest.get("expression_keyframes") or []) if len(item) >= 2],
+            key=lambda kv: kv[0],
+        )
+        for i in range(frame_end):
+            f_cur = i + 1
+            t_s = i / float(max(12, fps))
+            expr_now = "glare"
+            for kf_f, kf_e in expr_kfs:
+                if f_cur >= kf_f:
+                    expr_now = kf_e
+            if expr_now in ("roar", "roar_fangs", "angry", "furious"):
+                ear_x, ear_out_z, tail_x, tail_z = -12.0, 26.0, 14.0, 22.0 * math.sin(t_s * 9.5)
+            elif expr_now in ("food_love", "happy", "joy", "love"):
+                ear_x, ear_out_z, tail_x, tail_z = 8.0, -4.0, 16.0, 16.0 * math.sin(t_s * 5.2)
+            elif expr_now in ("shock", "surprised", "startle"):
+                ear_x, ear_out_z, tail_x, tail_z = 14.0, -8.0, 26.0, 3.0 * math.sin(t_s * 12.0)
+            else:
+                ear_x, ear_out_z, tail_x, tail_z = -3.0, 8.0, 4.0, 7.0 * math.sin(t_s * 2.2)
+
+            for e_b, sgn in (("ear_l", -1.0), ("ear_r", 1.0)):
+                if e_b in arm_obj.pose.bones:
+                    bone_rot.setdefault(e_b, {}).setdefault(0, [0.0] * frame_end)[i] += ear_x
+                    bone_rot.setdefault(e_b, {}).setdefault(2, [0.0] * frame_end)[i] += sgn * ear_out_z
+            for t_idx, t_b in enumerate(("tail_1", "tail_2", "tail_3")):
+                if t_b in arm_obj.pose.bones:
+                    w_t = (0.6, 0.9, 1.15)[t_idx]
+                    bone_rot.setdefault(t_b, {}).setdefault(0, [0.0] * frame_end)[i] += tail_x * w_t * 0.5
+                    bone_rot.setdefault(t_b, {}).setdefault(2, [0.0] * frame_end)[i] += tail_z * w_t
+
     # 6. Two-Handed Weapon Hilt IK, Articulated Finger Curl & Mass-Driven 2nd-Order Spring Inertia!
     if not cont_slice:
         two_h_on = apply_two_handed_weapon_grip_ik(bone_rot, frame_end, eq_list, primary_clip=primary_clip)
@@ -822,7 +1090,8 @@ def bake_unified_organic_character_action(
                 kb.keyframe_insert(data_path="value", frame=f_i + 1)
 
     # 8. Analytical Upper-Limb Self-Clearance Clamp + Anatomical ROM soft-limits + inspector telemetry!
-    if not is_mounted:
+    is_vrm_humanoid = str(arm_obj.get("rig_source") or "") == "vrm_humanoid"
+    if not is_mounted and not is_vrm_humanoid:
         enforce_upper_limb_self_clearance(bone_rot, frame_end)
     pose_stats = apply_joint_limits(bone_rot)
     try:
@@ -830,9 +1099,131 @@ def bake_unified_organic_character_action(
     except Exception:
         pass
 
+    # 8b. VRM T-Pose Rest Arm Relaxation + Shonen Swordsman Sakuga Pose Library!
+    # VRM glTF arms extend along +-X; bone local Y is World +Z and local Z is World -Y.
+    if is_vrm_humanoid:
+        is_slash = primary_clip in ("sword_slash_combo", "heavy_overhead_strike", "parry_riposte")
+        is_stance = primary_clip in ("brace_wind", "combat_guard_stance", "ready_stance")
+
+        def _set_curve(bname: str, ax: int, fn: Callable[[int, float], float]) -> None:
+            if bname not in arm_obj.pose.bones:
+                return
+            arr = bone_rot.setdefault(bname, {}).setdefault(ax, [0.0] * frame_end)
+            for i in range(frame_end):
+                arr[i] = fn(i, i / float(max(1, frame_end - 1)))
+
+        if is_slash:
+            # Explosive 3-beat Iaido Katana Slash:
+            # 0.00..0.28: Coiled low anticipation wind-up (katana cocked behind right shoulder)
+            # 0.28..0.46: Lightning diagonal slash across chest -> left hip (with 2-frame impact burst!)
+            # 0.46..1.00: Dramatic wide follow-through hold with breathing settle!
+            def _ease(u: float) -> float:
+                u = max(0.0, min(1.0, u))
+                return u * u * (3.0 - 2.0 * u)
+
+            def _slash_phase(u: float, p0: float, p1: float, p2: float) -> float:
+                if u < 0.28:
+                    return p0 + (p1 - p0) * _ease(u / 0.28)
+                if u < 0.46:
+                    return p1 + (p2 - p1) * _ease((u - 0.28) / 0.18)
+                return p2 + 2.5 * math.sin((u - 0.46) * 8.0)
+
+            _set_curve("torso", 1, lambda i, u: _slash_phase(u, -16.0, -34.0, 32.0))
+            _set_curve("torso", 0, lambda i, u: _slash_phase(u, 8.0, 16.0, 10.0))
+            _set_curve("head", 1, lambda i, u: _slash_phase(u, 14.0, 28.0, -24.0))
+            _set_curve("head", 0, lambda i, u: _slash_phase(u, -8.0, -12.0, -6.0))
+            # Right sword arm: raised high-back -> snaps diagonally down-left across body!
+            _set_curve("arm_r", 2, lambda i, u: _slash_phase(u, -42.0, 36.0, -58.0))
+            _set_curve("arm_r", 1, lambda i, u: _slash_phase(u, -12.0, -45.0, 56.0))
+            _set_curve("arm_r", 0, lambda i, u: _slash_phase(u, 10.0, 28.0, -24.0))
+            _set_curve("forearm_r", 0, lambda i, u: _slash_phase(u, 24.0, 55.0, 16.0))
+            _set_curve("forearm_r", 1, lambda i, u: _slash_phase(u, 10.0, 25.0, -18.0))
+            # Left balance arm swept back dynamically
+            _set_curve("arm_l", 2, lambda i, u: _slash_phase(u, 58.0, 48.0, 62.0))
+            _set_curve("arm_l", 1, lambda i, u: _slash_phase(u, 18.0, 34.0, -30.0))
+            _set_curve("arm_l", 0, lambda i, u: _slash_phase(u, 12.0, 22.0, -10.0))
+            _set_curve("forearm_l", 0, lambda i, u: _slash_phase(u, 28.0, 42.0, 22.0))
+            # Wide heroic lunge legs
+            _set_curve("leg_l", 0, lambda i, u: _slash_phase(u, -14.0, -22.0, -28.0))
+            _set_curve("shin_l", 0, lambda i, u: _slash_phase(u, 20.0, 32.0, 34.0))
+            _set_curve("leg_r", 0, lambda i, u: _slash_phase(u, 12.0, 18.0, 24.0))
+            _set_curve("shin_r", 0, lambda i, u: _slash_phase(u, 12.0, 20.0, 18.0))
+        elif is_stance:
+            # Iconic Shonen Swordsman Ready Stance (3/4 heroic poise, katana angled cleanly at right hip/side!)
+            _set_curve("torso", 1, lambda i, u: -14.0 + 1.8 * math.sin(u * math.tau))
+            _set_curve("torso", 0, lambda i, u: 5.5 + 1.2 * math.sin(u * math.tau))
+            _set_curve("head", 1, lambda i, u: 12.0 - 1.2 * math.sin(u * math.tau))
+            _set_curve("head", 0, lambda i, u: -5.0 + 0.8 * math.cos(u * math.tau))
+            _set_curve("arm_r", 2, lambda i, u: -60.0 + 1.8 * math.sin(u * math.tau))
+            _set_curve("arm_r", 1, lambda i, u: -18.0 + 1.5 * math.sin(u * math.tau))
+            _set_curve("arm_r", 0, lambda i, u: 12.0)
+            _set_curve("forearm_r", 0, lambda i, u: 26.0 + 2.0 * math.sin(u * math.tau))
+            _set_curve("forearm_r", 1, lambda i, u: -12.0)
+            _set_curve("arm_l", 2, lambda i, u: 64.0 - 1.4 * math.sin(u * math.tau))
+            _set_curve("arm_l", 1, lambda i, u: 20.0)
+            _set_curve("arm_l", 0, lambda i, u: 14.0)
+            _set_curve("forearm_l", 0, lambda i, u: 38.0 + 1.5 * math.sin(u * math.tau))
+            _set_curve("leg_l", 2, lambda i, u: 6.0)
+            _set_curve("leg_r", 2, lambda i, u: -6.0)
+            _set_curve("leg_l", 0, lambda i, u: -8.0)
+            _set_curve("shin_l", 0, lambda i, u: 12.0)
+            _set_curve("leg_r", 0, lambda i, u: 8.0)
+            _set_curve("shin_r", 0, lambda i, u: 8.0)
+        else:
+            # Calm Shonen Aftermath / Hero Idle (natural lowered arms, subtle katana poise, gentle breathing)
+            _set_curve("torso", 1, lambda i, u: -10.0 + 1.2 * math.sin(u * math.tau))
+            _set_curve("head", 1, lambda i, u: 9.0)
+            _set_curve("head", 0, lambda i, u: -3.5 + 0.8 * math.sin(u * math.tau))
+            _set_curve("arm_r", 2, lambda i, u: -68.0 + 1.2 * math.sin(u * math.tau))
+            _set_curve("arm_r", 1, lambda i, u: -10.0)
+            _set_curve("arm_r", 0, lambda i, u: 8.0)
+            _set_curve("forearm_r", 0, lambda i, u: 18.0)
+            _set_curve("arm_l", 2, lambda i, u: 70.0 - 1.2 * math.sin(u * math.tau))
+            _set_curve("arm_l", 1, lambda i, u: 6.0)
+            _set_curve("forearm_l", 0, lambda i, u: 16.0)
+
+        # Curl right-hand VRM finger bones around the katana hilt so fingers genuinely grip the blade!
+        for f_bname in ("J_Bip_R_Index1", "J_Bip_R_Index2", "J_Bip_R_Middle1", "J_Bip_R_Middle2", "J_Bip_R_Ring1", "J_Bip_R_Ring2", "J_Bip_R_Little1", "J_Bip_R_Little2"):
+            if f_bname in arm_obj.pose.bones:
+                bone_rot.setdefault(f_bname, {})[2] = [62.0] * frame_end
+        for th_bname in ("J_Bip_R_Thumb1", "J_Bip_R_Thumb2"):
+            if th_bname in arm_obj.pose.bones:
+                bone_rot.setdefault(th_bname, {})[0] = [38.0] * frame_end
+
+        # Keep VRM pelvis grounded cleanly without excessive voxel hip sway/drop
+        if "pelvis" in bone_loc and 2 in bone_loc["pelvis"]:
+            bone_loc["pelvis"][2] = [(-0.08 if is_slash else -0.02) for _ in range(frame_end)]
+        if "pelvis" in bone_loc and 0 in bone_loc["pelvis"]:
+            bone_loc["pelvis"][0] = [0.0] * frame_end
+        if "pelvis" in bone_loc and 1 in bone_loc["pelvis"]:
+            bone_loc["pelvis"][1] = [0.0] * frame_end
+
+    # 8c. Anime Sakuga Timing (`on_2s` / `dynamic_sakuga` stepped character animation while camera glides at 24fps!)
+    if anime_step_mode in ("on_2s", "dynamic_sakuga") and frame_end >= 4:
+        def _quantize_series(arr: List[float]) -> List[float]:
+            out = list(arr)
+            for i in range(1, len(out)):
+                if anime_step_mode == "on_2s":
+                    if i % 2 == 1:
+                        out[i] = out[i - 1]
+                else:
+                    # `dynamic_sakuga`: hold on 2s during slow poses, switch to fluid 1s during high-velocity strikes!
+                    vel = abs(arr[i] - arr[i - 1])
+                    if i % 2 == 1 and vel < 6.5:
+                        out[i] = out[i - 1]
+            return out
+
+        for _bn, axes in bone_rot.items():
+            for _ax in list(axes.keys()):
+                axes[_ax] = _quantize_series(axes[_ax])
+        for _bn, axes in bone_loc.items():
+            for _ax in list(axes.keys()):
+                axes[_ax] = _quantize_series(axes[_ax])
+
     for pb in arm_obj.pose.bones:
         pb.rotation_mode = "XYZ"
 
+    kp_interp = "CONSTANT" if anime_step_mode == "on_2s" else "LINEAR"
     act = bpy_mod.data.actions.new(name=f"VAS_OrganicBody_{inst_id}")
     for bname, axes in bone_rot.items():
         if bname not in arm_obj.pose.bones:
@@ -841,7 +1232,7 @@ def bake_unified_organic_character_action(
             fc = new_fcurve_fn(act, f'pose.bones["{bname}"].rotation_euler', ax)
             for f_i, deg in enumerate(vals):
                 kp = fc.keyframe_points.insert(float(f_i + 1), math.radians(deg))
-                kp.interpolation = "LINEAR"
+                kp.interpolation = kp_interp
 
     for bname, axes in bone_loc.items():
         if bname not in arm_obj.pose.bones:
@@ -852,7 +1243,7 @@ def bake_unified_organic_character_action(
             fc = new_fcurve_fn(act, f'pose.bones["{bname}"].location', ax)
             for f_i, m_val in enumerate(vals):
                 kp = fc.keyframe_points.insert(float(f_i + 1), m_val)
-                kp.interpolation = "LINEAR"
+                kp.interpolation = kp_interp
 
     for bname, axes in bone_scl.items():
         if bname not in arm_obj.pose.bones:

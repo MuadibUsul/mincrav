@@ -7,6 +7,7 @@ Extracted from `backend/ber/executor.py` to modularize environment & post-FX set
 from __future__ import annotations
 
 import math
+import os
 import random
 from pathlib import Path
 from typing import Any, Callable, Dict, List, Tuple
@@ -17,6 +18,11 @@ from backend.physics.rigidbody_and_weather import WEATHER_PROFILES
 def setup_compositor_bloom(bpy_mod: Any, scene: Any) -> None:
     """Configure native Blender 5.3 `CompositorNodeTree` Fog-Glow Bloom & subtle Optical Dispersion."""
     try:
+        if os.name != "nt" and not os.environ.get("DISPLAY") and hasattr(scene.render, "compositor_device"):
+            try:
+                scene.render.compositor_device = "CPU"
+            except Exception:
+                pass
         if hasattr(scene, "compositing_node_group"):
             if hasattr(scene.render, "use_compositing"):
                 scene.render.use_compositing = True

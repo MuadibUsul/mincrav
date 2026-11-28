@@ -90,6 +90,7 @@ class RetargetedVoxelClip:
     root_offsets: List[Tuple[float, float, float]]          # [(dx, dy, dz)] in meters per frame
     bone_rot_deg: Dict[str, Dict[int, List[float]]]         # bone -> axis(0,1,2) -> [deg_f0 .. deg_fN]
     source_bvh: str = ""
+    rig_profile: str = "voxel_humanoid_v1"
 
     def to_dict(self) -> Dict[str, Any]:
         return {
@@ -98,6 +99,7 @@ class RetargetedVoxelClip:
             "frame_count": self.frame_count,
             "loop": self.loop,
             "source_bvh": self.source_bvh,
+            "rig_profile": self.rig_profile,
             "root_offsets": [[round(x, 4), round(y, 4), round(z, 4)] for x, y, z in self.root_offsets],
             "bone_rot_deg": {
                 b: {str(ax): [round(v, 3) for v in vals] for ax, vals in axes.items()}
@@ -204,7 +206,11 @@ class BVHMocapRetargeter:
         target_fps: int = 24,
         loop: bool = False,
         source_name: str = "imported.bvh",
+        rig_profile: str = "voxel_humanoid_v1",
+        target_leg_len_m: Optional[float] = None,
     ) -> RetargetedVoxelClip:
+        from backend.motion.anime_timing_and_physics import resolve_rig_leg_length
+
         joints, frame_time, raw_frames = self.parse_bvh_text(bvh_text)
         if not joints or not raw_frames:
             raise ValueError("BVH contains no valid hierarchy or motion frames")
@@ -213,7 +219,7 @@ class BVHMocapRetargeter:
         total_sec = (len(raw_frames) - 1) * frame_time
         out_count = max(4, int(round(total_sec * target_fps)) + 1)
 
-        # Estimate source skeleton leg length from thigh + calf offsets for stride scaling
+        # Estimate source skeleton leg length from thigh + calf offsets for proportion-agnostic stride scaling
         bvh_leg_len = 0.0
         for j in joints:
             norm_name = j.name.lower().replace(".", "_").replace("-", "_").split(":")[-1]
@@ -223,7 +229,8 @@ class BVHMocapRetargeter:
         if bvh_leg_len < 1e-3:
             # Default cm-scale Mixamo/CMU fallback (~88 units)
             bvh_leg_len = 88.0
-        pos_scale = VOXEL_LEG_LEN_M / bvh_leg_len
+        eff_target_leg = resolve_rig_leg_length(rig_profile=rig_profile, override_m=target_leg_len_m)
+        pos_scale = eff_target_leg / bvh_leg_len
 
         def _sample_frame(f_out: int) -> List[float]:
             t_s = f_out / float(max(12, target_fps))
@@ -304,6 +311,7 @@ class BVHMocapRetargeter:
             root_offsets=root_offsets,
             bone_rot_deg=smoothed_rot,
             source_bvh=source_name,
+            rig_profile=rig_profile,
         )
 
     def import_bvh_to_library(

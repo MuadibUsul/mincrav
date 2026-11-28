@@ -50,7 +50,17 @@ def _build_static_obstacle_bvhs(
             continue
         if any(tok in obj.name for tok in _IGNORE_NAME_TOKENS):
             continue
-        if obj.get("semantic_role") in ("voxel_vfx", "equipped_prop", "interactive_light", "environment_decor"):
+        if obj.get("semantic_role") in (
+            "voxel_vfx",
+            "equipped_prop",
+            "interactive_light",
+            "environment_decor",
+            "stage_25d_plane",
+            "vfx_atmosphere",
+            "sky_dome",
+            "anime_lineart",
+            "normal_transfer_proxy",
+        ):
             continue
         try:
             eval_obj = obj.evaluated_get(depsgraph)

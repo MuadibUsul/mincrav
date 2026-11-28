@@ -27,6 +27,13 @@ SPRING_PROFILES: Dict[str, SpringBoneProfile] = {
     "torso_armor": SpringBoneProfile(freq_hz=3.8, zeta=0.62, inertia_gain=0.14, max_deg=10.0),
     "mount_tail": SpringBoneProfile(freq_hz=2.1, zeta=0.36, inertia_gain=0.48, max_deg=34.0),
     "hero_cape": SpringBoneProfile(freq_hz=1.85, zeta=0.42, inertia_gain=0.42, max_deg=48.0),
+    "cat_ear": SpringBoneProfile(freq_hz=4.2, zeta=0.38, inertia_gain=0.32, max_deg=22.0),
+    "cat_tail": SpringBoneProfile(freq_hz=2.0, zeta=0.32, inertia_gain=0.52, max_deg=38.0),
+    "hair_strand": SpringBoneProfile(freq_hz=3.6, zeta=0.36, inertia_gain=0.34, max_deg=28.0),
+    "long_hair": SpringBoneProfile(freq_hz=2.25, zeta=0.34, inertia_gain=0.44, max_deg=36.0),
+    "anime_skirt": SpringBoneProfile(freq_hz=2.55, zeta=0.46, inertia_gain=0.36, max_deg=30.0),
+    "scarf_ribbon": SpringBoneProfile(freq_hz=1.95, zeta=0.30, inertia_gain=0.50, max_deg=45.0),
+    "coat_tail": SpringBoneProfile(freq_hz=2.10, zeta=0.40, inertia_gain=0.40, max_deg=38.0),
 }
 
 
@@ -195,3 +202,34 @@ def apply_character_secondary_springs(
             cz_arr[i] = round(yaw_whip + 3.2 * amp_scale * math.cos(t_s * 2.7 - c_idx * 0.7), 3)
         c_rot[0] = cx_arr
         c_rot[2] = cz_arr
+
+    # NPR Cat Ears (`ear_l`, `ear_r`) & 3-Segment Flexible Tail (`tail_1 -> tail_2 -> tail_3`)
+    head_pitch = (bone_rot.get("head") or {}).get(0, [0.0] * n)
+    head_yaw = (bone_rot.get("head") or {}).get(1, [0.0] * n)
+    ear_spring_x = simulate_spring_overlay_1d(head_pitch, fps=fps, profile=SPRING_PROFILES["cat_ear"], root_accel_driver=lin_pitch_impulse)
+    ear_spring_y = simulate_spring_overlay_1d(head_yaw, fps=fps, profile=SPRING_PROFILES["cat_ear"])
+    for e_bone, e_sgn in (("ear_l", -1.0), ("ear_r", 1.0)):
+        e_rot = bone_rot.setdefault(e_bone, {})
+        ex_arr = e_rot.setdefault(0, [0.0] * n)
+        ez_arr = e_rot.setdefault(2, [0.0] * n)
+        for i in range(n):
+            ex_arr[i] = round(ex_arr[i] + ear_spring_x[i] * 0.55, 3)
+            ez_arr[i] = round(ez_arr[i] + e_sgn * ear_spring_y[i] * 0.30, 3)
+
+    pelvis_yaw = (bone_rot.get("pelvis") or {}).get(1, [0.0] * n)
+    tail_spring_x = simulate_spring_overlay_1d(torso_pitch, fps=fps, profile=SPRING_PROFILES["cat_tail"], root_accel_driver=lin_pitch_impulse)
+    tail_spring_z = simulate_spring_overlay_1d(pelvis_yaw, fps=fps, profile=SPRING_PROFILES["cat_tail"])
+    for t_idx, t_bone in enumerate(("tail_1", "tail_2", "tail_3")):
+        lag = t_idx * 2
+        amp_scale = (0.55, 0.90, 1.25)[t_idx]
+        t_rot = bone_rot.setdefault(t_bone, {})
+        tx_arr = t_rot.setdefault(0, [0.0] * n)
+        tz_arr = t_rot.setdefault(2, [0.0] * n)
+        for i in range(n):
+            i_lag = max(0, i - lag)
+            t_s = i / float(max(12, fps))
+            spd = horiz_speed[i_lag]
+            idle_sway_x = (3.5 + 2.0 * t_idx) * math.sin(t_s * 2.8 - t_idx * 0.7)
+            idle_sway_z = (5.0 + 3.0 * t_idx) * math.cos(t_s * 2.1 - t_idx * 0.8)
+            tx_arr[i] = round(tx_arr[i] + idle_sway_x + tail_spring_x[i_lag] * 0.55 * amp_scale - min(18.0, spd * 4.5) * amp_scale, 3)
+            tz_arr[i] = round(tz_arr[i] + idle_sway_z + tail_spring_z[i_lag] * 0.65 * amp_scale, 3)

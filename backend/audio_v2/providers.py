@@ -117,20 +117,23 @@ def transcode_bytes_to_wav(
     ffmpeg_exe: Path,
     sample_rate: int = 24000,
     channels: int = 1,
+    denoise_afftdn: bool = False,
 ) -> float:
-    """Decode MP3/WAV/Opus/PCM response bytes to clean 16-bit PCM WAV and return exact duration in seconds."""
+    """Decode MP3/WAV/Opus/PCM response bytes to clean 16-bit PCM WAV (with optional FFmpeg `afftdn` denoise)."""
     dst_wav.parent.mkdir(parents=True, exist_ok=True)
     tmp_in = dst_wav.parent / f"_tmp_in_{uuid.uuid4().hex[:10]}.bin"
     tmp_in.write_bytes(audio_bytes)
     eff_ff = _resolve_ffmpeg(ffmpeg_exe)
     try:
         if eff_ff is not None:
+            af_args = ["-af", "afftdn=nr=10:nf=-28"] if denoise_afftdn else []
             proc = subprocess.run(
                 [
                     str(eff_ff),
                     "-y",
                     "-i",
                     str(tmp_in),
+                    *af_args,
                     "-ac",
                     str(channels),
                     "-ar",
@@ -785,6 +788,255 @@ class OpenAISceneActingGuideProvider:
         return base64.b64decode(b64_wav), guide_voice
 
 
+_LOCAL_INDEXTTS2_BOOT_LOCK = __import__("threading").Lock()
+
+DEFAULT_INDEXTTS2_VOICE_STEMS: Dict[str, str] = {
+    "HIM": "him_ref.wav",
+    "herobrine": "him_ref.wav",
+    "Entity_000": "him_ref.wav",
+    "entity_000": "him_ref.wav",
+    "旁白": "him_ref.wav",
+    "Narrator": "him_ref.wav",
+    "清道夫": "him_ref.wav",
+    "abyssal_antagonist": "him_ref.wav",
+    "narrator_epic": "him_ref.wav",
+    "warlord_deep": "him_ref.wav",
+    "sentinel_guard": "him_ref.wav",
+    "史蒂夫": "shonen_ref.wav",
+    "shonen_protagonist": "shonen_ref.wav",
+    "scholar_mage": "shonen_ref.wav",
+    "hero_young": "shonen_ref.wav",
+    "hero_explorer": "shonen_ref.wav",
+    "scarred_mentor": "cat_uncle_ref.wav",
+    "blacksmith_heavy": "cat_uncle_ref.wav",
+    "knight_vanguard": "cat_uncle_ref.wav",
+}
+
+
+class IndexTTS2Provider:
+    """Local or Cloud GPU IndexTTS-2 (`fp16` + 40-step CFM diffusion + decoupled `emo_alpha`) Client.
+
+    Automatically detects portable `./runtime/indextts2` (`.venv_host` + `checkpoints_2`) on Windows/Linux
+    and spawns `scripts/run_indextts2_server.py` on `http://127.0.0.1:9880` on demand when not yet running!
+    """
+
+    EMOTION_ALPHA_MAP: Dict[str, float] = {
+        "calm": 0.24,
+        "neutral": 0.25,
+        "cold": 0.30,
+        "solemn": 0.32,
+        "mysterious": 0.28,
+        "smug": 0.28,
+        "smirk": 0.28,
+        "whisper": 0.26,
+        "sad": 0.36,
+        "cautious": 0.34,
+        "serious": 0.32,
+        "joy": 0.42,
+        "determined": 0.46,
+        "surprised": 0.50,
+        "startled": 0.54,
+        "fearful": 0.55,
+        "angry": 0.68,
+        "roar": 0.75,
+        "climax": 0.78,
+    }
+
+    # 8-dim emotion vectors: [happy, angry, sad, afraid, disgusted, melancholic, surprised, calm]
+    EMOTION_VECTOR_MAP: Dict[str, List[float]] = {
+        "calm": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0],
+        "neutral": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0],
+        "cold": [0.0, 0.22, 0.0, 0.0, 0.12, 0.15, 0.0, 0.85],
+        "solemn": [0.0, 0.10, 0.12, 0.0, 0.0, 0.35, 0.0, 0.80],
+        "mysterious": [0.0, 0.0, 0.0, 0.10, 0.0, 0.30, 0.0, 0.85],
+        "whisper": [0.0, 0.0, 0.0, 0.15, 0.0, 0.25, 0.0, 0.85],
+        "sad": [0.0, 0.0, 0.65, 0.0, 0.0, 0.55, 0.0, 0.25],
+        "cautious": [0.0, 0.0, 0.0, 0.45, 0.0, 0.15, 0.20, 0.50],
+        "serious": [0.0, 0.25, 0.0, 0.0, 0.0, 0.15, 0.0, 0.75],
+        "determined": [0.0, 0.42, 0.0, 0.0, 0.0, 0.0, 0.0, 0.65],
+        "surprised": [0.0, 0.0, 0.0, 0.25, 0.0, 0.0, 0.85, 0.15],
+        "startled": [0.0, 0.0, 0.0, 0.55, 0.0, 0.0, 0.75, 0.10],
+        "fearful": [0.0, 0.0, 0.15, 0.85, 0.0, 0.15, 0.25, 0.0],
+        "angry": [0.0, 0.88, 0.0, 0.0, 0.20, 0.0, 0.0, 0.10],
+        "climax": [0.0, 0.85, 0.10, 0.0, 0.0, 0.0, 0.20, 0.10],
+    }
+
+    def __init__(
+        self,
+        base_url: str = "",
+        api_key: str = "",
+        cfm_steps: int = 40,
+        use_fp16: bool = True,
+        default_emo_alpha: float = 0.28,
+        voice_map: Optional[Dict[str, str]] = None,
+        project_root: Optional[Path] = None,
+        http_post: Optional[Callable[..., httpx.Response]] = None,
+    ) -> None:
+        self.project_root = (project_root or Path.cwd()).resolve()
+        self._portable_py, self._portable_ckpt = self._detect_portable_runtime(self.project_root)
+        eff_url = (base_url or "").strip().rstrip("/")
+        if not eff_url and self._portable_py is not None and self._portable_ckpt is not None:
+            eff_url = "http://127.0.0.1:9880"
+        self.base_url = eff_url
+        self.api_key = (api_key or "").strip()
+        self.cfm_steps = max(5, min(100, int(cfm_steps)))
+        self.use_fp16 = bool(use_fp16)
+        self.default_emo_alpha = max(0.0, min(1.0, float(default_emo_alpha)))
+        self.voice_map = dict(voice_map or {})
+        self._post = http_post or httpx.post
+
+    @staticmethod
+    def _detect_portable_runtime(root: Path) -> Tuple[Optional[Path], Optional[Path]]:
+        rt = root / "runtime" / "indextts2"
+        if not rt.is_dir():
+            return None, None
+        ckpt = next((rt / d for d in ("checkpoints_2", "checkpoints") if (rt / d / "gpt.pth").is_file()), None)
+        if ckpt is None:
+            return None, None
+        for vdir in (".venv_host", ".venv"):
+            py_win = rt / vdir / "Scripts" / "python.exe"
+            if py_win.is_file():
+                return py_win, ckpt
+            py_nix = rt / vdir / "bin" / "python"
+            if py_nix.is_file():
+                return py_nix, ckpt
+        return None, None
+
+    @property
+    def is_configured(self) -> bool:
+        return bool(self.base_url)
+
+    def _ensure_local_server_running(self) -> None:
+        """Auto-start portable `scripts/run_indextts2_server.py` when targeting localhost and not yet listening."""
+        if self._post is not httpx.post:
+            # Respect unit-test mock `http_post` injections without probing real sockets
+            return
+        if not any(h in self.base_url for h in ("127.0.0.1:9880", "localhost:9880")):
+            return
+        try:
+            r = httpx.get(f"{self.base_url}/health", timeout=1.5)
+            if r.status_code == 200:
+                return
+        except Exception:
+            pass
+
+        if self._portable_py is None or self._portable_ckpt is None:
+            return
+
+        with _LOCAL_INDEXTTS2_BOOT_LOCK:
+            try:
+                r2 = httpx.get(f"{self.base_url}/health", timeout=1.5)
+                if r2.status_code == 200:
+                    return
+            except Exception:
+                pass
+
+            srv_script = self.project_root / "scripts" / "run_indextts2_server.py"
+            if not srv_script.is_file():
+                return
+            log_dir = self.project_root / "output" / "logs"
+            log_dir.mkdir(parents=True, exist_ok=True)
+            log_f = open(log_dir / "indextts2_server.log", "ab")
+            creationflags = getattr(subprocess, "CREATE_NO_WINDOW", 0) | getattr(subprocess, "DETACHED_PROCESS", 0)
+            cmd = [
+                str(self._portable_py),
+                str(srv_script),
+                "--model-dir",
+                str(self._portable_ckpt),
+                "--host",
+                "127.0.0.1",
+                "--port",
+                "9880",
+                *(["--fp16"] if self.use_fp16 else ["--no-fp16"]),
+            ]
+            subprocess.Popen(
+                cmd,
+                cwd=str(self.project_root),
+                stdout=log_f,
+                stderr=subprocess.STDOUT,
+                creationflags=creationflags,
+            )
+            import time as _time
+
+            for _ in range(90):
+                _time.sleep(0.5)
+                try:
+                    rh = httpx.get(f"{self.base_url}/health", timeout=1.5)
+                    if rh.status_code == 200:
+                        return
+                except Exception:
+                    continue
+
+    def resolve_emo_alpha(self, emotion: str, intensity: float = 0.5) -> float:
+        """Map VSDL acting emotion + intensity onto IndexTTS-2's optimal `emo_alpha` curve."""
+        key = (emotion or "neutral").strip().lower()
+        base = self.EMOTION_ALPHA_MAP.get(key, self.default_emo_alpha)
+        adj = base + (float(intensity) - 0.5) * 0.12
+        return round(max(0.15, min(0.92, adj)), 3)
+
+    def resolve_emo_vector(self, emotion: str) -> Optional[List[float]]:
+        key = (emotion or "neutral").strip().lower()
+        vec = self.EMOTION_VECTOR_MAP.get(key)
+        return list(vec) if vec is not None else None
+
+    def resolve_speaker_wav(self, beat: DialogueActingBeat, explicit_voice_id: Optional[str] = None) -> str:
+        """Resolve reference WAV path for character voice cloning (explicit -> voice_map -> speaker/archetype stems)."""
+        vdir = self.project_root / "assets" / "voices" / "indextts2"
+        for cand in (
+            explicit_voice_id,
+            self.voice_map.get(beat.speaker),
+            self.voice_map.get(beat.role_archetype),
+            DEFAULT_INDEXTTS2_VOICE_STEMS.get(beat.speaker),
+            DEFAULT_INDEXTTS2_VOICE_STEMS.get(explicit_voice_id or ""),
+            DEFAULT_INDEXTTS2_VOICE_STEMS.get(beat.role_archetype),
+            self.voice_map.get("default"),
+        ):
+            if not cand:
+                continue
+            p = Path(cand)
+            if p.is_file():
+                return str(p.resolve())
+            rel = (self.project_root / cand).resolve()
+            if rel.is_file():
+                return str(rel)
+            in_vdir = (vdir / cand).resolve()
+            if in_vdir.is_file():
+                return str(in_vdir)
+            if cand.endswith(".wav"):
+                return cand
+        if vdir.is_dir():
+            for stem in (beat.speaker, beat.role_archetype, "shonen_ref", "him_ref", "default"):
+                cand_f = vdir / f"{stem}.wav"
+                if cand_f.is_file():
+                    return str(cand_f.resolve())
+            any_wav = next(vdir.glob("*.wav"), None)
+            if any_wav is not None:
+                return str(any_wav.resolve())
+        return str((vdir / f"{beat.role_archetype}.wav").resolve())
+
+    def synthesize(self, beat: DialogueActingBeat, explicit_voice_id: Optional[str] = None) -> Tuple[bytes, str]:
+        if not self.is_configured:
+            raise ValueError("IndexTTS-2 base_url is not configured (set INDEXTTS2_BASE_URL)")
+        self._ensure_local_server_running()
+        spk_wav = self.resolve_speaker_wav(beat, explicit_voice_id)
+        emo_alpha = self.resolve_emo_alpha(beat.emotion, beat.intensity)
+        emo_vec = self.resolve_emo_vector(beat.emotion)
+        headers: Dict[str, str] = {"Content-Type": "application/json"}
+        if self.api_key:
+            headers["Authorization"] = f"Bearer {self.api_key}"
+        payload: Dict[str, Any] = {
+            "text": beat.clean_text,
+            "speaker_wav": spk_wav,
+            "emo_alpha": emo_alpha,
+            "cfm_steps": self.cfm_steps,
+            "use_fp16": self.use_fp16,
+            **({"emo_vector": emo_vec} if emo_vec is not None else {}),
+        }
+        resp = self._post(f"{self.base_url}/v1/tts", headers=headers, json=payload, timeout=240.0)
+        _raise_for_status_safe(resp)
+        return resp.content, f"indextts2:{Path(spk_wav).stem}:a{emo_alpha}"
+
+
 class MultiVendorDialogueEngine:
     """Unified clean-slate dialogue synthesis router with separate `zh` and `en` optimal cascades & disk cache."""
 
@@ -845,6 +1097,17 @@ class MultiVendorDialogueEngine:
             model=getattr(av2, "acting_guide_model", "gpt-4o-audio-preview") if av2 else "gpt-4o-audio-preview",
             http_post=http_post,
         )
+        self.indextts2 = IndexTTS2Provider(
+            base_url=getattr(av2, "indextts2_base_url", "") if av2 else "",
+            api_key=getattr(av2, "indextts2_api_key", "") if av2 else "",
+            cfm_steps=int(getattr(av2, "indextts2_cfm_steps", 40) if av2 else 40),
+            use_fp16=bool(getattr(av2, "indextts2_fp16", True) if av2 else True),
+            default_emo_alpha=float(getattr(av2, "indextts2_default_emo_alpha", 0.28) if av2 else 0.28),
+            voice_map=getattr(av2, "indextts2_voice_map", None) if av2 else None,
+            project_root=self.project_root,
+            http_post=http_post,
+        )
+        self.enable_afftdn_denoise = bool(getattr(av2, "enable_afftdn_denoise", True) if av2 else True)
 
     def _provider_chain_for_language(self, lang: LanguageCode) -> List[str]:
         av2 = getattr(self.config, "audio_v2", None)
@@ -855,15 +1118,16 @@ class MultiVendorDialogueEngine:
         if pref != "auto":
             # Respect explicit primary choice, then append safe fallbacks
             fallbacks = (
-                ["volcengine_seed", "minimax_speech02", "fish_audio_s1", "openai_sts_hybrid", "elevenlabs_v3", "offline_deterministic"]
+                ["indextts2", "volcengine_seed", "minimax_speech02", "fish_audio_s1", "openai_sts_hybrid", "elevenlabs_v3", "offline_deterministic"]
                 if lang == "zh"
-                else ["elevenlabs_sts_hybrid", "elevenlabs_v3", "openai_audio", "minimax_speech02", "offline_deterministic"]
+                else ["elevenlabs_sts_hybrid", "elevenlabs_v3", "indextts2", "openai_audio", "minimax_speech02", "offline_deterministic"]
             )
             return [pref] + [p for p in fallbacks if p != pref]
 
         if lang == "zh":
-            # Chinese native anime priority: never prefer Western TTS first when native Chinese engines or STS acting guide exist!
+            # Chinese native anime priority: respect local/cloud IndexTTS-2 when configured, then Doubao Seed-TTS-3.0!
             return [
+                "indextts2",
                 "volcengine_seed",
                 "minimax_speech02",
                 "fish_audio_s1",
@@ -874,14 +1138,17 @@ class MultiVendorDialogueEngine:
         return [
             "elevenlabs_sts_hybrid",
             "elevenlabs_v3",
+            "indextts2",
             "openai_audio",
             "minimax_speech02",
             "offline_deterministic",
         ]
 
     def has_cloud_provider_for_language(self, lang: LanguageCode) -> bool:
-        """Return True if at least one expressive cloud voice provider is configured for `lang`."""
+        """Return True if at least one expressive cloud/local neural voice provider is configured for `lang`."""
         for prov in self._provider_chain_for_language(lang):
+            if prov == "indextts2" and self.indextts2.is_configured:
+                return True
             if prov == "volcengine_seed" and self.volcengine.is_configured:
                 return True
             if prov == "minimax_speech02" and self.minimax.is_configured:
@@ -961,7 +1228,9 @@ class MultiVendorDialogueEngine:
             cached_wav = self.cache_dir / f"{prov}_{cache_key}.wav"
             meta_json = self.cache_dir / f"{prov}_{cache_key}.json"
 
-            # Skip unconfigured cloud providers immediately without hitting cache or network
+            # Skip unconfigured cloud/local neural providers immediately without hitting cache or network
+            if prov == "indextts2" and not self.indextts2.is_configured:
+                continue
             if prov == "volcengine_seed" and not self.volcengine.is_configured:
                 continue
             if prov == "minimax_speech02" and not self.minimax.is_configured:
@@ -996,7 +1265,9 @@ class MultiVendorDialogueEngine:
 
             try:
                 used_sts = False
-                if prov == "volcengine_seed":
+                if prov == "indextts2":
+                    raw_bytes, vid = self.indextts2.synthesize(beat, explicit_voice_id)
+                elif prov == "volcengine_seed":
                     raw_bytes, vid = self.volcengine.synthesize(beat, explicit_voice_id)
                 elif prov == "minimax_speech02":
                     raw_bytes, vid = self.minimax.synthesize(beat, explicit_voice_id)
@@ -1027,7 +1298,14 @@ class MultiVendorDialogueEngine:
                         cached=False,
                     )
 
-                dur = transcode_bytes_to_wav(raw_bytes, cached_wav, self.ffmpeg_exe, sample_rate=24000, channels=1)
+                dur = transcode_bytes_to_wav(
+                    raw_bytes,
+                    cached_wav,
+                    self.ffmpeg_exe,
+                    sample_rate=24000,
+                    channels=1,
+                    denoise_afftdn=(self.enable_afftdn_denoise and prov == "indextts2"),
+                )
                 meta_json.write_text(json.dumps({"voice_id": vid, "sts": used_sts}), encoding="utf-8")
                 out_wav.parent.mkdir(parents=True, exist_ok=True)
                 out_wav.write_bytes(cached_wav.read_bytes())

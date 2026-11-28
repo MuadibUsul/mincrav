@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "mc-autostudio": {
+      "command": "python",
+      "args": ["studio.py", "mcp"],
+      "env": {
+        "PYTHONIOENCODING": "utf-8"
+      }
+    }
+  }
+}

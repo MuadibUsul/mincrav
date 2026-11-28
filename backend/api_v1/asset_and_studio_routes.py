@@ -26,12 +26,14 @@ from backend.ber.worker import BERWorker
 from backend.compiler.scene_compiler import SceneCompiler
 from backend.config import load_config
 from backend.motion import BVHMocapRetargeter, write_builtin_sample_bvh
+from backend.rig_factory.npr_character_forge import NPRCharacterForge
 from backend.rig_factory.skin_to_rig import SkinToRigFactory, create_sample_hero_skin_64x64
 from backend.security.auditor import SecurityAndLicenseAuditor
 from backend.vsdl.models import VSDLDocument
 from backend.workflow.job_manager import StudioRepository
 from backend.world.anvil_reader import write_sample_anvil_world
 from backend.world.minecraft_importer import ImporterSecurityError, MinecraftWorldImporter
+from backend.world.multiplane_25d_stage import Multiplane25DStageBuilder
 from backend.world.schematic_importer import OpenSchematicImporter, write_sample_fortress_schem
 
 
@@ -128,6 +130,34 @@ class ImportMinecraftBody(BaseModel):
     mood: str = Field(default="night_fog", pattern="^(night_fog|daylight)$")
     build_blend: bool = True
     commercial_use: bool = False
+
+
+class ForgeNPRCharacterBody(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    asset_id: str = Field(..., min_length=2, max_length=60)
+    mode: str = Field(default="procedural_organic", pattern="^(procedural_organic|import_glb|tripo3d|rig_25d_parts)$")
+    archetype: str = Field(default="chubby_cat", pattern="^(chubby_cat|stylized_biped)$")
+    glb_path: Optional[str] = None
+    concept_image_path: Optional[str] = None
+    parts_dir: Optional[str] = None
+    faces_dir: Optional[str] = None
+    height_m: float = Field(default=1.38, ge=0.4, le=4.0)
+    outline_thickness: float = Field(default=0.0085, ge=0.0, le=0.05)
+    tags: List[str] = Field(default_factory=lambda: ["npr", "cel_shaded"])
+    commercial_use: bool = True
+
+
+class Build25DStageBody(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    asset_id: str = Field(..., min_length=2, max_length=60)
+    bg_image_path: Optional[str] = None
+    layers: Optional[List[Dict[str, Any]]] = None
+    focal_length_mm: float = Field(default=38.0, ge=12.0, le=200.0)
+    stage_width_m: float = Field(default=18.0, ge=4.0, le=60.0)
+    tags: List[str] = Field(default_factory=lambda: ["2.5d", "watercolor", "ghibli"])
+    commercial_use: bool = True
 
 
 def register_asset_and_studio_routes(
@@ -323,6 +353,65 @@ def register_asset_and_studio_routes(
             raise HTTPException(status_code=422, detail=str(exc)) from exc
 
         store.log_audit(None, "SKIN_RIGGED_CHARACTER_IMPORTED", {"asset_id": res.asset_id, "uri": res.uri, "outer_shells_built": res.outer_shells_built})
+        return {**asdict(res), "thumbnail_url": f"/v1/assets/{res.asset_id}/thumbnail?ts={int(time.time() * 1000)}"}
+
+    @router.post("/assets/forge-npr-character")
+    def forge_npr_character_route(body: ForgeNPRCharacterBody) -> Dict[str, Any]:
+        check_safe_id(body.asset_id, "asset_id")
+        forge = NPRCharacterForge(project_root=root, blender_exe=cfg_live.blender_executable(root))
+
+        def _resolve_opt(p: Optional[str]) -> Optional[Path]:
+            if not p:
+                return None
+            cand = Path(p).expanduser()
+            return cand if cand.is_absolute() else (root / cand).resolve()
+
+        try:
+            res = forge.forge_character(
+                asset_id=body.asset_id,
+                mode=body.mode,
+                archetype=body.archetype,
+                glb_path=_resolve_opt(body.glb_path),
+                concept_image=_resolve_opt(body.concept_image_path),
+                parts_dir=_resolve_opt(body.parts_dir),
+                faces_dir=_resolve_opt(body.faces_dir),
+                height_m=body.height_m,
+                outline_thickness=body.outline_thickness,
+                tags=body.tags,
+                commercial_use=body.commercial_use,
+            )
+        except FileNotFoundError as exc:
+            raise HTTPException(status_code=404, detail=str(exc)) from exc
+        except Exception as exc:
+            raise HTTPException(status_code=422, detail=str(exc)) from exc
+
+        store.log_audit(None, "NPR_CHARACTER_FORGED", {"asset_id": res.asset_id, "uri": res.uri, "mode": res.mode})
+        return {**asdict(res), "thumbnail_url": f"/v1/assets/{res.asset_id}/thumbnail?ts={int(time.time() * 1000)}"}
+
+    @router.post("/world/build-25d-stage")
+    def build_25d_stage_route(body: Build25DStageBody) -> Dict[str, Any]:
+        check_safe_id(body.asset_id, "asset_id")
+        builder = Multiplane25DStageBuilder(project_root=root, blender_exe=cfg_live.blender_executable(root))
+        bg_p: Optional[Path] = None
+        if body.bg_image_path:
+            cand = Path(body.bg_image_path).expanduser()
+            bg_p = cand if cand.is_absolute() else (root / cand).resolve()
+        try:
+            res = builder.build_stage(
+                asset_id=body.asset_id,
+                bg_image_path=bg_p,
+                layers=body.layers,
+                focal_length_mm=body.focal_length_mm,
+                stage_width_m=body.stage_width_m,
+                tags=body.tags,
+                commercial_use=body.commercial_use,
+            )
+        except FileNotFoundError as exc:
+            raise HTTPException(status_code=404, detail=str(exc)) from exc
+        except Exception as exc:
+            raise HTTPException(status_code=422, detail=str(exc)) from exc
+
+        store.log_audit(None, "STAGE_25D_BUILT", {"asset_id": res.asset_id, "uri": res.uri, "planes": res.plane_count})
         return {**asdict(res), "thumbnail_url": f"/v1/assets/{res.asset_id}/thumbnail?ts={int(time.time() * 1000)}"}
 
     @router.post("/assets/import-bvh")

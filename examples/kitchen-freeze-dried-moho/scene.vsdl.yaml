@@ -1,0 +1,346 @@
+schema_version: "0.2.0"
+project_id: "kitchen_freeze_dried_moho"
+
+film:
+  title: "高柜冻干大作战 (Moho 14 原生矢量2D喜剧番 · 丰富版)"
+  fps: 24
+  duration_frames: 1760
+  resolution: [1920, 1080]
+
+assets:
+  - id: cat_uncle_vec_v1
+    uri: "asset://characters/cat_uncle_vec_v1@1.0.0"
+    type: character
+    rig_profile: moho_vector_biped_v1
+  - id: mouse_knight_vec_v1
+    uri: "asset://characters/mouse_knight_vec_v1@1.0.0"
+    type: character
+    rig_profile: moho_vector_biped_v1
+  - id: doberman_boss_vec_v1
+    uri: "asset://characters/doberman_boss_vec_v1@1.0.0"
+    type: character
+    rig_profile: moho_vector_quadruped_v1
+  - id: kitchen_sunlit_moho
+    uri: "asset://environments/kitchen_sunlit_moho@1.0.0"
+    type: environment
+  - id: freeze_dried_jar_moho
+    uri: "asset://props/freeze_dried_jar_moho@1.0.0"
+    type: prop
+  - id: freeze_dried_jar_open_moho
+    uri: "asset://props/freeze_dried_jar_open_moho@1.0.0"
+    type: prop
+  - id: wooden_stool_moho
+    uri: "asset://props/wooden_stool_moho@1.0.0"
+    type: prop
+  - id: steel_basin_moho
+    uri: "asset://props/steel_basin_moho@1.0.0"
+    type: prop
+  - id: napkin_plan_moho
+    uri: "asset://props/napkin_plan_moho@1.0.0"
+    type: prop
+
+shots:
+  - id: shot_001_target_lock
+    range: [0, 196]
+    environment: kitchen_sunlit_moho
+    photography_preset: ghibli_warm
+    anime_timing_mode: on_twos
+    reverb_preset: intimate_monologue
+    camera:
+      focal_length_mm: 46.0
+      position: [0.0, -4.0, 1.2]
+      look_at: [0.0, 0.0, 1.0]
+    lighting:
+      preset: golden_hour
+      weather: clear
+    characters:
+      - asset: cat_uncle_vec_v1
+        instance_id: cat_uncle
+        position: [-0.35, 0.0, 0.0]
+        yaw_deg: 180.0
+        actions:
+          - clip: idle
+            range: [0, 196]
+    props:
+      - asset: freeze_dried_jar_moho
+        instance_id: jar_top
+        position: [1.4, 0.0, 1.85]
+    dialogue:
+      speaker: "胖橘猫大叔"
+      text: "藏这么高？看不起谁呢！今天这罐肉，大叔我吃定了！"
+      emotion: angry
+
+  - id: shot_002_jump_fail
+    range: [196, 370]
+    environment: kitchen_sunlit_moho
+    photography_preset: ghibli_warm
+    anime_timing_mode: sakuga_adaptive
+    reverb_preset: intimate_monologue
+    camera:
+      focal_length_mm: 38.0
+      position: [0.2, -4.2, 1.1]
+      look_at: [0.2, 0.0, 0.9]
+    lighting:
+      preset: golden_hour
+      weather: clear
+    characters:
+      - asset: cat_uncle_vec_v1
+        instance_id: cat_uncle
+        position: [0.35, 0.0, 0.0]
+        yaw_deg: 180.0
+        actions:
+          - clip: sword_slash_combo
+            range: [196, 370]
+    dialogue:
+      speaker: "胖橘猫大叔"
+      text: "哎哟！这地板太滑了！绝对不是我胖！"
+      emotion: angry
+
+  - id: shot_003_mouse_plan
+    range: [370, 588]
+    environment: kitchen_sunlit_moho
+    photography_preset: ghibli_warm
+    anime_timing_mode: on_twos
+    reverb_preset: intimate_monologue
+    camera:
+      focal_length_mm: 40.0
+      position: [0.0, -4.4, 1.0]
+      look_at: [0.0, 0.0, 0.8]
+    lighting:
+      preset: golden_hour
+      weather: clear
+    characters:
+      - asset: mouse_knight_vec_v1
+        instance_id: mouse_knight
+        position: [-0.85, 0.0, 0.0]
+        yaw_deg: 180.0
+        actions:
+          - clip: talk_gesture
+            range: [370, 588]
+      - asset: cat_uncle_vec_v1
+        instance_id: cat_uncle
+        position: [0.70, 0.0, 0.0]
+        yaw_deg: 180.0
+        actions:
+          - clip: idle
+            range: [370, 588]
+    dialogue:
+      speaker: "小鼠侠客"
+      text: "橘兄莫急，蛮干非上策。且看我力学借力阵，借凳登台，借锅腾空，十拿九稳！"
+      emotion: triumphant
+
+  - id: shot_004_banter_climb
+    range: [588, 812]
+    environment: kitchen_sunlit_moho
+    photography_preset: ghibli_warm
+    anime_timing_mode: on_twos
+    reverb_preset: intimate_monologue
+    camera:
+      focal_length_mm: 38.0
+      position: [0.0, -4.3, 1.0]
+      look_at: [0.1, 0.0, 0.8]
+    lighting:
+      preset: golden_hour
+      weather: clear
+    characters:
+      - asset: cat_uncle_vec_v1
+        instance_id: cat_uncle
+        position: [0.65, 0.0, 0.0]
+        yaw_deg: 180.0
+        actions:
+          - clip: walk
+            range: [588, 812]
+      - asset: mouse_knight_vec_v1
+        instance_id: mouse_knight
+        position: [-1.25, 0.0, 0.9]
+        yaw_deg: 180.0
+        actions:
+          - clip: talk_gesture
+            range: [588, 812]
+    dialogue:
+      speaker: "胖橘猫大叔"
+      text: "画得跟鬼画符似的，这破凳子靠谱吗？"
+      emotion: smug
+
+  - id: shot_005_chaos_crash
+    range: [812, 1010]
+    environment: kitchen_sunlit_moho
+    photography_preset: ghibli_warm
+    anime_timing_mode: sakuga_adaptive
+    reverb_preset: intimate_monologue
+    camera:
+      focal_length_mm: 38.0
+      position: [0.1, -4.3, 1.1]
+      look_at: [0.1, 0.0, 0.9]
+    lighting:
+      preset: golden_hour
+      weather: clear
+    characters:
+      - asset: mouse_knight_vec_v1
+        instance_id: mouse_knight
+        position: [-1.45, 0.0, 0.9]
+        yaw_deg: 180.0
+        actions:
+          - clip: startle
+            range: [812, 1010]
+      - asset: cat_uncle_vec_v1
+        instance_id: cat_uncle
+        position: [0.75, 0.0, 0.5]
+        yaw_deg: 180.0
+        actions:
+          - clip: sword_slash_combo
+            range: [812, 1010]
+    dialogue:
+      speaker: "胖橘猫大叔"
+      text: "啰嗦啥！干就完了！哎哟！"
+      emotion: angry
+
+  - id: shot_006_dazed_silence
+    range: [1010, 1136]
+    environment: kitchen_sunlit_moho
+    photography_preset: ghibli_warm
+    anime_timing_mode: on_twos
+    reverb_preset: intimate_monologue
+    camera:
+      focal_length_mm: 46.0
+      position: [-0.1, -3.8, 0.9]
+      look_at: [-0.1, 0.0, 0.6]
+    lighting:
+      preset: golden_hour
+      weather: clear
+    characters:
+      - asset: cat_uncle_vec_v1
+        instance_id: cat_uncle
+        position: [0.25, 0.0, 0.0]
+        yaw_deg: 180.0
+        actions:
+          - clip: idle
+            range: [1010, 1136]
+      - asset: mouse_knight_vec_v1
+        instance_id: mouse_knight
+        position: [-1.25, 0.0, 0.9]
+        yaw_deg: 180.0
+        actions:
+          - clip: idle
+            range: [1010, 1136]
+    dialogue:
+      speaker: "小鼠侠客"
+      text: "完了，全军覆没。"
+      emotion: sad
+
+  - id: shot_007_doberman_god
+    range: [1136, 1292]
+    environment: kitchen_sunlit_moho
+    photography_preset: ghibli_warm
+    anime_timing_mode: on_ones
+    reverb_preset: intimate_monologue
+    camera:
+      focal_length_mm: 42.0
+      position: [0.0, -4.5, 1.1]
+      look_at: [0.1, 0.0, 1.0]
+    lighting:
+      preset: golden_hour
+      weather: clear
+    characters:
+      - asset: doberman_boss_vec_v1
+        instance_id: doberman_boss
+        position: [-1.6, 0.0, 0.0]
+        move_to: [0.5, 0.0, 0.0]
+        yaw_deg: 180.0
+        actions:
+          - clip: walk
+            range: [1136, 1292]
+      - asset: cat_uncle_vec_v1
+        instance_id: cat_uncle
+        position: [-0.75, 0.0, 0.0]
+        yaw_deg: 180.0
+        actions:
+          - clip: idle
+            range: [1136, 1292]
+
+  - id: shot_008_gentle_share
+    range: [1292, 1454]
+    environment: kitchen_sunlit_moho
+    photography_preset: ghibli_warm
+    anime_timing_mode: on_twos
+    reverb_preset: intimate_monologue
+    camera:
+      focal_length_mm: 48.0
+      position: [0.0, -3.6, 0.9]
+      look_at: [0.0, 0.0, 0.6]
+    lighting:
+      preset: golden_hour
+      weather: clear
+    characters:
+      - asset: doberman_boss_vec_v1
+        instance_id: doberman_boss
+        position: [-0.55, 0.0, 0.0]
+        yaw_deg: 180.0
+        actions:
+          - clip: idle
+            range: [1292, 1454]
+      - asset: cat_uncle_vec_v1
+        instance_id: cat_uncle
+        position: [1.0, 0.0, 0.0]
+        yaw_deg: 180.0
+        actions:
+          - clip: idle
+            range: [1292, 1454]
+      - asset: mouse_knight_vec_v1
+        instance_id: mouse_knight
+        position: [-1.3, 0.0, 0.0]
+        yaw_deg: 180.0
+        actions:
+          - clip: idle
+            range: [1292, 1454]
+    dialogue:
+      speaker: "杜宾犬"
+      text: "别急，气大伤身。慢点吃，别噎着。"
+      emotion: calm
+
+  - id: shot_009_tsundere_finale
+    range: [1454, 1760]
+    environment: kitchen_sunlit_moho
+    photography_preset: ghibli_warm
+    anime_timing_mode: on_twos
+    reverb_preset: intimate_monologue
+    camera:
+      focal_length_mm: 44.0
+      position: [0.0, -4.0, 1.0]
+      look_at: [0.0, 0.0, 0.7]
+    lighting:
+      preset: golden_hour
+      weather: clear
+    characters:
+      - asset: doberman_boss_vec_v1
+        instance_id: doberman_boss
+        position: [0.0, 0.0, 0.0]
+        yaw_deg: 180.0
+        actions:
+          - clip: idle
+            range: [1454, 1760]
+      - asset: cat_uncle_vec_v1
+        instance_id: cat_uncle
+        position: [1.1, 0.0, 0.0]
+        yaw_deg: 180.0
+        actions:
+          - clip: cheer
+            range: [1454, 1760]
+      - asset: mouse_knight_vec_v1
+        instance_id: mouse_knight
+        position: [-1.1, 0.0, 0.0]
+        yaw_deg: 180.0
+        actions:
+          - clip: cheer
+            range: [1454, 1760]
+    dialogue:
+      speaker: "小鼠侠客"
+      text: "黑兄大义，胜过千军万马！"
+      emotion: triumphant
+
+render:
+  mode: final
+  engine: moho
+  style_profile: ghibli_cel_2d
+  anime_step_mode: on_2s
+  score_theme: none

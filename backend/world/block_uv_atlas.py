@@ -293,7 +293,7 @@ def build_mc_block_atlas(
     rng = random.Random(20261126 + (17 if palette_style == "alpha_dead" else 0))
     canvas: List[List[RGBA]] = [[(0, 0, 0, 0) for _ in range(ATLAS_PX)] for _ in range(ATLAS_PX)]
 
-    grass_rgb = (106, 134, 68) if palette_style == "alpha_dead" else (78, 152, 54)
+    grass_rgb = (105, 168, 59) if palette_style == "alpha_dead" else (78, 152, 54)
     leaf_rgb = (78, 104, 52) if palette_style == "alpha_dead" else (52, 124, 38)
     spruce_leaf_rgb = (44, 72, 48) if palette_style == "alpha_dead" else (38, 86, 54)
 

@@ -1,0 +1,49 @@
+{
+  "asset_id": "void_black_epilogue_001",
+  "version": "1.0.0",
+  "uri": "asset://environments/void_black_epilogue_001@1.0.0",
+  "content_sha256": "d583d17466fb5fbf0ebfbbc5a8a3110b0f1367476e8484940b0732894e2777b3",
+  "file_path": "assets/environments/buildings/void_black_epilogue_001.blend",
+  "type": "environment",
+  "format": "blend",
+  "rig_profile": null,
+  "archetype": "fortress_stone",
+  "tags": [
+    "void",
+    "black",
+    "epilogue"
+  ],
+  "bounds_m": [
+    16.0,
+    16.0,
+    4.0
+  ],
+  "anchors": {
+    "front_door": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "forward": [
+        0.0,
+        1.0,
+        0.0
+      ]
+    }
+  },
+  "capabilities": [
+    "open_front_door",
+    "uv_atlas_16px"
+  ],
+  "dependencies": [],
+  "license": {
+    "type": "CC0-1.0",
+    "commercial_use": true
+  },
+  "provenance": {
+    "source": "baitong_ep01_v2_foundry",
+    "author": "Voxel Animation Studio",
+    "evidence_uri": "local://build_baitong_ep01_assets"
+  }
+}

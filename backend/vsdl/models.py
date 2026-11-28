@@ -67,7 +67,7 @@ class AssetManifestModel(BaseModel):
     content_sha256: str
     file_path: str
     type: Literal["character", "environment", "prop"]
-    format: Literal["blend", "glb", "obj"]
+    format: Literal["blend", "glb", "obj", "moho"]
     rig_profile: Optional[str] = None
     archetype: Optional[str] = None
     tags: List[str] = Field(default_factory=list)
@@ -378,6 +378,11 @@ VALID_HUMANOID_BONES = Literal[
     "leg_br",
     "shin_br",
     "tail",
+    "tail_1",
+    "tail_2",
+    "tail_3",
+    "ear_l",
+    "ear_r",
     "saddle",
 ]
 
@@ -442,7 +447,21 @@ class VSDLCharacterInstance(BaseModel):
     equipped_props: List[VSDLEquippedProp] = Field(default_factory=list)
     actions: List[VSDLActionClip] = Field(..., min_length=1)
     keyframes: List[VSDLBoneKeyframe] = Field(default_factory=list)
+    expression_keyframes: List[Tuple[StrictInt, str]] = Field(default_factory=list)
     polish: VSDLAnimationPolish = Field(default_factory=VSDLAnimationPolish)
+
+    @field_validator("expression_keyframes")
+    @classmethod
+    def check_expression_keyframes(cls, v: List[Tuple[int, str]]) -> List[Tuple[int, str]]:
+        out: List[Tuple[int, str]] = []
+        for frame_i, expr in v:
+            if frame_i < 0:
+                raise ValueError(f"expression_keyframes frame must be >= 0, got {frame_i}")
+            cleaned = str(expr).strip()
+            if not cleaned:
+                raise ValueError("expression_keyframes expression name cannot be empty")
+            out.append((int(frame_i), cleaned))
+        return out
 
     @field_validator("asset", "instance_id")
     @classmethod
@@ -542,6 +561,11 @@ class VSDLConsoleEvent(BaseModel):
         "item_tooltip",
         "f3_tps_panel",
         "system_banner",
+        "countdown_bar",
+        "lockon_reticle",
+        "error_popup_cascade",
+        "glitch_crash_screen",
+        "black_warning_card",
     ] = "chat_log"
     text: str = Field(..., min_length=1, max_length=360)
     title: str = Field(default="", max_length=120)
@@ -565,6 +589,9 @@ VALID_EVENT_KINDS = Literal[
     "beam_ray",
     "world_code_vision",
     "diegetic_holo_ui",
+    "alpha_hard_mist",
+    "posterize_stutter",
+    "cel_vfx",
 ]
 
 
@@ -584,6 +611,23 @@ class VSDLEvent(BaseModel):
         return self
 
 
+class VSDLI2VEnhanceSpec(BaseModel):
+    """Per-shot Hybrid Anime I2V Enhancement via Volcengine Ark (Seedream/Seedance) or Google Flow (gflow-cli)."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    enabled: bool = False
+    provider: Literal["volcengine_ark", "google_flow"] = "volcengine_ark"
+    mode: Literal["blender_keyframe_to_i2v", "seedream_stylize_to_i2v", "t2v_prompt"] = "seedream_stylize_to_i2v"
+    model: str = "doubao-seedance-2-5-flash-261115"
+    image_model: str = "doubao-seedream-5-5-261028"
+    prompt: str = Field(default="", max_length=1200)
+    stylize_prompt: Optional[str] = Field(default=None, max_length=1200)
+    character_ref_image: Optional[str] = Field(default=None, max_length=400)
+    use_last_frame: bool = False
+    duration_sec: StrictInt = Field(default=5, ge=2, le=10)
+
+
 class VSDLShot(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
@@ -601,6 +645,11 @@ class VSDLShot(BaseModel):
     console_events: List[VSDLConsoleEvent] = Field(default_factory=list)
     background_crowd: List[Dict[str, Any]] = Field(default_factory=list)
     horizon_vista: Optional[bool] = None
+    i2v_enhance: Optional[VSDLI2VEnhanceSpec] = None
+    photography_preset: Optional[Literal["shonen_sakuga", "dark_epic_him", "ghibli_warm", "makoto_shinkai_sky"]] = None
+    anime_timing_mode: Optional[Literal["on_ones", "on_twos", "on_threes", "sakuga_adaptive"]] = None
+    reverb_preset: Optional[Literal["dry", "intimate_monologue", "outdoor_wind", "stone_cavern", "cathedral_epic"]] = None
+    dof_auto_focus: bool = False
 
     @field_validator("id", "environment")
     @classmethod
@@ -676,7 +725,15 @@ class VSDLRenderSpec(BaseModel):
 
     mode: Literal["preview", "final"] = "preview"
     preview_resolution: Tuple[StrictInt, StrictInt] = (540, 960)
-    engine: Literal["eevee", "cycles"] = "eevee"
+    engine: Literal["eevee", "cycles", "moho"] = "eevee"
+    style_profile: Literal[
+        "voxel_cinema",
+        "ghibli_cel_2d",
+        "anime_modern_cel",
+        "hybrid_25d_storybook",
+    ] = "voxel_cinema"
+    outline_thickness_px: float = Field(default=2.2, ge=0.0, le=12.0)
+    anime_step_mode: Literal["smooth_24", "on_2s", "dynamic_sakuga"] = "smooth_24"
     bgm_asset: Optional[str] = None
     bgm_volume: float = Field(default=0.20, ge=0.0, le=1.0)
     score_theme: Literal["auto", "epic_vanguard", "mystery_red_door", "frost_alliance", "none"] = "auto"

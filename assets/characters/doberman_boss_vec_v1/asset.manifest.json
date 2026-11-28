@@ -1,0 +1,73 @@
+{
+  "asset_id": "doberman_boss_vec_v1",
+  "type": "character",
+  "version": "1.0.0",
+  "uri": "asset://characters/doberman_boss_vec_v1@1.0.0",
+  "file_path": "assets/characters/doberman_boss_vec_v1/doberman_boss_vec_v1.moho",
+  "format": "moho",
+  "content_sha256": "e6436814cd8e70dd83e837de74744b07bf40a5727c91efcfdfc80713948f9f8d",
+  "rig_profile": "moho_vector_quadruped_v1",
+  "archetype": "vector_doberman_2d",
+  "bounds_m": [
+    1.03,
+    0.42,
+    1.05
+  ],
+  "capabilities": [
+    "moho_rig_2d",
+    "moho_native_vector",
+    "moho_masked_eyes",
+    "moho_bone_dynamics",
+    "viseme_mouth_switch",
+    "articulated_limbs"
+  ],
+  "dependencies": [],
+  "anchors": {
+    "head": {
+      "bone": "head",
+      "position": [
+        0.0,
+        0.0,
+        0.8190000000000001
+      ]
+    },
+    "bones": {
+      "names": [
+        "root",
+        "pelvis",
+        "spine_mid",
+        "chest",
+        "neck",
+        "head",
+        "ear_L",
+        "ear_R",
+        "front_leg_L",
+        "front_shin_L",
+        "front_leg_R",
+        "front_shin_R",
+        "back_leg_L",
+        "back_shin_L",
+        "back_leg_R",
+        "back_shin_R",
+        "tail_1"
+      ]
+    }
+  },
+  "tags": [
+    "moho",
+    "2d",
+    "vector",
+    "moho_vector_quadruped_v1",
+    "vector_doberman_2d",
+    "doberman_boss_vec_v1"
+  ],
+  "license": {
+    "type": "CC0-1.0",
+    "commercial_use": true
+  },
+  "provenance": {
+    "source": "mc_autostudio_moho_vector_rig_templates",
+    "author": "MC-AutoStudio",
+    "evidence_uri": "local://assets/characters/doberman_boss_vec_v1/doberman_boss_vec_v1.moho"
+  }
+}

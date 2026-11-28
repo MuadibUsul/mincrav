@@ -26,8 +26,10 @@ across ALL built-in sets and imported public Minecraft `.schem / .schematic / .n
 from __future__ import annotations
 
 import math
+import os
 import random
 from dataclasses import dataclass
+from pathlib import Path
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 
@@ -304,10 +306,23 @@ def configure_cycles_gpu_raytracing(
                         d.use = d.type == dev_type
                     scene.cycles.device = "GPU"
                     if dev_type == "OPTIX" and hasattr(scene.cycles, "denoiser"):
-                        try:
-                            scene.cycles.denoiser = "OPTIX"
-                        except Exception:
-                            pass
+                        has_optix_weights = os.name == "nt" or Path("/usr/share/nvidia/nvoptix.bin").is_file()
+                        if has_optix_weights:
+                            try:
+                                scene.cycles.denoiser = "OPTIX"
+                            except Exception:
+                                pass
+                        else:
+                            try:
+                                scene.cycles.denoiser = "OPENIMAGEDENOISE"
+                                if hasattr(scene.cycles, "denoising_use_gpu"):
+                                    scene.cycles.denoising_use_gpu = True
+                                if hasattr(scene.cycles, "denoising_prefilter"):
+                                    scene.cycles.denoising_prefilter = "FAST"
+                                if hasattr(scene.cycles, "denoising_quality"):
+                                    scene.cycles.denoising_quality = "BALANCED"
+                            except Exception:
+                                pass
                     selected = dev_type
                     break
             except Exception:

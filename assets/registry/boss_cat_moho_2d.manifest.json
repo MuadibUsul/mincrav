@@ -1,0 +1,76 @@
+{
+  "asset_id": "boss_cat_moho_2d",
+  "type": "character",
+  "version": "1.0.0",
+  "uri": "asset://characters/boss_cat_moho_2d@1.0.0",
+  "file_path": "assets/characters/boss_cat_moho_2d/boss_cat_moho_2d.moho",
+  "format": "moho",
+  "content_sha256": "9056d32f5bf81454d9da48ca5888561d58a0085c4ced346e8512f805132d4d50",
+  "rig_profile": "moho_rig_2d",
+  "archetype": "chubby_cat_2d",
+  "bounds_m": [
+    0.9,
+    0.35,
+    1.38
+  ],
+  "capabilities": [
+    "moho_rig_2d",
+    "locomotion",
+    "moho_bone_dynamics",
+    "moho_switch_layers"
+  ],
+  "dependencies": [],
+  "anchors": {
+    "head": {
+      "bone": "head",
+      "position": [
+        0.0,
+        0.0,
+        1.05
+      ]
+    },
+    "hand_r": {
+      "bone": "arm_R",
+      "position": [
+        -0.35,
+        0.0,
+        0.65
+      ]
+    },
+    "hand_l": {
+      "bone": "arm_L",
+      "position": [
+        0.35,
+        0.0,
+        0.65
+      ]
+    },
+    "face_states": {
+      "options": [
+        "face_blink",
+        "face_food_love",
+        "face_glare",
+        "face_roar",
+        "face_shock",
+        "face_talk"
+      ]
+    }
+  },
+  "tags": [
+    "moho",
+    "2d",
+    "anime",
+    "cel",
+    "chubby_cat_2d",
+    "boss_cat_moho_2d"
+  ],
+  "license": {
+    "type": "CC0-1.0",
+    "commercial_use": true
+  },
+  "provenance": {
+    "source": "moho_rig_builder",
+    "author": "MC-AutoStudio Moho 2D Forge",
+    "evidence_uri": "parts://parts"
+  }
+}

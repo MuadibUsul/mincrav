@@ -193,6 +193,7 @@ class BERWorker:
         frames_dir: Path,
         inspection_out: Path,
         clear_existing_frames: bool = True,
+        only_frame: Optional[int] = None,
     ) -> Tuple[float, List[float], int]:
         if not self.blender_exe.is_file():
             raise RuntimeError(f"Portable Blender missing at {self.blender_exe}")
@@ -201,7 +202,7 @@ class BERWorker:
             for old_png in frames_dir.glob("frame_*.png"):
                 old_png.unlink()
 
-        if self.use_daemon_pool:
+        if self.use_daemon_pool and only_frame is None:
             try:
                 from backend.ber.daemon_pool import get_shared_blender_daemon_pool
 
@@ -237,6 +238,8 @@ class BERWorker:
             "--inspection-out",
             str(inspection_out.resolve()),
         ]
+        if only_frame is not None:
+            cmd.extend(["--only-frame", str(int(only_frame))])
 
         t0 = time.monotonic()
         frame_durations: List[float] = []
@@ -1324,7 +1327,8 @@ class BERWorker:
             nonlocal completed_count
             idx, sm = idx_sm
             manifest_path = paths["manifests_dir"] / f"{sm.shot_id}.manifest.json"
-            blend_out = shots_dir / f"{sm.shot_id}.blend"
+            is_moho_shot = str(getattr(sm, "render_engine", "eevee")) == "moho"
+            blend_out = shots_dir / f"{sm.shot_id}.{'moho' if is_moho_shot else 'blend'}"
             insp_out = shots_dir / f"{sm.shot_id}.inspection.json"
             fdir = frames_root / sm.shot_id
             clip_out = shots_dir / f"{sm.shot_id}.mp4"
@@ -1367,14 +1371,230 @@ class BERWorker:
                 }
                 cache_file.write_text(json.dumps(cache_index, indent=2), encoding="utf-8")
 
-            elapsed, ftimes, resumed_n = self._run_blender_shot(
-                manifest_path=manifest_path,
-                blend_out=blend_out,
-                frames_dir=fdir,
-                inspection_out=insp_out,
-                clear_existing_frames=not same_hash_partial,
-            )
-            self._encode_shot_clip(fdir, sm.fps, clip_out, transition_in=getattr(sm, "transition_in", "cut"))
+            i2v_cfg = getattr(sm, "i2v_enhance", None) or {}
+            ark_key = str(getattr(getattr(self._live_config(), "audio_v2", None), "volcengine_ark_api_key", "") or "").strip()
+            if is_moho_shot:
+                from backend.moho import MohoShotExecutor, resolve_moho_executable
+
+                moho_cfg = getattr(self._live_config(), "moho", None)
+                moho_exe = resolve_moho_executable(
+                    explicit_path=str(getattr(moho_cfg, "executable", "") or ""),
+                    project_root=self.project_root,
+                )
+                if moho_exe is None:
+                    raise RuntimeError(
+                        "VSDL specifies render.engine='moho', but Moho.exe was not found. "
+                        "Install Moho Pro 13/14 or set MOHO_EXECUTABLE in .env / config.moho.executable."
+                    )
+                moho_exec = MohoShotExecutor(
+                    moho_exe=moho_exe,
+                    project_root=self.project_root,
+                    antialiasing=bool(getattr(moho_cfg, "antialiasing", True)),
+                    extra_quality=bool(getattr(moho_cfg, "extra_quality", True)),
+                    multithread=bool(getattr(moho_cfg, "multithread", True)),
+                    timeout_sec=self.timeout_per_shot_sec,
+                )
+                elapsed, ftimes, resumed_n = moho_exec.render_shot(
+                    manifest_path=manifest_path,
+                    moho_out=blend_out,
+                    frames_dir=fdir,
+                    inspection_out=insp_out,
+                    clear_existing_frames=not same_hash_partial,
+                    half_size=bool(getattr(moho_cfg, "preview_half_size", False) and doc.render.mode == "preview"),
+                )
+                self._encode_shot_clip(fdir, sm.fps, clip_out, transition_in=getattr(sm, "transition_in", "cut"))
+            elif i2v_cfg.get("enabled") and str(i2v_cfg.get("provider") or "volcengine_ark") == "google_flow":
+                # P2 Hybrid Anime Shot via `gflow-cli` (Nano Banana Pro + Veo 3.1 / Omni Flash, rate-limited!)
+                from backend.render_cloud.google_flow_adapter import (
+                    DEFAULT_GFLOW_IMAGE_MODEL,
+                    DEFAULT_GFLOW_VIDEO_MODEL,
+                    GoogleFlowCLIAdapter,
+                )
+
+                rc_live = getattr(self._live_config(), "render_cluster", None)
+                gf_adapter = GoogleFlowCLIAdapter(
+                    gflow_bin=str(getattr(rc_live, "gflow_executable", "") or ""),
+                    project_root=self.project_root,
+                    min_interval_sec=float(getattr(rc_live, "gflow_min_interval_sec", 12.0)),
+                    max_shots_per_run=int(getattr(rc_live, "gflow_max_shots_per_run", 8)),
+                )
+                kf_dir = build_dir / "gflow_i2v" / sm.shot_id
+                kf_dir.mkdir(parents=True, exist_ok=True)
+                el_kf, _, _ = self._run_blender_shot(
+                    manifest_path=manifest_path,
+                    blend_out=blend_out,
+                    frames_dir=kf_dir,
+                    inspection_out=insp_out,
+                    clear_existing_frames=True,
+                    only_frame=1,
+                )
+                first_png = kf_dir / "frame_0001.png"
+                char_ref_raw = str(i2v_cfg.get("character_ref_image") or "").strip()
+                char_ref_path: Optional[Path] = None
+                if char_ref_raw:
+                    cand_ref = Path(char_ref_raw)
+                    if not cand_ref.is_absolute():
+                        cand_ref = (self.project_root / cand_ref).resolve()
+                    if cand_ref.is_file():
+                        char_ref_path = cand_ref
+                try:
+                    gf_res = gf_adapter.generate_video_shot(
+                        prompt=str(i2v_cfg.get("prompt") or "Dynamic Japanese shonen anime sakuga animation"),
+                        out_dir=kf_dir,
+                        frames_dir=fdir,
+                        clip_out=clip_out,
+                        ffmpeg_exe=self.ffmpeg_exe,
+                        target_width=int(sm.resolution[0]),
+                        target_height=int(sm.resolution[1]),
+                        target_fps=int(sm.fps),
+                        target_frame_count=int(sm.local_frame_end),
+                        first_frame_png=first_png if first_png.is_file() else None,
+                        character_ref_image=char_ref_path,
+                        stylize_prompt=i2v_cfg.get("stylize_prompt"),
+                        mode=str(i2v_cfg.get("mode") or "seedream_stylize_to_i2v"),
+                        model=str(i2v_cfg.get("model") or DEFAULT_GFLOW_VIDEO_MODEL),
+                        image_model=str(i2v_cfg.get("image_model") or DEFAULT_GFLOW_IMAGE_MODEL),
+                        transition_in=getattr(sm, "transition_in", "cut"),
+                    )
+                    elapsed = round(el_kf + gf_res.elapsed_sec, 3)
+                    ftimes = [round(elapsed / float(max(1, sm.local_frame_end)), 4)]
+                    resumed_n = 0
+                    with io_lock:
+                        self._append_audit(
+                            build_dir,
+                            "SHOT_GFLOW_I2V_RENDERED",
+                            {
+                                "shot_id": sm.shot_id,
+                                "model": gf_res.model,
+                                "keyframe": gf_res.keyframe_png,
+                                "elapsed_sec": elapsed,
+                            },
+                        )
+                except Exception as gf_exc:
+                    with io_lock:
+                        self._append_audit(
+                            build_dir,
+                            "SHOT_GFLOW_I2V_FALLBACK",
+                            {"shot_id": sm.shot_id, "reason": str(gf_exc)[:360]},
+                        )
+                    elapsed, ftimes, resumed_n = self._run_blender_shot(
+                        manifest_path=manifest_path,
+                        blend_out=blend_out,
+                        frames_dir=fdir,
+                        inspection_out=insp_out,
+                        clear_existing_frames=not same_hash_partial,
+                    )
+                    self._encode_shot_clip(fdir, sm.fps, clip_out, transition_in=getattr(sm, "transition_in", "cut"))
+            elif i2v_cfg.get("enabled") and ark_key:
+                # Scheme A Hybrid Anime Shot: Blender 5.3 renders exact 3D composition keyframe(s) ->
+                # Volcengine Ark Seedream 5.5 + Seedance 2.5 synthesizes theatrical 2D sakuga video!
+                from backend.render_cloud.volcengine_ark_i2v import (
+                    DEFAULT_SEEDANCE_MODEL,
+                    DEFAULT_SEEDREAM_MODEL,
+                    VolcengineArkMediaClient,
+                )
+
+                kf_dir = build_dir / "ark_i2v" / sm.shot_id
+                kf_dir.mkdir(parents=True, exist_ok=True)
+                el_kf, _, _ = self._run_blender_shot(
+                    manifest_path=manifest_path,
+                    blend_out=blend_out,
+                    frames_dir=kf_dir,
+                    inspection_out=insp_out,
+                    clear_existing_frames=True,
+                    only_frame=1,
+                )
+                first_png = kf_dir / "frame_0001.png"
+                last_png: Optional[Path] = None
+                if i2v_cfg.get("use_last_frame") and sm.local_frame_end > 1:
+                    self._run_blender_shot(
+                        manifest_path=manifest_path,
+                        blend_out=blend_out,
+                        frames_dir=kf_dir,
+                        inspection_out=insp_out,
+                        clear_existing_frames=False,
+                        only_frame=sm.local_frame_end,
+                    )
+                    cand_last = kf_dir / f"frame_{sm.local_frame_end:04d}.png"
+                    if cand_last.is_file():
+                        last_png = cand_last
+
+                ark_client = VolcengineArkMediaClient(
+                    api_key=ark_key,
+                    http_post=self._http_post,
+                    http_get=self._http_get,
+                )
+                char_ref_raw = str(i2v_cfg.get("character_ref_image") or "").strip()
+                char_ref_path: Optional[Path] = None
+                if char_ref_raw:
+                    cand_ref = Path(char_ref_raw)
+                    if not cand_ref.is_absolute():
+                        cand_ref = (self.project_root / cand_ref).resolve()
+                    if cand_ref.is_file():
+                        char_ref_path = cand_ref
+                try:
+                    ark_res = ark_client.render_hybrid_anime_shot(
+                        first_frame_png=first_png if first_png.is_file() else None,
+                        last_frame_png=last_png,
+                        prompt=str(i2v_cfg.get("prompt") or "Dynamic Japanese shonen anime sakuga animation"),
+                        out_dir=kf_dir,
+                        frames_dir=fdir,
+                        clip_out=clip_out,
+                        ffmpeg_exe=self.ffmpeg_exe,
+                        target_width=int(sm.resolution[0]),
+                        target_height=int(sm.resolution[1]),
+                        target_fps=int(sm.fps),
+                        target_frame_count=int(sm.local_frame_end),
+                        mode=str(i2v_cfg.get("mode") or "seedream_stylize_to_i2v"),
+                        model=str(i2v_cfg.get("model") or DEFAULT_SEEDANCE_MODEL),
+                        image_model=str(i2v_cfg.get("image_model") or DEFAULT_SEEDREAM_MODEL),
+                        stylize_prompt=i2v_cfg.get("stylize_prompt"),
+                        character_ref_image=char_ref_path,
+                        duration_sec=int(i2v_cfg.get("duration_sec") or 5),
+                        transition_in=getattr(sm, "transition_in", "cut"),
+                    )
+                    elapsed = round(el_kf + ark_res.elapsed_sec, 3)
+                    ftimes = [round(elapsed / float(max(1, sm.local_frame_end)), 4)]
+                    resumed_n = 0
+                    with io_lock:
+                        self._append_audit(
+                            build_dir,
+                            "SHOT_ARK_I2V_RENDERED",
+                            {
+                                "shot_id": sm.shot_id,
+                                "task_id": ark_res.task_id,
+                                "model": ark_res.model,
+                                "stylized_keyframe": ark_res.stylized_keyframe_png,
+                                "elapsed_sec": elapsed,
+                            },
+                        )
+                except Exception as ark_exc:
+                    with io_lock:
+                        self._append_audit(
+                            build_dir,
+                            "SHOT_ARK_I2V_FALLBACK",
+                            {
+                                "shot_id": sm.shot_id,
+                                "reason": str(ark_exc)[:360],
+                            },
+                        )
+                    elapsed, ftimes, resumed_n = self._run_blender_shot(
+                        manifest_path=manifest_path,
+                        blend_out=blend_out,
+                        frames_dir=fdir,
+                        inspection_out=insp_out,
+                        clear_existing_frames=not same_hash_partial,
+                    )
+                    self._encode_shot_clip(fdir, sm.fps, clip_out, transition_in=getattr(sm, "transition_in", "cut"))
+            else:
+                elapsed, ftimes, resumed_n = self._run_blender_shot(
+                    manifest_path=manifest_path,
+                    blend_out=blend_out,
+                    frames_dir=fdir,
+                    inspection_out=insp_out,
+                    clear_existing_frames=not same_hash_partial,
+                )
+                self._encode_shot_clip(fdir, sm.fps, clip_out, transition_in=getattr(sm, "transition_in", "cut"))
             pruned_count = 0
             if comp.timeline_ir.prune_frames_after_encode and clip_out.is_file():
                 pruned_count = self._prune_shot_frames(fdir, sm.local_frame_end)

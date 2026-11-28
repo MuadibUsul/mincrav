@@ -1,0 +1,212 @@
+schema_version: "0.2.0"
+project_id: "ghibli_boss_cat_demo"
+film:
+  title: "Boss Orange Cat — Unified Blender 2.5D Cel Demo"
+  fps: 24
+  duration_frames: 180
+  resolution: [1920, 1080]
+coordinate_system:
+  up_axis: "Z"
+  forward_axis: "+Y"
+  unit: "meter"
+assets:
+  - id: boss_orange_cat
+    uri: "asset://characters/boss_orange_cat@1.0.0"
+    type: character
+    rig_profile: npr_biped_v1
+  - id: ghibli_veranda_stage
+    uri: "asset://environments/ghibli_veranda_stage@1.0.0"
+    type: environment
+  - id: grilled_fish_npr
+    uri: "asset://props/grilled_fish_npr@1.0.0"
+    type: prop
+shots:
+  - id: shot_001
+    range: [0, 48]
+    environment: ghibli_veranda_stage
+    camera:
+      focal_length_mm: 38.0
+      position: [0.0, -4.4, 1.05]
+      look_at: [0.0, 0.0, 0.78]
+      dof_fstop: 5.6
+      handheld_sway: 0.08
+      movement:
+        type: dolly
+        to: [0.15, -3.7, 1.02]
+        look_at_to: [0.0, 0.0, 0.82]
+        easing: ease_in_out
+    lighting:
+      preset: daylight_clear
+      weather: clear
+      exposure: 0.0
+    characters:
+      - asset: boss_orange_cat
+        instance_id: boss
+        position: [0.0, 0.0, 0.0]
+        yaw_deg: 182.0
+        expression_keyframes:
+          - [0, "glare"]
+        actions:
+          - clip: talk_gesture
+            range: [0, 48]
+    dialogue:
+      speaker: "Boss Cat"
+      speaker_instance_id: boss
+      text: "Who stepped onto my sunny veranda without bringing fish?"
+      emotion: stern
+  - id: shot_002
+    range: [48, 96]
+    environment: ghibli_veranda_stage
+    camera:
+      focal_length_mm: 46.0
+      position: [-0.45, -3.1, 1.02]
+      look_at: [0.0, 0.0, 0.84]
+      dof_fstop: 4.5
+      handheld_sway: 0.14
+      keyframes:
+        - frame: 48
+          position: [-0.45, -3.1, 1.02]
+          look_at: [0.0, 0.0, 0.84]
+          roll_deg: -4.0
+        - frame: 74
+          position: [0.28, -2.55, 0.98]
+          look_at: [0.0, 0.0, 0.86]
+          roll_deg: 5.0
+          interp: overshoot
+        - frame: 95
+          position: [0.12, -2.8, 0.98]
+          look_at: [0.0, 0.0, 0.85]
+          roll_deg: 0.0
+    lighting:
+      preset: daylight_clear
+      weather: clear
+    characters:
+      - asset: boss_orange_cat
+        instance_id: boss
+        position: [0.0, 0.0, 0.0]
+        yaw_deg: 175.0
+        expression_keyframes:
+          - [48, "roar"]
+        actions:
+          - clip: sword_slash_combo
+            range: [48, 96]
+    events:
+      - frame: 50
+        end_frame: 94
+        kind: cel_vfx
+        target: "boss.head"
+        params:
+          effect: anger_vein
+          scale: 1.15
+      - frame: 62
+        end_frame: 78
+        kind: cel_vfx
+        target: "boss.hand_r"
+        params:
+          effect: claw_slash_arc
+          scale: 1.25
+      - frame: 60
+        end_frame: 76
+        kind: cel_vfx
+        target: "boss.feet"
+        params:
+          effect: puff_smoke
+          scale: 0.9
+    dialogue:
+      speaker: "Boss Cat"
+      speaker_instance_id: boss
+      text: "Respect the neighborhood boss! Taste my iron paw!"
+      emotion: angry
+  - id: shot_003
+    range: [96, 144]
+    environment: ghibli_veranda_stage
+    camera:
+      focal_length_mm: 44.0
+      position: [0.22, -3.15, 0.92]
+      look_at: [0.10, 0.0, 0.78]
+      dof_fstop: 4.5
+      handheld_sway: 0.05
+    lighting:
+      preset: daylight_clear
+      weather: clear
+    characters:
+      - asset: boss_orange_cat
+        instance_id: boss
+        position: [0.0, 0.0, 0.0]
+        yaw_deg: 184.0
+        expression_keyframes:
+          - [96, "shock"]
+          - [112, "food_love"]
+        actions:
+          - clip: startle
+            range: [96, 114]
+          - clip: cheer
+            range: [112, 144]
+    props:
+      - asset: grilled_fish_npr
+        instance_id: fish_offer
+        position: [0.68, -0.25, 0.56]
+        yaw_deg: 0.0
+        scale: 1.0
+        keyframes:
+          - frame: 96
+            position: [1.15, -0.25, 0.82]
+          - frame: 112
+            position: [0.65, -0.22, 0.54]
+            interp: overshoot
+    events:
+      - frame: 114
+        end_frame: 142
+        kind: cel_vfx
+        target: "boss.head"
+        params:
+          effect: sparkle_burst
+          scale: 1.1
+    dialogue:
+      speaker: "Boss Cat"
+      speaker_instance_id: boss
+      text: "Wait... charcoal-grilled saury?! Hmph, truce accepted!"
+      emotion: happy
+  - id: shot_004
+    range: [144, 180]
+    environment: ghibli_veranda_stage
+    camera:
+      focal_length_mm: 38.0
+      position: [0.0, -3.9, 1.05]
+      look_at: [0.0, 0.0, 0.78]
+      dof_fstop: 5.6
+      handheld_sway: 0.05
+      movement:
+        type: dolly
+        to: [0.0, -4.6, 1.12]
+        look_at_to: [0.0, 0.0, 0.80]
+        easing: ease_out
+    lighting:
+      preset: golden_hour
+      weather: clear
+    characters:
+      - asset: boss_orange_cat
+        instance_id: boss
+        position: [0.0, 0.0, 0.0]
+        move_to: [0.22, -0.15, 0.0]
+        yaw_deg: 180.0
+        expression_keyframes:
+          - [144, "food_love"]
+        actions:
+          - clip: walk
+            range: [144, 180]
+    props:
+      - asset: grilled_fish_npr
+        instance_id: fish_offer
+        position: [0.62, -0.22, 0.54]
+        yaw_deg: 0.0
+        scale: 1.0
+render:
+  mode: preview
+  preview_resolution: [960, 540]
+  engine: eevee
+  style_profile: ghibli_cel_2d
+  outline_thickness_px: 2.2
+  score_theme: none
+  subtitles_enabled: true
+  burn_subtitles: true

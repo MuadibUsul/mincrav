@@ -127,6 +127,14 @@ class ShotBuildManifest:
     transition_in: str = "cut"
     feature_versions: Optional[Dict[str, int]] = None
     console_events: List[Dict[str, Any]] = field(default_factory=list)
+    style_profile: str = "voxel_cinema"
+    outline_thickness_px: float = 2.2
+    anime_step_mode: str = "smooth_24"
+    i2v_enhance: Optional[Dict[str, Any]] = None
+    photography_preset: Optional[str] = None
+    anime_timing_mode: Optional[str] = None
+    reverb_preset: Optional[str] = None
+    dof_auto_focus: bool = False
 
 
 @dataclass
@@ -329,7 +337,7 @@ class SceneCompiler:
                 )
                 continue
 
-            humanoid_compat = {"voxel_humanoid_v1", "voxel_humanoid_v2"}
+            humanoid_compat = {"voxel_humanoid_v1", "voxel_humanoid_v2", "npr_biped_v1", "rig_25d_deform_v1", "moho_rig_2d"}
             rig_ok = (
                 aref.rig_profile == manifest.rig_profile
                 or (aref.rig_profile in humanoid_compat and manifest.rig_profile in humanoid_compat)
@@ -562,6 +570,30 @@ class SceneCompiler:
                         }
                     )
 
+                compiled_expr_kfs: List[List[Any]] = []
+                raw_expr_kfs = getattr(ch, "expression_keyframes", None) or []
+                if raw_expr_kfs:
+                    caps = set(ch_manifest.capabilities or [])
+                    if not (caps & {"uv_face_atlas", "vrm_blendshapes", "moho_switch_layers"}):
+                        diagnostics.append(
+                            CompilationDiagnostic(
+                                code="W_MISSING_UV_FACE_ATLAS",
+                                severity="WARNING",
+                                path=f"shots[{s_idx}].characters[{c_idx}].expression_keyframes",
+                                shot_id=shot.id,
+                                frame_range=shot.range,
+                                message=(
+                                    f"Character {ch.instance_id!r} uses expression_keyframes "
+                                    f"but asset {ch_manifest.asset_id!r} lacks a facial expression capability"
+                                ),
+                                suggested_fix="Forge the character with a UV face atlas, VRM BlendShapes, or Moho SwitchLayer.",
+                            )
+                        )
+                    for ekf_f, ekf_name in raw_expr_kfs:
+                        loc_ef = self._to_local_frame(int(ekf_f), s_start, s_end)
+                        compiled_expr_kfs.append([loc_ef, str(ekf_name).strip()])
+                    compiled_expr_kfs.sort(key=lambda item: item[0])
+
                 surface_type = infer_surface_type(
                     env_manifest.asset_id,
                     env_manifest.tags,
@@ -709,6 +741,15 @@ class SceneCompiler:
                             if getattr(ch, "causality_mode", "auto_enforce") != "auto_enforce"
                             else {}
                         ),
+                        **({"expression_keyframes": compiled_expr_kfs} if compiled_expr_kfs else {}),
+                        **(
+                            {"capabilities": list(ch_manifest.capabilities)}
+                            if any(
+                                c in (ch_manifest.capabilities or [])
+                                for c in ("uv_face_atlas", "npr_cel", "spring_ears_tail")
+                            )
+                            else {}
+                        ),
                     }
                 )
                 if auto_step_events:
@@ -755,6 +796,7 @@ class SceneCompiler:
                 "beam_ray",
                 "world_code_vision",
                 "diegetic_holo_ui",
+                "cel_vfx",
             }
             compiled_events: List[Dict[str, Any]] = []
             for e_idx, ev in enumerate(shot.events):
@@ -1019,6 +1061,14 @@ class SceneCompiler:
             shot_horizon = getattr(shot, "horizon_vista", None)
             explicit_fv = getattr(doc.render, "feature_versions", None)
             norm_fv = {str(k): int(v) for k, v in sorted(explicit_fv.items())} if explicit_fv else None
+            style_prof = getattr(doc.render, "style_profile", "voxel_cinema") or "voxel_cinema"
+            outline_px = float(getattr(doc.render, "outline_thickness_px", 2.2))
+            anime_step = str(getattr(doc.render, "anime_step_mode", "smooth_24") or "smooth_24")
+            shot_i2v = shot.i2v_enhance.model_dump() if getattr(shot, "i2v_enhance", None) else None
+            shot_photo_preset = getattr(shot, "photography_preset", None)
+            shot_timing_mode = getattr(shot, "anime_timing_mode", None)
+            shot_reverb = getattr(shot, "reverb_preset", None)
+            shot_dof_auto = bool(getattr(shot, "dof_auto_focus", False))
             hash_payload = {
                 "compiler_version": COMPILER_VERSION,
                 "blender_version": self.blender_version_tag,
@@ -1041,6 +1091,13 @@ class SceneCompiler:
                 **({"horizon_vista": shot_horizon} if shot_horizon is not None else {}),
                 **({"transition_in": shot_trans} if shot_trans != "cut" else {}),
                 **({"feature_versions": norm_fv} if norm_fv else {}),
+                **({"style_profile": style_prof} if style_prof != "voxel_cinema" else {}),
+                **({"outline_thickness_px": outline_px} if abs(outline_px - 2.2) > 1e-4 else {}),
+                **({"anime_step_mode": anime_step} if anime_step != "smooth_24" else {}),
+                **({"i2v_enhance": shot_i2v} if (shot_i2v and shot_i2v.get("enabled")) else {}),
+                **({"photography_preset": shot_photo_preset} if shot_photo_preset else {}),
+                **({"anime_timing_mode": shot_timing_mode} if shot_timing_mode else {}),
+                **({"dof_auto_focus": True} if shot_dof_auto else {}),
             }
             shot_hash = sha256_text(canonical_json(hash_payload))
 
@@ -1089,6 +1146,14 @@ class SceneCompiler:
                 transition_in=shot_trans,
                 feature_versions=norm_fv,
                 console_events=compiled_console,
+                style_profile=style_prof,
+                outline_thickness_px=outline_px,
+                anime_step_mode=anime_step,
+                i2v_enhance=shot_i2v,
+                photography_preset=shot_photo_preset,
+                anime_timing_mode=shot_timing_mode,
+                reverb_preset=shot_reverb,
+                dof_auto_focus=shot_dof_auto,
             )
             assert_valid_shot_manifest(asdict(sm_built))
             shot_manifests.append(sm_built)
@@ -1156,6 +1221,8 @@ class SceneCompiler:
                     **({"horizon_vista": sm.horizon_vista} if sm.horizon_vista is not None else {}),
                     **({"transition_in": sm.transition_in} if sm.transition_in != "cut" else {}),
                     **({"feature_versions": sm.feature_versions} if sm.feature_versions else {}),
+                    **({"style_profile": sm.style_profile} if sm.style_profile != "voxel_cinema" else {}),
+                    **({"outline_thickness_px": sm.outline_thickness_px} if abs(sm.outline_thickness_px - 2.2) > 1e-4 else {}),
                 }
                 sm.shot_hash = sha256_text(canonical_json(re_payload))
                 assert_valid_shot_manifest(asdict(sm))

@@ -2,12 +2,12 @@
   "asset_id": "prop_glitch_dirt_01",
   "version": "1.0.0",
   "uri": "asset://props/prop_glitch_dirt_01@1.0.0",
-  "content_sha256": "f3aafd7c530906926a57132065cddd1311d881bde0acbbbd716f7f6bd9bb376a",
+  "content_sha256": "a94ad4e5696fdfc15848272c529aa546c4c11a3797ec7ef5ef3a3db2774719e6",
   "file_path": "assets/props/interactive/prop_glitch_dirt_01.blend",
   "type": "prop",
   "format": "blend",
   "rig_profile": null,
-  "archetype": "generic",
+  "archetype": "handheld_orb",
   "tags": [
     "glitch",
     "missing_texture",
@@ -39,17 +39,5 @@
     "source": "baitong_ep01_v2_foundry",
     "author": "Voxel Animation Studio",
     "evidence_uri": "local://build_baitong_ep01_assets"
-  },
-  "physics": {
-    "category": "balanced_1h",
-    "mass_kg": 1.15,
-    "com_dist_m": 0.112,
-    "length_m": 0.4,
-    "grip_hands": 1,
-    "restitution": 0.28,
-    "embeds_on_hit": false,
-    "fragile_shatter": false,
-    "default_strike_speed_m_s": 8.5,
-    "impact_impulse_multiplier": 1.0
   }
 }

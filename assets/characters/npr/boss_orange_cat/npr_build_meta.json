@@ -1,0 +1,17 @@
+{
+  "asset_id": "boss_orange_cat",
+  "mode": "procedural_organic",
+  "archetype": "chubby_cat",
+  "vertex_count": 23312,
+  "bounds_m": [
+    1.0009,
+    1.0235,
+    1.4311
+  ],
+  "has_uv_face_atlas": true,
+  "head_pos": [
+    0.0,
+    0.02,
+    1.09
+  ]
+}

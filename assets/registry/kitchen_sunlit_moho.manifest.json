@@ -1,0 +1,44 @@
+{
+  "asset_id": "kitchen_sunlit_moho",
+  "type": "environment",
+  "version": "1.0.0",
+  "uri": "asset://environments/kitchen_sunlit_moho@1.0.0",
+  "file_path": "assets/environments/kitchen_sunlit_moho/kitchen_sunlit_moho.moho",
+  "format": "moho",
+  "content_sha256": "5bc85e5e04b7a9905c5c46181340cc152d86806a330ffdf30d64db209c1f905c",
+  "bounds_m": [
+    16.0,
+    6.0,
+    8.0
+  ],
+  "capabilities": [
+    "moho_stage_2d",
+    "parallax_25d"
+  ],
+  "dependencies": [],
+  "anchors": {
+    "stage_center": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "tags": [
+    "moho",
+    "2d",
+    "stage",
+    "anime_bg",
+    "kitchen_sunlit_moho"
+  ],
+  "license": {
+    "type": "CC0-1.0",
+    "commercial_use": true
+  },
+  "provenance": {
+    "source": "moho_rig_builder",
+    "author": "MC-AutoStudio Moho 2D Forge",
+    "evidence_uri": "image://kitchen_bg_1920x1080.png"
+  }
+}

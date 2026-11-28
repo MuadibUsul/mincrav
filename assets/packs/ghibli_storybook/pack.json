@@ -1,0 +1,14 @@
+{
+  "pack_id": "ghibli_storybook",
+  "name": "Ghibli 2.5D Cel Storybook",
+  "category": "anime_cel",
+  "description": "Unified Blender 5.3 EEVEE Next Ghibli cel-shaded character + 2.5D multiplane watercolor stage pack with UV face atlas & 2D cel VFX.",
+  "coordinate_mode": "world_float",
+  "lighting_mood": "daylight",
+  "proxy_style": "anime_smooth",
+  "default_scene": "ghibli_veranda_stage.blend",
+  "default_rigs": ["boss_orange_cat.blend"],
+  "default_actions": ["idle", "walk", "talk_gesture", "startle", "cheer"],
+  "director_style_prompt": "Direct a warm Studio Ghibli storybook scene on a 2.5D watercolor stage. Use npr_biped_v1 organic rigs with expression_keyframes, ear/tail secondary motion, and cel_vfx accents.",
+  "subtitle_color": "&H00FFF4D8"
+}

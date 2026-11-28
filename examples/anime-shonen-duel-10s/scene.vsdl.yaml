@@ -1,0 +1,250 @@
+schema_version: "0.2.0"
+project_id: "anime_shonen_duel_10s"
+film:
+  title: "疾风一闪 — 10s Shonen Anime Hybrid Pipeline Benchmark"
+  fps: 24
+  duration_frames: 240
+  resolution: [1280, 720]
+coordinate_system:
+  up_axis: "Z"
+  forward_axis: "+Y"
+  unit: "meter"
+assets:
+  - id: shonen_swordsman_vrm
+    uri: "asset://characters/shonen_swordsman_vrm@1.0.0"
+    type: character
+    rig_profile: npr_biped_v1
+  - id: anime_shrine_forest_01
+    uri: "asset://environments/anime_shrine_forest_01@1.0.0"
+    type: environment
+  - id: katana_shonen_01
+    uri: "asset://props/katana_shonen_01@1.0.0"
+    type: prop
+shots:
+  - id: shot_001_shrine_stance
+    range: [0, 60]
+    transition_in: fade_in
+    environment: anime_shrine_forest_01
+    camera:
+      focal_length_mm: 42.0
+      position: [0.35, -3.15, 1.15]
+      look_at: [0.0, 0.0, 1.22]
+      dof_fstop: 3.2
+      handheld_sway: 0.10
+      movement:
+        type: dolly
+        to: [0.18, -2.55, 1.24]
+        easing: ease_in_out
+    lighting:
+      preset: golden_hour
+      exposure: 0.08
+      weather: clear
+    characters:
+      - asset: shonen_swordsman_vrm
+        instance_id: hero
+        position: [0.0, 0.0, 0.0]
+        yaw_deg: 180.0
+        equipped_props:
+          - asset: katana_shonen_01
+            socket: hand_r
+            scale: 1.0
+        actions:
+          - clip: brace_wind
+            range: [0, 60]
+            weight: 1.0
+        expression_keyframes:
+          - [1, "neutral"]
+          - [28, "determined"]
+    dialogue:
+      speaker: "影刃"
+      speaker_instance_id: hero
+      emotion: determined
+      text: "风停了……这一剑，绝不留情！"
+
+  - id: shot_002_eye_focus_cu
+    range: [60, 112]
+    transition_in: cut
+    environment: anime_shrine_forest_01
+    camera:
+      focal_length_mm: 58.0
+      position: [0.12, -1.08, 1.59]
+      look_at: [0.0, 0.0, 1.58]
+      dof_fstop: 2.2
+      handheld_sway: 0.05
+      movement:
+        type: dolly
+        to: [0.08, -0.88, 1.59]
+        easing: ease_in
+    lighting:
+      preset: golden_hour
+      exposure: 0.10
+      weather: clear
+    characters:
+      - asset: shonen_swordsman_vrm
+        instance_id: hero
+        position: [0.0, 0.0, 0.0]
+        yaw_deg: 180.0
+        equipped_props:
+          - asset: katana_shonen_01
+            socket: hand_r
+            scale: 1.0
+        actions:
+          - clip: brace_wind
+            range: [0, 52]
+            weight: 1.0
+        expression_keyframes:
+          - [1, "determined"]
+          - [22, "angry"]
+    events:
+      - frame: 26
+        end_frame: 52
+        kind: cel_vfx
+        target: hero.head
+        params:
+          effect: anime_speedlines
+          count: 44
+          scale: 1.0
+    dialogue:
+      speaker: "影刃"
+      speaker_instance_id: hero
+      emotion: climax
+      text: "拔刀——！"
+
+  - id: shot_003_sakuga_iaido_slash
+    range: [112, 200]
+    transition_in: whip_pan
+    environment: anime_shrine_forest_01
+    camera:
+      focal_length_mm: 38.0
+      position: [-0.95, -2.55, 1.18]
+      look_at: [0.0, 0.15, 1.18]
+      roll_deg: -6.5
+      dof_fstop: 2.8
+      handheld_sway: 0.25
+      movement:
+        type: dolly
+        to: [0.85, -2.15, 1.28]
+        easing: ease_out
+    lighting:
+      preset: golden_hour
+      exposure: 0.12
+      weather: clear
+    characters:
+      - asset: shonen_swordsman_vrm
+        instance_id: hero
+        position: [0.0, 0.0, 0.0]
+        yaw_deg: 180.0
+        equipped_props:
+          - asset: katana_shonen_01
+            socket: hand_r
+            scale: 1.0
+        actions:
+          - clip: sword_slash_combo
+            range: [0, 88]
+            weight: 1.0
+        expression_keyframes:
+          - [1, "angry"]
+    events:
+      - frame: 18
+        end_frame: 44
+        kind: cel_vfx
+        target: hero.torso
+        params:
+          effect: sakuga_slash_v2
+          scale: 1.35
+          tilt_deg: -26.0
+          core_color: [1.0, 0.98, 0.92, 1.0]
+          aura_color: [0.16, 0.78, 1.0, 1.0]
+      - frame: 24
+        end_frame: 27
+        kind: cel_vfx
+        target: hero.torso
+        params:
+          effect: impact_frame
+          flash_frames: 2
+      - frame: 14
+        end_frame: 52
+        kind: cel_vfx
+        target: hero.torso
+        params:
+          effect: anime_speedlines
+          count: 48
+          scale: 1.05
+    i2v_enhance:
+      enabled: true
+      provider: volcengine_ark
+      mode: seedream_stylize_to_i2v
+      model: doubao-seedance-2-5-flash-261115
+      image_model: doubao-seedream-5-5-261028
+      duration_sec: 4
+      stylize_prompt: >-
+        2D Japanese shonen anime theatrical keyframe in the style of Naruto Shippuden and One Piece Wano arc,
+        hand-drawn crisp black ink linework and bold cel shading. The young dark-haired anime swordsman in a
+        black haori combat outfit stands in a dramatic low-angle iaido stance gripping a glowing katana on a
+        mossy stone shrine path before a towering vermilion Torii gate and glowing crimson autumn maple trees
+        at golden sunset, swirling wind and crimson maple leaves, intense anime eyes, dramatic chiaroscuro rim light,
+        pure 2D sakuga anime cel art, no 3D CGI look, no text.
+      prompt: >-
+        High-energy 2D Japanese shonen anime sakuga combat animation (Naruto Shippuden and One Piece Wano quality),
+        dynamic hand-drawn cel animation. The dark-haired anime swordsman explodes forward in a lightning-fast
+        iaido katana draw and sweeping diagonal slash, unleashing a blazing cyan-blue and white-hot crescent energy
+        wave across the sunlit shrine forest. Brief high-contrast black-and-white impact flash on strike, sweeping
+        dynamic camera orbit, billowing dark hair and coat, crimson maple leaves and glowing sparks violently
+        swirling in the shockwave before the red Torii gate. Crisp 2D hand-inked linework, dramatic anime timing.
+    dialogue:
+      speaker: "影刃"
+      speaker_instance_id: hero
+      emotion: climax
+      text: "疾风一闪！！"
+
+  - id: shot_004_aftermath_sheath
+    range: [200, 240]
+    transition_in: cut
+    environment: anime_shrine_forest_01
+    camera:
+      focal_length_mm: 50.0
+      position: [0.55, -2.25, 1.32]
+      look_at: [0.0, 0.0, 1.38]
+      dof_fstop: 2.8
+      handheld_sway: 0.08
+      movement:
+        type: dolly
+        to: [0.65, -2.45, 1.36]
+        easing: ease_out
+    lighting:
+      preset: golden_hour
+      exposure: 0.08
+      weather: clear
+    characters:
+      - asset: shonen_swordsman_vrm
+        instance_id: hero
+        position: [0.0, 0.0, 0.0]
+        yaw_deg: 180.0
+        equipped_props:
+          - asset: katana_shonen_01
+            socket: hand_r
+            scale: 1.0
+        actions:
+          - clip: idle
+            range: [0, 40]
+            weight: 1.0
+        expression_keyframes:
+          - [1, "smirk"]
+    dialogue:
+      speaker: "影刃"
+      speaker_instance_id: hero
+      emotion: calm
+      text: "胜负已分。"
+
+render:
+  mode: final
+  preview_resolution: [1280, 720]
+  engine: eevee
+  style_profile: anime_modern_cel
+  outline_thickness_px: 2.0
+  anime_step_mode: dynamic_sakuga
+  score_theme: epic_vanguard
+  reverb_preset: forest_valley
+  subtitles_enabled: true
+  burn_subtitles: true
+  prune_frames_after_encode: false

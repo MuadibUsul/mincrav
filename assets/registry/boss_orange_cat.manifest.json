@@ -1,0 +1,66 @@
+{
+  "asset_id": "boss_orange_cat",
+  "type": "character",
+  "version": "1.0.0",
+  "uri": "asset://characters/boss_orange_cat@1.0.0",
+  "file_path": "assets/characters/npr/boss_orange_cat/boss_orange_cat.blend",
+  "format": "blend",
+  "content_sha256": "30daed9f6a72bc1366c285e3d727896be178a7a8c9ec15418d27d5c349c566d2",
+  "rig_profile": "npr_biped_v1",
+  "archetype": "chubby_cat",
+  "bounds_m": [
+    1.001,
+    1.024,
+    1.431
+  ],
+  "capabilities": [
+    "locomotion",
+    "npr_cel",
+    "spring_ears_tail",
+    "weapon_sockets",
+    "uv_face_atlas"
+  ],
+  "dependencies": [],
+  "anchors": {
+    "hand_r": {
+      "bone": "forearm_r",
+      "position": [
+        0.38,
+        0.0,
+        0.42
+      ]
+    },
+    "hand_l": {
+      "bone": "forearm_l",
+      "position": [
+        -0.38,
+        0.0,
+        0.42
+      ]
+    },
+    "head": {
+      "bone": "head",
+      "position": [
+        0.0,
+        0.02,
+        1.09
+      ]
+    }
+  },
+  "tags": [
+    "npr",
+    "cel_shaded",
+    "ghibli",
+    "chubby_cat",
+    "boss_orange_cat"
+  ],
+  "license": {
+    "type": "CC0-1.0",
+    "commercial_use": true
+  },
+  "provenance": {
+    "source": "npr_character_forge_procedural_organic",
+    "author": "MC-AutoStudio NPR Character Forge",
+    "evidence_uri": "procedural://chubby_cat"
+  }
+}

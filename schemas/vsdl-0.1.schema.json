@@ -251,6 +251,11 @@
             "leg_br",
             "shin_br",
             "tail",
+            "tail_1",
+            "tail_2",
+            "tail_3",
+            "ear_l",
+            "ear_r",
             "saddle"
           ],
           "title": "Bone",
@@ -959,6 +964,23 @@
           "title": "Keyframes",
           "type": "array"
         },
+        "expression_keyframes": {
+          "items": {
+            "maxItems": 2,
+            "minItems": 2,
+            "prefixItems": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "type": "array"
+          },
+          "title": "Expression Keyframes",
+          "type": "array"
+        },
         "polish": {
           "$ref": "#/$defs/VSDLAnimationPolish"
         }
@@ -1268,7 +1290,8 @@
             "digital_dissolve",
             "beam_ray",
             "world_code_vision",
-            "diegetic_holo_ui"
+            "diegetic_holo_ui",
+            "cel_vfx"
           ],
           "title": "Kind",
           "type": "string"
@@ -1337,6 +1360,92 @@
         "duration_frames"
       ],
       "title": "VSDLFilmSpec",
+      "type": "object"
+    },
+    "VSDLI2VEnhanceSpec": {
+      "additionalProperties": false,
+      "description": "Per-shot Hybrid Anime I2V Enhancement via Volcengine Ark (Seedream/Seedance) or Google Flow (gflow-cli).",
+      "properties": {
+        "enabled": {
+          "default": false,
+          "title": "Enabled",
+          "type": "boolean"
+        },
+        "provider": {
+          "default": "volcengine_ark",
+          "enum": [
+            "volcengine_ark",
+            "google_flow"
+          ],
+          "title": "Provider",
+          "type": "string"
+        },
+        "mode": {
+          "default": "seedream_stylize_to_i2v",
+          "enum": [
+            "blender_keyframe_to_i2v",
+            "seedream_stylize_to_i2v",
+            "t2v_prompt"
+          ],
+          "title": "Mode",
+          "type": "string"
+        },
+        "model": {
+          "default": "doubao-seedance-2-5-flash-261115",
+          "title": "Model",
+          "type": "string"
+        },
+        "image_model": {
+          "default": "doubao-seedream-5-5-261028",
+          "title": "Image Model",
+          "type": "string"
+        },
+        "prompt": {
+          "default": "",
+          "maxLength": 1200,
+          "title": "Prompt",
+          "type": "string"
+        },
+        "stylize_prompt": {
+          "anyOf": [
+            {
+              "maxLength": 1200,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Stylize Prompt"
+        },
+        "character_ref_image": {
+          "anyOf": [
+            {
+              "maxLength": 400,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Character Ref Image"
+        },
+        "use_last_frame": {
+          "default": false,
+          "title": "Use Last Frame",
+          "type": "boolean"
+        },
+        "duration_sec": {
+          "default": 5,
+          "maximum": 10,
+          "minimum": 2,
+          "title": "Duration Sec",
+          "type": "integer"
+        }
+      },
+      "title": "VSDLI2VEnhanceSpec",
       "type": "object"
     },
     "VSDLLighting": {
@@ -1644,9 +1753,38 @@
           "default": "eevee",
           "enum": [
             "eevee",
-            "cycles"
+            "cycles",
+            "moho"
           ],
           "title": "Engine",
+          "type": "string"
+        },
+        "style_profile": {
+          "default": "voxel_cinema",
+          "enum": [
+            "voxel_cinema",
+            "ghibli_cel_2d",
+            "anime_modern_cel",
+            "hybrid_25d_storybook"
+          ],
+          "title": "Style Profile",
+          "type": "string"
+        },
+        "outline_thickness_px": {
+          "default": 2.2,
+          "maximum": 12.0,
+          "minimum": 0.0,
+          "title": "Outline Thickness Px",
+          "type": "number"
+        },
+        "anime_step_mode": {
+          "default": "smooth_24",
+          "enum": [
+            "smooth_24",
+            "on_2s",
+            "dynamic_sakuga"
+          ],
+          "title": "Anime Step Mode",
           "type": "string"
         },
         "bgm_asset": {
@@ -1704,6 +1842,11 @@
         "auto_fit_dialogue_timing": {
           "default": false,
           "title": "Auto Fit Dialogue Timing",
+          "type": "boolean"
+        },
+        "subtitles_enabled": {
+          "default": false,
+          "title": "Subtitles Enabled",
           "type": "boolean"
         },
         "burn_subtitles": {
@@ -1934,6 +2077,17 @@
           ],
           "default": null,
           "title": "Horizon Vista"
+        },
+        "i2v_enhance": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/VSDLI2VEnhanceSpec"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
         }
       },
       "required": [

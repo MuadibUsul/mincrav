@@ -338,6 +338,116 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
                 fmt_b = format_mc_text_to_ass(raw_txt, seed_tick=idx_c)
                 events.append(f"Dialogue: 3,{ass_ts(t0)},{ass_ts(t1)},McBanner,,0,0,0,,{fmt_b}")
 
+            elif mode == "countdown_bar":
+                # Top-center semi-transparent black box with crisp 2px crimson border (`3d.md` 三.3.1)
+                bx0, by0, bx1, by1 = 450, 22, 1470, 74
+                events.append(_ass_rect_draw(bx0 - 2, by0 - 2, bx1 + 2, by1 + 2, "&H2820FF&", "20", 3, t0, t1))
+                events.append(_ass_rect_draw(bx0, by0, bx1, by1, "&H08080A&", "42", 4, t0, t1))
+                fmt_cd = format_mc_text_to_ass(raw_txt, seed_tick=idx_c)
+                events.append(
+                    f"Dialogue: 5,{ass_ts(t0)},{ass_ts(t1)},McConsole,,0,0,0,,"
+                    f"{{\\an5\\pos(960,48)\\fs27\\c&H00DCE8F8&}}{fmt_cd}"
+                )
+
+            elif mode == "lockon_reticle":
+                # S09 Red Pixel Aiming Reticle + Dynamic Coordinate Readout (`3d.md` 三.3.2)
+                cx, cy, rw, rh = 960, 480, 170, 170
+                # 4 crimson reticle corner brackets
+                for rx0, ry0, rx1, ry1 in (
+                    (cx - rw, cy - rh, cx - rw + 42, cy - rh + 5),
+                    (cx - rw, cy - rh, cx - rw + 5, cy - rh + 42),
+                    (cx + rw - 42, cy - rh, cx + rw, cy - rh + 5),
+                    (cx + rw - 5, cy - rh, cx + rw, cy - rh + 42),
+                    (cx - rw, cy + rh - 5, cx - rw + 42, cy + rh),
+                    (cx - rw, cy + rh - 42, cx - rw + 5, cy + rh),
+                    (cx + rw - 42, cy + rh - 5, cx + rw, cy + rh),
+                    (cx + rw - 5, cy + rh - 42, cx + rw, cy + rh),
+                    (cx - 14, cy - 2, cx + 14, cy + 2),
+                    (cx - 2, cy - 14, cx + 2, cy + 14),
+                ):
+                    events.append(_ass_rect_draw(rx0, ry0, rx1, ry1, "&H241CFF&", "18", 5, t0, t1))
+                tc = t0
+                tk = 0
+                while tc < t1 - 0.02:
+                    tn = min(t1, tc + 0.16)
+                    coord_str = f"TARGET_LOCK: ENTITY_000  [XYZ: 0.{64 + (tk * 7) % 35:02d} / 64.00 / 3.{81 + (tk * 13) % 18:02d}]"
+                    events.append(
+                        f"Dialogue: 6,{ass_ts(tc)},{ass_ts(tn)},McConsole,,0,0,0,,"
+                        f"{{\\an2\\pos({cx},{cy + rh + 38})\\fs24\\c&H003838FF&}}{coord_str}"
+                    )
+                    tc = tn
+                    tk += 1
+
+            elif mode == "error_popup_cascade":
+                # S13 Overlapping Red-Bordered `ERROR: UNRECOGNIZED NULL POINTER` Popups (`3d.md` 三.3.2)
+                popup_specs = [
+                    (1120, 210, 1780, 305, 0.00, "ERROR: UNRECOGNIZED NULL POINTER"),
+                    (1175, 275, 1835, 370, 0.22, "FATAL: 0x00000000 :: DELETE_RAY_OFFSET"),
+                    (1065, 345, 1725, 440, 0.44, "ERROR: UNRECOGNIZED NULL POINTER [RETRY_FAIL]"),
+                    (1145, 415, 1805, 510, 0.66, "SYSTEM_EXCEPTION: ENTITY_PTR_CORRUPTED"),
+                ]
+                for px0, py0, px1, py1, delay_s, ptxt in popup_specs:
+                    ps = min(t1 - 0.1, t0 + delay_s)
+                    events.append(_ass_rect_draw(px0 - 3, py0 - 3, px1 + 3, py1 + 3, "&H2218FF&", "16", 5, ps, t1))
+                    events.append(_ass_rect_draw(px0, py0, px1, py1, "&H080416&", "28", 6, ps, t1))
+                    events.append(_ass_rect_draw(px0, py0, px1, py0 + 26, "&H1C12CC&", "18", 7, ps, t1))
+                    events.append(
+                        f"Dialogue: 8,{ass_ts(ps)},{ass_ts(t1)},McConsole,,0,0,0,,"
+                        f"{{\\an7\\pos({px0 + 12},{py0 + 2})\\fs20\\c&H00FFFFFF&}}[SYSTEM_GC :: CRITICAL_FAULT]"
+                    )
+                    events.append(
+                        f"Dialogue: 8,{ass_ts(ps)},{ass_ts(t1)},McConsole,,0,0,0,,"
+                        f"{{\\an7\\pos({px0 + 16},{py0 + 44})\\fs25\\c&H004848FF&}}{ptxt}"
+                    )
+
+            elif mode == "glitch_crash_screen":
+                # S22 Full-Screen Hex Crash Dump & RGB Glitch Tear Bars (`3d.md` 三.3.3)
+                rng_g = random.Random(4040 + idx_c)
+                tc = t0
+                tk = 0
+                while tc < t1 - 0.02:
+                    tn = min(t1, tc + 0.12)
+                    for bar_i in range(6):
+                        by0 = rng_g.randint(40, 980)
+                        bh = rng_g.randint(18, 68)
+                        bx0 = rng_g.randint(0, 420)
+                        bx1 = rng_g.randint(1420, 1920)
+                        col_b = rng_g.choice(("&HF000F0&", "&H38FF28&", "&HFF2828&", "&HFFFF20&"))
+                        events.append(_ass_rect_draw(bx0, by0, bx1, by0 + bh, col_b, "48", 5, tc, tn))
+                    hex_line = (
+                        f"0xFF00{tk * 17 % 255:02X} :: CHUNK_MIGRATION_OVERFLOW [01001000 01001001 01001101] "
+                        f">> SECTOR_RELOCATE_1.20"
+                    )
+                    events.append(
+                        f"Dialogue: 8,{ass_ts(tc)},{ass_ts(tn)},McConsole,,0,0,0,,"
+                        f"{{\\an5\\pos(960,{360 + (tk % 4) * 95})\\fs34\\c&H0098FF98&}}{hex_line}"
+                    )
+                    tc = tn
+                    tk += 1
+
+            elif mode == "black_warning_card":
+                # S25 Pure-Black Screen Centered Cold-White Typewriter Pixel Warning (`3d.md` 三.3.4)
+                events.append(_ass_rect_draw(0, 0, 1920, 1080, "&H000000&", "00", 6, t0, t1))
+                clean_w = strip_mc_codes(raw_txt)
+                type_span = min(max(1.2, (t1 - t0) * 0.48), 3.0)
+                hold_end = max(t0 + type_span + 0.4, t1 - 0.85)
+                n_ch = max(1, len(clean_w))
+                for ci in range(1, n_ch + 1):
+                    ca = t0 + (ci - 1) * (type_span / n_ch)
+                    cb = (t0 + ci * (type_span / n_ch)) if ci < n_ch else hold_end
+                    part_w = clean_w[:ci]
+                    cur_g = "▋" if ci < n_ch else ""
+                    events.append(
+                        f"Dialogue: 9,{ass_ts(ca)},{ass_ts(cb)},McConsole,,0,0,0,,"
+                        f"{{\\an5\\pos(960,540)\\fs38\\c&H00FFF6EB&}}{part_w}{cur_g}"
+                    )
+                # Subtle micro-flicker vanish at tail (`文字微闪消失，留黑屏余韵`)
+                if hold_end + 0.28 < t1:
+                    events.append(
+                        f"Dialogue: 9,{ass_ts(hold_end + 0.08)},{ass_ts(hold_end + 0.22)},McConsole,,0,0,0,,"
+                        f"{{\\an5\\pos(964,540)\\fs38\\c&H00DCE8F8&\\fad(0,90)}}{clean_w}"
+                    )
+
         cur_global_f += s_len
 
     if extra_ass_events:

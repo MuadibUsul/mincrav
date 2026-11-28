@@ -1,0 +1,49 @@
+{
+  "asset_id": "grilled_fish_moho",
+  "type": "prop",
+  "version": "1.0.0",
+  "uri": "asset://props/grilled_fish_moho@1.0.0",
+  "file_path": "assets/props/grilled_fish_moho/grilled_fish_moho.moho",
+  "format": "moho",
+  "content_sha256": "571adeef92a27ee34c73b2b1f10dcd9c5048e705601d8914fe8f4ac113c66821",
+  "bounds_m": [
+    0.55,
+    0.08,
+    0.35
+  ],
+  "capabilities": [
+    "moho_prop_2d"
+  ],
+  "dependencies": [],
+  "anchors": {
+    "center": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "physics": {
+    "category": "light_prop",
+    "mass_kg": 0.4,
+    "com_dist_m": 0.05,
+    "length_m": 0.45,
+    "grip_hands": 1
+  },
+  "tags": [
+    "moho",
+    "2d",
+    "prop",
+    "grilled_fish_moho"
+  ],
+  "license": {
+    "type": "CC0-1.0",
+    "commercial_use": true
+  },
+  "provenance": {
+    "source": "moho_rig_builder",
+    "author": "MC-AutoStudio Moho 2D Forge",
+    "evidence_uri": "image://grilled_fish.png"
+  }
+}

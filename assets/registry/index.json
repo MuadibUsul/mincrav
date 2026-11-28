@@ -1,10 +1,10 @@
 {
   "version": "1.0.0",
   "counts": {
-    "characters": 23,
-    "environments": 19,
-    "props": 61,
-    "total": 103
+    "characters": 26,
+    "environments": 21,
+    "props": 62,
+    "total": 109
   },
   "assets": [
     {
@@ -4421,71 +4421,6 @@
       "archetype": "civilian_cloth"
     },
     {
-      "asset_id": "test_dual_skin_hero",
-      "type": "character",
-      "version": "1.0.0",
-      "uri": "asset://characters/test_dual_skin_hero@1.0.0",
-      "file_path": "assets/characters/custom/test_dual_skin_hero/test_dual_skin_hero.blend",
-      "format": "blend",
-      "content_sha256": "d7e354a6fdbc3abe39bdd12ea923e20c31b143de7e7e16e7f211ebeb20a80d0e",
-      "rig_profile": "voxel_humanoid_v2",
-      "bounds_m": [
-        0.75,
-        0.45,
-        1.82
-      ],
-      "capabilities": [
-        "locomotion",
-        "facial_rig",
-        "recessed_face_v2",
-        "viseme_shapekeys",
-        "weapon_sockets",
-        "articulated_hands",
-        "custom_skin_2layer"
-      ],
-      "dependencies": [],
-      "anchors": {
-        "hand_r": {
-          "bone": "forearm_r",
-          "position": [
-            0.34,
-            0.0,
-            0.68
-          ]
-        },
-        "hand_l": {
-          "bone": "forearm_l",
-          "position": [
-            -0.34,
-            0.0,
-            0.68
-          ]
-        },
-        "head": {
-          "bone": "head",
-          "position": [
-            0.0,
-            0.0,
-            1.58
-          ]
-        }
-      },
-      "tags": [
-        "custom_skin",
-        "dual_layer"
-      ],
-      "license": {
-        "type": "CC0-1.0",
-        "commercial_use": true
-      },
-      "provenance": {
-        "source": "skin_to_rig_factory_v1",
-        "author": "Voxel Animation Studio Skin Factory",
-        "evidence_uri": "skin://test_dual_skin_hero.png"
-      },
-      "archetype": "civilian_cloth"
-    },
-    {
       "asset_id": "prop_delete_beam_01",
       "version": "1.0.0",
       "uri": "asset://props/prop_delete_beam_01@1.0.0",
@@ -4646,737 +4581,6 @@
         "evidence_uri": ""
       },
       "archetype": "natural_terrain"
-    },
-    {
-      "asset_id": "entity_000_v2",
-      "type": "character",
-      "version": "2.0.0",
-      "uri": "asset://characters/entity_000_v2@2.0.0",
-      "file_path": "assets/characters/entity_000_v2/entity_000_v2.blend",
-      "format": "blend",
-      "content_sha256": "5ee6bea288602a521d2eefdd717f2b46b03c54d9c618142c90470cf3630a36f6",
-      "rig_profile": "voxel_humanoid_v2",
-      "archetype": "civilian_cloth",
-      "bounds_m": [
-        0.88,
-        0.56,
-        1.86
-      ],
-      "capabilities": [
-        "locomotion",
-        "facial_rig",
-        "recessed_face_v2",
-        "viseme_shapekeys",
-        "weapon_sockets",
-        "articulated_hands"
-      ],
-      "dependencies": [],
-      "anchors": {
-        "hand_r": {
-          "bone": "forearm_r",
-          "position": [
-            0.34,
-            0.0,
-            0.68
-          ]
-        },
-        "hand_l": {
-          "bone": "forearm_l",
-          "position": [
-            -0.34,
-            0.0,
-            0.68
-          ]
-        },
-        "back": {
-          "bone": "torso",
-          "position": [
-            0.0,
-            -0.14,
-            1.18
-          ]
-        },
-        "head": {
-          "bone": "head",
-          "position": [
-            0.0,
-            0.0,
-            1.6
-          ]
-        }
-      },
-      "tags": [
-        "entity_000",
-        "him_origin",
-        "alpha",
-        "vanilla_clean",
-        "v2"
-      ],
-      "license": {
-        "type": "CC0-1.0",
-        "commercial_use": true
-      },
-      "provenance": {
-        "source": "baitong_ep01_v2_foundry",
-        "author": "Voxel Animation Studio",
-        "evidence_uri": "local://build_baitong_ep01_assets"
-      }
-    },
-    {
-      "asset_id": "entity_000_glitch_v2",
-      "type": "character",
-      "version": "2.0.0",
-      "uri": "asset://characters/entity_000_glitch_v2@2.0.0",
-      "file_path": "assets/characters/entity_000_glitch_v2/entity_000_glitch_v2.blend",
-      "format": "blend",
-      "content_sha256": "9e11cc31207931d2ac996c098859cb268ab56bd80fba3263cc1fa56c51a5c8b6",
-      "rig_profile": "voxel_humanoid_v2",
-      "archetype": "civilian_cloth",
-      "bounds_m": [
-        0.88,
-        0.56,
-        1.86
-      ],
-      "capabilities": [
-        "locomotion",
-        "facial_rig",
-        "recessed_face_v2",
-        "viseme_shapekeys",
-        "weapon_sockets",
-        "articulated_hands"
-      ],
-      "dependencies": [],
-      "anchors": {
-        "hand_r": {
-          "bone": "forearm_r",
-          "position": [
-            0.34,
-            0.0,
-            0.68
-          ]
-        },
-        "hand_l": {
-          "bone": "forearm_l",
-          "position": [
-            -0.34,
-            0.0,
-            0.68
-          ]
-        },
-        "back": {
-          "bone": "torso",
-          "position": [
-            0.0,
-            -0.14,
-            1.18
-          ]
-        },
-        "head": {
-          "bone": "head",
-          "position": [
-            0.0,
-            0.0,
-            1.6
-          ]
-        }
-      },
-      "tags": [
-        "entity_000",
-        "glitch",
-        "null_pointer",
-        "vanilla_clean",
-        "v2"
-      ],
-      "license": {
-        "type": "CC0-1.0",
-        "commercial_use": true
-      },
-      "provenance": {
-        "source": "baitong_ep01_v2_foundry",
-        "author": "Voxel Animation Studio",
-        "evidence_uri": "local://build_baitong_ep01_assets"
-      }
-    },
-    {
-      "asset_id": "system_scavenger_v2",
-      "type": "character",
-      "version": "2.0.0",
-      "uri": "asset://characters/system_scavenger_v2@2.0.0",
-      "file_path": "assets/characters/system_scavenger_v2/system_scavenger_v2.blend",
-      "format": "blend",
-      "content_sha256": "e89385ada78ae721d861f1f404bcb25ead6b9388b4954271f15744f8edd54807",
-      "rig_profile": "voxel_humanoid_v2",
-      "archetype": "civilian_cloth",
-      "bounds_m": [
-        0.88,
-        0.56,
-        1.86
-      ],
-      "capabilities": [
-        "locomotion",
-        "facial_rig",
-        "recessed_face_v2",
-        "viseme_shapekeys",
-        "weapon_sockets",
-        "articulated_hands"
-      ],
-      "dependencies": [],
-      "anchors": {
-        "hand_r": {
-          "bone": "forearm_r",
-          "position": [
-            0.34,
-            0.0,
-            0.68
-          ]
-        },
-        "hand_l": {
-          "bone": "forearm_l",
-          "position": [
-            -0.34,
-            0.0,
-            0.68
-          ]
-        },
-        "back": {
-          "bone": "torso",
-          "position": [
-            0.0,
-            -0.14,
-            1.18
-          ]
-        },
-        "head": {
-          "bone": "head",
-          "position": [
-            0.0,
-            0.0,
-            1.6
-          ]
-        }
-      },
-      "tags": [
-        "scavenger",
-        "system",
-        "purge",
-        "geometric",
-        "v2"
-      ],
-      "license": {
-        "type": "CC0-1.0",
-        "commercial_use": true
-      },
-      "provenance": {
-        "source": "baitong_ep01_v2_foundry",
-        "author": "Voxel Animation Studio",
-        "evidence_uri": "local://build_baitong_ep01_assets"
-      }
-    },
-    {
-      "asset_id": "alpha_dead_world_001",
-      "version": "1.0.0",
-      "uri": "asset://environments/alpha_dead_world_001@1.0.0",
-      "content_sha256": "0cacaadf8abebb6981217ae0441cf0d09c4a5369906b0ae08e35353d82d96a3c",
-      "file_path": "assets/environments/buildings/alpha_dead_world_001.blend",
-      "type": "environment",
-      "format": "blend",
-      "rig_profile": null,
-      "archetype": "wood_cabin",
-      "tags": [
-        "alpha",
-        "dead_world",
-        "cabin",
-        "uv_atlas_16px",
-        "strata"
-      ],
-      "bounds_m": [
-        40.0,
-        40.0,
-        14.0
-      ],
-      "anchors": {
-        "front_door": {
-          "position": [
-            -3.0,
-            -9.5,
-            0.0
-          ],
-          "forward": [
-            0.0,
-            1.0,
-            0.0
-          ]
-        },
-        "door_handle": {
-          "position": [
-            1.2,
-            2.8,
-            0.55
-          ],
-          "hinge_object": "prop_front_door",
-          "light_object": "Door_RedGlow_Light"
-        },
-        "glitch_node": {
-          "position": [
-            1.2,
-            2.8,
-            0.45
-          ],
-          "forward": [
-            0.0,
-            1.0,
-            0.0
-          ]
-        }
-      },
-      "capabilities": [
-        "open_front_door",
-        "uv_atlas_16px"
-      ],
-      "dependencies": [],
-      "license": {
-        "type": "CC0-1.0",
-        "commercial_use": true
-      },
-      "provenance": {
-        "source": "baitong_ep01_v2_foundry",
-        "author": "Voxel Animation Studio",
-        "evidence_uri": "local://build_baitong_ep01_assets"
-      }
-    },
-    {
-      "asset_id": "alpha_void_island_001",
-      "version": "1.0.0",
-      "uri": "asset://environments/alpha_void_island_001@1.0.0",
-      "content_sha256": "c1bd9973df83116a3fc9a82a4a1478c7e9756560d403c11c3c5ab156293e2208",
-      "file_path": "assets/environments/buildings/alpha_void_island_001.blend",
-      "type": "environment",
-      "format": "blend",
-      "rig_profile": null,
-      "archetype": "natural_terrain",
-      "tags": [
-        "void",
-        "island",
-        "strata",
-        "uv_atlas_16px"
-      ],
-      "bounds_m": [
-        12.0,
-        12.0,
-        10.0
-      ],
-      "anchors": {
-        "front_door": {
-          "position": [
-            0.0,
-            0.0,
-            0.0
-          ],
-          "forward": [
-            0.0,
-            1.0,
-            0.0
-          ]
-        },
-        "door_handle": {
-          "position": [
-            0.0,
-            3.5,
-            0.5
-          ],
-          "hinge_object": "prop_front_door",
-          "light_object": "Door_RedGlow_Light"
-        },
-        "island_edge": {
-          "position": [
-            0.0,
-            2.5,
-            0.0
-          ],
-          "forward": [
-            0.0,
-            1.0,
-            0.0
-          ]
-        }
-      },
-      "capabilities": [
-        "open_front_door",
-        "uv_atlas_16px"
-      ],
-      "dependencies": [],
-      "license": {
-        "type": "CC0-1.0",
-        "commercial_use": true
-      },
-      "provenance": {
-        "source": "baitong_ep01_v2_foundry",
-        "author": "Voxel Animation Studio",
-        "evidence_uri": "local://build_baitong_ep01_assets"
-      }
-    },
-    {
-      "asset_id": "code_vision_void_001",
-      "version": "1.0.0",
-      "uri": "asset://environments/code_vision_void_001@1.0.0",
-      "content_sha256": "ef9cd80683c70a8a07e38625405476356c64412e35ce7b976d26437110a25f5c",
-      "file_path": "assets/environments/buildings/code_vision_void_001.blend",
-      "type": "environment",
-      "format": "blend",
-      "rig_profile": null,
-      "archetype": "natural_terrain",
-      "tags": [
-        "code",
-        "matrix",
-        "wireframe",
-        "rift"
-      ],
-      "bounds_m": [
-        40.0,
-        40.0,
-        12.0
-      ],
-      "anchors": {
-        "front_door": {
-          "position": [
-            0.0,
-            7.8,
-            0.0
-          ],
-          "forward": [
-            0.0,
-            1.0,
-            0.0
-          ]
-        },
-        "door_handle": {
-          "position": [
-            0.0,
-            8.2,
-            1.6
-          ],
-          "hinge_object": "code_vision_void_001_RiftCore_1",
-          "light_object": "code_vision_void_001_RiftLight"
-        },
-        "rift_core": {
-          "position": [
-            0.0,
-            8.3,
-            1.8
-          ],
-          "forward": [
-            0.0,
-            1.0,
-            0.0
-          ]
-        }
-      },
-      "capabilities": [
-        "open_front_door",
-        "uv_atlas_16px"
-      ],
-      "dependencies": [],
-      "license": {
-        "type": "CC0-1.0",
-        "commercial_use": true
-      },
-      "provenance": {
-        "source": "baitong_ep01_v2_foundry",
-        "author": "Voxel Animation Studio",
-        "evidence_uri": "local://build_baitong_ep01_assets"
-      }
-    },
-    {
-      "asset_id": "new_era_oak_forest_001",
-      "version": "1.0.0",
-      "uri": "asset://environments/new_era_oak_forest_001@1.0.0",
-      "content_sha256": "2618b3ecfbe3c95c7891af37bc123dfba43f013b30ec9212d7a9c8b6bbf09f88",
-      "file_path": "assets/environments/buildings/new_era_oak_forest_001.blend",
-      "type": "environment",
-      "format": "blend",
-      "rig_profile": null,
-      "archetype": "natural_terrain",
-      "tags": [
-        "forest",
-        "oak",
-        "leafless",
-        "uv_atlas_16px",
-        "daylight"
-      ],
-      "bounds_m": [
-        44.0,
-        44.0,
-        14.0
-      ],
-      "anchors": {
-        "front_door": {
-          "position": [
-            -1.0,
-            -2.0,
-            0.0
-          ],
-          "forward": [
-            0.0,
-            1.0,
-            0.0
-          ]
-        },
-        "door_handle": {
-          "position": [
-            -0.6,
-            -2.0,
-            1.05
-          ],
-          "hinge_object": "prop_front_door",
-          "light_object": "Door_RedGlow_Light"
-        },
-        "oak_trunk": {
-          "position": [
-            -0.6,
-            -2.0,
-            1.05
-          ],
-          "forward": [
-            -1.0,
-            0.0,
-            0.0
-          ]
-        }
-      },
-      "capabilities": [
-        "open_front_door",
-        "uv_atlas_16px"
-      ],
-      "dependencies": [],
-      "license": {
-        "type": "CC0-1.0",
-        "commercial_use": true
-      },
-      "provenance": {
-        "source": "baitong_ep01_v2_foundry",
-        "author": "Voxel Animation Studio",
-        "evidence_uri": "local://build_baitong_ep01_assets"
-      }
-    },
-    {
-      "asset_id": "prop_glitch_dirt_01",
-      "version": "1.0.0",
-      "uri": "asset://props/prop_glitch_dirt_01@1.0.0",
-      "content_sha256": "f3aafd7c530906926a57132065cddd1311d881bde0acbbbd716f7f6bd9bb376a",
-      "file_path": "assets/props/interactive/prop_glitch_dirt_01.blend",
-      "type": "prop",
-      "format": "blend",
-      "rig_profile": null,
-      "archetype": "generic",
-      "tags": [
-        "glitch",
-        "missing_texture",
-        "gu"
-      ],
-      "bounds_m": [
-        0.4,
-        0.4,
-        0.4
-      ],
-      "anchors": {
-        "grip": {
-          "position": [
-            0.0,
-            0.0,
-            0.0
-          ]
-        }
-      },
-      "capabilities": [
-        "prop_interaction"
-      ],
-      "dependencies": [],
-      "license": {
-        "type": "CC0-1.0",
-        "commercial_use": true
-      },
-      "provenance": {
-        "source": "baitong_ep01_v2_foundry",
-        "author": "Voxel Animation Studio",
-        "evidence_uri": "local://build_baitong_ep01_assets"
-      },
-      "physics": {
-        "category": "balanced_1h",
-        "mass_kg": 1.15,
-        "com_dist_m": 0.112,
-        "length_m": 0.4,
-        "grip_hands": 1,
-        "restitution": 0.28,
-        "embeds_on_hit": false,
-        "fragile_shatter": false,
-        "default_strike_speed_m_s": 8.5,
-        "impact_impulse_multiplier": 1.0
-      }
-    },
-    {
-      "asset_id": "prop_scavenger_halo_01",
-      "version": "1.0.0",
-      "uri": "asset://props/prop_scavenger_halo_01@1.0.0",
-      "content_sha256": "a51c580d8a158be34901f736e206204e414ada62b8755a81384d715f39c010d9",
-      "file_path": "assets/props/interactive/prop_scavenger_halo_01.blend",
-      "type": "prop",
-      "format": "blend",
-      "rig_profile": null,
-      "archetype": "generic",
-      "tags": [
-        "halo",
-        "scavenger",
-        "purge"
-      ],
-      "bounds_m": [
-        6.4,
-        6.4,
-        1.3
-      ],
-      "anchors": {
-        "grip": {
-          "position": [
-            0.0,
-            0.0,
-            0.0
-          ]
-        }
-      },
-      "capabilities": [
-        "prop_interaction"
-      ],
-      "dependencies": [],
-      "license": {
-        "type": "CC0-1.0",
-        "commercial_use": true
-      },
-      "provenance": {
-        "source": "baitong_ep01_v2_foundry",
-        "author": "Voxel Animation Studio",
-        "evidence_uri": "local://build_baitong_ep01_assets"
-      },
-      "physics": {
-        "category": "heavy_2h",
-        "mass_kg": 35.0,
-        "com_dist_m": 0.55,
-        "length_m": 6.4,
-        "grip_hands": 2,
-        "restitution": 0.28,
-        "embeds_on_hit": false,
-        "fragile_shatter": false,
-        "default_strike_speed_m_s": 8.5,
-        "impact_impulse_multiplier": 1.0
-      }
-    },
-    {
-      "asset_id": "prop_filter_eye_shard_01",
-      "version": "1.0.0",
-      "uri": "asset://props/prop_filter_eye_shard_01@1.0.0",
-      "content_sha256": "3412c01af7b6e91d14b493655ffacb5893c09eacc3beb9a88940b050389d095d",
-      "file_path": "assets/props/interactive/prop_filter_eye_shard_01.blend",
-      "type": "prop",
-      "format": "blend",
-      "rig_profile": null,
-      "archetype": "generic",
-      "tags": [
-        "shard",
-        "eye",
-        "filter"
-      ],
-      "bounds_m": [
-        0.28,
-        0.18,
-        0.28
-      ],
-      "anchors": {
-        "grip": {
-          "position": [
-            0.0,
-            0.0,
-            0.0
-          ]
-        }
-      },
-      "capabilities": [
-        "prop_interaction"
-      ],
-      "dependencies": [],
-      "license": {
-        "type": "CC0-1.0",
-        "commercial_use": true
-      },
-      "provenance": {
-        "source": "baitong_ep01_v2_foundry",
-        "author": "Voxel Animation Studio",
-        "evidence_uri": "local://build_baitong_ep01_assets"
-      },
-      "physics": {
-        "category": "nuisance",
-        "mass_kg": 0.25,
-        "com_dist_m": 0.078,
-        "length_m": 0.28,
-        "grip_hands": 1,
-        "restitution": 0.28,
-        "embeds_on_hit": false,
-        "fragile_shatter": false,
-        "default_strike_speed_m_s": 8.5,
-        "impact_impulse_multiplier": 1.0
-      }
-    },
-    {
-      "asset_id": "prop_green_digit_stream_01",
-      "version": "1.0.0",
-      "uri": "asset://props/prop_green_digit_stream_01@1.0.0",
-      "content_sha256": "f49c9ba04a7ce8d71950429aeeca6c329d77d46885614ac36ef277f1563f0df2",
-      "file_path": "assets/props/interactive/prop_green_digit_stream_01.blend",
-      "type": "prop",
-      "format": "blend",
-      "rig_profile": null,
-      "archetype": "generic",
-      "tags": [
-        "pig",
-        "creature",
-        "dissolve"
-      ],
-      "bounds_m": [
-        0.55,
-        1.05,
-        0.82
-      ],
-      "anchors": {
-        "grip": {
-          "position": [
-            0.0,
-            0.0,
-            0.0
-          ]
-        }
-      },
-      "capabilities": [
-        "prop_interaction"
-      ],
-      "dependencies": [],
-      "license": {
-        "type": "CC0-1.0",
-        "commercial_use": true
-      },
-      "provenance": {
-        "source": "baitong_ep01_v2_foundry",
-        "author": "Voxel Animation Studio",
-        "evidence_uri": "local://build_baitong_ep01_assets"
-      },
-      "physics": {
-        "category": "heavy_2h",
-        "mass_kg": 8.52,
-        "com_dist_m": 0.294,
-        "length_m": 1.05,
-        "grip_hands": 2,
-        "restitution": 0.28,
-        "embeds_on_hit": false,
-        "fragile_shatter": false,
-        "default_strike_speed_m_s": 8.5,
-        "impact_impulse_multiplier": 1.0
-      }
     },
     {
       "asset_id": "ardonia_knight_v2",
@@ -5799,164 +5003,6 @@
       }
     },
     {
-      "asset_id": "herobrine_him_v2",
-      "type": "character",
-      "version": "2.0.0",
-      "uri": "asset://characters/herobrine_him_v2@2.0.0",
-      "file_path": "assets/characters/herobrine_him_v2/herobrine_him_v2.blend",
-      "format": "blend",
-      "content_sha256": "51d636ef49a29ca1ebd79fa3c26a2c344a42f682c83bff202d1952b43a2f9501",
-      "rig_profile": "voxel_humanoid_v2",
-      "archetype": "mythic_entity",
-      "bounds_m": [
-        0.92,
-        0.62,
-        1.88
-      ],
-      "capabilities": [
-        "locomotion",
-        "facial_rig",
-        "recessed_face_v2",
-        "viseme_shapekeys",
-        "weapon_sockets",
-        "articulated_hands",
-        "spring_cape",
-        "emissive_eyes"
-      ],
-      "dependencies": [],
-      "anchors": {
-        "hand_r": {
-          "bone": "forearm_r",
-          "position": [
-            0.34,
-            0.0,
-            0.68
-          ]
-        },
-        "hand_l": {
-          "bone": "forearm_l",
-          "position": [
-            -0.34,
-            0.0,
-            0.68
-          ]
-        },
-        "back": {
-          "bone": "torso",
-          "position": [
-            0.0,
-            -0.14,
-            1.18
-          ]
-        },
-        "head": {
-          "bone": "head",
-          "position": [
-            0.0,
-            0.0,
-            1.6
-          ]
-        }
-      },
-      "tags": [
-        "herobrine",
-        "him",
-        "legend",
-        "boss",
-        "entity",
-        "glowing_eyes",
-        "v2",
-        "expressive",
-        "cape"
-      ],
-      "license": {
-        "type": "CC0-1.0",
-        "commercial_use": true
-      },
-      "provenance": {
-        "source": "herobrine_legend_v2_foundry",
-        "author": "Voxel Animation Studio",
-        "evidence_uri": "local://build_herobrine_cast_v2"
-      }
-    },
-    {
-      "asset_id": "steve_miner_v2",
-      "type": "character",
-      "version": "2.0.0",
-      "uri": "asset://characters/steve_miner_v2@2.0.0",
-      "file_path": "assets/characters/steve_miner_v2/steve_miner_v2.blend",
-      "format": "blend",
-      "content_sha256": "975af871e04bb0f75bf87350f54ede6ecce6f4492c3ed71d867b23304d020795",
-      "rig_profile": "voxel_humanoid_v2",
-      "archetype": "mail_infantry",
-      "bounds_m": [
-        0.92,
-        0.62,
-        1.88
-      ],
-      "capabilities": [
-        "locomotion",
-        "facial_rig",
-        "recessed_face_v2",
-        "viseme_shapekeys",
-        "weapon_sockets",
-        "articulated_hands"
-      ],
-      "dependencies": [],
-      "anchors": {
-        "hand_r": {
-          "bone": "forearm_r",
-          "position": [
-            0.34,
-            0.0,
-            0.68
-          ]
-        },
-        "hand_l": {
-          "bone": "forearm_l",
-          "position": [
-            -0.34,
-            0.0,
-            0.68
-          ]
-        },
-        "back": {
-          "bone": "torso",
-          "position": [
-            0.0,
-            -0.14,
-            1.18
-          ]
-        },
-        "head": {
-          "bone": "head",
-          "position": [
-            0.0,
-            0.0,
-            1.6
-          ]
-        }
-      },
-      "tags": [
-        "steve",
-        "miner",
-        "explorer",
-        "protagonist",
-        "hero",
-        "v2",
-        "expressive"
-      ],
-      "license": {
-        "type": "CC0-1.0",
-        "commercial_use": true
-      },
-      "provenance": {
-        "source": "herobrine_legend_v2_foundry",
-        "author": "Voxel Animation Studio",
-        "evidence_uri": "local://build_herobrine_cast_v2"
-      }
-    },
-    {
       "asset_id": "veteran_hunter_v2",
       "type": "character",
       "version": "2.0.0",
@@ -6316,6 +5362,1286 @@
         "evidence_uri": ""
       },
       "archetype": "natural_terrain"
+    },
+    {
+      "asset_id": "ghibli_veranda_stage",
+      "type": "environment",
+      "version": "1.0.0",
+      "uri": "asset://environments/ghibli_veranda_stage@1.0.0",
+      "file_path": "assets/environments/stage_25d/ghibli_veranda_stage/ghibli_veranda_stage.blend",
+      "format": "blend",
+      "content_sha256": "c0f5d5fc4d14d97de9d4de258f695d02e7df4fed63b6cc709756509a41ace53a",
+      "rig_profile": null,
+      "archetype": "stage_25d",
+      "bounds_m": [
+        22.0,
+        18.0,
+        10.0
+      ],
+      "anchors": {
+        "center_stage": {
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "facing_yaw_deg": 0.0
+        },
+        "veranda_left": {
+          "position": [
+            -1.8,
+            0.5,
+            0.0
+          ],
+          "facing_yaw_deg": -25.0
+        },
+        "garden_right": {
+          "position": [
+            1.8,
+            0.5,
+            0.0
+          ],
+          "facing_yaw_deg": 25.0
+        }
+      },
+      "capabilities": [
+        "stage_25d",
+        "shadow_catcher",
+        "multiplane_parallax"
+      ],
+      "dependencies": [],
+      "tags": [
+        "2.5d",
+        "watercolor",
+        "ghibli",
+        "stage_25d",
+        "ghibli_veranda_stage"
+      ],
+      "license": {
+        "type": "CC0-1.0",
+        "commercial_use": true
+      },
+      "provenance": {
+        "source": "multiplane_25d_stage_builder",
+        "author": "MC-AutoStudio 2.5D Stage Forge",
+        "evidence_uri": "ghibli_veranda_bg.png"
+      }
+    },
+    {
+      "asset_id": "boss_orange_cat",
+      "type": "character",
+      "version": "1.0.0",
+      "uri": "asset://characters/boss_orange_cat@1.0.0",
+      "file_path": "assets/characters/npr/boss_orange_cat/boss_orange_cat.blend",
+      "format": "blend",
+      "content_sha256": "30daed9f6a72bc1366c285e3d727896be178a7a8c9ec15418d27d5c349c566d2",
+      "rig_profile": "npr_biped_v1",
+      "archetype": "chubby_cat",
+      "bounds_m": [
+        1.001,
+        1.024,
+        1.431
+      ],
+      "capabilities": [
+        "locomotion",
+        "npr_cel",
+        "spring_ears_tail",
+        "weapon_sockets",
+        "uv_face_atlas"
+      ],
+      "dependencies": [],
+      "anchors": {
+        "hand_r": {
+          "bone": "forearm_r",
+          "position": [
+            0.38,
+            0.0,
+            0.42
+          ]
+        },
+        "hand_l": {
+          "bone": "forearm_l",
+          "position": [
+            -0.38,
+            0.0,
+            0.42
+          ]
+        },
+        "head": {
+          "bone": "head",
+          "position": [
+            0.0,
+            0.02,
+            1.09
+          ]
+        }
+      },
+      "tags": [
+        "npr",
+        "cel_shaded",
+        "ghibli",
+        "chubby_cat",
+        "boss_orange_cat"
+      ],
+      "license": {
+        "type": "CC0-1.0",
+        "commercial_use": true
+      },
+      "provenance": {
+        "source": "npr_character_forge_procedural_organic",
+        "author": "MC-AutoStudio NPR Character Forge",
+        "evidence_uri": "procedural://chubby_cat"
+      }
+    },
+    {
+      "asset_id": "test_dual_skin_hero",
+      "type": "character",
+      "version": "1.0.0",
+      "uri": "asset://characters/test_dual_skin_hero@1.0.0",
+      "file_path": "assets/characters/custom/test_dual_skin_hero/test_dual_skin_hero.blend",
+      "format": "blend",
+      "content_sha256": "3df105ba6e6d59903da2bbd7d2f2ef231b5cc979d866070b64ade4df5dd82fa2",
+      "rig_profile": "voxel_humanoid_v2",
+      "archetype": "mail_infantry",
+      "bounds_m": [
+        0.75,
+        0.45,
+        1.82
+      ],
+      "capabilities": [
+        "locomotion",
+        "facial_rig",
+        "recessed_face_v2",
+        "viseme_shapekeys",
+        "weapon_sockets",
+        "articulated_hands",
+        "custom_skin_2layer"
+      ],
+      "dependencies": [],
+      "anchors": {
+        "hand_r": {
+          "bone": "forearm_r",
+          "position": [
+            0.34,
+            0.0,
+            0.68
+          ]
+        },
+        "hand_l": {
+          "bone": "forearm_l",
+          "position": [
+            -0.34,
+            0.0,
+            0.68
+          ]
+        },
+        "head": {
+          "bone": "head",
+          "position": [
+            0.0,
+            0.0,
+            1.58
+          ]
+        }
+      },
+      "tags": [
+        "custom_skin",
+        "dual_layer"
+      ],
+      "license": {
+        "type": "CC0-1.0",
+        "commercial_use": true
+      },
+      "provenance": {
+        "source": "skin_to_rig_factory_v1",
+        "author": "Voxel Animation Studio Skin Factory",
+        "evidence_uri": "skin://test_dual_skin_hero.png"
+      }
+    },
+    {
+      "asset_id": "grilled_fish_npr",
+      "type": "prop",
+      "version": "1.0.0",
+      "uri": "asset://props/grilled_fish_npr@1.0.0",
+      "file_path": "assets/props/npr/grilled_fish_npr/grilled_fish_npr.blend",
+      "format": "blend",
+      "content_sha256": "5e5756628b0695c56f9cc4493687b5cc046079208468924caefcf4100dde151b",
+      "rig_profile": null,
+      "archetype": "npr_prop_card",
+      "bounds_m": [
+        0.65,
+        0.04,
+        0.326
+      ],
+      "anchors": {
+        "grip": {
+          "position": [
+            0.0,
+            0.0,
+            0.163
+          ]
+        }
+      },
+      "capabilities": [
+        "npr_cel",
+        "alpha_card"
+      ],
+      "dependencies": [],
+      "tags": [
+        "npr",
+        "prop",
+        "2d_card",
+        "grilled_fish_npr"
+      ],
+      "license": {
+        "type": "CC0-1.0",
+        "commercial_use": true
+      },
+      "provenance": {
+        "source": "multiplane_25d_prop_card",
+        "author": "MC-AutoStudio NPR Prop Forge",
+        "evidence_uri": "grilled_fish.png"
+      },
+      "physics": {
+        "category": "featherweight",
+        "mass_kg": 0.25,
+        "com_dist_m": 0.12,
+        "length_m": 0.65,
+        "grip_hands": 1,
+        "restitution": 0.2
+      }
+    },
+    {
+      "asset_id": "entity_000_v2",
+      "type": "character",
+      "version": "2.0.0",
+      "uri": "asset://characters/entity_000_v2@2.0.0",
+      "file_path": "assets/characters/entity_000_v2/entity_000_v2.blend",
+      "format": "blend",
+      "content_sha256": "c21ff5e16293ff64fdd41a24d35a5843696c2e1f33f445ed25215356d7485bd3",
+      "rig_profile": "voxel_humanoid_v2",
+      "archetype": "explorer_hero",
+      "bounds_m": [
+        0.88,
+        0.56,
+        1.86
+      ],
+      "capabilities": [
+        "locomotion",
+        "facial_rig",
+        "recessed_face_v2",
+        "viseme_shapekeys",
+        "weapon_sockets",
+        "articulated_hands"
+      ],
+      "dependencies": [],
+      "anchors": {
+        "hand_r": {
+          "bone": "forearm_r",
+          "position": [
+            0.34,
+            0.0,
+            0.68
+          ]
+        },
+        "hand_l": {
+          "bone": "forearm_l",
+          "position": [
+            -0.34,
+            0.0,
+            0.68
+          ]
+        },
+        "back": {
+          "bone": "torso",
+          "position": [
+            0.0,
+            -0.14,
+            1.18
+          ]
+        },
+        "head": {
+          "bone": "head",
+          "position": [
+            0.0,
+            0.0,
+            1.6
+          ]
+        }
+      },
+      "tags": [
+        "entity_000",
+        "him_origin",
+        "alpha",
+        "vanilla_clean",
+        "v2"
+      ],
+      "license": {
+        "type": "CC0-1.0",
+        "commercial_use": true
+      },
+      "provenance": {
+        "source": "baitong_ep01_v2_foundry",
+        "author": "Voxel Animation Studio",
+        "evidence_uri": "local://build_baitong_ep01_assets"
+      }
+    },
+    {
+      "asset_id": "entity_000_glitch_v2",
+      "type": "character",
+      "version": "2.0.0",
+      "uri": "asset://characters/entity_000_glitch_v2@2.0.0",
+      "file_path": "assets/characters/entity_000_glitch_v2/entity_000_glitch_v2.blend",
+      "format": "blend",
+      "content_sha256": "d9f4c72127a237d2c764a9d96322fe8666e1cc41abca16d566c9cb98fcf9d44a",
+      "rig_profile": "voxel_humanoid_v2",
+      "archetype": "mythic_entity",
+      "bounds_m": [
+        0.88,
+        0.56,
+        1.86
+      ],
+      "capabilities": [
+        "locomotion",
+        "facial_rig",
+        "recessed_face_v2",
+        "viseme_shapekeys",
+        "weapon_sockets",
+        "articulated_hands"
+      ],
+      "dependencies": [],
+      "anchors": {
+        "hand_r": {
+          "bone": "forearm_r",
+          "position": [
+            0.34,
+            0.0,
+            0.68
+          ]
+        },
+        "hand_l": {
+          "bone": "forearm_l",
+          "position": [
+            -0.34,
+            0.0,
+            0.68
+          ]
+        },
+        "back": {
+          "bone": "torso",
+          "position": [
+            0.0,
+            -0.14,
+            1.18
+          ]
+        },
+        "head": {
+          "bone": "head",
+          "position": [
+            0.0,
+            0.0,
+            1.6
+          ]
+        }
+      },
+      "tags": [
+        "entity_000",
+        "glitch",
+        "null_pointer",
+        "vanilla_clean",
+        "v2"
+      ],
+      "license": {
+        "type": "CC0-1.0",
+        "commercial_use": true
+      },
+      "provenance": {
+        "source": "baitong_ep01_v2_foundry",
+        "author": "Voxel Animation Studio",
+        "evidence_uri": "local://build_baitong_ep01_assets"
+      }
+    },
+    {
+      "asset_id": "herobrine_him_v2",
+      "type": "character",
+      "version": "2.0.0",
+      "uri": "asset://characters/herobrine_him_v2@2.0.0",
+      "file_path": "assets/characters/herobrine_him_v2/herobrine_him_v2.blend",
+      "format": "blend",
+      "content_sha256": "e4c99768730d052916a2114c0ae17b78ec9ec58d4c5a1602cb4f77b2de997a8d",
+      "rig_profile": "voxel_humanoid_v2",
+      "archetype": "mythic_entity",
+      "bounds_m": [
+        0.88,
+        0.56,
+        1.86
+      ],
+      "capabilities": [
+        "locomotion",
+        "facial_rig",
+        "recessed_face_v2",
+        "viseme_shapekeys",
+        "weapon_sockets",
+        "articulated_hands"
+      ],
+      "dependencies": [],
+      "anchors": {
+        "hand_r": {
+          "bone": "forearm_r",
+          "position": [
+            0.34,
+            0.0,
+            0.68
+          ]
+        },
+        "hand_l": {
+          "bone": "forearm_l",
+          "position": [
+            -0.34,
+            0.0,
+            0.68
+          ]
+        },
+        "back": {
+          "bone": "torso",
+          "position": [
+            0.0,
+            -0.14,
+            1.18
+          ]
+        },
+        "head": {
+          "bone": "head",
+          "position": [
+            0.0,
+            0.0,
+            1.6
+          ]
+        }
+      },
+      "tags": [
+        "herobrine",
+        "him",
+        "white_eyes",
+        "vanilla_clean",
+        "v2"
+      ],
+      "license": {
+        "type": "CC0-1.0",
+        "commercial_use": true
+      },
+      "provenance": {
+        "source": "baitong_ep01_v2_foundry",
+        "author": "Voxel Animation Studio",
+        "evidence_uri": "local://build_baitong_ep01_assets"
+      }
+    },
+    {
+      "asset_id": "steve_miner_v2",
+      "type": "character",
+      "version": "2.0.0",
+      "uri": "asset://characters/steve_miner_v2@2.0.0",
+      "file_path": "assets/characters/steve_miner_v2/steve_miner_v2.blend",
+      "format": "blend",
+      "content_sha256": "67040d5319e4ddfb9e335fc362f8c918aec9c5b72314cb0f9e213e917bbc763d",
+      "rig_profile": "voxel_humanoid_v2",
+      "archetype": "explorer_hero",
+      "bounds_m": [
+        0.88,
+        0.56,
+        1.86
+      ],
+      "capabilities": [
+        "locomotion",
+        "facial_rig",
+        "recessed_face_v2",
+        "viseme_shapekeys",
+        "weapon_sockets",
+        "articulated_hands"
+      ],
+      "dependencies": [],
+      "anchors": {
+        "hand_r": {
+          "bone": "forearm_r",
+          "position": [
+            0.34,
+            0.0,
+            0.68
+          ]
+        },
+        "hand_l": {
+          "bone": "forearm_l",
+          "position": [
+            -0.34,
+            0.0,
+            0.68
+          ]
+        },
+        "back": {
+          "bone": "torso",
+          "position": [
+            0.0,
+            -0.14,
+            1.18
+          ]
+        },
+        "head": {
+          "bone": "head",
+          "position": [
+            0.0,
+            0.0,
+            1.6
+          ]
+        }
+      },
+      "tags": [
+        "steve",
+        "rookie",
+        "player",
+        "vanilla_clean",
+        "v2"
+      ],
+      "license": {
+        "type": "CC0-1.0",
+        "commercial_use": true
+      },
+      "provenance": {
+        "source": "baitong_ep01_v2_foundry",
+        "author": "Voxel Animation Studio",
+        "evidence_uri": "local://build_baitong_ep01_assets"
+      }
+    },
+    {
+      "asset_id": "system_scavenger_v2",
+      "type": "character",
+      "version": "2.0.0",
+      "uri": "asset://characters/system_scavenger_v2@2.0.0",
+      "file_path": "assets/characters/system_scavenger_v2/system_scavenger_v2.blend",
+      "format": "blend",
+      "content_sha256": "8f3fd337753adb3428fe3b80321ddac6f7969cfbad2c984cef13db2d1354d089",
+      "rig_profile": "voxel_humanoid_v2",
+      "archetype": "mythic_entity",
+      "bounds_m": [
+        0.88,
+        0.56,
+        1.86
+      ],
+      "capabilities": [
+        "locomotion",
+        "facial_rig",
+        "recessed_face_v2",
+        "viseme_shapekeys",
+        "weapon_sockets",
+        "articulated_hands"
+      ],
+      "dependencies": [],
+      "anchors": {
+        "hand_r": {
+          "bone": "forearm_r",
+          "position": [
+            0.34,
+            0.0,
+            0.68
+          ]
+        },
+        "hand_l": {
+          "bone": "forearm_l",
+          "position": [
+            -0.34,
+            0.0,
+            0.68
+          ]
+        },
+        "back": {
+          "bone": "torso",
+          "position": [
+            0.0,
+            -0.14,
+            1.18
+          ]
+        },
+        "head": {
+          "bone": "head",
+          "position": [
+            0.0,
+            0.0,
+            1.6
+          ]
+        }
+      },
+      "tags": [
+        "scavenger",
+        "system",
+        "purge",
+        "geometric",
+        "v2"
+      ],
+      "license": {
+        "type": "CC0-1.0",
+        "commercial_use": true
+      },
+      "provenance": {
+        "source": "baitong_ep01_v2_foundry",
+        "author": "Voxel Animation Studio",
+        "evidence_uri": "local://build_baitong_ep01_assets"
+      }
+    },
+    {
+      "asset_id": "alpha_villager_v2",
+      "type": "character",
+      "version": "2.0.0",
+      "uri": "asset://characters/alpha_villager_v2@2.0.0",
+      "file_path": "assets/characters/alpha_villager_v2/alpha_villager_v2.blend",
+      "format": "blend",
+      "content_sha256": "7b1320711fa8f039d911830175588f9d0dc9efde369535ca83ead4985601e987",
+      "rig_profile": "voxel_humanoid_v2",
+      "archetype": "civilian_cloth",
+      "bounds_m": [
+        0.88,
+        0.56,
+        1.86
+      ],
+      "capabilities": [
+        "locomotion",
+        "facial_rig",
+        "recessed_face_v2",
+        "viseme_shapekeys",
+        "weapon_sockets",
+        "articulated_hands"
+      ],
+      "dependencies": [],
+      "anchors": {
+        "hand_r": {
+          "bone": "forearm_r",
+          "position": [
+            0.34,
+            0.0,
+            0.68
+          ]
+        },
+        "hand_l": {
+          "bone": "forearm_l",
+          "position": [
+            -0.34,
+            0.0,
+            0.68
+          ]
+        },
+        "back": {
+          "bone": "torso",
+          "position": [
+            0.0,
+            -0.14,
+            1.18
+          ]
+        },
+        "head": {
+          "bone": "head",
+          "position": [
+            0.0,
+            0.0,
+            1.6
+          ]
+        }
+      },
+      "tags": [
+        "villager",
+        "alpha",
+        "npc",
+        "vanilla_clean",
+        "v2"
+      ],
+      "license": {
+        "type": "CC0-1.0",
+        "commercial_use": true
+      },
+      "provenance": {
+        "source": "baitong_ep01_v2_foundry",
+        "author": "Voxel Animation Studio",
+        "evidence_uri": "local://build_baitong_ep01_assets"
+      }
+    },
+    {
+      "asset_id": "alpha_zombie_v2",
+      "type": "character",
+      "version": "2.0.0",
+      "uri": "asset://characters/alpha_zombie_v2@2.0.0",
+      "file_path": "assets/characters/alpha_zombie_v2/alpha_zombie_v2.blend",
+      "format": "blend",
+      "content_sha256": "7c80bb7edc42136dcdeceedb0eb6b1a6031439dc01cc1904ed252cce52f73ffa",
+      "rig_profile": "voxel_humanoid_v2",
+      "archetype": "civilian_cloth",
+      "bounds_m": [
+        0.88,
+        0.56,
+        1.86
+      ],
+      "capabilities": [
+        "locomotion",
+        "facial_rig",
+        "recessed_face_v2",
+        "viseme_shapekeys",
+        "weapon_sockets",
+        "articulated_hands"
+      ],
+      "dependencies": [],
+      "anchors": {
+        "hand_r": {
+          "bone": "forearm_r",
+          "position": [
+            0.34,
+            0.0,
+            0.68
+          ]
+        },
+        "hand_l": {
+          "bone": "forearm_l",
+          "position": [
+            -0.34,
+            0.0,
+            0.68
+          ]
+        },
+        "back": {
+          "bone": "torso",
+          "position": [
+            0.0,
+            -0.14,
+            1.18
+          ]
+        },
+        "head": {
+          "bone": "head",
+          "position": [
+            0.0,
+            0.0,
+            1.6
+          ]
+        }
+      },
+      "tags": [
+        "zombie",
+        "alpha",
+        "undead",
+        "vanilla_clean",
+        "v2"
+      ],
+      "license": {
+        "type": "CC0-1.0",
+        "commercial_use": true
+      },
+      "provenance": {
+        "source": "baitong_ep01_v2_foundry",
+        "author": "Voxel Animation Studio",
+        "evidence_uri": "local://build_baitong_ep01_assets"
+      }
+    },
+    {
+      "asset_id": "alpha_dead_world_001",
+      "version": "1.0.0",
+      "uri": "asset://environments/alpha_dead_world_001@1.0.0",
+      "content_sha256": "5da0aad48e8adc8777edd5f19abdcdb0ef41585bf9a4fdb6be526bbcf226cda6",
+      "file_path": "assets/environments/buildings/alpha_dead_world_001.blend",
+      "type": "environment",
+      "format": "blend",
+      "rig_profile": null,
+      "archetype": "wood_cabin",
+      "tags": [
+        "alpha",
+        "dead_world",
+        "cabin",
+        "uv_atlas_16px",
+        "strata"
+      ],
+      "bounds_m": [
+        40.0,
+        40.0,
+        14.0
+      ],
+      "anchors": {
+        "front_door": {
+          "position": [
+            -3.0,
+            -9.5,
+            0.0
+          ],
+          "forward": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        "door_handle": {
+          "position": [
+            1.2,
+            2.8,
+            0.55
+          ],
+          "hinge_object": "prop_front_door",
+          "light_object": "Door_RedGlow_Light"
+        },
+        "glitch_node": {
+          "position": [
+            1.2,
+            2.8,
+            0.45
+          ],
+          "forward": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        }
+      },
+      "capabilities": [
+        "open_front_door",
+        "uv_atlas_16px"
+      ],
+      "dependencies": [],
+      "license": {
+        "type": "CC0-1.0",
+        "commercial_use": true
+      },
+      "provenance": {
+        "source": "baitong_ep01_v2_foundry",
+        "author": "Voxel Animation Studio",
+        "evidence_uri": "local://build_baitong_ep01_assets"
+      }
+    },
+    {
+      "asset_id": "alpha_void_island_001",
+      "version": "1.0.0",
+      "uri": "asset://environments/alpha_void_island_001@1.0.0",
+      "content_sha256": "7937d10752a2d51d61c8eba1b15b2d45d17ebd7747215ceb2b9fa94af8c15d9f",
+      "file_path": "assets/environments/buildings/alpha_void_island_001.blend",
+      "type": "environment",
+      "format": "blend",
+      "rig_profile": null,
+      "archetype": "natural_terrain",
+      "tags": [
+        "void",
+        "island",
+        "strata",
+        "uv_atlas_16px"
+      ],
+      "bounds_m": [
+        12.0,
+        12.0,
+        10.0
+      ],
+      "anchors": {
+        "front_door": {
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "forward": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        "door_handle": {
+          "position": [
+            0.0,
+            3.5,
+            0.5
+          ],
+          "hinge_object": "prop_front_door",
+          "light_object": "Door_RedGlow_Light"
+        },
+        "island_edge": {
+          "position": [
+            0.0,
+            2.5,
+            0.0
+          ],
+          "forward": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        }
+      },
+      "capabilities": [
+        "open_front_door",
+        "uv_atlas_16px"
+      ],
+      "dependencies": [],
+      "license": {
+        "type": "CC0-1.0",
+        "commercial_use": true
+      },
+      "provenance": {
+        "source": "baitong_ep01_v2_foundry",
+        "author": "Voxel Animation Studio",
+        "evidence_uri": "local://build_baitong_ep01_assets"
+      }
+    },
+    {
+      "asset_id": "code_vision_void_001",
+      "version": "1.0.0",
+      "uri": "asset://environments/code_vision_void_001@1.0.0",
+      "content_sha256": "003113d89008828bcd878b9f1d9a83058c62aec8e1cef6bd4de1b176b8d966ce",
+      "file_path": "assets/environments/buildings/code_vision_void_001.blend",
+      "type": "environment",
+      "format": "blend",
+      "rig_profile": null,
+      "archetype": "fortress_stone",
+      "tags": [
+        "code",
+        "matrix",
+        "wireframe",
+        "rift"
+      ],
+      "bounds_m": [
+        40.0,
+        40.0,
+        12.0
+      ],
+      "anchors": {
+        "front_door": {
+          "position": [
+            0.0,
+            7.8,
+            0.0
+          ],
+          "forward": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        "door_handle": {
+          "position": [
+            0.0,
+            8.2,
+            1.6
+          ],
+          "hinge_object": "code_vision_void_001_RiftCore_1",
+          "light_object": "code_vision_void_001_RiftLight"
+        },
+        "rift_core": {
+          "position": [
+            0.0,
+            8.3,
+            1.8
+          ],
+          "forward": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        }
+      },
+      "capabilities": [
+        "open_front_door",
+        "uv_atlas_16px"
+      ],
+      "dependencies": [],
+      "license": {
+        "type": "CC0-1.0",
+        "commercial_use": true
+      },
+      "provenance": {
+        "source": "baitong_ep01_v2_foundry",
+        "author": "Voxel Animation Studio",
+        "evidence_uri": "local://build_baitong_ep01_assets"
+      }
+    },
+    {
+      "asset_id": "new_era_oak_forest_001",
+      "version": "1.0.0",
+      "uri": "asset://environments/new_era_oak_forest_001@1.0.0",
+      "content_sha256": "5865882ffd7e409b1a411bc0e99ab758b2bad85d6b835320d1ff4f5756e435c2",
+      "file_path": "assets/environments/buildings/new_era_oak_forest_001.blend",
+      "type": "environment",
+      "format": "blend",
+      "rig_profile": null,
+      "archetype": "natural_terrain",
+      "tags": [
+        "forest",
+        "oak",
+        "leafless",
+        "uv_atlas_16px",
+        "daylight"
+      ],
+      "bounds_m": [
+        44.0,
+        44.0,
+        14.0
+      ],
+      "anchors": {
+        "front_door": {
+          "position": [
+            -1.0,
+            -2.0,
+            0.0
+          ],
+          "forward": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        "door_handle": {
+          "position": [
+            -0.6,
+            -2.0,
+            1.05
+          ],
+          "hinge_object": "prop_front_door",
+          "light_object": "Door_RedGlow_Light"
+        },
+        "oak_trunk": {
+          "position": [
+            -0.6,
+            -2.0,
+            1.05
+          ],
+          "forward": [
+            -1.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "capabilities": [
+        "open_front_door",
+        "uv_atlas_16px"
+      ],
+      "dependencies": [],
+      "license": {
+        "type": "CC0-1.0",
+        "commercial_use": true
+      },
+      "provenance": {
+        "source": "baitong_ep01_v2_foundry",
+        "author": "Voxel Animation Studio",
+        "evidence_uri": "local://build_baitong_ep01_assets"
+      }
+    },
+    {
+      "asset_id": "void_black_epilogue_001",
+      "version": "1.0.0",
+      "uri": "asset://environments/void_black_epilogue_001@1.0.0",
+      "content_sha256": "d583d17466fb5fbf0ebfbbc5a8a3110b0f1367476e8484940b0732894e2777b3",
+      "file_path": "assets/environments/buildings/void_black_epilogue_001.blend",
+      "type": "environment",
+      "format": "blend",
+      "rig_profile": null,
+      "archetype": "fortress_stone",
+      "tags": [
+        "void",
+        "black",
+        "epilogue"
+      ],
+      "bounds_m": [
+        16.0,
+        16.0,
+        4.0
+      ],
+      "anchors": {
+        "front_door": {
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "forward": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        }
+      },
+      "capabilities": [
+        "open_front_door",
+        "uv_atlas_16px"
+      ],
+      "dependencies": [],
+      "license": {
+        "type": "CC0-1.0",
+        "commercial_use": true
+      },
+      "provenance": {
+        "source": "baitong_ep01_v2_foundry",
+        "author": "Voxel Animation Studio",
+        "evidence_uri": "local://build_baitong_ep01_assets"
+      }
+    },
+    {
+      "asset_id": "prop_glitch_dirt_01",
+      "version": "1.0.0",
+      "uri": "asset://props/prop_glitch_dirt_01@1.0.0",
+      "content_sha256": "a94ad4e5696fdfc15848272c529aa546c4c11a3797ec7ef5ef3a3db2774719e6",
+      "file_path": "assets/props/interactive/prop_glitch_dirt_01.blend",
+      "type": "prop",
+      "format": "blend",
+      "rig_profile": null,
+      "archetype": "handheld_orb",
+      "tags": [
+        "glitch",
+        "missing_texture",
+        "gu"
+      ],
+      "bounds_m": [
+        0.4,
+        0.4,
+        0.4
+      ],
+      "anchors": {
+        "grip": {
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "capabilities": [
+        "prop_interaction"
+      ],
+      "dependencies": [],
+      "license": {
+        "type": "CC0-1.0",
+        "commercial_use": true
+      },
+      "provenance": {
+        "source": "baitong_ep01_v2_foundry",
+        "author": "Voxel Animation Studio",
+        "evidence_uri": "local://build_baitong_ep01_assets"
+      }
+    },
+    {
+      "asset_id": "prop_scavenger_halo_01",
+      "version": "1.0.0",
+      "uri": "asset://props/prop_scavenger_halo_01@1.0.0",
+      "content_sha256": "1e0503ed316d5c5193eeccb11c248be9606a3fff49ebc7236b08d1041357f451",
+      "file_path": "assets/props/interactive/prop_scavenger_halo_01.blend",
+      "type": "prop",
+      "format": "blend",
+      "rig_profile": null,
+      "archetype": "vfx_prop",
+      "tags": [
+        "halo",
+        "scavenger",
+        "purge"
+      ],
+      "bounds_m": [
+        7.4,
+        7.4,
+        1.5
+      ],
+      "anchors": {
+        "grip": {
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "capabilities": [
+        "prop_interaction"
+      ],
+      "dependencies": [],
+      "license": {
+        "type": "CC0-1.0",
+        "commercial_use": true
+      },
+      "provenance": {
+        "source": "baitong_ep01_v2_foundry",
+        "author": "Voxel Animation Studio",
+        "evidence_uri": "local://build_baitong_ep01_assets"
+      }
+    },
+    {
+      "asset_id": "prop_filter_eye_shard_01",
+      "version": "1.0.0",
+      "uri": "asset://props/prop_filter_eye_shard_01@1.0.0",
+      "content_sha256": "17e4174e72add67357c9f6997049e372c195e557675753c7a30bc32bd389ba3c",
+      "file_path": "assets/props/interactive/prop_filter_eye_shard_01.blend",
+      "type": "prop",
+      "format": "blend",
+      "rig_profile": null,
+      "archetype": "handheld_orb",
+      "tags": [
+        "shard",
+        "eye",
+        "filter"
+      ],
+      "bounds_m": [
+        0.28,
+        0.18,
+        0.28
+      ],
+      "anchors": {
+        "grip": {
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "capabilities": [
+        "prop_interaction"
+      ],
+      "dependencies": [],
+      "license": {
+        "type": "CC0-1.0",
+        "commercial_use": true
+      },
+      "provenance": {
+        "source": "baitong_ep01_v2_foundry",
+        "author": "Voxel Animation Studio",
+        "evidence_uri": "local://build_baitong_ep01_assets"
+      }
+    },
+    {
+      "asset_id": "prop_green_digit_stream_01",
+      "version": "1.0.0",
+      "uri": "asset://props/prop_green_digit_stream_01@1.0.0",
+      "content_sha256": "49f80d78b74cdf0a59e7920574755637f3d6b2731dc47f0b6e5f28cb0721c7a3",
+      "file_path": "assets/props/interactive/prop_green_digit_stream_01.blend",
+      "type": "prop",
+      "format": "blend",
+      "rig_profile": null,
+      "archetype": "vfx_prop",
+      "tags": [
+        "pig",
+        "creature",
+        "dissolve"
+      ],
+      "bounds_m": [
+        0.55,
+        1.05,
+        0.82
+      ],
+      "anchors": {
+        "grip": {
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "capabilities": [
+        "prop_interaction"
+      ],
+      "dependencies": [],
+      "license": {
+        "type": "CC0-1.0",
+        "commercial_use": true
+      },
+      "provenance": {
+        "source": "baitong_ep01_v2_foundry",
+        "author": "Voxel Animation Studio",
+        "evidence_uri": "local://build_baitong_ep01_assets"
+      }
     }
   ]
 }

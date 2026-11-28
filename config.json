@@ -60,7 +60,7 @@
   "audio_v2": {
     "enabled": true,
     "dual_master_default": true,
-    "zh_provider": "auto",
+    "zh_provider": "indextts2",
     "en_provider": "auto",
     "enable_scene_acting_guide": true,
     "acting_guide_model": "gpt-4o-audio-preview",
@@ -83,7 +83,22 @@
     "bgm_provider": "auto",
     "epidemic_api_key": "",
     "udio_api_key": "",
-    "enable_demucs_stem_split": true
+    "enable_demucs_stem_split": true,
+    "indextts2_base_url": "http://127.0.0.1:9880",
+    "indextts2_cfm_steps": 30,
+    "indextts2_fp16": true,
+    "indextts2_default_emo_alpha": 0.28,
+    "indextts2_voice_map": {
+      "Entity_000": "assets/voices/indextts2/him_ref.wav",
+      "HIM": "assets/voices/indextts2/him_ref.wav",
+      "旁白": "assets/voices/indextts2/him_ref.wav",
+      "清道夫": "assets/voices/indextts2/cat_uncle_ref.wav",
+      "史蒂夫": "assets/voices/indextts2/shonen_ref.wav",
+      "abyssal_antagonist": "assets/voices/indextts2/him_ref.wav",
+      "shonen_protagonist": "assets/voices/indextts2/shonen_ref.wav",
+      "scarred_mentor": "assets/voices/indextts2/cat_uncle_ref.wav"
+    },
+    "enable_afftdn_denoise": true
   },
   "render_cluster": {
     "mode": "local",

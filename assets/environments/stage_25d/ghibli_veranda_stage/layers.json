@@ -1,0 +1,10 @@
+[
+  {
+    "name": "Stage25D_Backdrop",
+    "image": "E:\\Codes\\mincrav\\assets\\environments\\stage_25d\\ghibli_veranda_stage\\textures\\ghibli_veranda_bg.png",
+    "depth_y": 8.5,
+    "width_m": 22.0,
+    "z_center": 2.15,
+    "use_alpha": false
+  }
+]

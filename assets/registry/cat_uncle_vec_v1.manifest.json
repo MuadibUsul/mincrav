@@ -1,0 +1,75 @@
+{
+  "asset_id": "cat_uncle_vec_v1",
+  "type": "character",
+  "version": "1.0.0",
+  "uri": "asset://characters/cat_uncle_vec_v1@1.0.0",
+  "file_path": "assets/characters/cat_uncle_vec_v1/cat_uncle_vec_v1.moho",
+  "format": "moho",
+  "content_sha256": "657704784d165faabaa92562893c50912f0c0a8adf2357b9c44e9d723a7e1c26",
+  "rig_profile": "moho_vector_biped_v1",
+  "archetype": "vector_cat_2d",
+  "bounds_m": [
+    0.58,
+    0.35,
+    0.8
+  ],
+  "capabilities": [
+    "moho_rig_2d",
+    "moho_native_vector",
+    "moho_masked_eyes",
+    "moho_bone_dynamics",
+    "viseme_mouth_switch",
+    "articulated_limbs"
+  ],
+  "dependencies": [],
+  "anchors": {
+    "head": {
+      "bone": "head",
+      "position": [
+        0.0,
+        0.0,
+        0.6240000000000001
+      ]
+    },
+    "bones": {
+      "names": [
+        "root",
+        "pelvis",
+        "torso_lower",
+        "torso_upper",
+        "neck",
+        "head",
+        "ear_L",
+        "ear_R",
+        "arm_L",
+        "forearm_L",
+        "arm_R",
+        "forearm_R",
+        "leg_L",
+        "shin_L",
+        "leg_R",
+        "shin_R",
+        "tail_1",
+        "tail_2",
+        "tail_3"
+      ]
+    }
+  },
+  "tags": [
+    "moho",
+    "2d",
+    "vector",
+    "moho_vector_biped_v1",
+    "vector_cat_2d",
+    "cat_uncle_vec_v1"
+  ],
+  "license": {
+    "type": "CC0-1.0",
+    "commercial_use": true
+  },
+  "provenance": {
+    "source": "mc_autostudio_moho_vector_rig_templates",
+    "author": "MC-AutoStudio",
+    "evidence_uri": "local://assets/characters/cat_uncle_vec_v1/cat_uncle_vec_v1.moho"
+  }
+}

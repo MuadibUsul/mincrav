@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 import sqlite3
 import threading
 import uuid
@@ -71,8 +72,11 @@ class StudioRepository:
         self._init_db()
 
     def _connect(self) -> sqlite3.Connection:
-        conn = sqlite3.connect(str(self.db_path), check_same_thread=False)
+        conn = sqlite3.connect(str(self.db_path), timeout=10.0, check_same_thread=False)
         conn.row_factory = sqlite3.Row
+        conn.execute("PRAGMA journal_mode=WAL;")
+        conn.execute("PRAGMA synchronous=NORMAL;")
+        conn.execute("PRAGMA busy_timeout=5000;")
         return conn
 
     def _init_db(self) -> None:
@@ -88,6 +92,8 @@ class StudioRepository:
                     vsdl_yaml TEXT,
                     shot_hashes_json TEXT,
                     repair_rounds INTEGER NOT NULL DEFAULT 0,
+                    archived INTEGER NOT NULL DEFAULT 0,
+                    tags_json TEXT NOT NULL DEFAULT '[]',
                     created_at TEXT NOT NULL,
                     updated_at TEXT NOT NULL
                 );
@@ -143,8 +149,18 @@ class StudioRepository:
                     payload_json TEXT NOT NULL,
                     created_at TEXT NOT NULL
                 );
+                CREATE INDEX IF NOT EXISTS idx_projects_updated ON projects(updated_at DESC);
+                CREATE INDEX IF NOT EXISTS idx_revisions_proj ON project_revisions(project_id, revision);
+                CREATE INDEX IF NOT EXISTS idx_jobs_proj ON studio_jobs(project_id, updated_at DESC);
+                CREATE INDEX IF NOT EXISTS idx_audit_proj ON audit_events(project_id, id DESC);
                 """
             )
+            # Safe backward-compatible column migrations for existing `studio_v1.db` files
+            existing_cols = {r["name"] for r in conn.execute("PRAGMA table_info(projects)").fetchall()}
+            if "archived" not in existing_cols:
+                conn.execute("ALTER TABLE projects ADD COLUMN archived INTEGER NOT NULL DEFAULT 0")
+            if "tags_json" not in existing_cols:
+                conn.execute("ALTER TABLE projects ADD COLUMN tags_json TEXT NOT NULL DEFAULT '[]'")
 
     def log_audit(self, project_id: Optional[str], event_type: str, payload: Dict[str, Any]) -> None:
         with self._lock, self._connect() as conn:
@@ -200,28 +216,133 @@ class StudioRepository:
         self.log_audit(pid, "PROJECT_CREATED", {"title": title, "revision": rev})
         return self.get_project(pid)  # type: ignore[return-value]
 
+    @staticmethod
+    def _row_to_project(row: sqlite3.Row) -> Dict[str, Any]:
+        keys = row.keys()
+        return {
+            "project_id": row["project_id"],
+            "title": row["title"],
+            "state": row["state"],
+            "current_revision": row["current_revision"],
+            "brief": json.loads(row["brief_json"]) if row["brief_json"] else None,
+            "vsdl_yaml": row["vsdl_yaml"],
+            "shot_hashes": json.loads(row["shot_hashes_json"] or "{}"),
+            "repair_rounds": row["repair_rounds"],
+            "archived": bool(row["archived"]) if "archived" in keys else False,
+            "tags": json.loads(row["tags_json"] or "[]") if "tags_json" in keys else [],
+            "created_at": row["created_at"],
+            "updated_at": row["updated_at"],
+        }
+
     def get_project(self, project_id: str) -> Optional[Dict[str, Any]]:
         with self._lock, self._connect() as conn:
             row = conn.execute("SELECT * FROM projects WHERE project_id = ?", (project_id,)).fetchone()
             if row is None:
                 return None
-            return {
-                "project_id": row["project_id"],
-                "title": row["title"],
-                "state": row["state"],
-                "current_revision": row["current_revision"],
-                "brief": json.loads(row["brief_json"]) if row["brief_json"] else None,
-                "vsdl_yaml": row["vsdl_yaml"],
-                "shot_hashes": json.loads(row["shot_hashes_json"] or "{}"),
-                "repair_rounds": row["repair_rounds"],
-                "created_at": row["created_at"],
-                "updated_at": row["updated_at"],
-            }
+            return self._row_to_project(row)
 
-    def list_projects(self, limit: int = 50) -> List[Dict[str, Any]]:
+    def list_projects(self, limit: int = 100, include_archived: bool = False) -> List[Dict[str, Any]]:
         with self._lock, self._connect() as conn:
-            rows = conn.execute("SELECT project_id FROM projects ORDER BY updated_at DESC LIMIT ?", (limit,)).fetchall()
-        return [p for r in rows if (p := self.get_project(r["project_id"])) is not None]
+            if include_archived:
+                rows = conn.execute("SELECT * FROM projects ORDER BY updated_at DESC LIMIT ?", (limit,)).fetchall()
+            else:
+                rows = conn.execute(
+                    "SELECT * FROM projects WHERE COALESCE(archived, 0) = 0 ORDER BY updated_at DESC LIMIT ?",
+                    (limit,),
+                ).fetchall()
+        return [self._row_to_project(r) for r in rows]
+
+    def update_project_meta(
+        self,
+        project_id: str,
+        title: Optional[str] = None,
+        archived: Optional[bool] = None,
+        tags: Optional[List[str]] = None,
+    ) -> Dict[str, Any]:
+        proj = self.get_project(project_id)
+        if proj is None:
+            raise KeyError(f"Project not found: {project_id}")
+        new_title = title.strip() if isinstance(title, str) and title.strip() else proj["title"]
+        new_arch = int(bool(archived)) if archived is not None else int(bool(proj.get("archived", False)))
+        new_tags = tags if tags is not None else proj.get("tags", [])
+        now = _utc_now()
+        with self._lock, self._connect() as conn:
+            conn.execute(
+                "UPDATE projects SET title = ?, archived = ?, tags_json = ?, updated_at = ? WHERE project_id = ?",
+                (new_title, new_arch, json.dumps(new_tags, ensure_ascii=False), now, project_id),
+            )
+        self.log_audit(project_id, "PROJECT_META_UPDATED", {"title": new_title, "archived": bool(new_arch), "tags": new_tags})
+        return self.get_project(project_id)  # type: ignore[return-value]
+
+    def duplicate_project(
+        self,
+        source_project_id: str,
+        new_title: Optional[str] = None,
+        new_project_id: Optional[str] = None,
+    ) -> Dict[str, Any]:
+        src = self.get_project(source_project_id)
+        if src is None:
+            raise KeyError(f"Source project not found: {source_project_id}")
+        pid = new_project_id or f"{source_project_id[:36]}_copy_{uuid.uuid4().hex[:4]}"
+        title = (new_title or f"{src['title']} (副本)").strip()
+        brief = dict(src["brief"]) if isinstance(src.get("brief"), dict) else {"title": title, "prompt": title}
+        brief["title"] = title
+        vsdl_yaml = src.get("vsdl_yaml")
+        if vsdl_yaml:
+            vsdl_yaml = re.sub(
+                r'^(project_id:\s*)(["\']?)[^"\'\r\n]+(["\']?)',
+                rf'\g<1>"{pid}"',
+                vsdl_yaml,
+                count=1,
+                flags=re.MULTILINE,
+            )
+        now = _utc_now()
+        target_state = WorkflowState.REVIEW.value if vsdl_yaml else WorkflowState.CREATED.value
+        with self._lock, self._connect() as conn:
+            conn.execute(
+                """
+                INSERT INTO projects (project_id, title, state, current_revision, brief_json, vsdl_yaml, shot_hashes_json, repair_rounds, archived, tags_json, created_at, updated_at)
+                VALUES (?, ?, ?, 1, ?, ?, ?, 0, 0, ?, ?, ?)
+                """,
+                (
+                    pid,
+                    title,
+                    target_state,
+                    json.dumps(brief, ensure_ascii=False),
+                    vsdl_yaml,
+                    json.dumps(src.get("shot_hashes") or {}),
+                    json.dumps(src.get("tags") or [], ensure_ascii=False),
+                    now,
+                    now,
+                ),
+            )
+            conn.execute(
+                """
+                INSERT INTO project_revisions (project_id, revision, kind, summary, brief_json, vsdl_yaml, shot_hashes_json, agent_trace_json, created_at)
+                VALUES (?, 1, 'duplicate', ?, ?, ?, ?, NULL, ?)
+                """,
+                (
+                    pid,
+                    f"Cloned from {source_project_id}",
+                    json.dumps(brief, ensure_ascii=False),
+                    vsdl_yaml,
+                    json.dumps(src.get("shot_hashes") or {}),
+                    now,
+                ),
+            )
+        self.log_audit(pid, "PROJECT_DUPLICATED", {"source_project_id": source_project_id, "title": title})
+        return self.get_project(pid)  # type: ignore[return-value]
+
+    def delete_project(self, project_id: str) -> bool:
+        with self._lock, self._connect() as conn:
+            cur = conn.execute("DELETE FROM projects WHERE project_id = ?", (project_id,))
+            conn.execute("DELETE FROM project_revisions WHERE project_id = ?", (project_id,))
+            conn.execute("DELETE FROM studio_jobs WHERE project_id = ?", (project_id,))
+            conn.execute("DELETE FROM shot_reviews WHERE project_id = ?", (project_id,))
+        if cur.rowcount > 0:
+            self.log_audit(project_id, "PROJECT_DELETED", {"project_id": project_id})
+            return True
+        return False
 
     def transition_state(self, project_id: str, target_state: WorkflowState, repair_rounds: Optional[int] = None) -> Dict[str, Any]:
         proj = self.get_project(project_id)

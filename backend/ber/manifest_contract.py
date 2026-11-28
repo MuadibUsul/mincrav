@@ -96,6 +96,9 @@ class CompiledCharacterDict(TypedDict, total=False):
     lip_sync_frames: List[float]
     viseme_curves: Dict[str, List[float]]
     prosody_acting: Dict[str, Any]
+    performance_track: Dict[str, Any]
+    expression_keyframes: List[List[Any]]
+    capabilities: List[str]
 
 
 class ShotManifestContract(TypedDict, total=False):
@@ -128,6 +131,14 @@ class ShotManifestContract(TypedDict, total=False):
     transition_in: str
     feature_versions: Optional[Dict[str, int]]
     console_events: List[Dict[str, Any]]
+    style_profile: str
+    outline_thickness_px: float
+    anime_step_mode: str
+    i2v_enhance: Optional[Dict[str, Any]]
+    photography_preset: Optional[str]
+    anime_timing_mode: Optional[str]
+    reverb_preset: Optional[str]
+    dof_auto_focus: bool
 
 
 REQUIRED_MANIFEST_KEYS = (

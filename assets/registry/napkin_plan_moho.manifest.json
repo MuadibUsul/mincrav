@@ -1,0 +1,49 @@
+{
+  "asset_id": "napkin_plan_moho",
+  "type": "prop",
+  "version": "1.0.0",
+  "uri": "asset://props/napkin_plan_moho@1.0.0",
+  "file_path": "assets/props/napkin_plan_moho/napkin_plan_moho.moho",
+  "format": "moho",
+  "content_sha256": "57c354813d536d5c38d8fe3f82fa50b82be5dde946cf2592e4971d1fd0d3cb57",
+  "bounds_m": [
+    0.55,
+    0.08,
+    0.35
+  ],
+  "capabilities": [
+    "moho_prop_2d"
+  ],
+  "dependencies": [],
+  "anchors": {
+    "center": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "physics": {
+    "category": "light_prop",
+    "mass_kg": 0.4,
+    "com_dist_m": 0.05,
+    "length_m": 0.45,
+    "grip_hands": 1
+  },
+  "tags": [
+    "moho",
+    "2d",
+    "prop",
+    "napkin_plan_moho"
+  ],
+  "license": {
+    "type": "CC0-1.0",
+    "commercial_use": true
+  },
+  "provenance": {
+    "source": "moho_rig_builder",
+    "author": "MC-AutoStudio Moho 2D Forge",
+    "evidence_uri": "image://napkin_plan.png"
+  }
+}

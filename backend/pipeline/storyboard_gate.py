@@ -227,15 +227,18 @@ def run_storyboard_triptych_gate(
             parsed_diags.append((_parse_ass_sec(parts[1]), _parse_ass_sec(parts[2]), parts[0], ",".join(parts[3:])))
 
     remapped_events: List[str] = []
+    clean_hud_events: List[str] = []
     for slot_i, (movie_t, label_tag, png_p) in enumerate(sample_timestamps_sec):
         concat_lines.append(f"file '{png_p.resolve().as_posix()}'")
         concat_lines.append("duration 1.0")
         s_t0, s_t1 = float(slot_i), float(slot_i + 1)
         for d0, d1, lyr_p, tail_p in parsed_diags:
             if d0 <= movie_t <= d1:
-                remapped_events.append(f"{lyr_p},{ass_ts(s_t0)},{ass_ts(s_t1)},{tail_p}")
+                ev_line = f"{lyr_p},{ass_ts(s_t0)},{ass_ts(s_t1)},{tail_p}"
+                remapped_events.append(ev_line)
+                clean_hud_events.append(ev_line)
 
-        # Top-left crisp Shot & Timestamp Badge for storyboard review!
+        # Top-left crisp Shot & Timestamp Badge for storyboard sheet review!
         shot_idx = slot_i // 3
         rec = triptych_records[shot_idx]
         col_tag = ["START", "MID", "END"][slot_i % 3]
@@ -265,6 +268,8 @@ def run_storyboard_triptych_gate(
     concat_txt.write_text("\n".join(concat_lines) + "\n", encoding="utf-8")
     gate_ass = gate_dir / "remapped_gate.ass"
     gate_ass.write_text("\n".join(style_prefix + remapped_events) + "\n", encoding="utf-8-sig")
+    clean_ass = gate_dir / "remapped_clean_hud.ass"
+    clean_ass.write_text("\n".join(style_prefix + clean_hud_events) + "\n", encoding="utf-8-sig")
 
     proc_burn = subprocess.run(
         [
@@ -290,6 +295,43 @@ def run_storyboard_triptych_gate(
     )
     if proc_burn.returncode != 0:
         raise RuntimeError(f"Storyboard Gate HUD burn failed: {proc_burn.stderr[-800:]}")
+
+    # Publish clean diegetic-HUD [Start | Mid | End] frames directly into `shots/` for Web Studio Storyboard!
+    clean_dir = gate_dir / "web_board_frames"
+    clean_dir.mkdir(parents=True, exist_ok=True)
+    proc_clean = subprocess.run(
+        [
+            str(ffmpeg_exe),
+            "-y",
+            "-f",
+            "concat",
+            "-safe",
+            "0",
+            "-i",
+            str(concat_txt.resolve()),
+            "-vf",
+            "fps=1,ass=remapped_clean_hud.ass",
+            "-frames:v",
+            str(len(sample_timestamps_sec)),
+            str((clean_dir / "web_%04d.png").resolve()),
+        ],
+        cwd=str(gate_dir.resolve()),
+        capture_output=True,
+        text=True,
+        timeout=120,
+        check=False,
+    )
+    shots_out_dir = build_dir / "shots"
+    shots_out_dir.mkdir(parents=True, exist_ok=True)
+    web_pngs = sorted(clean_dir.glob("web_*.png")) if proc_clean.returncode == 0 else sorted(hud_frames_dir.glob("hud_*.png"))
+    for s_idx_b, rec_b in enumerate(triptych_records):
+        sid_b = rec_b["shot_id"]
+        base_k = s_idx_b * 3
+        if base_k + 2 < len(web_pngs):
+            shutil.copy2(web_pngs[base_k], shots_out_dir / f"{sid_b}_board_start.png")
+            shutil.copy2(web_pngs[base_k + 1], shots_out_dir / f"{sid_b}_board_mid.png")
+            shutil.copy2(web_pngs[base_k + 1], shots_out_dir / f"{sid_b}_board.png")
+            shutil.copy2(web_pngs[base_k + 2], shots_out_dir / f"{sid_b}_board_end.png")
 
     # 3. Assemble `3 x rows_per_sheet` Storyboard Triptych Sheets (`[Start | Mid | End]` per row)!
     hud_pngs = sorted(hud_frames_dir.glob("hud_*.png"))

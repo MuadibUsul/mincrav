@@ -11,6 +11,20 @@
   let activeMasterLang = 'zh';
 
   const PRESETS = {
+    boss_cat_2d: {
+      title: '橘猫老大的午后廊台 · 2.5D 水彩短片',
+      prompt: '阳光明媚的吉卜力水彩木廊台上，胖橘猫老大叉腰训话质问谁没带烤鱼，随后亮出铁爪挥击，看到美味烤鱼后瞬间眼冒爱心大快朵颐。',
+      duration: '240',
+      char: 'boss_orange_cat',
+      env: 'ghibli_veranda_stage',
+    },
+    shonen_duel_2d: {
+      title: '疾风一闪 · 三渲二剑戟对决',
+      prompt: '暮色竹林神社前落叶静止，少年剑客影刃按刀蓄势，眼神特写微凝后化作残影疾冲拔刀一闪，收刀入鞘。',
+      duration: '240',
+      char: 'shonen_swordsman_vrm',
+      env: 'anime_shrine_forest_01',
+    },
     red_door: {
       title: 'The Red Door (红门)',
       prompt: '雨夜森林与木屋，镜头推近；小探险家走向木屋停步回头，随后看到门缝渗出红光，犹豫伸手推开红门，红光暴涨切黑。',
@@ -75,71 +89,104 @@
     notify._timer = setTimeout(() => { t.hidden = true; }, 3200);
   }
 
-  let previousViewBeforeSettings = { mode: 'v1', tab: 'project' };
+  let previousViewBeforeSettings = { tab: 'project' };
   let currentV1Tab = 'project';
+  let currentDeckView = 'script';
+  let hasInitialAgentSynced = false;
 
-  function switchWorkspaceMode(mode) {
-    const isV1 = mode === 'v1';
-    q('vasStudioShell').hidden = !isV1;
-    q('classicShell').hidden = isV1;
-    q('modeBtnV1').classList.toggle('is-active', isV1);
-    q('modeBtnClassic').classList.toggle('is-active', !isV1);
-    if (isV1) refreshV1All();
+  function syncBodyScrollClass() {
+    const shouldScroll = currentV1Tab !== 'project';
+    document.body.classList.toggle('is-scrollable-pane', shouldScroll);
   }
 
   function switchV1Subtab(tab) {
+    if (tab === 'telemetry') tab = 'settings';
     if (tab !== 'settings') {
-      previousViewBeforeSettings = { mode: 'v1', tab };
+      previousViewBeforeSettings = { tab };
     }
     currentV1Tab = tab;
-    for (const key of ['project', 'assets', 'telemetry', 'settings']) {
+    for (const key of ['hub', 'project', 'casting', 'assets', 'settings']) {
       const pane = q(`vasPane_${key}`);
       const btn = q(`vasTab_${key}`);
       if (pane) pane.hidden = key !== tab;
       if (btn) btn.classList.toggle('is-active', key === tab);
     }
-    q('openSettingsBtn')?.classList.toggle('is-active-settings', tab === 'settings' && !q('vasStudioShell').hidden);
-    if (tab === 'assets') loadAssetBrowser();
-    if (tab === 'telemetry') loadTelemetry();
+    syncBodyScrollClass();
+    if (tab === 'hub') window.VASHubLibrary?.loadProjectsHub?.();
+    if (tab === 'casting') window.VASHubLibrary?.loadVoiceCastingBoard?.();
+    if (tab === 'assets') {
+      loadAssetBrowser();
+      window.VASHubLibrary?.loadUniversalAudioLibrary?.();
+      window.VASHubLibrary?.load2DSourceArtLibrary?.();
+    }
+    if (tab === 'settings') loadTelemetry();
+    if (tab === 'project' && currentDeckView === 'canvas' && window.VASInfiniteCanvas) {
+      setTimeout(() => window.VASInfiniteCanvas.fitToScreen(), 40);
+    }
   }
 
   window.__openDedicatedSettingsPage = () => {
-    const wasClassic = !q('classicShell').hidden;
-    if (wasClassic) {
-      previousViewBeforeSettings = { mode: 'classic', tab: currentV1Tab };
-      q('vasStudioShell').hidden = false;
-      q('classicShell').hidden = true;
-      q('modeBtnV1').classList.add('is-active');
-      q('modeBtnClassic').classList.remove('is-active');
-    } else if (currentV1Tab !== 'settings') {
-      previousViewBeforeSettings = { mode: 'v1', tab: currentV1Tab };
-    }
     switchV1Subtab('settings');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   function setDeckView(view) {
+    currentDeckView = view;
+    const isScript = view === 'script';
     const isCanvas = view === 'canvas';
+    const isTable = view === 'table';
     const isCards = view === 'cards';
     const isYaml = view === 'yaml';
+    if (q('vasScriptDeck')) q('vasScriptDeck').hidden = !isScript;
     if (q('vasCanvasDeck')) q('vasCanvasDeck').hidden = !isCanvas;
-    q('vasCardsDeck').hidden = !isCards;
-    q('vasYamlDeck').hidden = !isYaml;
+    if (q('vasTableDeck')) q('vasTableDeck').hidden = !isTable;
+    if (q('vasCardsDeck')) q('vasCardsDeck').hidden = !isCards;
+    if (q('vasYamlDeck')) q('vasYamlDeck').hidden = !isYaml;
+    q('vasViewScriptBtn')?.classList.toggle('is-active', isScript);
     q('vasViewCanvasBtn')?.classList.toggle('is-active', isCanvas);
-    q('vasViewCardsBtn').classList.toggle('is-active', isCards);
-    q('vasViewYamlBtn').classList.toggle('is-active', isYaml);
-    if (isCanvas && window.VASInfiniteCanvas && activeProject) {
-      window.VASInfiniteCanvas.loadProject(activeProject.project_id);
+    q('vasViewTableBtn')?.classList.toggle('is-active', isTable);
+    q('vasViewYamlBtn')?.classList.toggle('is-active', isYaml);
+    if (isScript) {
+      renderLaperScriptFlow();
+    } else if (isCanvas && window.VASInfiniteCanvas && activeProject) {
+      window.VASInfiniteCanvas.loadProject(activeProject.project_id).then(() => {
+        if (activeSceneFilter && activeSceneFilter !== 'ALL') {
+          window.VASInfiniteCanvas.focusSceneLane(activeSceneFilter);
+        }
+      });
+    } else if (isTable) {
+      renderLaperTable();
+    }
+  }
+
+  async function syncAgentDiskProjects(showNotice = true) {
+    try {
+      const res = await v1Api('/v1/agent/sync-disk', { method: 'POST' });
+      if (showNotice) {
+        notify(`已同步磁盘工程 ${res.synced_count || 0} 个（Codex / Claude / Antigravity / CLI 共享可见）`);
+      }
+      await refreshV1All();
+    } catch (err) {
+      if (showNotice) notify(`磁盘同步失败：${err.message}`);
     }
   }
 
   async function refreshV1All() {
     try {
+      if (!hasInitialAgentSynced) {
+        hasInitialAgentSynced = true;
+        try { await v1Api('/v1/agent/sync-disk', { method: 'POST' }); } catch (_) { /* ignore */ }
+      }
       const res = await v1Api('/v1/projects');
       v1Projects = res.items || [];
       renderProjectSelect();
+      const urlPid = new URLSearchParams(window.location.search).get('project');
       if (!activeProject && v1Projects.length) {
-        const preferred = v1Projects.find(p => p.project_id === 'the_red_door_30s') || v1Projects[0];
+        const preferred =
+          (urlPid && v1Projects.find(p => p.project_id === urlPid)) ||
+          v1Projects.find(p => p.project_id === 'legend_of_herobrine_90s') ||
+          v1Projects.find(p => p.project_id === 'the_red_door_30s') ||
+          v1Projects[0];
         await selectProject(preferred.project_id);
       } else if (activeProject) {
         await selectProject(activeProject.project_id);
@@ -210,14 +257,646 @@
       if (window.VASInfiniteCanvas) {
         await window.VASInfiniteCanvas.loadProject(projectId);
       }
+      renderSceneOutline();
+      renderLaperScriptFlow();
+      renderLaperTable();
+      renderTimelineStrip();
     } else {
       activeVsdl = null;
       q('vasYamlEditor').value = '';
       renderEmptyProjectState();
+      renderSceneOutline();
+      renderLaperScriptFlow();
+      renderLaperTable();
+      renderTimelineStrip();
     }
 
     await loadRevisions(projectId);
     updateMediaPlayers();
+    updateSmartTopbarActions();
+  }
+
+  function updateSmartTopbarActions() {
+    const monBtn = q('vasToggleMonitorBtn');
+    const renBtn = q('vasOpenRenderMenuBtn');
+    if (!activeProject) return;
+    const hasMedia = Boolean(
+      activeProject.has_film_mp4 || activeProject.has_preview_mp4 ||
+      activeProject.has_film_zh_mp4 || activeProject.has_preview_zh_mp4
+    );
+    if (monBtn) {
+      monBtn.textContent = hasMedia ? '▶ 播放成片' : '▶ 监视器';
+    }
+    if (renBtn && activeVsdl?.shots?.length) {
+      const total = activeVsdl.shots.length;
+      const hits = activeVsdl.shots.filter(s => activeForecast[s.id] === 'CACHE_HIT').length;
+      const dirty = total - hits;
+      if (hasMedia && dirty === 0) {
+        renBtn.textContent = '✦ 导出与重混 ▾';
+      } else if (hasMedia && dirty > 0) {
+        renBtn.textContent = `✦ 增量更新 (${dirty}镜) ▾`;
+      } else {
+        renBtn.textContent = '✦ 渲染与导出 ▾';
+      }
+    }
+  }
+
+  function renderSceneOutline() {
+    const titleEl = q('lpProjectTitleLbl');
+    const castEl = q('lpCastStrip');
+    const cacheEl = q('lpShotCacheSummary');
+    const listEl = q('lpSceneOutlineList');
+    if (!listEl) return;
+
+    if (!activeProject || !activeVsdl || !Array.isArray(activeVsdl.shots) || !activeVsdl.shots.length) {
+      if (titleEl) titleEl.textContent = activeProject?.title || '未创建影片';
+      if (castEl) castEl.innerHTML = '';
+      if (cacheEl) cacheEl.textContent = '0 镜';
+      listEl.innerHTML = '<div class="muted" style="padding:.6rem;font-size:.76rem">点击顶部「＋ 新建影片」开始创作</div>';
+      return;
+    }
+
+    const fps = activeVsdl.film?.fps || 24;
+    const totalDur = ((activeVsdl.film?.duration_frames || 0) / fps).toFixed(0);
+    if (titleEl) titleEl.textContent = activeProject.title || activeVsdl.film?.title || activeProject.project_id;
+
+    // Collect distinct speakers + character/environment assets for consistency anchor strip
+    const speakers = [];
+    activeVsdl.shots.forEach(s => {
+      const sp = s.dialogue?.speaker?.trim();
+      if (sp && !speakers.includes(sp)) speakers.push(sp);
+    });
+    const charAssets = (activeVsdl.assets || []).filter(a => a.type === 'character');
+    const envAssets = (activeVsdl.assets || []).filter(a => a.type === 'environment');
+    if (castEl) {
+      const pills = [];
+      if (speakers.length) {
+        speakers.slice(0, 4).forEach(sp => pills.push(`<span class="lp-entity-chip is-cast" title="已锁定角色声纹">🎙 ${esc(sp)}</span>`));
+      } else {
+        charAssets.slice(0, 3).forEach(c => pills.push(`<span class="lp-entity-chip is-cast">🎭 ${esc(c.id)}</span>`));
+      }
+      if (envAssets.length) {
+        pills.push(`<span class="lp-entity-chip is-env" title="主舞台场景">🌲 ${esc(envAssets[0].id)}</span>`);
+      }
+      castEl.innerHTML = pills.join('');
+    }
+
+    const hitCount = activeVsdl.shots.filter(s => activeForecast[s.id] === 'CACHE_HIT').length;
+    if (cacheEl) cacheEl.textContent = `${activeVsdl.shots.length} 镜 · ${totalDur}s`;
+
+    // Build ordered scene buckets from `activeVsdl.scenes` or `shot.scene_id`
+    const sceneMap = new Map();
+    (activeVsdl.scenes || []).forEach(sc => {
+      sceneMap.set(sc.scene_id, { scene_id: sc.scene_id, title: sc.title || sc.scene_id, summary: sc.summary || '', shots: [] });
+    });
+    activeVsdl.shots.forEach(s => {
+      const sid = s.scene_id || 'scene_01';
+      if (!sceneMap.has(sid)) {
+        sceneMap.set(sid, { scene_id: sid, title: sid, summary: '', shots: [] });
+      }
+      sceneMap.get(sid).shots.push(s);
+    });
+    const scenes = [...sceneMap.values()].filter(sc => sc.shots.length > 0);
+    if (activeSceneFilter !== 'ALL' && !scenes.some(sc => sc.scene_id === activeSceneFilter)) {
+      activeSceneFilter = 'ALL';
+    }
+
+    const itemsHtml = [
+      `<button type="button" class="lp-scene-item ${activeSceneFilter === 'ALL' ? 'is-active' : ''}" data-sc="ALL">
+        <span class="lp-sc-idx">ALL</span>
+        <span class="lp-sc-name">全部场次总览</span>
+        <span class="lp-sc-cnt">${activeVsdl.shots.length}镜</span>
+      </button>`,
+      ...scenes.map((sc, idx) => {
+        const scDur = sc.shots.reduce((acc, s) => acc + ((s.range[1] - s.range[0]) / fps), 0).toFixed(0);
+        const cleanTitle = sc.title.replace(/^第[一二三四五六七八九十\d]+[场幕][\s·：:]*/g, '');
+        return `
+          <button type="button" class="lp-scene-item ${activeSceneFilter === sc.scene_id ? 'is-active' : ''}" data-sc="${esc(sc.scene_id)}" title="${esc(sc.title)}">
+            <span class="lp-sc-idx">${String(idx + 1).padStart(2, '0')}</span>
+            <span class="lp-sc-name">${esc(cleanTitle || sc.title)}</span>
+            <span class="lp-sc-cnt">${sc.shots.length}镜 · ${scDur}s</span>
+          </button>
+        `;
+      }),
+    ];
+    listEl.innerHTML = itemsHtml.join('');
+
+    listEl.querySelectorAll('[data-sc]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const sid = btn.dataset.sc;
+        activeSceneFilter = sid;
+        listEl.querySelectorAll('.lp-scene-item').forEach(b => b.classList.toggle('is-active', b.dataset.sc === sid));
+        if (currentDeckView === 'script') {
+          if (sid === 'ALL') {
+            q('vasScriptDeck')?.scrollTo({ top: 0, behavior: 'smooth' });
+          } else {
+            document.getElementById(`lpSceneSec_${sid}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+          document.querySelectorAll('.lp-scene-block').forEach(sec => {
+            sec.classList.toggle('is-focused-scene', sid !== 'ALL' && sec.dataset.sceneId === sid);
+          });
+        } else if (currentDeckView === 'canvas') {
+          window.VASInfiniteCanvas?.focusSceneLane(sid);
+        } else if (currentDeckView === 'table') {
+          renderLaperTable();
+        }
+      });
+    });
+  }
+
+  function renderLaperScriptFlow() {
+    const wrap = q('lpScriptFlowWrap');
+    if (!wrap) return;
+    if (!activeProject || !activeVsdl || !Array.isArray(activeVsdl.shots) || !activeVsdl.shots.length) {
+      wrap.innerHTML = `
+        <div class="lp-empty-hero">
+          <h3>从一段故事构想开始创作</h3>
+          <p class="muted">系统会自动将剧本拆解为场次与关键分镜，锁定角色模型与豆包 3.0 声纹。</p>
+          <button type="button" class="button button-primary" id="lpEmptyNewFilmBtn">＋ 创建第一支影片</button>
+        </div>
+      `;
+      q('lpEmptyNewFilmBtn')?.addEventListener('click', () => openBriefDialog(true));
+      return;
+    }
+
+    const fps = activeVsdl.film?.fps || 24;
+    const totalSec = ((activeVsdl.film?.duration_frames || 0) / fps).toFixed(1);
+    const graphNodes = window.VASInfiniteCanvas?.getGraph()?.nodes || [];
+    const shotMetaMap = {};
+    graphNodes.forEach(n => {
+      if (n.kind === 'shot' && n.shot_id) shotMetaMap[n.shot_id] = n;
+    });
+
+    const hasMedia = Boolean(
+      activeProject.has_film_mp4 || activeProject.has_preview_mp4 ||
+      activeProject.has_film_zh_mp4 || activeProject.has_preview_zh_mp4
+    );
+    const logline = activeProject.brief?.prompt || activeVsdl.film?.title || '';
+
+    // Group shots cleanly by Scene (Screenplay as Single Source of Truth)
+    const sceneMap = new Map();
+    (activeVsdl.scenes || []).forEach(sc => {
+      sceneMap.set(sc.scene_id, { scene_id: sc.scene_id, title: sc.title || sc.scene_id, summary: sc.summary || '', shots: [] });
+    });
+    activeVsdl.shots.forEach((s, globalIdx) => {
+      const sid = s.scene_id || 'scene_01';
+      if (!sceneMap.has(sid)) {
+        sceneMap.set(sid, { scene_id: sid, title: `场次 · ${sid}`, summary: '', shots: [] });
+      }
+      sceneMap.get(sid).shots.push({ shot: s, globalIdx });
+    });
+    const scenes = [...sceneMap.values()].filter(sc => sc.shots.length > 0);
+
+    const is2dProject = (activeVsdl.assets || []).some(a =>
+      a.rig_profile === 'npr_biped_v1' || /npr|25d|ghibli|vrm|anime/i.test(`${a.id || ''} ${a.uri || ''}`)
+    );
+    const pipeTag = is2dProject
+      ? '<span class="lp-pipe-badge is-2d">🎨 2D / 2.5D 手绘三渲二管线</span>'
+      : '<span class="lp-pipe-badge is-3d">🧊 3D 体素电影管线</span>';
+
+    const anyTriptych = Object.values(shotMetaMap).some(m => m.has_triptych);
+    const activeGlobalPhase = window.__lpGlobalPhase || 'mid';
+    const phaseBarHtml = anyTriptych ? `
+      <div class="lp-phase-global-bar" role="group" aria-label="全片三联帧切换">
+        <button type="button" class="lp-gphase-btn ${activeGlobalPhase === 'start' ? 'is-active' : ''}" data-gphase="start">首帧 Start</button>
+        <button type="button" class="lp-gphase-btn ${activeGlobalPhase === 'mid' ? 'is-active' : ''}" data-gphase="mid">中帧 Mid</button>
+        <button type="button" class="lp-gphase-btn ${activeGlobalPhase === 'end' ? 'is-active' : ''}" data-gphase="end">尾帧 End</button>
+      </div>
+    ` : '';
+
+    const headerHtml = `
+      <header class="lp-script-banner">
+        <div class="lp-script-banner-main">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+            ${pipeTag}
+            <span class="lp-stage-pill">${scenes.length} 场 · ${activeVsdl.shots.length} 镜 · ${totalSec}s</span>
+            ${hasMedia ? '<span class="vas-badge vas-badge-hit">✓ 已生成成片</span>' : (anyTriptych ? '<span class="vas-badge vas-badge-hit">✓ 1080p 三联故事板已就绪</span>' : '<span class="vas-badge vas-badge-miss">分镜就绪 · 待渲染成片</span>')}
+          </div>
+          <h2>${esc(activeProject.title || activeVsdl.film?.title)}</h2>
+          <p class="lp-logline">${esc(logline)}</p>
+        </div>
+        <div class="lp-script-banner-actions">
+          ${phaseBarHtml}
+          ${hasMedia ? `<button type="button" class="button button-primary button-small" id="lpHeroPlayBtn">▶ 观看全片 (${totalSec}s)</button>` : ''}
+          <button type="button" class="button button-quiet button-small" id="lpHeroVoiceCastBtn">🎙 角色配音绑定</button>
+          <button type="button" class="button button-quiet button-small" id="lpHeroEditBriefBtn">✎ 修改剧本大纲</button>
+        </div>
+      </header>
+    `;
+
+    const scenesHtml = scenes.map((sc, scIdx) => {
+      const scDur = sc.shots.reduce((acc, item) => acc + ((item.shot.range[1] - item.shot.range[0]) / fps), 0).toFixed(1);
+      const envRef = sc.shots[0]?.shot?.environment || '';
+      const lastShotId = sc.shots[sc.shots.length - 1]?.shot?.id || '';
+
+      const cardsHtml = sc.shots.map(({ shot: s, globalIdx }) => {
+        const meta = shotMetaMap[s.id] || {};
+        const startSec = (s.range?.[0] || 0) / fps;
+        const durSec = (((s.range?.[1] || 48) - (s.range?.[0] || 0)) / fps).toFixed(1);
+        const tc = (meta.timecode || formatSmpte(startSec, fps)).split('–')[0].trim();
+        const cont = meta.continuity || {};
+        const contCls = cont.status === 'warn' ? 'is-warn' : (cont.status === 'fx' ? 'is-fx' : 'is-ok');
+        const fov = Math.round(s.camera?.focal_length_mm ?? 35);
+        const contLabel = cont.label || `${s.camera?.rig?.shot_scale || 'MS'} · ${fov}mm`;
+        const tri = meta.triptych_urls || null;
+        const thumbUrl = (tri && tri[activeGlobalPhase]) || meta.thumbnail_url || meta.thumb_url || `/v1/projects/${encodeURIComponent(activeProject.project_id)}/shots/${encodeURIComponent(s.id)}/thumbnail`;
+        const prebuiltVoice = meta.prebuilt_voice_url || '';
+        const dlg = s.dialogue;
+        const cleanDlg = dlg?.text ? dlg.text.replace(/\[[^\]]+\]\s*/g, '') : '';
+        const actClip = s.characters?.[0]?.actions?.[0]?.clip || 'idle';
+        const exprKfs = (s.characters?.[0]?.expression_keyframes || []).map(x => x[1]).filter(Boolean);
+        const celVfx = (s.events || []).filter(e => e.kind === 'cel_vfx').map(e => e.params?.effect).filter(Boolean);
+        const fxBadges = [
+          ...(exprKfs.length ? [`<span class="lp-2d-chip">😊 表情: ${esc(exprKfs.join('→'))}</span>`] : []),
+          ...(celVfx.length ? [`<span class="lp-2d-chip is-vfx">💥 2D特效: ${esc(celVfx.join(', '))}</span>`] : []),
+        ].join('');
+        const triPillsHtml = tri ? `
+          <div class="lp-tri-pills" title="切换本镜首帧 / 中帧 / 尾帧 1080p 故事板">
+            <button type="button" class="lp-tri-btn ${activeGlobalPhase === 'start' ? 'is-active' : ''}" data-phase="start" data-url="${esc(tri.start)}">首</button>
+            <button type="button" class="lp-tri-btn ${activeGlobalPhase === 'mid' ? 'is-active' : ''}" data-phase="mid" data-url="${esc(tri.mid)}">中</button>
+            <button type="button" class="lp-tri-btn ${activeGlobalPhase === 'end' ? 'is-active' : ''}" data-phase="end" data-url="${esc(tri.end)}">尾</button>
+          </div>
+        ` : '';
+
+        return `
+          <article class="lp-shot-card" data-shot-id="${esc(s.id)}" data-start="${startSec.toFixed(3)}">
+            <div class="lp-shot-media js-lp-inspect" data-shot="${esc(s.id)}">
+              <img src="${esc(thumbUrl)}" alt="${esc(s.id)}" loading="lazy" onerror="this.style.opacity='0.2'">
+              <div class="lp-shot-top">
+                <span class="lp-shot-num">#${String(globalIdx + 1).padStart(2, '0')} · ${esc(tc)}</span>
+                <span class="sp-cont-chip ${contCls}">${esc(contLabel)}</span>
+              </div>
+              ${triPillsHtml}
+              <span class="lp-shot-dur">${durSec}s</span>
+              <div class="lp-shot-hover">
+                <button type="button" class="ic-hover-btn js-lp-play" data-sec="${startSec.toFixed(3)}">▶ 播放本镜</button>
+                <button type="button" class="ic-hover-btn js-lp-sketch" data-shot="${esc(s.id)}">⚡ 刷新画面</button>
+              </div>
+            </div>
+            <div class="lp-shot-content js-lp-inspect" data-shot="${esc(s.id)}">
+              ${fxBadges ? `<div style="display:flex;gap:4px;flex-wrap:wrap;margin-bottom:2px">${fxBadges}</div>` : ''}
+              ${dlg
+                ? `<div class="lp-shot-speaker"><strong>${esc(dlg.speaker)}</strong><span>${esc(dlg.emotion || 'neutral')}</span></div>
+                   <p class="lp-shot-line">「${esc(cleanDlg || dlg.text)}」</p>`
+                : `<div class="lp-shot-speaker"><span class="muted">动作镜头 · ${esc(actClip)}</span></div>
+                   <p class="lp-shot-line is-silent">（无台词 · 环境与角色肢体叙事）</p>`
+              }
+            </div>
+            <div class="lp-shot-foot">
+              ${dlg ? `<button type="button" class="lp-foot-btn js-lp-tts" data-prebuilt="${esc(prebuiltVoice)}" data-spk="${esc(dlg.speaker)}" data-emo="${esc(dlg.emotion || 'determined')}" data-txt="${esc(dlg.text)}">🎧 试听配音</button>` : `<span class="lp-foot-muted">🎥 ${fov}mm</span>`}
+              <button type="button" class="lp-foot-btn is-edit js-lp-inspect" data-shot="${esc(s.id)}">✎ 调整台词与机位</button>
+            </div>
+            <audio class="js-lp-audio" controls style="width:100%;height:26px;padding:0 8px 4px" hidden></audio>
+          </article>
+        `;
+      }).join('');
+
+      return `
+        <section id="lpSceneSec_${esc(sc.scene_id)}" class="lp-scene-block" data-scene-id="${esc(sc.scene_id)}">
+          <div class="lp-scene-head">
+            <div>
+              <div style="display:flex;align-items:center;gap:8px">
+                <span class="lp-scene-tag">SCENE ${String(scIdx + 1).padStart(2, '0')}</span>
+                <h3>${esc(sc.title)}</h3>
+                <span class="lp-scene-meta">${esc(envRef)} · ${sc.shots.length} 镜 · ${scDur}s</span>
+              </div>
+              ${sc.summary ? `<p class="lp-scene-beat">${esc(sc.summary)}</p>` : ''}
+            </div>
+            <button type="button" class="button button-quiet button-small js-lp-add-shot" data-after="${esc(lastShotId)}">＋ 本场加镜</button>
+          </div>
+          <div class="lp-shot-grid">${cardsHtml}</div>
+        </section>
+      `;
+    }).join('');
+
+    wrap.innerHTML = headerHtml + scenesHtml;
+
+    q('lpHeroPlayBtn')?.addEventListener('click', () => window.__vasBridge?.seekMonitorToSec(0));
+    q('lpHeroVoiceCastBtn')?.addEventListener('click', () => switchV1Subtab('casting'));
+    q('lpHeroEditBriefBtn')?.addEventListener('click', () => openBriefDialog(false));
+
+    wrap.querySelectorAll('.js-lp-play').forEach(btn => {
+      btn.addEventListener('click', ev => {
+        ev.stopPropagation();
+        window.__vasBridge?.seekMonitorToSec(parseFloat(btn.dataset.sec || '0'));
+      });
+    });
+
+    wrap.querySelectorAll('.js-lp-inspect').forEach(el => {
+      el.addEventListener('click', () => {
+        const shotId = el.dataset.shot;
+        wrap.querySelectorAll('.lp-shot-card').forEach(c => c.classList.toggle('is-selected', c.dataset.shotId === shotId));
+        window.VASInfiniteCanvas?.focusShotNode(shotId);
+      });
+    });
+
+    wrap.querySelectorAll('.lp-gphase-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        window.__lpGlobalPhase = btn.dataset.gphase || 'mid';
+        renderLaperScriptFlow();
+      });
+    });
+
+    wrap.querySelectorAll('.lp-tri-btn').forEach(btn => {
+      btn.addEventListener('click', ev => {
+        ev.stopPropagation();
+        const card = btn.closest('.lp-shot-card');
+        const img = card?.querySelector('.lp-shot-media img');
+        if (img && btn.dataset.url) {
+          img.src = btn.dataset.url;
+          img.style.opacity = '1';
+        }
+        card?.querySelectorAll('.lp-tri-btn').forEach(b => b.classList.toggle('is-active', b === btn));
+      });
+    });
+
+    wrap.querySelectorAll('.js-lp-tts').forEach(btn => {
+      btn.addEventListener('click', async ev => {
+        ev.stopPropagation();
+        const card = btn.closest('.lp-shot-card');
+        const aud = card?.querySelector('.js-lp-audio');
+        if (btn.dataset.prebuilt && aud) {
+          aud.src = btn.dataset.prebuilt;
+          aud.hidden = false;
+          aud.play().catch(() => {});
+          notify('✓ 正在播放本镜专属渲染音轨');
+          return;
+        }
+        if (window.VASInfiniteCanvas?.auditionVoiceLine) {
+          await window.VASInfiniteCanvas.auditionVoiceLine(btn.dataset.spk, btn.dataset.txt, btn.dataset.emo, '', btn, aud);
+        }
+      });
+    });
+
+    wrap.querySelectorAll('.js-lp-sketch').forEach(btn => {
+      btn.addEventListener('click', async ev => {
+        ev.stopPropagation();
+        const shotId = btn.dataset.shot;
+        const card = btn.closest('.lp-shot-card');
+        const orig = btn.textContent;
+        btn.disabled = true;
+        btn.textContent = '渲染中…';
+        try {
+          const res = await v1Api(`/v1/projects/${encodeURIComponent(activeProject.project_id)}/shots/${encodeURIComponent(shotId)}/render-frame`, {
+            method: 'POST',
+          });
+          const img = card?.querySelector('img');
+          if (img && res.thumbnail_url) {
+            img.src = `${res.thumbnail_url}?t=${Date.now()}`;
+            img.style.opacity = '1';
+          }
+          notify(`已刷新 ${shotId} 画面帧`);
+        } catch (err) {
+          notify(`单帧渲染失败：${err.message}`);
+        } finally {
+          btn.disabled = false;
+          btn.textContent = orig;
+        }
+      });
+    });
+
+    wrap.querySelectorAll('.js-lp-add-shot').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const afterId = btn.dataset.after;
+        if (!afterId) return;
+        await window.VASInfiniteCanvas?.mutateCanvas('insert_shot_after', { shot_id: afterId });
+      });
+    });
+  }
+
+  function openBriefDialog(isNewFilm = false) {
+    const dlg = q('vasBriefDialog');
+    if (!dlg) return;
+    q('vasCreateNewCheck').checked = Boolean(isNewFilm);
+    if (isNewFilm) {
+      q('lpBriefDialogHeading').textContent = '创建新影片工程';
+      q('vasTitleInput').value = `未命名短片 ${v1Projects.length + 1}`;
+    } else {
+      q('lpBriefDialogHeading').textContent = `编辑影片立项 · ${activeProject?.title || ''}`;
+    }
+    dlg.showModal();
+  }
+
+  function formatSmpte(seconds, fps = 24) {
+    const safe = Math.max(0, Number(seconds) || 0);
+    const totalFrames = Math.floor(safe * fps);
+    const ff = totalFrames % fps;
+    const totalSecs = Math.floor(totalFrames / fps);
+    const ss = totalSecs % 60;
+    const mm = Math.floor(totalSecs / 60);
+    return `${String(mm).padStart(2, '0')}:${String(ss).padStart(2, '0')}:${String(ff).padStart(2, '0')}`;
+  }
+
+  function renderTimelineStrip() {
+    const strip = q('vasTimelineStrip');
+    if (!strip) return;
+    if (!activeVsdl || !Array.isArray(activeVsdl.shots) || !activeVsdl.shots.length) {
+      strip.innerHTML = '';
+      if (q('vasActivePlayingShotLbl')) q('vasActivePlayingShotLbl').textContent = '—';
+      return;
+    }
+    const fps = activeVsdl.film?.fps || 24;
+    strip.innerHTML = activeVsdl.shots.map((s, idx) => {
+      const lenF = Math.max(12, (s.range?.[1] || 48) - (s.range?.[0] || 0));
+      const startSec = (s.range?.[0] || 0) / fps;
+      const endSec = (s.range?.[1] || 48) / fps;
+      const isHit = activeForecast[s.id] === 'CACHE_HIT';
+      const spk = s.dialogue?.speaker ? ` · ${s.dialogue.speaker}` : '';
+      return `<button type="button" class="sp-tl-seg ${isHit ? '' : 'is-miss'}" style="flex:${lenF} 1 0%" data-shot="${esc(s.id)}" data-start="${startSec.toFixed(3)}" data-end="${endSec.toFixed(3)}" title="#${String(idx + 1).padStart(2, '0')} ${esc(s.id)} (${formatSmpte(startSec, fps)})${esc(spk)}"></button>`;
+    }).join('');
+    strip.querySelectorAll('.sp-tl-seg').forEach(seg => {
+      seg.addEventListener('click', () => {
+        const sec = parseFloat(seg.dataset.start || '0');
+        window.__vasBridge?.seekMonitorToSec(sec);
+        window.VASInfiniteCanvas?.focusShotNode(seg.dataset.shot);
+      });
+    });
+  }
+
+  function renderLaperTable() {
+    const wrap = q('vasLaperTableWrap');
+    const badge = q('vasTableStatsBadge');
+    if (!wrap) return;
+    if (!activeProject || !activeVsdl || !Array.isArray(activeVsdl.shots) || !activeVsdl.shots.length) {
+      if (badge) badge.textContent = '0 镜';
+      wrap.innerHTML = '<div style="padding:2rem;text-align:center" class="muted">当前工程暂无镜头，请先在底部导演舱生成或切换工程。</div>';
+      return;
+    }
+    const fps = activeVsdl.film?.fps || 24;
+    const graphNodes = window.VASInfiniteCanvas?.getGraph()?.nodes || [];
+    const shotMetaMap = {};
+    graphNodes.forEach(n => {
+      if (n.kind === 'shot' && n.shot_id) shotMetaMap[n.shot_id] = n;
+    });
+
+    const hitCount = activeVsdl.shots.filter(s => activeForecast[s.id] === 'CACHE_HIT').length;
+    if (badge) badge.textContent = `全片 ${activeVsdl.shots.length} 镜 · 缓存命中 ${hitCount}/${activeVsdl.shots.length}`;
+
+      const sourceShots = activeSceneFilter && activeSceneFilter !== 'ALL'
+        ? activeVsdl.shots.filter(s => (s.scene_id || 'scene_01') === activeSceneFilter)
+        : activeVsdl.shots;
+
+      const rowsHtml = sourceShots.map((s) => {
+      const idx = activeVsdl.shots.indexOf(s);
+      const meta = shotMetaMap[s.id] || {};
+      const startSec = (s.range?.[0] || 0) / fps;
+      const durSec = (((s.range?.[1] || 48) - (s.range?.[0] || 0)) / fps).toFixed(1);
+      const tc = meta.timecode || formatSmpte(startSec, fps);
+      const cont = meta.continuity || {};
+      const contStatus = cont.status || 'ok';
+      const contCls = contStatus === 'warn' ? 'is-warn' : (contStatus === 'fx' ? 'is-fx' : 'is-ok');
+      const rigScale = s.camera?.rig?.shot_scale || 'MS';
+      const axisSide = s.camera?.rig?.axis_side || 'right';
+      const fov = Math.round(s.camera?.focal_length_mm ?? 35);
+      const contLabel = cont.label || `${rigScale} · ${fov}mm · ${axisSide}轴`;
+      const isHit = activeForecast[s.id] === 'CACHE_HIT';
+      const thumbUrl = meta.thumbnail_url || meta.board_url || `/v1/projects/${encodeURIComponent(activeProject.project_id)}/shots/${encodeURIComponent(s.id)}/thumbnail`;
+      const speaker = s.dialogue?.speaker || '';
+      const emotion = s.dialogue?.emotion || 'determined';
+      const text = s.dialogue?.text || '';
+
+      return `
+        <tr data-shot="${esc(s.id)}" data-start="${startSec.toFixed(3)}">
+          <td>
+            <div style="display:flex;align-items:center;gap:6px">
+              <strong>#${String(idx + 1).padStart(2, '0')}</strong>
+              <span class="vas-badge ${isHit ? 'vas-badge-hit' : 'vas-badge-miss'}" title="SHA-256 增量缓存状态">${isHit ? 'HIT' : 'NEW'}</span>
+            </div>
+            <div class="muted" style="font-size:.68rem;margin-top:2px"><code>${esc(s.id)}</code></div>
+          </td>
+          <td>
+            <img class="sp-tbl-thumb js-tbl-play" src="${esc(thumbUrl)}" alt="${esc(s.id)}" title="点击唤起监视器从此镜起播" onerror="this.style.opacity='0.22'">
+          </td>
+          <td>
+            <div><span class="sp-tc-pill">${esc(tc)}</span> · <strong>${durSec}s</strong></div>
+            <div class="muted" style="font-size:.7rem;margin-top:3px">场次: <code>${esc(s.scene_id || 'scene_01')}</code></div>
+          </td>
+          <td>
+            <span class="sp-cont-chip ${contCls}">${esc(contLabel)}</span>
+            <div style="display:flex;gap:4px;margin-top:5px;align-items:center">
+              <input type="number" class="sp-tbl-input js-tbl-fov" value="${fov}" min="12" max="200" style="width:62px" title="焦距 (mm)">
+              <span class="muted" style="font-size:.7rem">mm</span>
+            </div>
+          </td>
+          <td style="min-width:290px">
+            <div style="display:flex;gap:5px;margin-bottom:4px">
+              <input type="text" class="sp-tbl-input js-tbl-spk" value="${esc(speaker)}" placeholder="说话角色 (如 史蒂夫)" style="width:118px">
+              <select class="sp-tbl-select js-tbl-emo" style="width:112px">
+                ${['neutral', 'determined', 'fearful', 'urgent', 'awe', 'somber', 'angry', 'whisper'].map(em => `<option value="${em}" ${emotion === em ? 'selected' : ''}>${em}</option>`).join('')}
+              </select>
+            </div>
+            <input type="text" class="sp-tbl-input js-tbl-txt" value="${esc(text)}" placeholder="输入台词（留空则为纯画面叙事镜头）" style="width:100%">
+          </td>
+          <td style="white-space:nowrap">
+            <div style="display:flex;gap:5px;flex-wrap:wrap">
+              <button type="button" class="button button-quiet button-small js-tbl-play" title="在悬浮监视器定位播放">▶ 审看</button>
+              <button type="button" class="button button-quiet button-small js-tbl-tts" title="调用豆包 3.0 实时试听此句配音">🎧 试音</button>
+              <button type="button" class="button button-quiet button-small js-tbl-sketch" title="Blender 单帧速写刷新缩略图">⚡ 速写</button>
+              <button type="button" class="button button-primary button-small js-tbl-save" title="仅更新本镜哈希并保存 VSDL">✓ 保存</button>
+            </div>
+            <audio class="js-tbl-audio" controls style="height:26px;width:210px;margin-top:4px" hidden></audio>
+          </td>
+        </tr>
+      `;
+    }).join('');
+
+    wrap.innerHTML = `
+      <table class="sp-laper-table">
+        <thead>
+          <tr>
+            <th>镜号 / 缓存</th>
+            <th>画面帧</th>
+            <th>时间码 / 场次</th>
+            <th>180° 连戏与焦段</th>
+            <th>角色、情绪与豆包 3.0 台词精修</th>
+            <th>审片与局部操作</th>
+          </tr>
+        </thead>
+        <tbody>${rowsHtml}</tbody>
+      </table>
+    `;
+
+    wrap.querySelectorAll('.js-tbl-play').forEach(el => {
+      el.addEventListener('click', () => {
+        const tr = el.closest('tr');
+        window.__vasBridge?.seekMonitorToSec(parseFloat(tr.dataset.start || '0'));
+      });
+    });
+
+    wrap.querySelectorAll('.js-tbl-tts').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const tr = btn.closest('tr');
+        const spk = tr.querySelector('.js-tbl-spk').value.trim() || '史蒂夫';
+        const emo = tr.querySelector('.js-tbl-emo').value || 'determined';
+        const txt = tr.querySelector('.js-tbl-txt').value.trim();
+        const aud = tr.querySelector('.js-tbl-audio');
+        if (!txt) return notify('请先填写台词文本再试音');
+        if (window.VASInfiniteCanvas?.auditionVoiceLine) {
+          await window.VASInfiniteCanvas.auditionVoiceLine(spk, txt, emo, aud, btn);
+        }
+      });
+    });
+
+    wrap.querySelectorAll('.js-tbl-sketch').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const tr = btn.closest('tr');
+        const shotId = tr.dataset.shot;
+        btn.disabled = true;
+        btn.textContent = '速写中…';
+        try {
+          const res = await v1Api(`/v1/projects/${encodeURIComponent(activeProject.project_id)}/canvas/sketch`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ shot_id: shotId }),
+          });
+          const img = tr.querySelector('img.sp-tbl-thumb');
+          if (img && res.board_url) {
+            img.src = `${res.board_url}?t=${Date.now()}`;
+            img.style.opacity = '1';
+          }
+          notify(`已刷新 ${shotId} 单帧速写`);
+        } catch (err) {
+          notify(`速写失败：${err.message}`);
+        } finally {
+          btn.disabled = false;
+          btn.textContent = '⚡ 速写';
+        }
+      });
+    });
+
+    wrap.querySelectorAll('.js-tbl-save').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const tr = btn.closest('tr');
+        const shotId = tr.dataset.shot;
+        const fov = parseFloat(tr.querySelector('.js-tbl-fov').value) || 35;
+        const speaker = tr.querySelector('.js-tbl-spk').value.trim();
+        const emotion = tr.querySelector('.js-tbl-emo').value;
+        const text = tr.querySelector('.js-tbl-txt').value.trim();
+        btn.disabled = true;
+        try {
+          await v1Api(`/v1/projects/${encodeURIComponent(activeProject.project_id)}/canvas/mutate`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              op: 'update_shot',
+              shot_id: shotId,
+              payload: {
+                focal_length_mm: fov,
+                speaker: speaker || '旁白',
+                emotion,
+                dialogue_text: text,
+              },
+            }),
+          });
+          notify(`已保存 ${shotId}（仅此镜重算哈希，其余镜头 0.0s 复用缓存）`);
+          await selectProject(activeProject.project_id);
+        } catch (err) {
+          notify(`保存失败：${err.message}`);
+        } finally {
+          btn.disabled = false;
+        }
+      });
+    });
   }
 
   function updateMediaPlayers() {
@@ -623,11 +1302,12 @@
       }
       await refreshV1All();
       await selectProject(pid);
+      q('vasBriefDialog')?.close();
     } catch (err) {
       notify(`编排失败：${err.message}`);
     } finally {
       btn.disabled = false;
-      btn.textContent = '✦ 7-Agent 生成分镜';
+      btn.textContent = '✦ 生成剧本与分镜';
     }
   }
 
@@ -641,7 +1321,7 @@
       });
       notify(`VSDL 校验通过 · 变更镜头: [${res.changed_shots.join(', ') || '无'}]`);
       await selectProject(activeProject.project_id);
-      setDeckView('cards');
+      setDeckView('script');
     } catch (err) {
       notify(`VSDL 校验未通过：${err.message}`);
     }
@@ -686,19 +1366,24 @@
   async function loadAssetBrowser() {
     const query = q('vasAssetSearchInput').value.trim();
     const type = q('vasAssetTypeSelect').value || null;
+    const styleFilter = q('vasAssetStyleSelect')?.value || '';
     const commercial_only = q('vasCommercialOnly').checked;
     const res = await v1Api('/v1/assets/search', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ query, type, commercial_only, limit: 100 }),
+      body: JSON.stringify({ query, type, commercial_only, limit: 150 }),
     });
-    const items = res.items || [];
+    let items = res.items || [];
+    const isItem2d = a => a.rig_profile === 'npr_biped_v1' || /npr|25d|2\.5d|ghibli|vrm|anime|cel_shaded/i.test(`${a.asset_id} ${(a.tags || []).join(' ')}`);
+    if (styleFilter === '2d_npr') items = items.filter(isItem2d);
+    if (styleFilter === '3d_voxel') items = items.filter(a => !isItem2d(a));
     const motions = res.motion_clips || [];
-    q('vasAssetStats').textContent = `资产 ${res.count} 项 · 动作 ${res.motion_clips_count} 个`;
+    q('vasAssetStats').textContent = `模型 ${items.length} 项 · 动作 ${res.motion_clips_count} 个`;
 
     const typeLabels = { character: '角色', environment: '场景', prop: '道具' };
     q('vasAssetsGrid').innerHTML = items.map(a => {
       const comm = a.license?.commercial_use;
+      const is2d = isItem2d(a);
       const anchors = Object.keys(a.anchors || {});
       const canSwap = activeProject && activeVsdl && (a.type === 'character' || a.type === 'environment');
       const thumbUrl = a.thumbnail_url || `/v1/assets/${encodeURIComponent(a.asset_id)}/thumbnail`;
@@ -707,7 +1392,7 @@
           <div class="vas-asset-thumb">
             <img src="${esc(thumbUrl)}" alt="${esc(a.asset_id)}" loading="lazy">
             <div class="vas-asset-head">
-              <span class="vas-type-dot is-${esc(a.type)}">${esc(typeLabels[a.type] || a.type)}</span>
+              <span class="lp-pipe-badge ${is2d ? 'is-2d' : 'is-3d'}">${is2d ? '🎨 2D/NPR' : '🧊 3D体素'} · ${esc(typeLabels[a.type] || a.type)}</span>
               <span class="vas-badge ${comm ? 'vas-badge-hit' : 'vas-badge-miss'}">${esc(a.license?.type || 'Custom')}</span>
             </div>
           </div>
@@ -752,6 +1437,43 @@
   }
 
   async function loadTelemetry() {
+    try {
+      const man = await v1Api('/v1/agent/manifest');
+      const hub = q('vasAgentHubSummary');
+      if (hub && man) {
+        const agentsBadges = (man.supported_agents || []).map(a => `<span class="vas-badge vas-badge-hit">✓ ${esc(a)}</span>`).join(' ');
+        const cliRows = (man.cli_examples || []).map(cmd => `<div style="margin-bottom:4px"><code>${esc(cmd)}</code></div>`).join('');
+        const mcpRows = (man.mcp_tools || []).map(t => `
+          <tr>
+            <td><code>${esc(t.name)}</code></td>
+            <td>${esc(t.description)}</td>
+          </tr>
+        `).join('');
+        hub.innerHTML = `
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:.85rem">${agentsBadges}</div>
+          <div class="vas-kpi-grid" style="margin-bottom:.95rem">
+            <div class="vas-kpi"><span>统一 JSON CLI 入口</span><strong><code>python studio.py --json</code></strong></div>
+            <div class="vas-kpi"><span>标准 MCP Server 协议</span><strong><code>.mcp.json</code> · ${man.mcp_tools?.length || 11} Tools</strong></div>
+            <div class="vas-kpi"><span>跨 Agent 自发现规范</span><strong><code>AGENTS.md</code> + <code>CLAUDE.md</code></strong></div>
+            <div class="vas-kpi"><span>Web 导演台职责边界</span><strong>审片 · 资产声纹 · 全局设置</strong></div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1.2fr;gap:1rem;align-items:start">
+            <div class="vas-settings-block" style="margin:0">
+              <h4 style="margin:0 0 .5rem">任意 Agent / 终端零配置命令示例</h4>
+              <div style="font-size:.76rem;line-height:1.6">${cliRows}</div>
+              <p class="muted" style="margin:.55rem 0 0"><small>提示：无论您在 Claude Code、Codex 还是 Antigravity 中生成或修订了分镜，点击顶部「🔄 同步磁盘」即可在 Web 画布实时审片。</small></p>
+            </div>
+            <div class="vas-table-wrap" style="max-height:240px;overflow-y:auto">
+              <table class="vas-table">
+                <thead><tr><th>MCP Tool 名称</th><th>标准化能力说明</th></tr></thead>
+                <tbody>${mcpRows}</tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      }
+    } catch (_) { /* ignore if agent manifest unavailable */ }
+
     const data = await v1Api('/v1/telemetry/summary');
     const sec = data.security_and_license_audit || {};
     q('vasSecuritySummary').innerHTML = `
@@ -795,27 +1517,106 @@
 
   function bindEvents() {
     if (!q('vasStudioShell')) return;
-    q('modeBtnV1').addEventListener('click', () => switchWorkspaceMode('v1'));
-    q('modeBtnClassic').addEventListener('click', () => switchWorkspaceMode('classic'));
-    for (const key of ['project', 'assets', 'telemetry', 'settings']) {
+    for (const key of ['hub', 'project', 'casting', 'assets', 'settings']) {
       q(`vasTab_${key}`)?.addEventListener('click', () => switchV1Subtab(key));
     }
-    q('backFromSettingsBtn')?.addEventListener('click', () => {
-      if (previousViewBeforeSettings.mode === 'classic') {
-        switchWorkspaceMode('classic');
-      } else {
-        switchV1Subtab(previousViewBeforeSettings.tab || 'project');
+
+    // Segmented Sub-Tabs inside Assets Pillar
+    document.querySelectorAll('.js-asset-subtab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const sub = btn.dataset.asub;
+        document.querySelectorAll('.js-asset-subtab').forEach(b => b.classList.toggle('is-active', b.dataset.asub === sub));
+        for (const k of ['models', 'audio', 'source_art', 'motions']) {
+          const sec = q(`lpAssetSub_${k}`);
+          if (sec) sec.hidden = k !== sub;
+        }
+        if (sub === 'audio') window.VASHubLibrary?.loadUniversalAudioLibrary?.();
+        if (sub === 'source_art') window.VASHubLibrary?.load2DSourceArtLibrary?.();
+      });
+    });
+
+    q('lpToggleSidebarBtn')?.addEventListener('click', () => {
+      const sb = q('lpOutlineSidebar');
+      if (sb) sb.hidden = !sb.hidden;
+      if (currentDeckView === 'canvas' && window.VASInfiniteCanvas) {
+        setTimeout(() => window.VASInfiniteCanvas.fitToScreen(), 50);
       }
     });
+
+    q('vasViewScriptBtn')?.addEventListener('click', () => setDeckView('script'));
     q('vasViewCanvasBtn')?.addEventListener('click', () => setDeckView('canvas'));
-    q('vasViewCardsBtn').addEventListener('click', () => setDeckView('cards'));
-    q('vasViewYamlBtn').addEventListener('click', () => setDeckView('yaml'));
+    q('vasViewTableBtn')?.addEventListener('click', () => setDeckView('table'));
+    q('vasViewYamlBtn')?.addEventListener('click', () => setDeckView('yaml'));
+    q('vasSyncAgentDiskBtn')?.addEventListener('click', () => syncAgentDiskProjects(true));
+    q('vasSyncAgentDiskHubBtn')?.addEventListener('click', () => syncAgentDiskProjects(true));
     q('vasProjectSelect').addEventListener('change', e => selectProject(e.target.value));
-    q('vasNewProjBtn').addEventListener('click', () => {
-      q('vasCreateNewCheck').checked = true;
-      q('vasTitleInput').value = `未命名体素短片 ${v1Projects.length + 1}`;
-      q('vasTitleInput').focus();
-      notify('已开启新建工程模式，填写构思后点击「✦ 7-Agent 生成分镜」即可创建');
+    q('vasNewProjBtn')?.addEventListener('click', () => openBriefDialog(true));
+    q('vasEditBriefBtn')?.addEventListener('click', () => openBriefDialog(false));
+    q('closeBriefDialogBtn')?.addEventListener('click', () => q('vasBriefDialog')?.close());
+
+    // Render Delivery Popover Menu
+    q('vasOpenRenderMenuBtn')?.addEventListener('click', e => {
+      e.stopPropagation();
+      const pop = q('vasRenderMenuPopover');
+      if (pop) pop.hidden = !pop.hidden;
+    });
+    document.addEventListener('click', e => {
+      const pop = q('vasRenderMenuPopover');
+      if (pop && !pop.hidden && !pop.contains(e.target) && e.target !== q('vasOpenRenderMenuBtn')) {
+        pop.hidden = true;
+      }
+    });
+
+    // Floating Cinema Monitor & Synchronized Timeline
+    const toggleTheater = (forceOpen) => {
+      const dr = q('vasTheaterDrawer');
+      if (!dr) return;
+      dr.hidden = typeof forceOpen === 'boolean' ? !forceOpen : !dr.hidden;
+      q('vasToggleMonitorBtn')?.classList.toggle('is-active', !dr.hidden);
+    };
+    q('vasToggleMonitorBtn')?.addEventListener('click', () => toggleTheater());
+    q('vasCloseTheaterBtn')?.addEventListener('click', () => toggleTheater(false));
+    q('vasTheaterTabVideoBtn')?.addEventListener('click', () => {
+      q('vasTheaterPaneVideo').hidden = false;
+      q('vasTheaterPaneRev').hidden = true;
+      q('vasTheaterTabVideoBtn').classList.add('is-active');
+      q('vasTheaterTabRevBtn').classList.remove('is-active');
+    });
+    q('vasTheaterTabRevBtn')?.addEventListener('click', () => {
+      q('vasTheaterPaneVideo').hidden = true;
+      q('vasTheaterPaneRev').hidden = false;
+      q('vasTheaterTabVideoBtn').classList.remove('is-active');
+      q('vasTheaterTabRevBtn').classList.add('is-active');
+    });
+    window.addEventListener('keydown', e => {
+      const tag = (e.target?.tagName || '').toLowerCase();
+      if (tag === 'input' || tag === 'textarea' || tag === 'select' || e.target?.isContentEditable) return;
+      if (e.key === 'm' || e.key === 'M') {
+        e.preventDefault();
+        toggleTheater();
+      }
+    });
+
+    q('vasVideoPlayer')?.addEventListener('timeupdate', () => {
+      const vid = q('vasVideoPlayer');
+      if (!vid || !activeVsdl) return;
+      const t = vid.currentTime || 0;
+      const fps = activeVsdl.film?.fps || 24;
+      if (q('vasTimecodeReadout')) q('vasTimecodeReadout').textContent = formatSmpte(t, fps);
+      window.VASInfiniteCanvas?.highlightPlayingShot(t);
+      const segs = q('vasTimelineStrip')?.querySelectorAll('.sp-tl-seg') || [];
+      let activeId = '—';
+      segs.forEach(seg => {
+        const s0 = parseFloat(seg.dataset.start || '0');
+        const s1 = parseFloat(seg.dataset.end || '0');
+        const on = t >= s0 && t < s1;
+        seg.classList.toggle('is-active', on);
+        if (on) activeId = seg.dataset.shot;
+      });
+      if (q('vasActivePlayingShotLbl')) q('vasActivePlayingShotLbl').textContent = activeId;
+      document.querySelectorAll('.lp-shot-card').forEach(card => {
+        card.classList.toggle('is-playing-now', card.dataset.shotId === activeId);
+      });
     });
 
     document.querySelectorAll('.vas-chip-btn').forEach(btn => {
@@ -856,6 +1657,7 @@
     });
     q('vasAssetSearchBtn').addEventListener('click', loadAssetBrowser);
     q('vasAssetTypeSelect').addEventListener('change', loadAssetBrowser);
+    q('vasAssetStyleSelect')?.addEventListener('change', loadAssetBrowser);
     q('vasCommercialOnly').addEventListener('change', loadAssetBrowser);
 
     // Minecraft Save (.mca) & Mineways (.obj) Import Dialog
@@ -1232,14 +2034,48 @@
       reloadActiveProject: async () => {
         if (activeProject) await selectProject(activeProject.project_id);
       },
+      refreshProjectListOnly: async () => {
+        const res = await v1Api('/v1/projects');
+        v1Projects = res.items || [];
+        renderProjectSelect();
+      },
+      openProjectInStudio: async (pid) => {
+        switchV1Subtab('project');
+        await selectProject(pid);
+      },
+      getActiveProjectId: () => activeProject?.project_id || null,
+      openNewFilmPreset: (presetKey) => {
+        const p = PRESETS[presetKey];
+        if (p) {
+          q('vasTitleInput').value = p.title;
+          q('vasPromptInput').value = p.prompt;
+          q('vasDurationSelect').value = p.duration;
+          q('vasCharSelect').value = p.char;
+          q('vasEnvSelect').value = p.env;
+        }
+        openBriefDialog(true);
+      },
+      syncDiskProjects: () => syncAgentDiskProjects(true),
+      reloadAssetGrid: () => loadAssetBrowser(),
+      onCanvasGraphUpdated: () => {
+        if (currentDeckView === 'table') renderLaperTable();
+        if (currentDeckView === 'script') renderLaperScriptFlow();
+      },
       seekMonitorToSec: (sec) => {
+        const dr = q('vasTheaterDrawer');
+        if (dr) dr.hidden = false;
+        q('vasToggleMonitorBtn')?.classList.add('is-active');
+        if (q('vasTheaterPaneVideo')) q('vasTheaterPaneVideo').hidden = false;
+        if (q('vasTheaterPaneRev')) q('vasTheaterPaneRev').hidden = true;
+        q('vasTheaterTabVideoBtn')?.classList.add('is-active');
+        q('vasTheaterTabRevBtn')?.classList.remove('is-active');
+
         const vid = q('vasVideoPlayer');
         if (vid && vid.src && !vid.hidden) {
           vid.currentTime = Math.max(0, Number(sec) || 0);
           vid.play().catch(() => {});
-          vid.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         } else {
-          notify('当前工程尚未合成全片视频，可先在分镜卡点击「⚡ 速写」预览单帧或点击上方渲染按钮');
+          notify('当前工程尚未合成全片视频，可先在分镜卡点击「⚡ 速写」预览单帧或点击右上角渲染出片');
         }
       },
       notify,

@@ -460,30 +460,47 @@ def _spawn_beam_ray(
     # Optional `NullPointerException` Deflected Ricochet Ray + Magenta-Black Glitch Shield!
     if deflect_f is not None:
         df = max(loc_s + 2, min(frame_end - 2, deflect_f))
+        # Optional Jagged Zig-Zag Bent Laser (`锯齿状弯折并向两侧偏移`, `3d.md` S11 & S13)!
         p_def_to = Vector(tuple(float(v) for v in (params.get("deflect_to") or [p_to.x + 5.5, p_to.y - 2.5, p_to.z + 3.8])))
-        d_vec = p_def_to - p_to
-        d_len = max(1.0, float(d_vec.length))
-        def_o = bpy_mod.data.objects.new(f"WFX_BeamDeflected_{idx_ev}", _make_unit_beam_mesh(f"WFX_BMDef_{idx_ev}", 0.095))
-        mat_def = _make_chroma_emissive_mat(bpy_mod, f"WFX_BeamDefMat_{idx_ev}", (0.96, 0.12, 0.96), strength=5.2)
-        def_o.data.materials.append(mat_def)
-        def_o["semantic_role"] = "voxel_vfx"
-        def_o.location = tuple(p_to)
-        def_o.rotation_euler = d_vec.to_track_quat("Y", "Z").to_euler()
-        scene.collection.objects.link(def_o)
+        mat_def = _make_chroma_emissive_mat(bpy_mod, f"WFX_BeamDefMat_{idx_ev}", (0.96, 0.16, 0.98), strength=6.8)
+        mat_def_w = _make_chroma_emissive_mat(bpy_mod, f"WFX_BeamDefW_{idx_ev}", (0.98, 0.98, 1.0), strength=12.0)
 
-        act_df = bpy_mod.data.actions.new(name=f"WFX_DefRayAct_{idx_ev}")
-        fsx, fsy, fsz = (new_fcurve_fn(act_df, "scale", a) for a in range(3))
-        for f in range(1, frame_end + 1):
-            if f < df or f > loc_e:
-                vx = vy = vz = 0.0
-            else:
-                u = min(1.0, (f - df + 1) / 5.0)
-                vx = vz = 0.82 if f % 2 == 0 else 1.32
-                vy = d_len * u
-            fsx.keyframe_points.insert(float(f), vx).interpolation = "LINEAR"
-            fsy.keyframe_points.insert(float(f), vy).interpolation = "LINEAR"
-            fsz.keyframe_points.insert(float(f), vz).interpolation = "LINEAR"
-        bind_action_fn(def_o, act_df)
+        # Build 2 jagged zig-zag deflected forks (left & right sideways scatter!)
+        side_perp = Vector((-diff.y, diff.x, 0.0))
+        if side_perp.length < 1e-3:
+            side_perp = Vector((1.0, 0.0, 0.0))
+        side_perp.normalize()
+        for fork_i, sgn_f in enumerate((1.0, -0.82)):
+            end_pt = p_def_to if fork_i == 0 else (p_to + side_perp * (sgn_f * 4.2) + Vector((0.0, -1.2, 2.4)))
+            kink1 = p_to + (end_pt - p_to) * 0.34 + side_perp * (0.48 * sgn_f) + Vector((0.0, 0.0, 0.35))
+            kink2 = p_to + (end_pt - p_to) * 0.68 - side_perp * (0.42 * sgn_f) + Vector((0.0, 0.0, -0.25))
+            segs_pts = [(p_to, kink1), (kink1, kink2), (kink2, end_pt)]
+            for seg_j, (sa, sb) in enumerate(segs_pts):
+                sv_seg = sb - sa
+                slen_seg = max(0.2, float(sv_seg.length))
+                seg_o = bpy_mod.data.objects.new(
+                    f"WFX_BeamZig_{idx_ev}_{fork_i}_{seg_j}",
+                    _make_unit_beam_mesh(f"WFX_BMZig_{idx_ev}_{fork_i}_{seg_j}", 0.085 if seg_j < 2 else 0.065),
+                )
+                seg_o.data.materials.append(mat_def_w if seg_j == 0 else mat_def)
+                seg_o["semantic_role"] = "voxel_vfx"
+                seg_o.location = tuple(sa)
+                seg_o.rotation_euler = sv_seg.to_track_quat("Y", "Z").to_euler()
+                scene.collection.objects.link(seg_o)
+
+                act_df = bpy_mod.data.actions.new(name=f"WFX_ZigAct_{idx_ev}_{fork_i}_{seg_j}")
+                fsx, fsy, fsz = (new_fcurve_fn(act_df, "scale", a) for a in range(3))
+                for f in range(1, frame_end + 1):
+                    if f < df + seg_j or f > loc_e:
+                        vx = vy = vz = 0.0
+                    else:
+                        u = min(1.0, (f - (df + seg_j) + 1) / 3.0)
+                        vx = vz = 0.72 if (f + seg_j) % 2 == 0 else 1.42
+                        vy = slen_seg * u
+                    fsx.keyframe_points.insert(float(f), vx).interpolation = "CONSTANT"
+                    fsy.keyframe_points.insert(float(f), vy).interpolation = "LINEAR"
+                    fsz.keyframe_points.insert(float(f), vz).interpolation = "CONSTANT"
+                bind_action_fn(seg_o, act_df)
 
         # Purple-black Glitch Shield Plate & Sparks at `p_to`
         sh_m = bpy_mod.data.meshes.new(f"WFX_NullShield_{idx_ev}")
@@ -515,22 +532,191 @@ def _spawn_beam_ray(
             ld.keyframe_insert(data_path="energy", frame=fr_l)
 
 
+def _apply_alpha_hard_mist(
+    bpy_mod: Any,
+    scene: Any,
+    ev: Dict[str, Any],
+) -> None:
+    """Implement `3d.md` 五.2.1 Alpha Retro Hard Linear Mist (`#D8DCD6`, `Start=12m`, `End=25m`, flat sky)."""
+    params = ev.get("params") or {}
+    start_m = float(params.get("start_m", 11.5))
+    end_m = float(params.get("end_m", 23.5))
+    # `#D8DCD6` in linear RGB ~ (0.69, 0.72, 0.67)
+    fog_rgb = tuple(float(v) for v in (params.get("fog_linear_rgb") or [0.69, 0.72, 0.67]))
+
+    # Remove volumetric mist domain in Alpha retro shots so hard linear depth fog is 100% crisp & fast!
+    mist_vol = bpy_mod.data.objects.get("Volumetric_Mist_Domain")
+    if mist_vol is not None:
+        mist_vol.hide_render = True
+        mist_vol.hide_viewport = True
+
+    # Set flat overcast `#D8DCD6` camera sky while keeping diffuse bounce low & crisp
+    if scene.world and scene.world.node_tree:
+        for nd in scene.world.node_tree.nodes:
+            if nd.type == "BACKGROUND":
+                nd.inputs[0].default_value = (fog_rgb[0], fog_rgb[1], fog_rgb[2], 1.0)
+                if nd.inputs[1].default_value > 0.45:
+                    nd.inputs[1].default_value = 0.95
+
+    # Also tint any opaque sky dome to `#D8DCD6` EXCEPT deep `-Z` void pit!
+    for obj in list(scene.objects):
+        if obj.type != "MESH":
+            continue
+        if "voiddome" in obj.name.lower() or obj.get("semantic_role") == "sky_clouds":
+            for m_slot in obj.material_slots:
+                if m_slot.material and m_slot.material.node_tree:
+                    bs = m_slot.material.node_tree.nodes.get("Principled BSDF")
+                    if bs:
+                        bs.inputs["Base Color"].default_value = (fog_rgb[0], fog_rgb[1], fog_rgb[2], 1.0)
+                        if "Emission Color" in bs.inputs:
+                            bs.inputs["Emission Color"].default_value = (fog_rgb[0], fog_rgb[1], fog_rgb[2], 1.0)
+                            bs.inputs["Emission Strength"].default_value = 0.88
+            continue
+
+        if obj.get("semantic_role") not in ("environment", "environment_decor", "environment_collapse"):
+            continue
+        for m_slot in obj.material_slots:
+            mat = m_slot.material
+            if mat is None or not mat.node_tree or mat.get("vas_alpha_mist_applied"):
+                continue
+            if mat.get("vas_code_exempt"):
+                continue
+            mat["vas_alpha_mist_applied"] = True
+            nt = mat.node_tree
+            out_n = next((n for n in nt.nodes if n.type == "OUTPUT_MATERIAL"), None)
+            if out_n is None or not out_n.inputs["Surface"].links:
+                continue
+            orig_sock = out_n.inputs["Surface"].links[0].from_socket
+
+            cam_d = nt.nodes.new("ShaderNodeCameraData")
+            mr = nt.nodes.new("ShaderNodeMapRange")
+            mr.inputs["From Min"].default_value = start_m
+            mr.inputs["From Max"].default_value = end_m
+            mr.inputs["To Min"].default_value = 0.0
+            mr.inputs["To Max"].default_value = 0.94
+            mr.clamp = True
+
+            # Keep deep `-Z` void abyss (`Z < -2.2m`) dark so collapsed chunk chasms stay pitch-black!
+            geom = nt.nodes.new("ShaderNodeNewGeometry")
+            sep_w = nt.nodes.new("ShaderNodeSeparateXYZ")
+            z_mask = nt.nodes.new("ShaderNodeMapRange")
+            z_mask.inputs["From Min"].default_value = -3.8
+            z_mask.inputs["From Max"].default_value = -0.8
+            z_mask.inputs["To Min"].default_value = 0.0
+            z_mask.inputs["To Max"].default_value = 1.0
+            z_mask.clamp = True
+
+            mul_f = nt.nodes.new("ShaderNodeMath")
+            mul_f.operation = "MULTIPLY"
+
+            fog_em = nt.nodes.new("ShaderNodeEmission")
+            fog_em.inputs["Color"].default_value = (fog_rgb[0], fog_rgb[1], fog_rgb[2], 1.0)
+            fog_em.inputs["Strength"].default_value = 0.92
+            mix_s = nt.nodes.new("ShaderNodeMixShader")
+
+            nt.links.new(cam_d.outputs["View Z Depth"], mr.inputs["Value"])
+            nt.links.new(geom.outputs["Position"], sep_w.inputs["Vector"])
+            nt.links.new(sep_w.outputs["Z"], z_mask.inputs["Value"])
+            nt.links.new(mr.outputs["Result"], mul_f.inputs[0])
+            nt.links.new(z_mask.outputs["Result"], mul_f.inputs[1])
+            nt.links.new(mul_f.outputs["Value"], mix_s.inputs["Fac"])
+            nt.links.new(orig_sock, mix_s.inputs[1])
+            nt.links.new(fog_em.outputs["Emission"], mix_s.inputs[2])
+            nt.links.new(mix_s.outputs["Shader"], out_n.inputs["Surface"])
+
+
+def _apply_posterize_stutter(
+    bpy_mod: Any,
+    ev: Dict[str, Any],
+    char_roots: Dict[str, Any],
+    frame_end: int,
+) -> None:
+    """Implement `3d.md` 五.2.2 local `8fps` Posterize-Time frame stutter + horizontal glitch jitter on target actor."""
+    target_id = str(ev.get("target") or "")
+    params = ev.get("params") or {}
+    loc_s, loc_e = int(ev["local_range"][0]), int(ev["local_range"][1])
+    step_n = max(2, int(params.get("step_frames", 3)))  # 24fps / 3 = 8fps!
+    jitter_m = float(params.get("jitter_m", 0.035))
+
+    root_o = char_roots.get(target_id)
+    if root_o is None:
+        return
+
+    # Quantize armature F-curves in `[loc_s .. loc_e]` to `CONSTANT` 8fps holds
+    objs = [root_o] + list(root_o.children_recursive)
+    for o in objs:
+        ad = getattr(o, "animation_data", None)
+        act = getattr(ad, "action", None) if ad else None
+        if act is None:
+            continue
+        fcurves = list(getattr(act, "fcurves", []))
+        if not fcurves and hasattr(act, "layers"):
+            for lyr in act.layers:
+                for stp in lyr.strips:
+                    for slt in act.slots:
+                        bag = stp.channelbag(slt, ensure=False)
+                        if bag:
+                            fcurves.extend(bag.fcurves)
+        for fc in fcurves:
+            sampled = [(f, fc.evaluate(float(f))) for f in range(loc_s, min(frame_end, loc_e) + 1, step_n)]
+            for kp in fc.keyframe_points:
+                if loc_s <= kp.co.x <= loc_e:
+                    kp.interpolation = "CONSTANT"
+            for f_s, v_s in sampled:
+                kp_n = fc.keyframe_points.insert(float(f_s), float(v_s))
+                kp_n.interpolation = "CONSTANT"
+
+    # Add 8fps horizontal RGB/glitch micro-displacement on character root
+    rng = random.Random(8088 + loc_s)
+    base_x = float(root_o.location.x)
+    for f in range(loc_s, min(frame_end, loc_e) + 1, step_n):
+        dx = rng.choice((-1.0, 1.0, -0.5, 0.6)) * jitter_m
+        root_o.location.x = base_x + dx
+        root_o.keyframe_insert(data_path="location", index=0, frame=f)
+        if root_o.animation_data and root_o.animation_data.action:
+            pass
+    root_o.location.x = base_x
+    if loc_e + 1 <= frame_end:
+        root_o.keyframe_insert(data_path="location", index=0, frame=loc_e + 1)
+
+
 def _apply_world_code_vision(
     bpy_mod: Any,
     scene: Any,
     ev: Dict[str, Any],
     idx_ev: int,
     frame_end: int,
+    cam_obj: Any = None,
+    new_fcurve_fn: Optional[Callable[[Any, str, int], Any]] = None,
+    bind_action_fn: Optional[Callable[[Any, Any], None]] = None,
 ) -> None:
-    """Strip surface textures in-place -> glowing green/white underlying wireframe code skeleton + Version Rift!"""
+    """Implement `3d.md` S19 expanding 3D `SphereMask` peeling textures -> `#B8FFD0` wireframe + flowing matrix streams!"""
     import bmesh  # type: ignore[import-not-found]
 
     params = ev.get("params") or {}
     loc_s, loc_e = int(ev["local_range"][0]), int(ev["local_range"][1])
-    trans_frames = max(1, int(params.get("transition_frames", 14)))
+    trans_frames = max(1, int(params.get("transition_frames", 42)))
     f_full = min(frame_end, loc_s + trans_frames)
+    use_sphere = bool(params.get("sphere_peel", True)) and (trans_frames > 4)
 
-    # 1. Inject `MixShader(Original, WireframeCodeEmission)` on every non-exempt mesh material in the scene!
+    sphere_empty = None
+    if use_sphere and new_fcurve_fn is not None and bind_action_fn is not None:
+        sphere_empty = bpy_mod.data.objects.new(f"WFX_CodeSphereMask_{idx_ev}", None)
+        origin_p = params.get("sphere_origin") or (list(cam_obj.location) if cam_obj is not None else [0.0, -1.8, 1.6])
+        sphere_empty.location = (float(origin_p[0]), float(origin_p[1]), float(origin_p[2]))
+        scene.collection.objects.link(sphere_empty)
+        act_sp = bpy_mod.data.actions.new(name=f"WFX_CodeSphereAct_{idx_ev}")
+        max_rad = float(params.get("max_radius_m", 28.0))
+        for ax in range(3):
+            fcs = new_fcurve_fn(act_sp, "scale", ax)
+            fcs.keyframe_points.insert(1.0, 0.02).interpolation = "CONSTANT"
+            if loc_s > 1:
+                fcs.keyframe_points.insert(float(loc_s), 0.25).interpolation = "LINEAR"
+            fcs.keyframe_points.insert(float(f_full), max_rad).interpolation = "BEZIER"
+            fcs.keyframe_points.insert(float(frame_end), max_rad * 1.15).interpolation = "LINEAR"
+        bind_action_fn(sphere_empty, act_sp)
+
+    # 1. Inject `MixShader(Original, WireframeCodeEmission)` driven by expanding 3D SphereMask!
     upgraded_mats = set()
     for obj in list(scene.objects):
         if obj.type != "MESH":
@@ -553,28 +739,33 @@ def _apply_world_code_vision(
             mix_s = nt.nodes.new("ShaderNodeMixShader")
             wire_n = nt.nodes.new("ShaderNodeWireframe")
             wire_n.use_pixel_size = False
-            wire_n.inputs["Size"].default_value = 0.034
+            wire_n.inputs["Size"].default_value = 0.036
 
-            tex_c = nt.nodes.new("ShaderNodeTexCoord")
-            sep_z = nt.nodes.new("ShaderNodeSeparateXYZ")
+            geom_w = nt.nodes.new("ShaderNodeNewGeometry")
             wave_n = nt.nodes.new("ShaderNodeTexWave")
             wave_n.wave_type = "BANDS"
             wave_n.bands_direction = "Z"
-            wave_n.inputs["Scale"].default_value = 6.5
+            wave_n.inputs["Scale"].default_value = 7.5
+            # Animate phase offset so matrix code streams flow vertically!
+            if "Phase Offset" in wave_n.inputs:
+                wave_n.inputs["Phase Offset"].default_value = 0.0
+                wave_n.inputs["Phase Offset"].keyframe_insert(data_path="default_value", frame=1)
+                wave_n.inputs["Phase Offset"].default_value = 18.0
+                wave_n.inputs["Phase Offset"].keyframe_insert(data_path="default_value", frame=frame_end)
 
             math_add = nt.nodes.new("ShaderNodeMath")
             math_add.operation = "MAXIMUM"
             ramp = nt.nodes.new("ShaderNodeValToRGB")
-            ramp.color_ramp.elements[0].position = 0.18
-            ramp.color_ramp.elements[0].color = (0.003, 0.012, 0.006, 1.0)
-            ramp.color_ramp.elements[1].position = 0.72
-            ramp.color_ramp.elements[1].color = (0.12, 1.0, 0.38, 1.0)
+            ramp.color_ramp.elements[0].position = 0.20
+            ramp.color_ramp.elements[0].color = (0.004, 0.018, 0.010, 1.0)
+            ramp.color_ramp.elements[1].position = 0.70
+            # `#B8FFD0` green-white matrix tone (`3d.md` line 89)
+            ramp.color_ramp.elements[1].color = (0.48, 1.0, 0.68, 1.0)
 
             emi_n = nt.nodes.new("ShaderNodeEmission")
-            emi_n.inputs["Strength"].default_value = 3.8
+            emi_n.inputs["Strength"].default_value = 4.2
 
-            nt.links.new(tex_c.outputs["Object"], wave_n.inputs["Vector"])
-            nt.links.new(tex_c.outputs["Object"], sep_z.inputs["Vector"])
+            nt.links.new(geom_w.outputs["Position"], wave_n.inputs["Vector"])
             nt.links.new(wire_n.outputs["Fac"], math_add.inputs[0])
             nt.links.new(wave_n.outputs["Fac"], math_add.inputs[1])
             nt.links.new(math_add.outputs["Value"], ramp.inputs["Fac"])
@@ -584,7 +775,21 @@ def _apply_world_code_vision(
             nt.links.new(emi_n.outputs["Emission"], mix_s.inputs[2])
             nt.links.new(mix_s.outputs["Shader"], out_n.inputs["Surface"])
 
-            if loc_s <= 1 and trans_frames <= 2:
+            if sphere_empty is not None:
+                tc_sp = nt.nodes.new("ShaderNodeTexCoord")
+                tc_sp.object = sphere_empty
+                vlen = nt.nodes.new("ShaderNodeVectorMath")
+                vlen.operation = "LENGTH"
+                mr_sp = nt.nodes.new("ShaderNodeMapRange")
+                mr_sp.inputs["From Min"].default_value = 0.86
+                mr_sp.inputs["From Max"].default_value = 1.02
+                mr_sp.inputs["To Min"].default_value = 1.0
+                mr_sp.inputs["To Max"].default_value = 0.0
+                mr_sp.clamp = True
+                nt.links.new(tc_sp.outputs["Object"], vlen.inputs[0])
+                nt.links.new(vlen.outputs["Value"], mr_sp.inputs["Value"])
+                nt.links.new(mr_sp.outputs["Result"], mix_s.inputs["Fac"])
+            elif loc_s <= 1 and trans_frames <= 2:
                 mix_s.inputs["Fac"].default_value = 1.0
             else:
                 mix_s.inputs["Fac"].default_value = 0.0
@@ -820,6 +1025,10 @@ def execute_world_fx_events(
         elif kind == "beam_ray":
             _spawn_beam_ray(bpy_mod, scene, ev, idx_ev, fps, frame_end, new_fcurve_fn, bind_action_fn)
         elif kind == "world_code_vision":
-            _apply_world_code_vision(bpy_mod, scene, ev, idx_ev, frame_end)
+            _apply_world_code_vision(bpy_mod, scene, ev, idx_ev, frame_end, cam_obj, new_fcurve_fn, bind_action_fn)
+        elif kind == "alpha_hard_mist":
+            _apply_alpha_hard_mist(bpy_mod, scene, ev)
+        elif kind == "posterize_stutter":
+            _apply_posterize_stutter(bpy_mod, ev, char_roots, frame_end)
         elif kind == "diegetic_holo_ui":
             _spawn_diegetic_holo_ui(bpy_mod, scene, ev, idx_ev, frame_end, cam_obj, work_dir, new_fcurve_fn, bind_action_fn)

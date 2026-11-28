@@ -97,6 +97,7 @@ class AudioV2Config(BaseModel):
     dual_master_default: bool = True
     zh_provider: Literal[
         "auto",
+        "indextts2",
         "volcengine_seed",
         "minimax_speech02",
         "fish_audio_s1",
@@ -107,6 +108,7 @@ class AudioV2Config(BaseModel):
         "auto",
         "elevenlabs_sts_hybrid",
         "elevenlabs_v3",
+        "indextts2",
         "openai_audio",
         "minimax_speech02",
     ] = "auto"
@@ -138,10 +140,17 @@ class AudioV2Config(BaseModel):
     epidemic_api_key: str = ""
     udio_api_key: str = ""
     enable_demucs_stem_split: bool = True
+    indextts2_base_url: str = ""
+    indextts2_api_key: str = ""
+    indextts2_cfm_steps: StrictInt = Field(default=40, ge=5, le=100)
+    indextts2_fp16: bool = True
+    indextts2_default_emo_alpha: float = Field(default=0.28, ge=0.0, le=1.0)
+    indextts2_voice_map: Dict[str, str] = Field(default_factory=dict)
+    enable_afftdn_denoise: bool = True
 
 
 class RenderClusterConfig(BaseModel):
-    """Multi-Channel Cloud, Hybrid & Google Colab Distributed Render Configuration."""
+    """Multi-Channel Cloud, Hybrid, Google Colab CLI & Google Flow Configuration."""
 
     model_config = ConfigDict(extra="forbid")
 
@@ -157,6 +166,11 @@ class RenderClusterConfig(BaseModel):
     modal_auth_token: str = ""
     colab_drive_sync_dir: str = ""
     colab_auto_unassign_runtime: bool = True
+    colab_wsl_distro: str = "Ubuntu"
+    colab_default_gpu: str = "L4"
+    gflow_executable: str = ""
+    gflow_min_interval_sec: float = Field(default=12.0, ge=0.0, le=300.0)
+    gflow_max_shots_per_run: StrictInt = Field(default=8, ge=1, le=50)
 
 
 class ServerConfig(BaseModel):
@@ -164,6 +178,31 @@ class ServerConfig(BaseModel):
 
     host: str = "127.0.0.1"
     port: StrictInt = Field(default=8765, ge=1024, le=65535)
+
+
+class Mesh3DConfig(BaseModel):
+    """Cloud Image-to-3D & Local GLB Adapter Configuration (Tripo3D v2 prioritized)."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    provider: Literal["procedural_organic", "tripo3d", "local_glb"] = "tripo3d"
+    tripo_api_base: str = "https://api.tripo3d.ai/v2/openapi"
+    tripo_api_key: str = ""
+    tripo_model_version: str = "v2.5-20250123"
+    custom_api_base: str = ""
+    custom_api_key: str = ""
+
+
+class MohoConfig(BaseModel):
+    """Native Moho Pro 13/14 2D Animation Engine Configuration."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    executable: str = ""
+    antialiasing: bool = True
+    extra_quality: bool = True
+    multithread: bool = True
+    preview_half_size: bool = False
 
 
 class AppConfig(BaseModel):
@@ -179,6 +218,8 @@ class AppConfig(BaseModel):
     tts: TTSConfig = Field(default_factory=TTSConfig)
     audio_v2: AudioV2Config = Field(default_factory=AudioV2Config)
     render_cluster: RenderClusterConfig = Field(default_factory=RenderClusterConfig)
+    mesh3d: Mesh3DConfig = Field(default_factory=Mesh3DConfig)
+    moho: MohoConfig = Field(default_factory=MohoConfig)
     server: ServerConfig = Field(default_factory=ServerConfig)
 
     def resolve_path(self, relative_path: str, root: Path = PROJECT_ROOT) -> Path:
@@ -217,6 +258,9 @@ SECRET_FIELDS = {
     "RENDER_CLUSTER_API_KEY": ("render_cluster", "remote_api_key"),
     "RUNPOD_API_KEY": ("render_cluster", "runpod_api_key"),
     "MODAL_AUTH_TOKEN": ("render_cluster", "modal_auth_token"),
+    "TRIPO3D_API_KEY": ("mesh3d", "tripo_api_key"),
+    "MESH3D_API_KEY": ("mesh3d", "custom_api_key"),
+    "INDEXTTS2_API_KEY": ("audio_v2", "indextts2_api_key"),
 }
 
 
@@ -234,6 +278,12 @@ def load_config(config_path: Path | None = None, root: Path = PROJECT_ROOT) -> A
         value = os.environ.get(env_name) or local_env.get(env_name)
         if value:
             setattr(config.llm, field, value)
+    idx_url = os.environ.get("INDEXTTS2_BASE_URL") or local_env.get("INDEXTTS2_BASE_URL")
+    if idx_url:
+        config.audio_v2.indextts2_base_url = idx_url
+    moho_exe_env = os.environ.get("MOHO_EXECUTABLE") or local_env.get("MOHO_EXECUTABLE")
+    if moho_exe_env:
+        config.moho.executable = moho_exe_env
     return config
 
 

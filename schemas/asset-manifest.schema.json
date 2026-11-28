@@ -156,7 +156,8 @@
       "enum": [
         "blend",
         "glb",
-        "obj"
+        "obj",
+        "moho"
       ],
       "title": "Format",
       "type": "string"

@@ -130,6 +130,8 @@ def solve_gaze_and_facial_readability(
     back_facing_exempt_clips = {"open_door", "close_door", "reach", "pull_lever", "use_key", "climb_ledge"}
 
     for ch in compiled_chars:
+        if ch.get("causality_mode") == "strict_script":
+            continue
         clips = {str(a.get("clip") or "") for a in (ch.get("actions") or [])}
         if clips & back_facing_exempt_clips:
             continue

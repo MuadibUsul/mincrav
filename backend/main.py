@@ -146,6 +146,13 @@ def create_app(
             raise HTTPException(status_code=404, detail="frontend/index.html not found")
         return FileResponse(str(index_html), headers={"Cache-Control": "no-cache"})
 
+    @app.get("/llms.txt")
+    async def serve_llms_txt() -> FileResponse:
+        agents_md = root / "AGENTS.md"
+        if not agents_md.is_file():
+            raise HTTPException(status_code=404, detail="AGENTS.md not found")
+        return FileResponse(str(agents_md), media_type="text/plain; charset=utf-8")
+
     @app.get("/api/health")
     async def api_health() -> Dict[str, Any]:
         cfg = load_config(root=root)

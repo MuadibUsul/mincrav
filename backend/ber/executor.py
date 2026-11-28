@@ -36,13 +36,19 @@ from backend.ber.scene_inspector import (
     solve_camera_occlusion_pull_ratio as _solve_camera_occlusion_pull_ratio,
 )
 from backend.combat.projectile_solver import animate_deforming_bow_and_spawn_projectiles
+from backend.ber.cel_vfx_builder import execute_cel_vfx_events
 from backend.ber.manifest_contract import assert_valid_shot_manifest
 from backend.ber.world_fx_builder import bake_prop_keyframes, execute_world_fx_events
 from backend.combat.voxel_vfx_builder import spawn_shot_voxel_vfx
 from backend.diagnostics import record_engine_warning
 from backend.lighting import (
     apply_cinematography_lighting_director,
+    attach_anime_lineart_rig,
     attach_camera_relative_hero_lights,
+    configure_npr_color_management,
+    setup_anime_cinema_lighting,
+    setup_anime_compositor,
+    setup_ghibli_stage_lighting,
     upgrade_scene_raytracing_and_ao_shaders,
 )
 from backend.lighting.director_rig import configure_cycles_gpu_raytracing
@@ -57,6 +63,8 @@ from backend.motion.prop_ergonomics import (
     classify_handheld_prop,
     compute_grip_aligned_socket_offset,
 )
+from backend.rig_factory.uv_face_atlas import bake_uv_face_atlas_animation
+from backend.rig_factory.vrm_anime_importer import bake_vrm_blendshape_expressions
 from backend.world.horizon_builder import (
     ensure_360_horizon_vista,
     spawn_instanced_background_crowd,
@@ -767,6 +775,10 @@ def execute_shot_manifest(
                         record_engine_warning("executor", "EEVEE_ATTR_WARN", f"Could not set eevee.{attr}={val}", exc)
 
     base_exposure = float(manifest["lighting"].get("exposure", 0.0))
+    style_profile = str(manifest.get("style_profile") or "voxel_cinema")
+    outline_thickness_px = float(manifest.get("outline_thickness_px", 2.2))
+    anime_step_mode = str(manifest.get("anime_step_mode") or "smooth_24")
+    is_npr_style = style_profile in ("ghibli_cel_2d", "anime_modern_cel", "hybrid_25d_storybook")
     try:
         scene.view_settings.view_transform = "AgX"
         scene.view_settings.look = "AgX - Medium High Contrast"
@@ -774,7 +786,15 @@ def execute_shot_manifest(
     except (AttributeError, RuntimeError, TypeError) as exc:
         record_engine_warning("executor", "AGX_COLOR_MGMT", "AgX color transform setup incomplete", exc)
 
-    _setup_compositor_bloom(bpy, scene)
+    photo_preset = str(manifest.get("photography_preset") or "")
+    if is_npr_style:
+        configure_npr_color_management(bpy, scene, style_profile=style_profile, exposure=base_exposure)
+        if style_profile == "anime_modern_cel" or photo_preset:
+            setup_anime_compositor(bpy, scene, style_profile=style_profile, photography_preset=photo_preset)
+    elif photo_preset:
+        setup_anime_compositor(bpy, scene, style_profile="anime_modern_cel", photography_preset=photo_preset)
+    else:
+        _setup_compositor_bloom(bpy, scene)
 
     # 1. Load Environment Asset (.blend or normalized .obj, confined strictly to assets/)
     env_cfg = manifest["environment"]
@@ -806,27 +826,49 @@ def execute_shot_manifest(
                 break
 
     # Dedicated Cinematography Lighting Director, Volumetric God-Rays & Practical Light Harvester!
+    is_stage_25d = any(o.get("semantic_role") == "stage_25d_plane" for o in scene.objects)
     weather = manifest["lighting"].get("weather", "clear")
     preset_id = str(manifest["lighting"].get("preset", "night_rain"))
     cam_init_pos = tuple(float(x) for x in manifest["camera"]["position"])
     cam_init_look = tuple(float(x) for x in manifest["camera"]["look_at"])
-    apply_cinematography_lighting_director(
-        bpy,
-        scene,
-        preset_id=preset_id,
-        weather=weather,
-        cam_pos=cam_init_pos,  # type: ignore[arg-type]
-        look_at=cam_init_look,  # type: ignore[arg-type]
-        frame_end=frame_end,
-    )
-    _setup_universal_weather(bpy, scene, weather, fps, frame_end)
+    if is_npr_style and is_stage_25d:
+        setup_ghibli_stage_lighting(
+            bpy,
+            scene,
+            preset_id=preset_id,
+            cam_pos=cam_init_pos,  # type: ignore[arg-type]
+            look_at=cam_init_look,  # type: ignore[arg-type]
+        )
+        if weather != "clear":
+            _setup_universal_weather(bpy, scene, weather, fps, frame_end)
+    elif style_profile == "anime_modern_cel":
+        setup_anime_cinema_lighting(
+            bpy,
+            scene,
+            preset_id=preset_id,
+            cam_pos=cam_init_pos,  # type: ignore[arg-type]
+            look_at=cam_init_look,  # type: ignore[arg-type]
+        )
+        if weather != "clear":
+            _setup_universal_weather(bpy, scene, weather, fps, frame_end)
+    else:
+        apply_cinematography_lighting_director(
+            bpy,
+            scene,
+            preset_id=preset_id,
+            weather=weather,
+            cam_pos=cam_init_pos,  # type: ignore[arg-type]
+            look_at=cam_init_look,  # type: ignore[arg-type]
+            frame_end=frame_end,
+        )
+        _setup_universal_weather(bpy, scene, weather, fps, frame_end)
 
-    # 1b. 360° Horizon Vista Ring, Fluttering Fortress War Banners & Instanced Background Crowd!
-    if manifest.get("horizon_vista") is not False:
-        ensure_360_horizon_vista(bpy, scene, env_cfg["asset_id"], preset_id=preset_id, weather=weather)
-    spawn_fluttering_fortress_banners(
-        bpy, scene, env_cfg["asset_id"], weather, fps, frame_end, _bind_object_action, _new_fcurve
-    )
+        # 1b. 360° Horizon Vista Ring, Fluttering Fortress War Banners & Instanced Background Crowd!
+        if manifest.get("horizon_vista") is not False:
+            ensure_360_horizon_vista(bpy, scene, env_cfg["asset_id"], preset_id=preset_id, weather=weather)
+        spawn_fluttering_fortress_banners(
+            bpy, scene, env_cfg["asset_id"], weather, fps, frame_end, _bind_object_action, _new_fcurve
+        )
     if manifest.get("background_crowd"):
         spawn_instanced_background_crowd(
             bpy, scene, manifest["background_crowd"], fps, frame_end, _bind_object_action, _new_fcurve
@@ -903,20 +945,34 @@ def execute_shot_manifest(
         root.location = pos
         root.rotation_euler = (0.0, 0.0, yaw_rad)
 
-        attach_camera_relative_hero_lights(
-            bpy,
-            scene,
-            root,
-            inst_id,
-            cam_pos=cam_init_pos,  # type: ignore[arg-type]
-            preset_id=preset_id,
-        )
+        if not is_npr_style:
+            attach_camera_relative_hero_lights(
+                bpy,
+                scene,
+                root,
+                inst_id,
+                cam_pos=cam_init_pos,  # type: ignore[arg-type]
+                preset_id=preset_id,
+            )
+
+        # Scale NPR silhouette outline thickness per VSDL `outline_thickness_px`
+        for ch_child in data_to.objects:
+            if ch_child is not None and ch_child.type == "MESH":
+                out_mod = ch_child.modifiers.get("NPR_SilhouetteOutline")
+                if out_mod is not None:
+                    if outline_thickness_px <= 0.0:
+                        out_mod.show_render = False
+                        out_mod.show_viewport = False
+                    else:
+                        base_t = float(ch_child.get("npr_outline_base_thickness") or abs(out_mod.thickness) or 0.0085)
+                        out_mod.thickness = -base_t * (outline_thickness_px / 2.2)
 
         # Attach Bone-Socketed Weapons, Shields & Lanterns (`equipped_props`)!
         if arm_obj is not None and ch.get("equipped_props"):
+            has_vrm_hands = "hand_r" in arm_obj.data.bones
             socket_bone_map = {
-                "hand_r": "forearm_r",
-                "hand_l": "forearm_l",
+                "hand_r": "hand_r" if has_vrm_hands else "forearm_r",
+                "hand_l": "hand_l" if "hand_l" in arm_obj.data.bones else "forearm_l",
                 "back": "torso",
                 "head": "head",
             }
@@ -1069,6 +1125,26 @@ def execute_shot_manifest(
                 new_fcurve_fn=_new_fcurve,
                 bind_object_action_fn=_bind_object_action,
                 project_root=project_root,
+                anime_step_mode=anime_step_mode,
+            )
+            bake_uv_face_atlas_animation(
+                bpy_mod=bpy,
+                arm_obj=arm_obj,
+                inst_id=inst_id,
+                expression_keyframes=ch.get("expression_keyframes") or [],
+                lip_sync_frames=ch.get("lip_sync_frames") or [],
+                frame_end=frame_end,
+                fps=fps,
+            )
+            bake_vrm_blendshape_expressions(
+                bpy_mod=bpy,
+                arm_obj=arm_obj,
+                inst_id=inst_id,
+                expression_keyframes=ch.get("expression_keyframes") or [],
+                lip_sync_frames=ch.get("lip_sync_frames") or [],
+                frame_end=frame_end,
+                fps=fps,
+                performance_track=ch.get("performance_track"),
             )
 
     # 3b. Bind Mounted Riders (`mounted_on`) onto Mount Saddle Socket & Spawn 3D Voxel Combat VFX!
@@ -1397,14 +1473,40 @@ def execute_shot_manifest(
             cam_data.dof.keyframe_insert(data_path="focus_distance", frame=f)
 
     # 6. Upgrade Raytracing (Horizon GI + Volumetric Shadows) & Shader-Level AO Crevice Sculpting!
-    upgrade_scene_raytracing_and_ao_shaders(
-        bpy,
-        scene,
-        render_mode=str(manifest.get("render_mode", "preview")),
-        render_engine=str(manifest.get("render_engine", "eevee")),
-    )
+    if not is_npr_style:
+        upgrade_scene_raytracing_and_ao_shaders(
+            bpy,
+            scene,
+            render_mode=str(manifest.get("render_mode", "preview")),
+            render_engine=str(manifest.get("render_engine", "eevee")),
+        )
+    elif style_profile == "anime_modern_cel" and outline_thickness_px > 0.0:
+        # Attach Blender 5.3 Grease Pencil v3 LineArt for crisp inner+outer hand-inked anime lines!
+        # Exclude VRM `Face` meshes with BlendShapes (their alpha eyelash/brow/mouth cards already carry
+        # crisp 2K painted anime linework and would otherwise draw contour boxes around transparent quads).
+        la_targets = [
+            o
+            for o in scene.objects
+            if o.type == "MESH"
+            and (
+                o.get("anime_lineart_target")
+                or o.get("semantic_role") in ("character_mesh", "equipped_prop")
+            )
+            and o.modifiers.get("NPR_SilhouetteOutline") is None
+            and not ("face" in o.name.lower() and getattr(o.data, "shape_keys", None) is not None)
+        ]
+        if la_targets:
+            attach_anime_lineart_rig(
+                bpy,
+                scene,
+                target_objects=la_targets,
+                cam_obj=cam_obj,
+                ink_rgba=(0.05, 0.04, 0.08, 1.0),
+                line_radius=max(0.0018, 0.0020 * outline_thickness_px),
+                crease_deg=135.0,
+            )
 
-    # 6b. Execute VSDL v0.2 Dynamic World & 3D Diegetic Code VFX (`chunk_collapse`, `beam_ray`, `digital_dissolve`, `world_code_vision`, `diegetic_holo_ui`)!
+    # 6b. Execute VSDL v0.2 Dynamic World & 3D Diegetic Code VFX + 2D Cel VFX!
     execute_world_fx_events(
         bpy_mod=bpy,
         scene=scene,
@@ -1415,6 +1517,18 @@ def execute_shot_manifest(
         prop_roots=prop_roots,
         cam_obj=cam_obj,
         work_dir=blend_out.parent / "_wfx_cache",
+        new_fcurve_fn=_new_fcurve,
+        bind_action_fn=_bind_object_action,
+    )
+    execute_cel_vfx_events(
+        bpy_mod=bpy,
+        scene=scene,
+        events=manifest.get("events", []),
+        fps=fps,
+        frame_end=frame_end,
+        char_roots=char_roots,
+        char_arms=char_arms,
+        cam_obj=cam_obj,
         new_fcurve_fn=_new_fcurve,
         bind_action_fn=_bind_object_action,
     )

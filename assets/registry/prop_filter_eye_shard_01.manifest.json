@@ -2,12 +2,12 @@
   "asset_id": "prop_filter_eye_shard_01",
   "version": "1.0.0",
   "uri": "asset://props/prop_filter_eye_shard_01@1.0.0",
-  "content_sha256": "3412c01af7b6e91d14b493655ffacb5893c09eacc3beb9a88940b050389d095d",
+  "content_sha256": "17e4174e72add67357c9f6997049e372c195e557675753c7a30bc32bd389ba3c",
   "file_path": "assets/props/interactive/prop_filter_eye_shard_01.blend",
   "type": "prop",
   "format": "blend",
   "rig_profile": null,
-  "archetype": "generic",
+  "archetype": "handheld_orb",
   "tags": [
     "shard",
     "eye",
@@ -39,17 +39,5 @@
     "source": "baitong_ep01_v2_foundry",
     "author": "Voxel Animation Studio",
     "evidence_uri": "local://build_baitong_ep01_assets"
-  },
-  "physics": {
-    "category": "nuisance",
-    "mass_kg": 0.25,
-    "com_dist_m": 0.078,
-    "length_m": 0.28,
-    "grip_hands": 1,
-    "restitution": 0.28,
-    "embeds_on_hit": false,
-    "fragile_shatter": false,
-    "default_strike_speed_m_s": 8.5,
-    "impact_impulse_multiplier": 1.0
   }
 }

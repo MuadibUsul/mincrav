@@ -204,8 +204,66 @@ def _compile_chunk_builder_to_blend(
 # ==============================================================================
 # 1. Clean Vanilla Dark-Cinema Characters
 # ==============================================================================
+def _polish_entity_000_matte_eyes(blend_path: Path, asset_id: str) -> None:
+    """Enforce `3d.md` Stage 1: pure-black matte eyes (`Roughness = 0.90`, zero specular catchlights)."""
+    bpy.ops.wm.open_mainfile(filepath=str(blend_path.resolve()))
+    for o in list(bpy.data.objects):
+        if "SparkHi_" in o.name or "SparkLo_" in o.name or "PupilCore_" in o.name:
+            bpy.data.objects.remove(o, do_unlink=True)
+    for m in bpy.data.materials:
+        if any(k in m.name for k in ("_Sclera", "_Pupil")) and m.node_tree:
+            bsdf = m.node_tree.nodes.get("Principled BSDF")
+            if bsdf:
+                bsdf.inputs["Base Color"].default_value = (0.004, 0.004, 0.006, 1.0)
+                bsdf.inputs["Roughness"].default_value = 0.90
+                if "Specular IOR Level" in bsdf.inputs:
+                    bsdf.inputs["Specular IOR Level"].default_value = 0.0
+                if "Emission Strength" in bsdf.inputs:
+                    bsdf.inputs["Emission Strength"].default_value = 0.0
+    bpy.ops.wm.save_as_mainfile(filepath=str(blend_path.resolve()))
+
+
+def _polish_him_white_eyes_and_particles(blend_path: Path, asset_id: str) -> None:
+    """Enforce `3d.md` Stage 3: hollow eye sockets with `#EBF7FF` pure-white emission (`14.0`) + sparse purple-black motes."""
+    bpy.ops.wm.open_mainfile(filepath=str(blend_path.resolve()))
+    col = bpy.data.collections.get(f"Char_{asset_id}") or bpy.context.scene.collection
+    arm = bpy.data.objects.get(f"{asset_id}_rig")
+    # `#EBF7FF` in linear RGB ~ (0.83, 0.93, 1.0)
+    for m in bpy.data.materials:
+        if any(k in m.name for k in ("_Sclera", "_Pupil")) and m.node_tree:
+            bsdf = m.node_tree.nodes.get("Principled BSDF")
+            if bsdf:
+                bsdf.inputs["Base Color"].default_value = (0.84, 0.94, 1.0, 1.0)
+                if "Emission Color" in bsdf.inputs:
+                    bsdf.inputs["Emission Color"].default_value = (0.84, 0.94, 1.0, 1.0)
+                if "Emission Strength" in bsdf.inputs:
+                    bsdf.inputs["Emission Strength"].default_value = 14.0
+    if arm is not None:
+        mote_mag = make_agx_chroma_emissive_mat(bpy, f"{asset_id}_VoidMoteMag", (0.72, 0.06, 0.88), emission_strength=2.4)
+        mote_blk = make_flat_mat(f"{asset_id}_VoidMoteBlk", (0.015, 0.005, 0.025, 1.0), roughness=0.5)
+        for idx_m, (mx, my, mz) in enumerate((
+            (-5.4, -1.2, 22.8),
+            (5.6, 0.8, 21.4),
+            (-4.8, 1.8, 16.5),
+            (5.2, -1.6, 15.2),
+            (-2.6, -2.8, 25.4),
+            (3.1, -2.6, 26.8),
+        )):
+            _add_plain_bone_part(
+                f"{asset_id}_AuraMote_{idx_m}",
+                (mx, my, mz),
+                (0.42, 0.42, 0.42),
+                mote_mag if idx_m % 2 == 0 else mote_blk,
+                arm,
+                "torso",
+                col,
+            )
+    bpy.ops.wm.save_as_mainfile(filepath=str(blend_path.resolve()))
+
+
 def _attach_entity_000_glitch_patches(blend_path: Path, asset_id: str) -> None:
-    """Attach corruption glitch checkerboard patches onto `entity_000_glitch_v2` (eyes already use `eye_mode='dark_soul'`)."""
+    """Attach corruption glitch checkerboard patches onto `entity_000_glitch_v2` + matte dark eyes."""
+    _polish_entity_000_matte_eyes(blend_path, asset_id)
     atlas_png = build_mc_block_atlas(PROJECT_ROOT / "assets" / "materials" / "ep01_glitch_atlas.png", palette_style="alpha_dead")
     bpy.ops.wm.open_mainfile(filepath=str(blend_path.resolve()))
     col = bpy.data.collections.get(f"Char_{asset_id}") or bpy.context.scene.collection
@@ -250,8 +308,68 @@ def _attach_entity_000_glitch_patches(blend_path: Path, asset_id: str) -> None:
     bpy.ops.wm.save_as_mainfile(filepath=str(blend_path.resolve()))
 
 
+def _add_bezier_prism_tentacle(
+    name: str,
+    col: bpy.types.Collection,
+    pts: List[Tuple[float, float, float]],
+    r_start: float,
+    r_end: float,
+    mat: bpy.types.Material,
+    steps: int = 16,
+) -> bpy.types.Object:
+    """Build a smooth, non-voxel high-dimensional Bezier spline sharp 4-sided prism tentacle (`#FFFFFF` Emission)."""
+    from mathutils import Vector  # type: ignore[import-not-found]
+
+    p0, p1, p2, p3 = (Vector(p) for p in pts)
+    centers: List[Any] = []
+    for i in range(steps + 1):
+        t = i / float(steps)
+        omt = 1.0 - t
+        c = (omt**3) * p0 + 3.0 * (omt**2) * t * p1 + 3.0 * omt * (t**2) * p2 + (t**3) * p3
+        centers.append(c)
+
+    mesh = bpy.data.meshes.new(f"{name}_SplineMesh")
+    bm = bmesh.new()
+    rings: List[List[Any]] = []
+    for i, c in enumerate(centers):
+        t = i / float(steps)
+        rad = max(0.005, r_start * (1.0 - t) + r_end * t)
+        tang = (centers[min(steps, i + 1)] - centers[max(0, i - 1)]).normalized()
+        up_ref = Vector((0.0, 0.0, 1.0)) if abs(tang.z) < 0.92 else Vector((1.0, 0.0, 0.0))
+        n1 = tang.cross(up_ref).normalized()
+        n2 = tang.cross(n1).normalized()
+        ring = [
+            bm.verts.new(c + n1 * rad),
+            bm.verts.new(c + n2 * rad),
+            bm.verts.new(c - n1 * rad),
+            bm.verts.new(c - n2 * rad),
+        ]
+        rings.append(ring)
+
+    for i in range(steps):
+        r_a, r_b = rings[i], rings[i + 1]
+        for k in range(4):
+            kn = (k + 1) % 4
+            bm.faces.new((r_a[k], r_a[kn], r_b[kn], r_b[k]))
+    bm.faces.new(tuple(reversed(rings[0])))
+    bm.faces.new(tuple(rings[-1]))
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    bm.to_mesh(mesh)
+    bm.free()
+    mesh.materials.append(mat)
+    obj = bpy.data.objects.new(name, mesh)
+    obj["semantic_role"] = "character_part"
+    col.objects.link(obj)
+    return obj
+
+
 def _customize_system_scavenger(blend_path: Path, asset_id: str = "system_scavenger_v2") -> None:
-    """Sculpt `system_scavenger_v2` with AgX chroma-preserving crimson `[DELETE]` error frames & white vector tentacles."""
+    """Sculpt non-humanoid `system_scavenger_v2` per `3d.md` 一.2:
+    - Floating crimson wireframe error boxes + semi-transparent red garbled-code panel,
+    - 6 smooth Bezier-curved pure-white `#FFFFFF` prism tentacles (zero humanoid torso/head silhouette!).
+    """
+    from backend.ui.mc_console_overlay import render_pixel_banner_png
+
     bpy.ops.wm.open_mainfile(filepath=str(blend_path.resolve()))
     col = bpy.data.collections.get(f"Char_{asset_id}") or bpy.context.scene.collection
     arm = bpy.data.objects.get(f"{asset_id}_rig")
@@ -260,9 +378,40 @@ def _customize_system_scavenger(blend_path: Path, asset_id: str = "system_scaven
         if o != arm and o.type == "MESH":
             bpy.data.objects.remove(o, do_unlink=True)
 
-    white_geo = make_agx_chroma_emissive_mat(bpy, f"{asset_id}_PureWhiteGeo", (0.96, 0.99, 1.0), emission_strength=14.0)
-    red_err = make_agx_chroma_emissive_mat(bpy, f"{asset_id}_CrimsonErrFrame", (1.0, 0.08, 0.12), emission_strength=3.8)
-    core_dark = make_flat_mat(f"{asset_id}_KernelCore", (0.03, 0.04, 0.07, 1.0), roughness=0.12, metallic=0.85)
+    white_geo = make_agx_chroma_emissive_mat(bpy, f"{asset_id}_PureWhiteSpline", (1.0, 1.0, 1.0), emission_strength=16.5, roughness=0.05)
+    red_err = make_agx_chroma_emissive_mat(bpy, f"{asset_id}_CrimsonErrWire", (1.0, 0.11, 0.15), emission_strength=4.6)
+
+    # Semi-transparent crimson garbled-code core plane
+    err_png = PROJECT_ROOT / "assets" / "materials" / "scavenger_err_core.png"
+    err_png.parent.mkdir(parents=True, exist_ok=True)
+    render_pixel_banner_png(
+        err_png,
+        text="ERR::0xFF_DELETE // SYS_GC",
+        fg_rgba=(255, 220, 225, 255),
+        border_rgba=(255, 30, 39, 255),
+        bg_rgba=(140, 8, 18, 195),
+        scale=3,
+    )
+    panel_mat = bpy.data.materials.new(f"{asset_id}_RedCodePanel")
+    if hasattr(panel_mat, "surface_render_method"):
+        try:
+            panel_mat.surface_render_method = "DITHERED"
+        except Exception:
+            pass
+    pnt = panel_mat.node_tree
+    pbsdf = pnt.nodes.get("Principled BSDF")
+    ptex = pnt.nodes.new("ShaderNodeTexImage")
+    ptex.image = bpy.data.images.load(str(err_png))
+    ptex.interpolation = "Closest"
+    if pbsdf:
+        pnt.links.new(ptex.outputs["Color"], pbsdf.inputs["Base Color"])
+        if "Alpha" in pbsdf.inputs:
+            pbsdf.inputs["Alpha"].default_value = 0.82
+        if "Emission Color" in pbsdf.inputs:
+            pnt.links.new(ptex.outputs["Color"], pbsdf.inputs["Emission Color"])
+            pbsdf.inputs["Emission Strength"].default_value = 4.2
+    panel_mat["vas_ao_upgraded"] = True
+    panel_mat["vas_code_exempt"] = True
 
     def _bind(obj: bpy.types.Object, bname: str) -> None:
         if arm is None or bname not in arm.data.bones:
@@ -277,31 +426,56 @@ def _customize_system_scavenger(blend_path: Path, asset_id: str = "system_scaven
         obj.matrix_world = w
 
     if arm is not None:
+        # Floating Crimson Error Frame Core (`torso` + `head` counter-rotated nested error frames)
         for o in (
-            _add_wireframe_box_to_col(f"{asset_id}_HeadOcta", col, (0.0, 0.0, 1.78), (0.52, 0.52, 0.52), white_geo, 0.030, (45.0, 0.0, 45.0)),
-            _add_wireframe_box_to_col(f"{asset_id}_HeadErr", col, (0.0, 0.06, 1.78), (0.40, 0.40, 0.40), red_err, 0.024, (0.0, 0.0, 0.0)),
-            _add_solid_box_to_col(f"{asset_id}_OpticEye", col, (0.0, 0.16, 1.78), (0.24, 0.08, 0.10), red_err),
-        ):
-            _bind(o, "head")
-
-        for o in (
-            _add_wireframe_box_to_col(f"{asset_id}_TorsoFrame", col, (0.0, 0.0, 1.12), (0.54, 0.40, 0.52), white_geo, 0.032, (0.0, 22.0, 45.0)),
-            _add_wireframe_box_to_col(f"{asset_id}_TorsoErrBox", col, (0.0, 0.18, 1.12), (0.36, 0.18, 0.34), red_err, 0.022, (10.0, -8.0, 0.0)),
-            _add_solid_box_to_col(f"{asset_id}_CorePrism", col, (0.0, -0.06, 1.12), (0.18, 0.18, 0.24), core_dark),
+            _add_wireframe_box_to_col(f"{asset_id}_ErrOuterFrame", col, (0.0, 0.0, 1.38), (0.86, 0.22, 0.62), red_err, 0.032, (8.0, -10.0, 4.0)),
+            _add_wireframe_box_to_col(f"{asset_id}_ErrTiltedFrame", col, (0.0, 0.04, 1.38), (0.68, 0.34, 0.68), red_err, 0.024, (24.0, 32.0, 45.0)),
+            _add_solid_box_to_col(f"{asset_id}_ErrCodePlane", col, (0.0, 0.0, 1.38), (0.78, 0.03, 0.52), panel_mat, (8.0, -10.0, 4.0)),
         ):
             _bind(o, "torso")
 
+        for o in (
+            _add_wireframe_box_to_col(f"{asset_id}_SubErrTop", col, (0.0, 0.12, 1.82), (0.48, 0.48, 0.24), red_err, 0.022, (0.0, 18.0, 45.0)),
+        ):
+            _bind(o, "head")
+
+        # 6 High-Dimensional Pure-White Smooth Bezier Prism Tentacles (`#FFFFFF`)!
         for sgn, lbl in ((-1.0, "l"), (1.0, "r")):
-            _bind(_add_wireframe_box_to_col(f"{asset_id}_TentUp_{lbl}", col, (sgn * 0.68, 0.0, 1.16), (0.18, 0.18, 0.40), white_geo, 0.022, (0.0, sgn * 16.0, 20.0)), f"arm_{lbl}")
-            _bind(_add_wireframe_box_to_col(f"{asset_id}_TentLo_{lbl}", col, (sgn * 0.76, 0.08, 0.62), (0.15, 0.15, 0.36), white_geo, 0.020, (18.0, 0.0, 32.0)), f"forearm_{lbl}")
-            _bind(_add_wireframe_box_to_col(f"{asset_id}_ClawErr_{lbl}", col, (sgn * 0.80, 0.14, 0.34), (0.20, 0.20, 0.20), red_err, 0.018, (45.0, 45.0, 0.0)), f"forearm_{lbl}")
-            _bind(_add_wireframe_box_to_col(f"{asset_id}_Tail_{lbl}", col, (sgn * 0.24, -0.06, 0.28), (0.14, 0.14, 0.38), white_geo, 0.020, (0.0, -sgn * 8.0, 45.0)), f"leg_{lbl}")
+            t_up = _add_bezier_prism_tentacle(
+                f"{asset_id}_SplineWing_{lbl}",
+                col,
+                [(sgn * 0.22, 0.0, 1.48), (sgn * 0.85, -0.25, 1.92), (sgn * 1.35, 0.30, 1.55), (sgn * 1.65, 0.85, 1.18)],
+                0.085,
+                0.008,
+                white_geo,
+            )
+            _bind(t_up, f"arm_{lbl}")
+
+            t_mid = _add_bezier_prism_tentacle(
+                f"{asset_id}_SplineLash_{lbl}",
+                col,
+                [(sgn * 0.24, 0.06, 1.32), (sgn * 0.92, 0.45, 1.12), (sgn * 1.18, 0.95, 0.68), (sgn * 0.82, 1.48, 0.35)],
+                0.075,
+                0.006,
+                white_geo,
+            )
+            _bind(t_mid, f"forearm_{lbl}")
+
+            t_low = _add_bezier_prism_tentacle(
+                f"{asset_id}_SplineTail_{lbl}",
+                col,
+                [(sgn * 0.16, -0.05, 1.12), (sgn * 0.58, -0.35, 0.68), (sgn * 0.72, 0.18, 0.22), (sgn * 0.45, 0.65, -0.18)],
+                0.068,
+                0.006,
+                white_geo,
+            )
+            _bind(t_low, f"leg_{lbl}")
 
         ld = bpy.data.lights.new(f"{asset_id}_ScavLight", type="POINT")
-        ld.energy = 32.0
-        ld.color = (1.0, 0.24, 0.28)
+        ld.energy = 46.0
+        ld.color = (1.0, 0.16, 0.20)
         lo = bpy.data.objects.new(f"{asset_id}_ScavLight", ld)
-        lo.location = (0.0, 0.32, 1.35)
+        lo.location = (0.0, 0.36, 1.38)
         col.objects.link(lo)
         _bind(lo, "torso")
 
@@ -497,24 +671,25 @@ def _build_new_era_oak_forest_v2(out_path: Path, asset_id: str = "new_era_oak_fo
     # Foreground choppable lush Oak Tree at `(mx=-1, mz=2)` -> `VSDL (-1.0, -2.0, 0.0)`!
     cwb.stamp_oak_tree(tx=-1, base_y=64, tz=2, height=6, leafless=False)
 
-    # Rich surrounding multi-height leafy oak trees
-    for tx, tz, th in (
+    # Rich surrounding multi-height leafy oak & white-bark birch trees
+    for idx_t, (tx, tz, th) in enumerate((
         (-7, 4, 6),
         (6, 3, 7),
         (-9, -3, 7),
         (8, -2, 6),
-        (-6, -10, 7),
-        (7, -11, 7),
+        (-7, -10, 7),
+        (8, -11, 7),
         (-12, 9, 8),
         (11, 8, 7),
-    ):
+    )):
         top_here = max([y for (x, y, z) in cwb.blocks if x == tx and z == tz] or [63])
         cwb.stamp_oak_tree(tx, top_here + 1, tz, height=th, leafless=False)
+        if idx_t % 2 == 1:
+            for by in range(top_here + 1, top_here + th):
+                cwb.set_block(tx, by, tz, "minecraft:birch_planks")
 
-    # Iconic Eerie LEAFLESS OAK TREES (`无叶的橡树`) in the foggy clearing (`mz = -6` -> `VSDL_Y = +6.0m`)!
-    cwb.stamp_oak_tree(tx=2, base_y=64, tz=-6, height=6, leafless=True)
-    cwb.stamp_oak_tree(tx=-3, base_y=64, tz=-8, height=6, leafless=True)
-    cwb.stamp_oak_tree(tx=4, base_y=64, tz=-9, height=5, leafless=True)
+    # Iconic SINGLE isolated LEAFLESS OAK (`无叶橡树`, `3d.md` line 97) in the distant misty clearing (`(2, -7)` -> `VSDL (2.0, 7.0, 0.0)`)!
+    cwb.stamp_oak_tree(tx=2, base_y=64, tz=-7, height=6, leafless=True)
 
     _compile_chunk_builder_to_blend(
         cwb=cwb,
@@ -533,6 +708,25 @@ def _build_new_era_oak_forest_v2(out_path: Path, asset_id: str = "new_era_oak_fo
         "door_handle": {"position": [-0.6, -2.0, 1.05], "hinge_object": "prop_front_door", "light_object": "Door_RedGlow_Light"},
         "oak_trunk": {"position": [-0.6, -2.0, 1.05], "forward": [-1.0, 0.0, 0.0]},
     }
+
+
+def _build_void_black_epilogue_v2(out_path: Path, asset_id: str = "void_black_epilogue_001") -> Dict[str, Any]:
+    """Pure `#000000` pitch-black void stage for S22 full-screen glitch transition & S25 black-screen warning."""
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    scene = bpy.context.scene
+    col = bpy.data.collections.new(f"Env_{asset_id}")
+    scene.collection.children.link(col)
+    _add_void_sky_dome(col, f"{asset_id}_BlackDome", rgba=(0.0, 0.0, 0.0, 1.0))
+    m_blk = make_flat_mat(f"{asset_id}_PitchFloor", (0.0, 0.0, 0.0, 1.0), roughness=1.0)
+    if m_blk.node_tree and m_blk.node_tree.nodes.get("Principled BSDF"):
+        bs = m_blk.node_tree.nodes["Principled BSDF"]
+        if "Specular IOR Level" in bs.inputs:
+            bs.inputs["Specular IOR Level"].default_value = 0.0
+    _add_solid_box_to_col(f"{asset_id}_Floor", col, (0.0, 0.0, -0.25), (16.0, 16.0, 0.50), m_blk, role="environment")
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    export_scene_navgrid_sidecar(bpy, col, out_path)
+    bpy.ops.wm.save_as_mainfile(filepath=str(out_path.resolve()))
+    return {"front_door": {"position": [0.0, 0.0, 0.0], "forward": [0.0, 1.0, 0.0]}}
 
 
 # ==============================================================================
@@ -582,32 +776,103 @@ def _build_ep01_props(props_dir: Path) -> List[Dict[str, Any]]:
     bpy.ops.wm.save_as_mainfile(filepath=str(p1.resolve()))
     _reg_prop("prop_glitch_dirt_01", p1, [0.40, 0.40, 0.40], ["glitch", "missing_texture", "gu"], "handheld_orb")
 
-    # 2. `prop_scavenger_halo_01` — Colossal Merged Pure-White & Crimson Purge Halo (animated via `prop.keyframes`!)
+    # 2. `prop_scavenger_halo_01` — Colossal Concentric Purge Halo (`DELETE / FORMAT` inner banner + refractive gravity sphere!)
     bpy.ops.wm.read_factory_settings(use_empty=True)
     col = bpy.context.scene.collection
-    m_hw = make_agx_chroma_emissive_mat(bpy, "HaloWhite", (0.96, 0.99, 1.0), emission_strength=16.0)
-    m_hr = make_agx_chroma_emissive_mat(bpy, "HaloRed", (1.0, 0.08, 0.14), emission_strength=3.8)
-    _add_wireframe_box_to_col("HaloRingOuter", col, (0.0, 0.0, 0.0), (6.2, 6.2, 0.34), m_hw, 0.080, (0.0, 0.0, 0.0), "prop")
-    _add_wireframe_box_to_col("HaloRingDiag", col, (0.0, 0.0, 0.0), (6.0, 6.0, 0.28), m_hw, 0.070, (0.0, 0.0, 45.0), "prop")
-    _add_wireframe_box_to_col("HaloRingInner", col, (0.0, 0.0, -0.20), (3.4, 3.4, 0.26), m_hr, 0.055, (0.0, 0.0, 22.5), "prop")
-    for k in range(8):
-        ang = (2.0 * math.pi * k) / 8.0
-        _add_solid_box_to_col(f"HaloSpear_{k}", col, (math.cos(ang) * 2.7, math.sin(ang) * 2.7, -0.48), (0.15, 0.15, 0.98), m_hw)
+    m_hw = make_agx_chroma_emissive_mat(bpy, "HaloWhite", (1.0, 1.0, 1.0), emission_strength=16.5)
+    m_hr = make_agx_chroma_emissive_mat(bpy, "HaloRed", (1.0, 0.10, 0.14), emission_strength=4.5)
+
+    # Concentric 24-segment circular rings (`outer=7.2m`, `mid=5.2m`, `inner_red=3.4m`)
+    for r_nm, rad_r, z_r, thick_r, r_mat in (
+        ("HaloCircleOuter", 3.6, 0.0, 0.11, m_hw),
+        ("HaloCircleMid", 2.6, -0.10, 0.08, m_hw),
+        ("HaloCircleInnerRed", 1.7, -0.22, 0.09, m_hr),
+    ):
+        rmesh = bpy.data.meshes.new(f"{r_nm}_Mesh")
+        bm_r = bmesh.new()
+        n_seg = 24
+        for si in range(n_seg):
+            a0 = 2.0 * math.pi * si / n_seg
+            a1 = 2.0 * math.pi * (si + 1) / n_seg
+            amid = 0.5 * (a0 + a1)
+            seg_len = 2.0 * rad_r * math.sin(math.pi / n_seg) * 1.06
+            ret_r = bmesh.ops.create_cube(bm_r, size=1.0)
+            vs_r = ret_r["verts"]
+            bmesh.ops.scale(bm_r, vec=(thick_r, seg_len, thick_r * 1.6), verts=vs_r)
+            bmesh.ops.rotate(bm_r, cent=(0.0, 0.0, 0.0), matrix=Matrix.Rotation(amid, 3, "Z"), verts=vs_r)
+            bmesh.ops.translate(bm_r, vec=(math.cos(amid) * rad_r, math.sin(amid) * rad_r, z_r), verts=vs_r)
+        bm_r.to_mesh(rmesh)
+        bm_r.free()
+        rmesh.materials.append(r_mat)
+        ro = bpy.data.objects.new(r_nm, rmesh)
+        ro["semantic_role"] = "prop"
+        col.objects.link(ro)
+
+    # Center Refractive Gravity-Distortion Sphere (`IOR=1.16`, `Transmission=0.92`)
+    g_mesh = bpy.data.meshes.new("HaloGravitySphere_Mesh")
+    bm_g = bmesh.new()
+    bmesh.ops.create_uvsphere(bm_g, u_segments=20, v_segments=14, radius=0.92)
+    bm_g.to_mesh(g_mesh)
+    bm_g.free()
+    m_glass = bpy.data.materials.new("HaloGravityLens")
+    g_bsdf = m_glass.node_tree.nodes.get("Principled BSDF")
+    if g_bsdf:
+        g_bsdf.inputs["Base Color"].default_value = (0.90, 0.96, 1.0, 1.0)
+        g_bsdf.inputs["Roughness"].default_value = 0.04
+        if "IOR" in g_bsdf.inputs:
+            g_bsdf.inputs["IOR"].default_value = 1.16
+        if "Transmission Weight" in g_bsdf.inputs:
+            g_bsdf.inputs["Transmission Weight"].default_value = 0.92
+    m_glass["vas_ao_upgraded"] = True
+    g_mesh.materials.append(m_glass)
+    go = bpy.data.objects.new("HaloGravitySphere", g_mesh)
+    go.location = (0.0, 0.0, -0.18)
+    go["semantic_role"] = "prop"
+    col.objects.link(go)
+
+    for k in range(12):
+        ang = (2.0 * math.pi * k) / 12.0
+        _add_solid_box_to_col(f"HaloSpear_{k}", col, (math.cos(ang) * 2.6, math.sin(ang) * 2.6, -0.52), (0.12, 0.12, 0.95), m_hw if k % 3 != 0 else m_hr)
     p4 = props_dir / "prop_scavenger_halo_01.blend"
     bpy.ops.wm.save_as_mainfile(filepath=str(p4.resolve()))
-    _reg_prop("prop_scavenger_halo_01", p4, [6.4, 6.4, 1.3], ["halo", "scavenger", "purge"], "vfx_prop")
+    _reg_prop("prop_scavenger_halo_01", p4, [7.4, 7.4, 1.5], ["halo", "scavenger", "purge"], "vfx_prop")
 
-    # 3. `prop_filter_eye_shard_01` — Gray-Blue Render-Distance & Shader-Filter Eye Shards
+    # 3. `prop_filter_eye_shard_01` — Semi-translucent Grey-Blue Polyhedral Crystalline Render-Filter Shards (`3d.md` 三.1.2)
     bpy.ops.wm.read_factory_settings(use_empty=True)
     col = bpy.context.scene.collection
-    m_sh = make_agx_chroma_emissive_mat(bpy, "FilterShard", (0.48, 0.76, 0.96), emission_strength=4.2)
-    for i, (ox, oy, oz, rx, ry) in enumerate((
-        (-0.09, 0.02, 0.08, 18.0, -24.0),
-        (0.09, -0.01, 0.06, -15.0, 28.0),
-        (0.0, 0.05, 0.17, 35.0, 12.0),
-        (-0.05, -0.04, -0.02, -22.0, -18.0),
+    m_sh = bpy.data.materials.new("FilterShardCrystal")
+    s_bsdf = m_sh.node_tree.nodes.get("Principled BSDF")
+    if s_bsdf:
+        s_bsdf.inputs["Base Color"].default_value = (0.46, 0.74, 0.92, 1.0)
+        s_bsdf.inputs["Roughness"].default_value = 0.08
+        if "Transmission Weight" in s_bsdf.inputs:
+            s_bsdf.inputs["Transmission Weight"].default_value = 0.76
+        if "IOR" in s_bsdf.inputs:
+            s_bsdf.inputs["IOR"].default_value = 1.46
+        if "Emission Color" in s_bsdf.inputs:
+            s_bsdf.inputs["Emission Color"].default_value = (0.42, 0.76, 0.96, 1.0)
+        if "Emission Strength" in s_bsdf.inputs:
+            s_bsdf.inputs["Emission Strength"].default_value = 3.2
+    m_sh["vas_ao_upgraded"] = True
+    m_sh["vas_code_exempt"] = True
+    for i, (ox, oy, oz, rad_s, rx, ry) in enumerate((
+        (-0.08, 0.02, 0.08, 0.068, 22.0, -28.0),
+        (0.08, -0.01, 0.06, 0.064, -18.0, 32.0),
+        (0.0, 0.04, 0.16, 0.048, 38.0, 14.0),
+        (-0.04, -0.03, -0.01, 0.044, -24.0, -20.0),
     )):
-        _add_solid_box_to_col(f"EyeShard_{i}", col, (ox, oy, oz), (0.08, 0.04, 0.10), m_sh, (rx, ry, 14.0 * i))
+        smesh = bpy.data.meshes.new(f"EyeShardPoly_{i}")
+        bm_s = bmesh.new()
+        bmesh.ops.create_icosphere(bm_s, subdivisions=1, radius=rad_s)
+        bmesh.ops.scale(bm_s, vec=(0.85, 0.62, 1.35), verts=bm_s.verts)
+        bm_s.to_mesh(smesh)
+        bm_s.free()
+        smesh.materials.append(m_sh)
+        so = bpy.data.objects.new(f"EyeShard_{i}", smesh)
+        so.location = (ox, oy, oz)
+        so.rotation_euler = tuple(math.radians(a) for a in (rx, ry, 19.0 * i))
+        so["semantic_role"] = "prop"
+        col.objects.link(so)
     p5 = props_dir / "prop_filter_eye_shard_01.blend"
     bpy.ops.wm.save_as_mainfile(filepath=str(p5.resolve()))
     _reg_prop("prop_filter_eye_shard_01", p5, [0.28, 0.18, 0.28], ["shard", "eye", "filter"], "handheld_orb")
@@ -717,11 +982,45 @@ def build_and_register_all() -> None:
             "mythic_entity",
             ["scavenger", "system", "purge", "geometric", "v2"],
         ),
+        (
+            "alpha_villager_v2",
+            (182, 132, 102),
+            ((0.28, 0.17, 0.09, 1.0), (0.34, 0.21, 0.12, 1.0)),
+            ((0.18, 0.11, 0.06, 1.0), (0.22, 0.14, 0.08, 1.0)),
+            (0.14, 0.09, 0.05, 1.0),
+            (0.12, 0.42, 0.18),
+            False,
+            "civilian_tunic",
+            0.0,
+            False,
+            0.0,
+            "civilian_cloth",
+            ["villager", "alpha", "npc", "vanilla_clean", "v2"],
+        ),
+        (
+            "alpha_zombie_v2",
+            (92, 142, 74),
+            ((0.06, 0.40, 0.46, 1.0), (0.08, 0.48, 0.54, 1.0)),
+            ((0.14, 0.14, 0.34, 1.0), (0.18, 0.18, 0.42, 1.0)),
+            (0.08, 0.18, 0.07, 1.0),
+            (0.02, 0.03, 0.02),
+            False,
+            "vanilla_clean",
+            0.0,
+            False,
+            0.0,
+            "civilian_cloth",
+            ["zombie", "alpha", "undead", "vanilla_clean", "v2"],
+        ),
     ]
 
     for aid, st, jc, pc, hc, er, cape, astyle, eye_em, hollow_w, eye_pt, arch, tags in char_specs:
         bp = c_dir / aid / f"{aid}.blend"
-        eff_eye_mode = "dark_soul" if aid.startswith("entity_000") else ("emissive_god" if hollow_w else "expressive")
+        eff_eye_mode = (
+            "dark_soul"
+            if aid in ("entity_000_v2", "entity_000_glitch_v2", "alpha_zombie_v2")
+            else ("emissive_god" if hollow_w else "expressive")
+        )
         build_voxel_humanoid_v2(
             output_path=bp,
             asset_id=aid,
@@ -738,8 +1037,12 @@ def build_and_register_all() -> None:
             eye_point_light_energy=eye_pt,
             eye_mode=eff_eye_mode,
         )
-        if aid == "entity_000_glitch_v2":
+        if aid in ("entity_000_v2", "alpha_zombie_v2"):
+            _polish_entity_000_matte_eyes(bp, aid)
+        elif aid == "entity_000_glitch_v2":
             _attach_entity_000_glitch_patches(bp, aid)
+        elif aid == "herobrine_him_v2":
+            _polish_him_white_eyes_and_particles(bp, aid)
         elif aid == "system_scavenger_v2":
             _customize_system_scavenger(bp, aid)
 
@@ -779,6 +1082,7 @@ def build_and_register_all() -> None:
         ("alpha_void_island_001", _build_alpha_void_island_v2, ["void", "island", "strata", "uv_atlas_16px"], "natural_terrain", [12.0, 12.0, 10.0]),
         ("code_vision_void_001", _build_code_vision_void_v2, ["code", "matrix", "wireframe", "rift"], "fortress_stone", [40.0, 40.0, 12.0]),
         ("new_era_oak_forest_001", _build_new_era_oak_forest_v2, ["forest", "oak", "leafless", "uv_atlas_16px", "daylight"], "natural_terrain", [44.0, 44.0, 14.0]),
+        ("void_black_epilogue_001", _build_void_black_epilogue_v2, ["void", "black", "epilogue"], "fortress_stone", [16.0, 16.0, 4.0]),
     ]
     for eid, builder_fn, etags, earch, ebnds in env_builders:
         ep = e_dir / f"{eid}.blend"

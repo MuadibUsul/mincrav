@@ -5,9 +5,9 @@
   "uri": "asset://characters/entity_000_glitch_v2@2.0.0",
   "file_path": "assets/characters/entity_000_glitch_v2/entity_000_glitch_v2.blend",
   "format": "blend",
-  "content_sha256": "9e11cc31207931d2ac996c098859cb268ab56bd80fba3263cc1fa56c51a5c8b6",
+  "content_sha256": "d9f4c72127a237d2c764a9d96322fe8666e1cc41abca16d566c9cb98fcf9d44a",
   "rig_profile": "voxel_humanoid_v2",
-  "archetype": "civilian_cloth",
+  "archetype": "mythic_entity",
   "bounds_m": [
     0.88,
     0.56,

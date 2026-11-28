@@ -3,91 +3,82 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0b1116">
-  <meta name="application-name" content="MC-AutoStudio · Voxel Animation Studio">
-  <title>Voxel Animation Studio · AI 体素动画导演台</title>
-  <link rel="stylesheet" href="/static/style.css?v=20261127b">
-  <link rel="stylesheet" href="/static/studio_pro.css?v=20261127b">
-  <script defer src="/static/app.js?v=20261127b"></script>
-  <script defer src="/static/infinite_canvas.js?v=20261127b"></script>
-  <script defer src="/static/studio_v1.js?v=20261127b"></script>
+  <meta name="theme-color" content="#08090a">
+  <meta name="application-name" content="Voxel Studio PRO">
+  <title>Voxel Studio PRO · AI 动画制片与审片台</title>
+  <link rel="stylesheet" href="/static/style.css?v=20261128a">
+  <link rel="stylesheet" href="/static/studio_pro.css?v=20261128a">
+  <script defer src="/static/app.js?v=20261128a"></script>
+  <script defer src="/static/infinite_canvas.js?v=20261128a"></script>
+  <script defer src="/static/hub_and_library.js?v=20261128a"></script>
+  <script defer src="/static/studio_v1.js?v=20261128a"></script>
 </head>
 <body class="is-studio-spatial">
+  <!-- Slim 52px Linear Header: 5 Clear Domains -->
   <header class="topbar sp-topbar">
     <div class="sp-topbar-left">
-      <a class="brand sp-brand" href="/" aria-label="Voxel Animation Studio 首页">
+      <a class="brand sp-brand" href="/" aria-label="Voxel Studio PRO 首页">
         <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
-        <span>Voxel <strong>Studio</strong> <em class="sp-pro-tag">PRO</em></span>
+        <span>Voxel <strong class="sp-brand-word">Studio</strong> <em class="sp-pro-tag">PRO</em></span>
       </a>
       <span class="sp-vsep"></span>
       <div class="sp-proj-switcher">
-        <select id="vasProjectSelect" class="vas-proj-select sp-proj-select" aria-label="选择当前工程"></select>
-        <button id="vasNewProjBtn" class="sp-icon-pill" type="button" title="新建空白分镜工程">+ 新建</button>
-        <span id="vasStateBadge" class="vas-state-pill sp-state-pill">READY</span>
+        <select id="vasProjectSelect" class="vas-proj-select sp-proj-select" aria-label="选择当前影片工程"></select>
+        <button id="vasSyncAgentDiskBtn" class="sp-icon-pill" type="button" title="同步 Codex / Claude / Antigravity 在本地磁盘新建或修改的 3D/2D 影片">🔄 <span class="sp-btn-lbl">同步</span></button>
+        <button id="vasNewProjBtn" class="sp-icon-pill is-new-film" type="button" title="创建 3D 体素或 2D/2.5D 动画影片">＋ <span class="sp-btn-lbl">新建</span></button>
+        <span id="vasStateBadge" class="vas-state-pill sp-state-pill" hidden>READY</span>
       </div>
     </div>
 
-    <!-- Center: Laper-Style Workspace Pipeline Stepper -->
+    <!-- Center: 5-Pillar Studio Architecture (Projects · Script/Review · Voice Casting · Universal Library · Settings) -->
     <nav class="sp-workspace-tabs" role="tablist" aria-label="主工作区导航">
-      <button id="vasTab_project" class="sp-ws-tab is-active" type="button">
-        <span class="sp-step-idx">01</span>空间导演台
-      </button>
-      <button id="vasTab_assets" class="sp-ws-tab" type="button">
-        <span class="sp-step-idx">02</span>资产与声效工坊
-      </button>
-      <button id="vasTab_telemetry" class="sp-ws-tab" type="button">
-        <span class="sp-step-idx">03</span>性能与版权审计
-      </button>
-      <button id="vasTab_settings" class="sp-ws-tab" type="button">
-        <span class="sp-step-idx">04</span>模型与云配置
-      </button>
+      <button id="vasTab_hub" class="sp-ws-tab" type="button">项目中心</button>
+      <button id="vasTab_project" class="sp-ws-tab is-active" type="button">剧本与审片</button>
+      <button id="vasTab_casting" class="sp-ws-tab" type="button">角色配音</button>
+      <button id="vasTab_assets" class="sp-ws-tab" type="button">素材与音频库</button>
+      <button id="vasTab_settings" class="sp-ws-tab" type="button">接入与设置</button>
     </nav>
 
-    <!-- Right: Explicit Render / Cloud Delivery / Theater Monitor Actions -->
+    <!-- Right: Explicit Playback & Delivery Only (Laper Separation of Review vs Render) -->
     <div class="top-actions sp-topbar-right">
-      <div class="vas-mode-switch sp-mini-mode" role="tablist" aria-label="工作台模式切换">
-        <button id="modeBtnV1" class="vas-mode-btn is-active" type="button" title="工业级空间画布模式">空间工坊</button>
-        <button id="modeBtnClassic" class="vas-mode-btn" type="button" title="三步向导简版模式">向导模式</button>
-      </div>
-
-      <button id="vasToggleMonitorBtn" class="sp-top-btn is-monitor" type="button" title="展开/收起悬浮成片监视器与时间轴 (快捷键 M)">
-        ▶ 监视器
+      <button id="vasToggleMonitorBtn" class="sp-top-btn is-monitor" type="button" title="打开/收起成片播放器与时间轴 (快捷键 M)">
+        ▶ 播放成片
       </button>
 
       <div class="sp-render-dropdown-wrap">
         <button id="vasOpenRenderMenuBtn" class="sp-cta-render" type="button">
-          ✦ 导出与渲染出片 ▾
+          ✦ 渲染与导出 ▾
         </button>
         <div id="vasRenderMenuPopover" class="sp-render-popover" hidden>
           <div class="sp-pop-section">
-            <span class="vas-kicker">EXPLICIT GENERATION · 显式渲染交付</span>
+            <span class="vas-kicker">渲染生成 · EXPLICIT RENDER</span>
             <label class="check-row sp-pop-check">
               <input id="vasDualMasterCheck" type="checkbox" checked>
-              <span>🌐 中英双母带独立成片 (<code>film_zh</code> + <code>film_en</code>)</span>
+              <span>同时输出中英双语成片 (<code>film_zh</code> + <code>film_en</code>)</span>
             </label>
             <div class="sp-pop-grid2">
               <button id="vasPreviewBtn" class="button button-quiet button-small" type="button">⚡ 540p 快速预演</button>
-              <button id="vasFinalRenderBtn" class="button button-primary button-small" type="button">🎬 1080p 母带终渲</button>
+              <button id="vasFinalRenderBtn" class="button button-primary button-small" type="button">🎬 1080p 正式成片</button>
             </div>
-            <button id="vasRemasterAudioBtn" class="button button-quiet button-small button-wide" type="button" style="margin-top:.4rem">
-              ♫ 仅秒级重混豆包 3.0 配音与 3D 声场
+            <button id="vasRemasterAudioBtn" class="button button-quiet button-small button-wide" type="button" style="margin-top:.35rem">
+              ♫ 仅重混豆包 3.0 配音与声场 (&lt;5s)
             </button>
           </div>
           <div class="sp-pop-section">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.35rem">
-              <span class="vas-kicker">MULTI-CHANNEL CLOUD · 算力渠道</span>
-              <span id="vasDriveSyncBadge" class="sp-micro-badge">检测云盘…</span>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.3rem">
+              <span class="vas-kicker">渲染算力渠道</span>
+              <span id="vasDriveSyncBadge" class="sp-micro-badge">本机就绪</span>
             </div>
             <select id="vasRenderChannelSelect" class="sp-compact-select">
-              <option value="local">本地 Blender 5.3 守护池 (local)</option>
-              <option value="colab_pack">Google One · Colab L4 加速包 (Drive 同步)</option>
-              <option value="remote_worker">远程云主机 GPU 池 (AutoDL / 火山云)</option>
+              <option value="local">本机显卡直接渲染 (local)</option>
+              <option value="colab_pack">Google Colab L4 加速包 (Drive 自动同步)</option>
+              <option value="remote_worker">远程 GPU 主机池 (AutoDL / 云主机)</option>
               <option value="serverless">Serverless 弹性并发 (RunPod / Modal)</option>
-              <option value="hybrid">混合抢占调度 (本地 + 云端并发)</option>
+              <option value="hybrid">混合并发调度 (本机 + 云端同时渲染)</option>
             </select>
-            <div class="sp-pop-grid2" style="margin-top:.45rem">
+            <div class="sp-pop-grid2" style="margin-top:.4rem">
               <button id="vasColabExportBtn" class="button button-quiet button-small" type="button">☁️ 投递 Colab 包</button>
-              <button id="vasColabImportBtn" class="button button-quiet button-small" type="button">📥 从 Drive 拉回</button>
+              <button id="vasColabImportBtn" class="button button-quiet button-small" type="button">📥 从云盘拉回</button>
             </div>
             <input id="vasColabZipFileInput" type="file" accept=".zip,application/zip" hidden>
           </div>
@@ -95,715 +86,774 @@
       </div>
 
       <span id="runtimeStatus" class="runtime-status sp-dot-only" role="status" title="正在检查运行环境"></span>
-      <button id="openSettingsBtn" class="sp-icon-pill" type="button" title="打开系统与模型密钥设置">⚙</button>
     </div>
   </header>
 
-  <!-- P3/P4 VSDL v1 Production Studio Shell (Edge-to-Edge Spatial Architecture) -->
-  <section id="vasStudioShell" class="shell vas-shell sp-studio-shell" aria-label="AI-Native Voxel Studio v1">
+  <!-- Main Studio Shell -->
+  <section id="vasStudioShell" class="shell vas-shell sp-studio-shell" aria-label="Voxel Studio PRO">
     <div id="vasJobBanner" class="vas-job-banner sp-floating-job-banner" hidden></div>
 
-    <!-- Pane 1: Full-Bleed Stitch × Laper Spatial Director Stage -->
-    <div id="vasPane_project" class="sp-stage-viewport">
-      <!-- Top-Left Floating Multi-Dimension View Switcher (Laper.ai 4-View Architecture) -->
-      <div class="sp-floating-viewbar">
-        <div class="sp-seg-pills" role="tablist" aria-label="分镜多维视图切换">
-          <button id="vasViewCanvasBtn" class="sp-view-pill is-active" type="button" title="Google Stitch 风格 2D 无限空间故事图谱">✦ 空间画布</button>
-          <button id="vasViewTableBtn" class="sp-view-pill" type="button" title="Laper.ai 风格全剧场记通览与连戏精修表">☷ 场记通览表</button>
-          <button id="vasViewCardsBtn" class="sp-view-pill" type="button" title="传统关键帧曲线与卡片审片视图">▦ 故事板卡片</button>
-          <button id="vasViewYamlBtn" class="sp-view-pill" type="button" title="底层确定性 VSDL 0.2 工程源码">&lt;/&gt; VSDL 源码</button>
+    <!-- PILLAR 0: Multi-Project Hub (`项目中心` — 3D Voxel & 2D/2.5D Animation Lifecycle) -->
+    <div id="vasPane_hub" hidden>
+      <div class="lp-subpage-head">
+        <div>
+          <h2>多项目制片总控中心</h2>
+          <p class="muted">统一管理全部 <strong>3D 体素电影</strong> 与 <strong>2D / 2.5D 手绘三渲二动画</strong> 工程，支持快速克隆分支、归档与磁盘 Agent 同步。</p>
         </div>
-        <span id="vasDeckSummary" class="sp-summary-pill">加载图谱中…</span>
-        <span id="vasResolutionTag" class="sp-summary-pill is-mono">1920×1080 · 24 FPS</span>
+        <div class="vas-preset-chips" style="align-items:center">
+          <button id="lpHubSyncBtn" class="button button-quiet button-small" type="button">🔄 扫描磁盘工程</button>
+          <button id="lpHubNew2dBtn" class="button button-quiet button-small" type="button">🎨 新建 2D / 2.5D 动画</button>
+          <button id="lpHubNew3dBtn" class="button button-primary button-small" type="button">🧊 新建 3D 体素影片</button>
+        </div>
       </div>
 
-      <!-- DIMENSION 1: Edge-to-Edge Infinite Spatial Canvas -->
-      <section id="vasStoryboardDeckCard" class="sp-canvas-stage">
-        <div id="vasCanvasDeck" class="ic-shell sp-ic-shell">
-          <!-- Left Floating Vertical Stitch Tool Dock -->
-          <aside class="sp-left-rail" aria-label="空间画布工具栏">
-            <button id="icToolSelectBtn" class="sp-rail-btn is-active" type="button" title="指针与框选多选工具 (快捷键 V · Shift+拖拽框选)">↖</button>
-            <button id="icToolHandBtn" class="sp-rail-btn" type="button" title="抓手平移工具 (快捷键 H 或按住空格拖拽)">✋</button>
-            <span class="sp-rail-sep"></span>
-            <button id="icAddSceneBtn" class="sp-rail-btn is-accent" type="button" title="新增场次泳道与建立镜头">+场</button>
-            <button id="icAiOtsBtn" class="sp-rail-btn" type="button" title="AI 将选中镜头裂变为 3 镜 180° 双人正反打">正反</button>
-            <button id="icAiCombatBtn" class="sp-rail-btn" type="button" title="AI 注入 3 镜高燃打斗序列（含顿帧与火星）">战</button>
-            <button id="vasVisualCriticBtn" class="sp-rail-btn" type="button" title="运行 6 维院线视觉导演自审并自动修正遮挡/越轴">审</button>
-            <button id="icAddNoteBtn" class="sp-rail-btn" type="button" title="放置导演灵感便签 (快捷键 N)">签</button>
-            <span class="sp-rail-sep"></span>
-            <button id="icAutoLayoutBtn" class="sp-rail-btn" type="button" title="按 剧本 → 幕 → 场次泳道 → 镜头流 智能重排">排</button>
-            <button id="icZoomInBtn" class="sp-rail-btn" type="button" title="放大视口 (+)">＋</button>
-            <span id="icZoomReadout" class="sp-rail-zoom">75%</span>
-            <button id="icZoomOutBtn" class="sp-rail-btn" type="button" title="缩小视口 (-)">－</button>
-            <button id="icFitBtn" class="sp-rail-btn" type="button" title="自适应全局居中 (快捷键 F)">⌖</button>
-            <button id="icFullscreenBtn" class="sp-rail-btn" type="button" title="纯净沉浸全屏 (Esc 退出)">⛶</button>
-          </aside>
+      <div id="lpHubKpis" class="vas-kpi-grid" style="margin-bottom:1rem"></div>
 
-          <div class="ic-body sp-ic-body">
-            <div id="icViewport" class="ic-viewport sp-ic-viewport" tabindex="0" aria-label="2D 无限剧本与分镜空间画布">
-              <div id="icWorld" class="ic-world">
-                <svg id="icEdgesSvg" class="ic-edges-svg" width="1" height="1" style="overflow:visible" aria-hidden="true"></svg>
-                <div id="icLanesLayer" class="ic-layer"></div>
-                <div id="icNodesLayer" class="ic-layer"></div>
-                <div id="icNotesLayer" class="ic-layer"></div>
-                <svg id="icSnapGuidesSvg" class="sp-snap-svg" width="1" height="1" style="overflow:visible" aria-hidden="true"></svg>
-              </div>
-
-              <!-- Rubber-Band Multi-Select Marquee -->
-              <div id="icMarqueeBox" class="sp-marquee-box" hidden></div>
-
-              <!-- Bottom-Left Subtle Shortcut Legend -->
-              <div class="ic-hud-hint sp-hud-hint">
-                <span><kbd>滚轮</kbd>/<kbd>双指</kbd> 平移缩放</span>
-                <span><kbd>Shift+拖拽</kbd> 框选多镜</span>
-                <span><kbd>F</kbd> 居中</span>
-                <span><kbd>Ctrl+K</kbd> 唤起 AI 导演舱</span>
-              </div>
-
-              <!-- Bottom-Right Radar Minimap -->
-              <div class="ic-minimap-wrap sp-minimap-wrap" title="全局雷达导航图（点击任意位置瞬移视口）">
-                <canvas id="icMinimap" width="192" height="118"></canvas>
-              </div>
-            </div>
-
-            <!-- Floating Right Glass Node Inspector Drawer -->
-            <aside id="icInspector" class="ic-inspector sp-floating-inspector" aria-label="选中节点精修检查器">
-              <div class="ic-insp-head sp-insp-head">
-                <div style="min-width:0">
-                  <span id="icInspKicker" class="vas-kicker">NODE INSPECTOR</span>
-                  <h4 id="icInspTitle">点击画布节点查看详情</h4>
-                </div>
-                <button id="icInspCloseBtn" class="ic-btn ic-btn-icon" type="button" title="收起右侧检查器">×</button>
-              </div>
-              <div id="icInspContent" class="ic-insp-body sp-insp-body">
-                <p class="muted"><small>点击画布中的 <strong>剧本总纲、幕节点、场次泳道</strong> 或 <strong>任意分镜卡</strong>，即可在此精修台词、<strong>豆包 3.0 实时试听</strong>、运镜焦段与光影母版，未改动镜头保持 <code>0.0s</code> 缓存复用。</small></p>
-              </div>
-            </aside>
+      <section class="vas-card">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:1rem;flex-wrap:wrap">
+          <div class="sp-seg-pills">
+            <button type="button" class="sp-view-pill is-active js-hub-filter" data-hfilter="all">全部项目</button>
+            <button type="button" class="sp-view-pill js-hub-filter" data-hfilter="3d_voxel">🧊 3D 体素</button>
+            <button type="button" class="sp-view-pill js-hub-filter" data-hfilter="2d_npr">🎨 2D / 2.5D 动画</button>
+            <button type="button" class="sp-view-pill js-hub-filter" data-hfilter="rendered">✓ 已成片</button>
+            <button type="button" class="sp-view-pill js-hub-filter" data-hfilter="archived">归档库</button>
           </div>
+          <input id="lpHubSearchInput" type="text" placeholder="按项目名称、ID 或登场角色搜索…" style="max-width:280px;padding:.42rem .75rem">
         </div>
-
-        <!-- DIMENSION 2: Laper.ai Production Continuity Spreadsheet View -->
-        <div id="vasTableDeck" class="sp-deck-scroll" hidden>
-          <div class="sp-table-header-bar">
-            <div>
-              <span class="vas-kicker">LAPER PRODUCTION CONTINUITY SHEET · 场记与连戏精修通览表</span>
-              <h4>全剧镜头参数、豆包 3.0 对白试听与 180° 轴线连戏总表</h4>
-            </div>
-            <div class="sp-table-actions">
-              <span id="vasTableStatsBadge" class="vas-mono-tag">0 镜</span>
-            </div>
-          </div>
-          <div id="vasLaperTableWrap" class="sp-laper-table-wrap"></div>
-        </div>
-
-        <!-- DIMENSION 3: Sequential Storyboard Keyframe Cards -->
-        <div id="vasCardsDeck" class="sp-deck-scroll" hidden>
-          <div id="vasSceneFilterBar" class="vas-preset-chips" style="margin-bottom:12px" hidden></div>
-          <div id="vasShotsGrid" class="vas-shots-stack"></div>
-        </div>
-
-        <!-- DIMENSION 4: Deterministic VSDL 0.2 Source Editor -->
-        <div id="vasYamlDeck" class="sp-deck-scroll" hidden>
-          <div class="vas-yaml-toolbar">
-            <span class="muted"><small>直接修改 YAML 后将经过 Pydantic Schema 与 SceneCompiler 静态物理/连戏校验，仅变更镜头重算哈希。</small></span>
-            <button id="vasSaveYamlBtn" class="button button-small button-primary" type="button">✓ 校验并保存 VSDL</button>
-          </div>
-          <textarea id="vasYamlEditor" class="vas-code-editor sp-yaml-full" rows="26" spellcheck="false"></textarea>
-        </div>
+        <div id="lpHubGrid" class="lp-hub-grid"></div>
       </section>
-
-      <!-- Bottom-Center Floating Google Stitch Multimodal Omni-Prompt Capsule -->
-      <section id="vasOmniPromptDock" class="sp-omni-dock" aria-label="AI 导演指令与剧本立项舱">
-        <div class="sp-omni-bar-top">
-          <button id="vasToggleOmniExpandBtn" class="sp-omni-pill-toggle" type="button" title="展开/折叠完整剧作立项参数面板">
-            <span class="sp-sparkle-dot"></span>
-            <strong id="vasOmniModeTitle">AI 空间导演舱</strong>
-            <span id="vasOmniContextChip" class="sp-ctx-chip">@全片剧本</span>
-            <span id="vasOmniChevron" style="opacity:.7">▴ 参数与预设</span>
-          </button>
-
-          <div class="vas-preset-chips sp-omni-presets">
-            <button type="button" class="vas-chip-btn sp-mini-chip" data-preset="red_door">《红门》30s</button>
-            <button type="button" class="vas-chip-btn sp-mini-chip" data-preset="snow">雪山哨所 15s</button>
-            <button type="button" class="vas-chip-btn sp-mini-chip" data-preset="library">奥术藏书阁 15s</button>
-          </div>
-        </div>
-
-        <!-- Expandable Macro Brief Drawer (Collapsed by default so 92% of viewport is pure canvas!) -->
-        <div id="vasOmniParamsDrawer" class="sp-omni-drawer" hidden>
-          <div class="sp-omni-grid">
-            <div class="vas-field">
-              <label for="vasTitleInput">影片标题</label>
-              <input id="vasTitleInput" type="text" value="The Red Door (红门)">
-            </div>
-            <div class="vas-field">
-              <label for="vasDirectorSkillSelect">导演风格 Skill</label>
-              <select id="vasDirectorSkillSelect">
-                <option value="squared_cinematic" selected>Squared Media 叙事电影导演</option>
-                <option value="action_choreography">Black Plasma 高燃动作张力</option>
-                <option value="suspense_thriller">希区柯克悬疑滑动变焦</option>
-              </select>
-            </div>
-            <div class="vas-field">
-              <label for="vasDurationSelect">片长与幕场规格</label>
-              <select id="vasDurationSelect">
-                <option value="360">15 秒 · 单场短片 (360f)</option>
-                <option value="720" selected>30 秒 · 单场成片 (720f)</option>
-                <option value="1440">60 秒 · 双场叙事 (1440f)</option>
-                <option value="2160">90 秒 · 四幕剧集 (2160f)</option>
-                <option value="7200">5 分钟 · 10场章节 (7200f)</option>
-                <option value="21600">15 分钟 · 单元剧 (21600f)</option>
-              </select>
-            </div>
-            <div class="vas-field">
-              <label for="vasCastCountSelect">同屏演员阵容</label>
-              <select id="vasCastCountSelect">
-                <option value="1" selected>1 人独角叙事</option>
-                <option value="2">2 人双主角正反打</option>
-                <option value="3">3 人探险小队群像</option>
-                <option value="4">4 人完整剧集阵容</option>
-              </select>
-            </div>
-            <div class="vas-field">
-              <label for="vasCharSelect">领衔主角资产</label>
-              <select id="vasCharSelect">
-                <option value="steve_miner_v2">矿工史蒂夫 v2 · steve_miner_v2 (内嵌五官)</option>
-                <option value="veteran_hunter_v2">历战老猎人 v2 · veteran_hunter_v2 (3D胡须)</option>
-                <option value="herobrine_him_v2">传说白眼 HIM v2 · herobrine_him_v2 (发光双眸)</option>
-                <option value="ardonia_knight_v2">阿尔多尼亚守誓骑士 · ardonia_knight_v2</option>
-                <option value="crimson_champion_v2">深红战神统帅 · crimson_champion_v2</option>
-                <option value="elven_ranger_v2">精灵神射游侠 · elven_ranger_v2</option>
-                <option value="arcane_sage_v2">星界奥术贤者 · arcane_sage_v2</option>
-                <option value="iron_knight_006">重装黑铁骑士 · iron_knight</option>
-                <option value="boy_explorer_001" selected>探险少年 · boy_explorer</option>
-                <option value="ranger_002">森林游侠 · ranger</option>
-                <option value="mage_scholar_003">奥术学者 · mage_scholar</option>
-                <option value="blacksmith_004">铁匠大师 · blacksmith</option>
-                <option value="sentinel_guard_005">王国守卫 · sentinel</option>
-              </select>
-            </div>
-            <div class="vas-field">
-              <label for="vasEnvSelect">主场景舞台</label>
-              <select id="vasEnvSelect">
-                <option value="fortress_gate_011">暮色双塔要塞 · fortress_gate</option>
-                <option value="cabin_wood_001" selected>雨夜红门木屋 · cabin_wood</option>
-                <option value="forest_clearing_002">迷雾林间空地 · forest</option>
-                <option value="ancient_ruins_005">古老祭坛遗迹 · ruins</option>
-                <option value="crimson_hall_006">深红门后大殿 · crimson_hall</option>
-                <option value="stone_watchtower_003">石砌瞭望塔 · watchtower</option>
-                <option value="village_square_004">古村水井广场 · village</option>
-                <option value="wooden_bridge_ravine_007">峡谷木桥 · ravine_bridge</option>
-                <option value="snowy_outpost_008">雪山哨所 · snowy_outpost</option>
-                <option value="harbor_dock_009">迷雾木码头 · harbor_dock</option>
-                <option value="library_sanctum_010">体素藏书阁 · library</option>
-              </select>
-            </div>
-          </div>
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:.45rem;gap:.75rem;flex-wrap:wrap">
-            <div id="vasSkillHighlights" class="sp-skill-inline">
-              <strong>挂载 Skill：</strong><span>Squared Media 叙事电影导演 + Disney 12 法则 K 帧动画师</span>
-            </div>
-            <label class="check-row" style="margin:0;font-size:.78rem">
-              <input id="vasCreateNewCheck" type="checkbox">另存为新工程（不勾选则在当前工程新增 Revision）
-            </label>
-          </div>
-        </div>
-
-        <!-- Primary Stitch Prompt Input Row -->
-        <div class="sp-omni-input-row">
-          <textarea id="vasPromptInput" rows="1" placeholder="输入故事构想或对选中镜头的导演改写指令（例如：在当前镜头后插入双人拔剑交锋，镜头急推至面部特写）…">雨夜森林与木屋，镜头推近；小探险家走向木屋停步回头，随后看到门缝渗出红光，犹豫伸手推开红门，红光暴涨切黑。</textarea>
-          <div class="sp-omni-btns">
-            <button id="vasOmniLocalAiBtn" class="sp-btn-local-ai" type="button" title="仅针对画布当前选中的镜头执行局部 AI 扩写/改写，其余镜头 100% 保留缓存">
-              ⚡ 改写选中镜
-            </button>
-            <button id="vasPlanBtn" class="sp-btn-plan-all" type="button" title="调用 7-Agent 编剧/导演/摄影管线生成整部影片分镜图谱">
-              ✦ 生成全片分镜
-            </button>
-          </div>
-        </div>
-      </section>
-
-      <!-- Floating Glass Cinema Theater Monitor & Synchronized Timeline Drawer -->
-      <aside id="vasTheaterDrawer" class="sp-theater-drawer" hidden aria-label="悬浮成片监视器与版本中心">
-        <div class="sp-theater-head">
-          <div style="display:flex;align-items:center;gap:.5rem">
-            <span class="sp-live-dot"></span>
-            <strong>院线监视器 · Master Monitor</strong>
-            <code id="vasTimecodeReadout" class="sp-tc-readout">00:00:00</code>
-          </div>
-          <div style="display:flex;align-items:center;gap:.35rem">
-            <button id="vasTheaterTabVideoBtn" class="sp-mini-tab is-active" type="button">监视器</button>
-            <button id="vasTheaterTabRevBtn" class="sp-mini-tab" type="button">版本 DAG</button>
-            <button id="vasCloseTheaterBtn" class="ic-btn ic-btn-icon" type="button" title="收起监视器 (M)">×</button>
-          </div>
-        </div>
-
-        <div id="vasTheaterPaneVideo" class="sp-theater-body">
-          <div id="vasMasterLangBar" class="vas-deck-tabs" style="margin-bottom:.45rem" hidden>
-            <button id="vasSwitchMasterZhBtn" class="vas-seg-btn is-active" type="button">🇨🇳 中文原盘 (film_zh)</button>
-            <button id="vasSwitchMasterEnBtn" class="vas-seg-btn" type="button">🇺🇸 English Master (film_en)</button>
-          </div>
-
-          <div class="vas-theater sp-video-box">
-            <video id="vasVideoPlayer" controls playsinline hidden></video>
-            <div id="vasVideoPlaceholder" class="vas-theater-empty">
-              <span class="play-icon" aria-hidden="true">▶</span>
-              <strong>暂无已渲染母带</strong>
-              <small>点击右上角「✦ 导出与渲染出片」或切换至已渲染样片即可声画同步预演</small>
-            </div>
-          </div>
-
-          <!-- Interactive 16-Shot Scrubbing Timeline Strip synced with Infinite Canvas! -->
-          <div class="sp-timeline-wrap">
-            <div class="sp-timeline-meta">
-              <span>分镜时间轴联动（点击任意色块瞬移播放并高亮画布镜头）</span>
-              <span id="vasActivePlayingShotLbl" class="sp-playing-lbl">—</span>
-            </div>
-            <div id="vasTimelineStrip" class="sp-timeline-strip"></div>
-          </div>
-
-          <div class="vas-export-actions sp-export-row">
-            <a id="vasExportZipLink" class="button button-primary button-small" download hidden>⬇ 交付工程包 (.zip)</a>
-            <a id="vasDirectMp4Link" class="button button-quiet button-small" download="film.mp4" hidden>⬇ 下载 MP4</a>
-            <a id="vasDirectMp4EnLink" class="button button-quiet button-small" download="film_en.mp4" hidden>⬇ 英文 MP4</a>
-          </div>
-        </div>
-
-        <div id="vasTheaterPaneRev" class="sp-theater-body" hidden>
-          <div id="vasRevisionsList" class="vas-rev-timeline"></div>
-        </div>
-      </aside>
     </div>
 
-    <!-- Pane 2: Asset Browser & 30 Motion Clips -->
-    <div id="vasPane_assets" hidden>
+    <!-- PILLAR 1: Laper.ai Screenplay-Grounded Storyboard & Spatial Review Stage -->
+    <div id="vasPane_project" class="sp-stage-viewport lp-workbench-grid">
+      <!-- Left Laper Scene & Cast Outline Sidebar (Single Source of Truth Navigation) -->
+      <aside id="lpOutlineSidebar" class="lp-outline-sidebar" aria-label="剧本选角与场次大纲">
+        <div class="lp-outline-head">
+          <div>
+            <span class="lp-micro-kicker">SCRIPT &amp; SCENES</span>
+            <strong id="lpProjectTitleLbl">加载影片中…</strong>
+          </div>
+          <button id="vasEditBriefBtn" class="lp-text-link" type="button" title="修改影片大纲或重新编排分镜">编辑立项</button>
+        </div>
+
+        <!-- Bound Cast & Voice Timbres (Consistency Anchor) -->
+        <div id="lpCastStrip" class="lp-cast-strip"></div>
+
+        <!-- Scene Breakdown Navigator -->
+        <div class="lp-scene-nav-head">
+          <span>场次结构</span>
+          <span id="lpShotCacheSummary" class="lp-cache-pill">0 镜</span>
+        </div>
+        <div id="lpSceneOutlineList" class="lp-scene-list"></div>
+
+        <div class="lp-outline-foot">
+          <button id="vasVisualCriticBtn" class="button button-quiet button-small button-wide" type="button" title="自动检查全片构图遮挡与 180° 越轴并修复">
+            👁️ AI 构图与连戏自检
+          </button>
+        </div>
+      </aside>
+
+      <!-- Main Multi-Perspective Storyboard Stage -->
+      <div class="lp-main-stage">
+        <!-- Clean Sub-Header Bar: Laper 3 Core Views + Subtle VSDL Source -->
+        <div class="lp-stage-subbar">
+          <div style="display:flex;align-items:center;gap:8px">
+            <button id="lpToggleSidebarBtn" class="lp-icon-btn" type="button" title="展开/收起左侧场次大纲">☰</button>
+            <div class="sp-seg-pills" role="tablist" aria-label="分镜视图模式">
+              <button id="vasViewScriptBtn" class="sp-view-pill is-active" type="button" title="Laper 风格：按剧本场次浏览关键分镜、试听配音与审片">📖 剧本分镜</button>
+              <button id="vasViewCanvasBtn" class="sp-view-pill" type="button" title="2D 空间无限画布：自由拖拽排布与宏观连线">✦ 空间画布</button>
+              <button id="vasViewTableBtn" class="sp-view-pill" type="button" title="制片场记表：批量核对时间码、焦段与对白">☷ 连戏总表</button>
+              <button id="vasViewYamlBtn" class="sp-view-pill is-code" type="button" title="查看或编辑底层 VSDL 0.2 确定性源码">&lt;/&gt; VSDL</button>
+            </div>
+          </div>
+
+          <div style="display:flex;align-items:center;gap:8px">
+            <span id="vasDeckSummary" class="lp-meta-text">就绪</span>
+            <span id="vasResolutionTag" class="sp-summary-pill is-mono">1920×1080 · 24 FPS</span>
+          </div>
+        </div>
+
+        <!-- Shared Stage Body -->
+        <section id="vasStoryboardDeckCard" class="lp-stage-body">
+          <!-- VIEW 1 (DEFAULT): Laper.ai Scene-Scoped Storyboard Flow (`📖 剧本分镜`) -->
+          <div id="vasScriptDeck" class="lp-script-deck">
+            <div id="lpScriptFlowWrap" class="lp-script-flow-wrap"></div>
+          </div>
+
+          <!-- VIEW 2: Clean Low-Entropy 2D Infinite Spatial Canvas (`✦ 空间画布`) -->
+          <div id="vasCanvasDeck" class="ic-shell sp-ic-shell" hidden>
+            <!-- Simplified 5-Tool Spatial Dock (Zero Cryptic Single-Char Jargon) -->
+            <aside class="sp-left-rail" aria-label="画布工具">
+              <button id="icToolSelectBtn" class="sp-rail-btn is-active" type="button" title="选择与框选 (V · Shift+拖拽多选)">↖</button>
+              <button id="icToolHandBtn" class="sp-rail-btn" type="button" title="抓手平移画布 (H 或按住空格)">✋</button>
+              <span class="sp-rail-sep"></span>
+              <button id="icAddSceneBtn" class="sp-rail-btn is-accent" type="button" title="新增一个场次泳道">＋</button>
+              <button id="icAddNoteBtn" class="sp-rail-btn" type="button" title="添加审片批注便签 (N)">📌</button>
+              <button id="icAutoLayoutBtn" class="sp-rail-btn" type="button" title="一键整齐排列所有节点">⊞</button>
+              <span class="sp-rail-sep"></span>
+              <button id="icZoomInBtn" class="sp-rail-btn" type="button" title="放大 (+)">＋</button>
+              <span id="icZoomReadout" class="sp-rail-zoom">80%</span>
+              <button id="icZoomOutBtn" class="sp-rail-btn" type="button" title="缩小 (-)">－</button>
+              <button id="icFitBtn" class="sp-rail-btn" type="button" title="全局居中显示 (F)">⌖</button>
+              <button id="icFullscreenBtn" class="sp-rail-btn" type="button" title="全屏画布 (Esc)">⛶</button>
+            </aside>
+
+            <div class="ic-body sp-ic-body">
+              <div id="icViewport" class="ic-viewport sp-ic-viewport" tabindex="0" aria-label="2D 空间分镜画布">
+                <div id="icWorld" class="ic-world">
+                  <svg id="icEdgesSvg" class="ic-edges-svg" width="1" height="1" style="overflow:visible" aria-hidden="true"></svg>
+                  <div id="icLanesLayer" class="ic-layer"></div>
+                  <div id="icNodesLayer" class="ic-layer"></div>
+                  <div id="icNotesLayer" class="ic-layer"></div>
+                  <svg id="icSnapGuidesSvg" class="sp-snap-svg" width="1" height="1" style="overflow:visible" aria-hidden="true"></svg>
+                </div>
+
+                <div id="icMarqueeBox" class="sp-marquee-box" hidden></div>
+
+                <div class="ic-hud-hint sp-hud-hint">
+                  <span><kbd>双指</kbd>平移</span>
+                  <span><kbd>滚轮</kbd>缩放</span>
+                  <span><kbd>点击左侧场次</kbd>聚焦单场</span>
+                </div>
+
+                <div class="ic-minimap-wrap sp-minimap-wrap" title="点击雷达图快速跳转视口">
+                  <canvas id="icMinimap" width="184" height="112"></canvas>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- VIEW 3: Laper Production Continuity Spreadsheet (`☷ 连戏总表`) -->
+          <div id="vasTableDeck" class="lp-scroll-deck" hidden>
+            <div class="sp-table-header-bar">
+              <div>
+                <span class="vas-kicker">CONTINUITY SHEET · 场记与连戏总表</span>
+                <h4>逐镜核对时间码、180° 轴线焦段与豆包 3.0 台词</h4>
+              </div>
+              <span id="vasTableStatsBadge" class="vas-mono-tag">0 镜</span>
+            </div>
+            <div id="vasLaperTableWrap" class="sp-laper-table-wrap"></div>
+          </div>
+
+          <!-- Hidden Legacy Cards Container (kept for internal compatibility) -->
+          <div id="vasCardsDeck" class="lp-scroll-deck" hidden>
+            <div id="vasSceneFilterBar" class="vas-preset-chips" style="margin-bottom:12px" hidden></div>
+            <div id="vasShotsGrid" class="vas-shots-stack"></div>
+          </div>
+
+          <!-- VIEW 4: Deterministic VSDL Source (`</> VSDL`) -->
+          <div id="vasYamlDeck" class="lp-scroll-deck" hidden>
+            <div class="vas-yaml-toolbar">
+              <span class="muted"><small>VSDL 0.2 剧本分镜单点真源：保存时自动执行物理防穿模与轴线校验，未改动镜头 0 秒复用缓存。</small></span>
+              <button id="vasSaveYamlBtn" class="button button-small button-primary" type="button">✓ 校验并保存</button>
+            </div>
+            <textarea id="vasYamlEditor" class="vas-code-editor sp-yaml-full" rows="26" spellcheck="false"></textarea>
+          </div>
+
+          <!-- Shared Contextual Shot/Scene Inspector Drawer (Opens on click across Script & Canvas!) -->
+          <aside id="icInspector" class="ic-inspector sp-floating-inspector" hidden aria-label="分镜精修面板">
+            <div class="ic-insp-head sp-insp-head">
+              <div style="min-width:0">
+                <span id="icInspKicker" class="vas-kicker">SHOT INSPECTOR</span>
+                <h4 id="icInspTitle">镜头详情</h4>
+              </div>
+              <button id="icInspCloseBtn" class="ic-btn ic-btn-icon" type="button" title="关闭面板 (Esc)">×</button>
+            </div>
+            <div id="icInspContent" class="ic-insp-body sp-insp-body"></div>
+          </aside>
+        </section>
+
+        <!-- Floating Cinema Master Monitor & Timeline Drawer -->
+        <aside id="vasTheaterDrawer" class="sp-theater-drawer" hidden aria-label="成片播放器与版本历史">
+          <div class="sp-theater-head">
+            <div style="display:flex;align-items:center;gap:.5rem">
+              <span class="sp-live-dot"></span>
+              <strong>成片审看 · Monitor</strong>
+              <code id="vasTimecodeReadout" class="sp-tc-readout">00:00:00</code>
+            </div>
+            <div style="display:flex;align-items:center;gap:.35rem">
+              <button id="vasTheaterTabVideoBtn" class="sp-mini-tab is-active" type="button">画面</button>
+              <button id="vasTheaterTabRevBtn" class="sp-mini-tab" type="button">修订记录</button>
+              <button id="vasCloseTheaterBtn" class="ic-btn ic-btn-icon" type="button" title="收起播放器 (M)">×</button>
+            </div>
+          </div>
+
+          <div id="vasTheaterPaneVideo" class="sp-theater-body">
+            <div id="vasMasterLangBar" class="vas-deck-tabs" style="margin-bottom:.45rem" hidden>
+              <button id="vasSwitchMasterZhBtn" class="vas-seg-btn is-active" type="button">🇨🇳 中文母带</button>
+              <button id="vasSwitchMasterEnBtn" class="vas-seg-btn" type="button">🇺🇸 English Master</button>
+            </div>
+
+            <div class="vas-theater sp-video-box">
+              <video id="vasVideoPlayer" controls playsinline hidden></video>
+              <div id="vasVideoPlaceholder" class="vas-theater-empty">
+                <span class="play-icon" aria-hidden="true">▶</span>
+                <strong>当前工程尚未渲染成片</strong>
+                <small>先在分镜中试听台词或渲染单帧，确认无误后点击右上角「✦ 渲染与导出」合成整片</small>
+              </div>
+            </div>
+
+            <div class="sp-timeline-wrap">
+              <div class="sp-timeline-meta">
+                <span>点击下方镜头色块可直接跳播对应分镜</span>
+                <span id="vasActivePlayingShotLbl" class="sp-playing-lbl">—</span>
+              </div>
+              <div id="vasTimelineStrip" class="sp-timeline-strip"></div>
+            </div>
+
+            <div class="vas-export-actions sp-export-row">
+              <a id="vasExportZipLink" class="button button-primary button-small" download hidden>⬇ 下载工程交付包 (.zip)</a>
+              <a id="vasDirectMp4Link" class="button button-quiet button-small" download="film.mp4" hidden>⬇ 下载 MP4</a>
+              <a id="vasDirectMp4EnLink" class="button button-quiet button-small" download="film_en.mp4" hidden>⬇ 英文 MP4</a>
+            </div>
+          </div>
+
+          <div id="vasTheaterPaneRev" class="sp-theater-body" hidden>
+            <div id="vasRevisionsList" class="vas-rev-timeline"></div>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <!-- PILLAR 2A: Character Voice Casting & Binding Center (`角色配音`) -->
+    <div id="vasPane_casting" hidden>
+      <div class="lp-subpage-head">
+        <div>
+          <h2>角色配音与专属声纹绑定中心</h2>
+          <p class="muted">为任意 3D 或 2D 动画角色绑定 <strong>豆包 3.0 官方旗舰音色</strong> 或 <strong>本地零样本克隆人声 (`assets/voices`)</strong>，一次绑定跨全项目自动生效。</p>
+        </div>
+      </div>
+
+      <!-- Top Two-Column Bar: Upload Zero-Shot Sample + Quick Add Character Binding -->
+      <div class="vas-settings-grid" style="margin-bottom:1rem">
+        <section class="vas-card" style="margin:0">
+          <h4 style="margin:0 0 .45rem">🌟 上传零样本参考声纹 (.mp3 / .wav)</h4>
+          <p class="muted" style="font-size:.78rem;margin-bottom:.65rem">上传 5–20 秒干净单人干音，豆包 3.0 将直接复刻该音色（无需付费训练音色槽位）。</p>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+            <input id="lpSampleIdInput" type="text" placeholder="声纹标识 (如 boss_cat_voice)" style="flex:1;min-width:140px;padding:.42rem .65rem">
+            <input id="lpSampleFileInput" type="file" accept="audio/*" style="flex:1.2;min-width:160px;padding:.32rem">
+            <button id="lpUploadVoiceSampleBtn" class="button button-primary button-small" type="button">＋ 上传入库</button>
+          </div>
+          <div id="lpZeroShotSamplesList" class="lp-samples-list" style="margin-top:.7rem"></div>
+        </section>
+
+        <section class="vas-card" style="margin:0">
+          <h4 style="margin:0 0 .45rem">🎭 新增自定义说话人 / 角色名绑定</h4>
+          <p class="muted" style="font-size:.78rem;margin-bottom:.65rem">提前为剧本角色名（如「橘猫老大」「影刃」「艾莉丝」）指定固定声线，生成与重混时自动匹配。</p>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+            <input id="lpNewBindSpeakerInput" type="text" placeholder="剧本说话角色名 (如 橘猫老大)" style="flex:1;min-width:130px;padding:.42rem .65rem">
+            <select id="lpNewBindVoiceSelect" style="flex:1.3;min-width:180px;padding:.42rem .65rem"></select>
+            <button id="lpAddCustomBindBtn" class="button button-primary button-small" type="button">✓ 新增绑定</button>
+          </div>
+        </section>
+      </div>
+
+      <section class="vas-card" style="margin-bottom:1rem">
+        <div class="vas-card-head">
+          <div>
+            <h3>剧组登场角色声纹绑定总表</h3>
+          </div>
+        </div>
+        <div id="lpVoiceRosterWrap" class="sp-laper-table-wrap"></div>
+      </section>
+
       <section class="vas-card">
         <div class="vas-card-head">
           <div>
-            <span class="vas-kicker">IMMUTABLE SHA-256 REGISTRY</span>
-            <h3>原创体素资产库与商用授权中心</h3>
+            <h3>3D 体素与 2D/NPR 角色模型默认声纹卡</h3>
+          </div>
+        </div>
+        <div id="lpCharVoiceModelsGrid" class="lp-char-cast-grid"></div>
+      </section>
+    </div>
+
+    <!-- PILLAR 2B: Universal 3D / 2D / Audio / Motion Library (`素材与音频库`) -->
+    <div id="vasPane_assets" hidden>
+      <div class="lp-subpage-head">
+        <div>
+          <h2>通用素材库与音频管理中心</h2>
+          <p class="muted">一站式管理 <strong>3D 体素模型</strong>、<strong>2D / 2.5D 手绘偶与景深舞台</strong>、<strong>2D 原画切片</strong>、<strong>通用音频库 (BGM/SFX/声纹)</strong> 与动作库。</p>
+        </div>
+        <div class="sp-seg-pills" role="tablist">
+          <button type="button" class="sp-view-pill is-active js-asset-subtab" data-asub="models">📦 3D/2D 角色与舞台</button>
+          <button type="button" class="sp-view-pill js-asset-subtab" data-asub="audio">🎵 通用音频库</button>
+          <button type="button" class="sp-view-pill js-asset-subtab" data-asub="source_art">🖼 2D 原画与部件</button>
+          <button type="button" class="sp-view-pill js-asset-subtab" data-asub="motions">🏃 动作与动捕库</button>
+        </div>
+      </div>
+
+      <!-- Sub-Tab 1: 3D Voxel + 2D/2.5D NPR Registered Models -->
+      <section id="lpAssetSub_models" class="vas-card">
+        <div class="vas-card-head">
+          <div>
+            <h3>3D 体素与 2D / 2.5D 动画模型注册表</h3>
           </div>
           <div class="vas-preset-chips" style="align-items:center">
             <span id="vasAssetStats" class="vas-mono-tag">加载中…</span>
-            <button id="vasOpenSkinImportBtn" class="button button-quiet button-small" type="button">+ 导入 64×64 皮肤造人</button>
-            <button id="vasOpenMcImportBtn" class="button button-primary button-small" type="button">+ 导入 Minecraft 存档 / Mineways 地图</button>
+            <button id="vasOpenNprCharBtn" class="button button-quiet button-small" type="button">🎨 新建 2D/NPR 角色</button>
+            <button id="vasOpenStage25dBtn" class="button button-quiet button-small" type="button">🖼 新建 2.5D 景深舞台</button>
+            <button id="vasOpenProp2dBtn" class="button button-quiet button-small" type="button">✨ 新建 2D 贴片道具</button>
+            <button id="vasOpenSkinImportBtn" class="button button-quiet button-small" type="button">＋ 64×64 皮肤造人</button>
+            <button id="vasOpenMcImportBtn" class="button button-primary button-small" type="button">＋ 导入 MC 地图</button>
           </div>
         </div>
 
-        <div class="vas-filter-bar">
-          <input id="vasAssetSearchInput" type="text" placeholder="搜索资产 ID 或标签（如 cabin, lantern, mage, sword, snow）…">
-          <select id="vasAssetTypeSelect">
-            <option value="">全部资产类型 (65)</option>
-            <option value="character">角色 Character (5)</option>
-            <option value="environment">场景 Environment (10)</option>
-            <option value="prop">交互道具 Prop (50)</option>
+        <div class="vas-filter-bar" style="grid-template-columns:minmax(0,1.4fr) 170px 160px auto auto">
+          <input id="vasAssetSearchInput" type="text" placeholder="搜索 3D 或 2D 资产（如 boss_cat, ghibli, shonen, steve, forest）…">
+          <select id="vasAssetStyleSelect">
+            <option value="">全部管线风格</option>
+            <option value="3d_voxel">🧊 3D 体素风格</option>
+            <option value="2d_npr">🎨 2D / 2.5D 动画</option>
           </select>
-          <label class="check-row"><input id="vasCommercialOnly" type="checkbox" checked>仅显示 CC0 可商用</label>
-          <button id="vasAssetSearchBtn" class="button button-primary button-small" type="button">检索</button>
+          <select id="vasAssetTypeSelect">
+            <option value="">全部类型</option>
+            <option value="character">角色 (Character)</option>
+            <option value="environment">舞台场景 (Stage)</option>
+            <option value="prop">道具 (Prop)</option>
+          </select>
+          <label class="check-row"><input id="vasCommercialOnly" type="checkbox" checked>仅看可商用</label>
+          <button id="vasAssetSearchBtn" class="button button-primary button-small" type="button">搜索</button>
         </div>
 
         <div id="vasAssetsGrid" class="vas-assets-grid"></div>
       </section>
 
-      <section class="vas-card" style="margin-top:1.25rem">
+      <!-- Sub-Tab 2: Universal Audio Library (BGM + SFX + Voice Samples + Upload + AI Gen) -->
+      <section id="lpAssetSub_audio" class="vas-card" hidden>
+        <div class="vas-card-head">
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+            <h3>通用音频资产库 (BGM 配乐 · SFX 音效 · 声纹样本)</h3>
+            <span id="lpAudioStatsBadge" class="vas-mono-tag">加载中…</span>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+            <select id="lpUploadAudioCatSelect" style="width:126px;padding:.36rem .55rem">
+              <option value="bgm">上传至 BGM</option>
+              <option value="sfx" selected>上传至 SFX</option>
+              <option value="voices">上传至 声纹</option>
+            </select>
+            <input id="lpUploadAudioIdInput" type="text" placeholder="音频英文ID (如 wind_bell_01)" style="width:170px;padding:.38rem .6rem">
+            <input id="lpUploadAudioFileInput" type="file" accept="audio/*" style="width:190px;padding:.3rem">
+            <button id="lpUploadAudioBtn" class="button button-primary button-small" type="button">＋ 上传音频入库</button>
+          </div>
+        </div>
+
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:.85rem;flex-wrap:wrap">
+          <div class="sp-seg-pills">
+            <button type="button" class="sp-view-pill is-active js-audio-cat" data-acat="all">全部音频</button>
+            <button type="button" class="sp-view-pill js-audio-cat" data-acat="bgm">🎼 BGM 配乐</button>
+            <button type="button" class="sp-view-pill js-audio-cat" data-acat="sfx">🔊 SFX 音效</button>
+            <button type="button" class="sp-view-pill js-audio-cat" data-acat="voices">🎙 角色声纹样本</button>
+          </div>
+          <input id="lpAudioSearchInput" type="text" placeholder="搜索文件名（如 sword, rain, cello, footstep）…" style="max-width:280px;padding:.4rem .7rem">
+        </div>
+
+        <div id="lpAudioLibTableWrap" class="sp-laper-table-wrap"></div>
+
+        <details class="lp-fold-card">
+          <summary>展开 AI 定制音效与原创电影配乐生成器（ElevenLabs）</summary>
+          <div class="lp-fold-body vas-settings-grid">
+            <div class="vas-settings-block">
+              <div class="vas-settings-block-head"><h4>🔊 文生环境与动作音效</h4></div>
+              <div class="vas-field"><label for="elSfxIdInput">音效名称</label><input id="elSfxIdInput" type="text" value="citadel_gate_rumble_01"></div>
+              <div class="vas-field"><label for="elSfxPromptInput">声音画面描述</label><textarea id="elSfxPromptInput" rows="2">Heavy medieval iron fortress gate chains rattling with deep stone rumble</textarea></div>
+              <div style="display:flex;gap:.75rem;align-items:center;flex-wrap:wrap">
+                <label style="font-size:.82rem">时长(秒) <input id="elSfxDurInput" type="number" min="0.5" max="30" step="0.5" value="3.5" style="width:76px;margin-left:4px"></label>
+                <label class="check-row" style="margin:0"><input id="elSfxLoopCheck" type="checkbox">无缝循环</label>
+                <button id="elGenSfxBtn" class="button button-primary button-small" type="button">✨ 生成音效</button>
+              </div>
+              <audio id="elSfxPreviewPlayer" controls style="width:100%;margin-top:.65rem" hidden></audio>
+            </div>
+            <div class="vas-settings-block">
+              <div class="vas-settings-block-head"><h4>🎼 谱写纯器乐电影配乐</h4></div>
+              <div class="vas-field"><label for="elMusicIdInput">曲目名称</label><input id="elMusicIdInput" type="text" value="vanguard_epic_theme_01"></div>
+              <div class="vas-field"><label for="elMusicPromptInput">曲风与情绪描述</label><textarea id="elMusicPromptInput" rows="2">Epic dark fantasy orchestral film score, low strings ostinato, war drums, instrumental</textarea></div>
+              <div style="display:flex;gap:.75rem;align-items:center;flex-wrap:wrap">
+                <label style="font-size:.82rem">时长(秒) <input id="elMusicDurInput" type="number" min="5" max="300" step="5" value="30" style="width:76px;margin-left:4px"></label>
+                <label class="check-row" style="margin:0"><input id="elMusicApplyCheck" type="checkbox" checked>直接应用到当前影片</label>
+                <button id="elGenMusicBtn" class="button button-primary button-small" type="button">✨ 生成配乐</button>
+              </div>
+              <audio id="elMusicPreviewPlayer" controls style="width:100%;margin-top:.65rem" hidden></audio>
+            </div>
+          </div>
+        </details>
+      </section>
+
+      <!-- Sub-Tab 3: 2D Source Art, Layered Parts & Expression Atlas (`assets/source_art`) -->
+      <section id="lpAssetSub_source_art" class="vas-card" hidden>
+        <div class="vas-card-head">
+          <div style="display:flex;align-items:center;gap:10px">
+            <h3>2D 原画背景、纸偶分层部件与表情切片库 (<code>assets/source_art</code>)</h3>
+            <span id="lpSourceArtBadge" class="vas-mono-tag">0 项</span>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+            <input id="lpArtFolderInput" type="text" value="custom_2d" placeholder="子目录 (如 hero_2d/parts)" style="width:160px;padding:.38rem .6rem">
+            <input id="lpArtFileInput" type="file" accept=".png,.jpg,.jpeg,.webp,.glb,.vrm" style="width:210px;padding:.3rem">
+            <button id="lpUploadSourceArtBtn" class="button button-primary button-small" type="button">＋ 上传 2D 原画素材</button>
+          </div>
+        </div>
+        <div id="lpSourceArtGrid" class="vas-assets-grid"></div>
+      </section>
+
+      <!-- Sub-Tab 4: Shared Skeleton & Mocap Motions -->
+      <section id="lpAssetSub_motions" class="vas-card" hidden>
         <div class="vas-card-head">
           <div>
-            <span class="vas-kicker">ORGANIC MOTION V2 · IK + CONTRAPPOSTO + SPRING + BVH MOCAP</span>
-            <h3>标准可复用骨骼动作与动捕重定向片段库</h3>
+            <h3>可复用骨骼动作与动捕库（3D 体素与 2D/NPR 通用）</h3>
           </div>
           <div class="vas-preset-chips" style="align-items:center">
-            <span class="vas-mono-tag">五层丝滑物理驱动</span>
-            <button id="vasOpenBvhImportBtn" class="button button-quiet button-small" type="button">+ 导入 .BVH 动捕动作</button>
+            <button id="vasOpenBvhImportBtn" class="button button-quiet button-small" type="button">＋ 导入 .BVH 动捕文件</button>
             <input id="vasVideoMocapFileInput" type="file" accept="video/mp4,video/webm,video/quicktime" hidden>
-            <button id="vasExtractVideoMocapBtn" class="button button-quiet button-small" type="button" title="上传任意单机参考动作视频 (.mp4)，纯本机自动提取 24fps 3D .BVH 骨骼动作入库">🎬 视频提 .BVH 动作</button>
+            <button id="vasExtractVideoMocapBtn" class="button button-primary button-small" type="button">🎬 从实拍视频提取动作</button>
           </div>
         </div>
         <div id="vasMotionsGrid" class="vas-motions-grid"></div>
       </section>
-
-      <section class="vas-card" style="margin-top:1.25rem">
-        <div class="vas-card-head">
-          <div>
-            <span class="vas-kicker">ELEVENLABS GENERATIVE FOLEY &amp; FILM SCORE WORKSHOP</span>
-            <h3>🎧 ElevenLabs AI 定制音效与原创电影配乐工坊</h3>
-          </div>
-          <span class="vas-mono-tag">SHA-256 永久落盘缓存 · 48kHz 立体声</span>
-        </div>
-        <div class="vas-settings-grid">
-          <div class="vas-settings-block">
-            <div class="vas-settings-block-head">
-              <h4>🔊 文生定制音效 (/v1/sound-generation)</h4>
-              <span class="vas-mono-tag">0.5s – 30s · 支持无缝循环</span>
-            </div>
-            <div class="vas-field">
-              <label for="elSfxIdInput">音效文件名标识 (写入 assets/sfx/)</label>
-              <input id="elSfxIdInput" type="text" value="citadel_gate_rumble_01">
-            </div>
-            <div class="vas-field">
-              <label for="elSfxPromptInput">音效描述提示词 (英文/中文均可，描述材质碰撞与空间感)</label>
-              <textarea id="elSfxPromptInput" rows="2">Heavy medieval iron fortress gate chains rattling with deep stone rumble and flying sparks</textarea>
-            </div>
-            <div style="display:flex;gap:.75rem;align-items:center;flex-wrap:wrap">
-              <label style="font-size:.82rem">时长(秒) <input id="elSfxDurInput" type="number" min="0.5" max="30" step="0.5" value="3.5" style="width:76px;margin-left:4px"></label>
-              <label class="check-row" style="margin:0"><input id="elSfxLoopCheck" type="checkbox">生成无缝循环环境声</label>
-              <button id="elGenSfxBtn" class="button button-primary button-small" type="button">✨ 生成并入库音效</button>
-            </div>
-            <audio id="elSfxPreviewPlayer" controls style="width:100%;margin-top:.65rem" hidden></audio>
-          </div>
-
-          <div class="vas-settings-block">
-            <div class="vas-settings-block-head">
-              <h4>🎼 原创可商用电影配乐 (/v1/music)</h4>
-              <span class="vas-mono-tag">纯器乐母带 · 自动对白闪避</span>
-            </div>
-            <div class="vas-field">
-              <label for="elMusicIdInput">配乐曲目标识 (写入 assets/bgm/)</label>
-              <input id="elMusicIdInput" type="text" value="vanguard_epic_theme_01">
-            </div>
-            <div class="vas-field">
-              <label for="elMusicPromptInput">电影配乐曲风、器乐编配与情绪递进描述</label>
-              <textarea id="elMusicPromptInput" rows="2">Epic dark fantasy orchestral film score, driving low strings ostinato, thunderous war taiko drums and heroic brass fanfare, instrumental</textarea>
-            </div>
-            <div style="display:flex;gap:.75rem;align-items:center;flex-wrap:wrap">
-              <label style="font-size:.82rem">时长(秒) <input id="elMusicDurInput" type="number" min="5" max="300" step="5" value="30" style="width:76px;margin-left:4px"></label>
-              <label class="check-row" style="margin:0"><input id="elMusicApplyCheck" type="checkbox" checked>绑定并秒级重混至当前工程</label>
-              <button id="elGenMusicBtn" class="button button-primary button-small" type="button">✨ 谱写原创配乐</button>
-            </div>
-            <audio id="elMusicPreviewPlayer" controls style="width:100%;margin-top:.65rem" hidden></audio>
-          </div>
-        </div>
-      </section>
     </div>
 
-    <!-- Pane 3: Telemetry & Security Audit -->
-    <div id="vasPane_telemetry" hidden>
-      <section class="vas-card">
-        <div class="vas-card-head">
-          <div>
-            <span class="vas-kicker">SECURITY, SANDBOX &amp; IP PROVENANCE</span>
-            <h3>安全沙箱边界与商用授权审计</h3>
-          </div>
-        </div>
-        <div id="vasSecuritySummary"></div>
-      </section>
-
-      <section class="vas-card" style="margin-top:1.25rem">
-        <div class="vas-card-head">
-          <div>
-            <span class="vas-kicker">MEASURED HARDWARE BENCHMARKS</span>
-            <h3>本机 GPU 实测渲染耗时与内容寻址缓存收益</h3>
-          </div>
-        </div>
-        <div id="vasBenchmarksTable" class="vas-table-wrap"></div>
-      </section>
-    </div>
-
-    <!-- Pane 4: Dedicated Full-Page Studio Settings (Never auto-collapses, preserves unsaved drafts!) -->
+    <!-- PILLAR 3: Unified Low-Entropy Agent Connection & Studio Settings (Progressive Disclosure!) -->
     <div id="vasPane_settings" hidden>
-      <section class="vas-card">
+      <div class="lp-subpage-head">
+        <div>
+          <h2 id="settingsHeading">AI Agent 接入与系统设置</h2>
+          <p class="muted">所有密钥仅保存在本机 <code>.env</code>，表单草稿自动暂存不丢失。</p>
+        </div>
+        <div class="vas-preset-chips" style="align-items:center">
+          <span id="cfgDirtyBadge" class="vas-badge vas-badge-hit">✓ 已与本机配置同步</span>
+          <button id="resetCfgDraftBtn" class="button button-quiet button-small" type="button">↺ 还原</button>
+          <button id="saveCfgBtn" class="button button-primary button-small" type="button">✓ 保存全部设置</button>
+        </div>
+      </div>
+
+      <!-- 1. Universal Agent Connection Card (Clean, Zero-Friction) -->
+      <section class="vas-card" style="margin-bottom:1rem">
         <div class="vas-card-head">
           <div>
-            <span class="vas-kicker">STUDIO CONFIGURATION &amp; LOCAL SECRETS</span>
-            <h3 id="settingsHeading">系统、大模型与语音合成配置中心</h3>
+            <span class="vas-kicker">AGENT-NATIVE PROTOCOL · 跨 AI 工具零迁移对接</span>
+            <h3>连接 Claude Code / OpenAI Codex / Antigravity / Cursor</h3>
           </div>
           <div class="vas-preset-chips" style="align-items:center">
-            <span id="cfgDirtyBadge" class="vas-badge vas-badge-hit">✓ 已与本机配置同步</span>
-            <button id="backFromSettingsBtn" class="button button-quiet button-small" type="button">← 返回上一视图</button>
+            <a href="/llms.txt" target="_blank" class="button button-quiet button-small">📄 /llms.txt 接入文档</a>
+            <button id="vasSyncAgentDiskHubBtn" class="button button-quiet button-small" type="button">🔄 扫描磁盘工程</button>
           </div>
         </div>
+        <div id="vasAgentHubSummary">
+          <p class="muted"><small>正在加载跨 Agent 标准化接入信息…</small></p>
+        </div>
+      </section>
 
-        <p class="vas-settings-banner">
-          此页面为独立固定页（不会因切出窗口复制密钥或点击空白处而收起）。您正在填写的所有内容均会自动暂存草稿，切换标签页或刷新浏览器均不会丢失；所有 API 密钥仅写入本机 <code>.env</code>，绝不上传第三方。
-        </p>
-
+      <!-- 2. Core Everyday Settings (Only the 2 Essential Blocks Visible by Default!) -->
+      <section class="vas-card">
         <div class="vas-settings-grid">
-          <!-- Card 1: LLM Director -->
+          <!-- Essential Block A: Volcengine Doubao-Seed-TTS-3.0 -->
           <div class="vas-settings-block">
             <div class="vas-settings-block-head">
-              <h4>01 · 7-Agent 分镜大模型 (OpenAI 兼容接口)</h4>
-              <span id="llmKeyStatus" class="vas-badge vas-badge-miss">未配置</span>
+              <h4>🎙 中文角色配音 · 豆包语音大模型 3.0</h4>
+              <span id="volcKeyStatus" class="vas-badge vas-badge-miss">未配置</span>
             </div>
             <div class="vas-field">
-              <label for="cfgBaseUrl">API 接口地址 (Base URL)</label>
-              <input id="cfgBaseUrl" type="url" autocomplete="off" placeholder="如 https://api.openai.com/v1 或 DeepSeek / 本地 Ollama 地址">
-            </div>
-            <div class="vas-field">
-              <label for="cfgModel">模型名称 (Model ID)</label>
-              <input id="cfgModel" type="text" autocomplete="off" placeholder="如 gpt-4o-mini / deepseek-chat / qwen-plus">
-            </div>
-            <div class="vas-field">
-              <label for="cfgApiKey">API 密钥 (留空则保留已存密钥)</label>
-              <div class="vas-secret-row">
-                <input id="cfgApiKey" type="password" autocomplete="new-password" placeholder="sk-...（粘贴后点击底部保存设置生效）">
-                <button type="button" class="button button-quiet button-small js-toggle-secret" data-target="cfgApiKey">显示</button>
-              </div>
-            </div>
-            <label class="check-row"><input id="clearLlmKey" type="checkbox">保存时清除已存储的大模型密钥</label>
-          </div>
-
-          <!-- Card 2: Cinema Audio v2 Multi-Vendor Dual-Master Suite -->
-          <div class="vas-settings-block">
-            <div class="vas-settings-block-head">
-              <h4>02 · Cinema Audio v2 番剧级双母带音频中心</h4>
-              <span id="elevenQuotaBadge" class="vas-mono-tag">中英分舱最优级联</span>
+              <label for="cfgZhProvider">中文对白首选引擎</label>
+              <select id="cfgZhProvider">
+                <option value="auto">自动最优级联 (豆包 3.0 优先)</option>
+                <option value="volcengine_seed">火山引擎 · 豆包语音 3.0 (seed-tts-3.0 零样本声纹)</option>
+                <option value="minimax_speech02">MiniMax 海螺 Speech-02 HD</option>
+                <option value="fish_audio_s1">Fish Audio S1</option>
+                <option value="openai_sts_hybrid">OpenAI 导戏 + ElevenLabs 换声</option>
+                <option value="elevenlabs_v3">ElevenLabs v3</option>
+              </select>
             </div>
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:.55rem">
               <div class="vas-field">
-                <label for="cfgZhProvider">🇨🇳 中文原盘对白首选引擎</label>
-                <select id="cfgZhProvider">
-                  <option value="auto">自动最优级联 (豆包2.0 → MiniMax → Fish S1 → 导戏STS)</option>
-                  <option value="volcengine_seed">火山引擎 · 豆包语音大模型 2.0 (国漫天花板)</option>
-                  <option value="minimax_speech02">MiniMax 海螺 Speech-02 HD (戏剧张力+同声纹)</option>
-                  <option value="fish_audio_s1">Fish Audio S1 Drama (二次元声优+气口标签)</option>
-                  <option value="openai_sts_hybrid">OpenAI 场次导戏干音 + ElevenLabs STS 换声</option>
-                  <option value="elevenlabs_v3">ElevenLabs v3 舞台标签模式</option>
-                </select>
+                <label for="cfgVolcAppId">火山引擎 App ID (选填)</label>
+                <input id="cfgVolcAppId" type="text" autocomplete="off" placeholder="语音合成 AppID">
               </div>
               <div class="vas-field">
-                <label for="cfgEnProvider">🇺🇸 英文原盘对白首选引擎</label>
-                <select id="cfgEnProvider">
-                  <option value="auto">自动最优级联 (高潮导戏STS + ElevenLabs v3)</option>
-                  <option value="elevenlabs_sts_hybrid">OpenAI 场次导戏 + ElevenLabs STS 声优锁定</option>
-                  <option value="elevenlabs_v3">ElevenLabs v3 戏剧舞台标签模式</option>
-                  <option value="openai_audio">OpenAI Multimodal Native Audio</option>
-                  <option value="minimax_speech02">MiniMax Speech-02 HD (跨语种同声线)</option>
-                </select>
-              </div>
-            </div>
-
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:.55rem">
-              <div class="vas-field">
-                <label for="cfgVolcAppId">火山引擎豆包 App ID</label>
-                <input id="cfgVolcAppId" type="text" autocomplete="off" placeholder="火山方舟/语音合成 AppID">
-              </div>
-              <div class="vas-field">
-                <label for="cfgVolcToken">豆包 Access Token · <small id="volcKeyStatus">未配置</small></label>
+                <label for="cfgVolcToken">豆包 API Key / Token</label>
                 <div class="vas-secret-row">
-                  <input id="cfgVolcToken" type="password" autocomplete="new-password" placeholder="留空保留现有密钥">
+                  <input id="cfgVolcToken" type="password" autocomplete="new-password" placeholder="留空保留已存密钥">
                   <button type="button" class="button button-quiet button-small js-toggle-secret" data-target="cfgVolcToken">显示</button>
                 </div>
               </div>
             </div>
-
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:.55rem">
-              <div class="vas-field">
-                <label for="cfgMinimaxKey">MiniMax Speech-02 密钥 · <small id="minimaxKeyStatus">未配置</small></label>
-                <div class="vas-secret-row">
-                  <input id="cfgMinimaxKey" type="password" autocomplete="new-password" placeholder="留空保留现有密钥">
-                  <button type="button" class="button button-quiet button-small js-toggle-secret" data-target="cfgMinimaxKey">显示</button>
-                </div>
-              </div>
-              <div class="vas-field">
-                <label for="cfgFishKey">Fish Audio S1 密钥 · <small id="fishKeyStatus">未配置</small></label>
-                <div class="vas-secret-row">
-                  <input id="cfgFishKey" type="password" autocomplete="new-password" placeholder="留空保留现有密钥">
-                  <button type="button" class="button button-quiet button-small js-toggle-secret" data-target="cfgFishKey">显示</button>
-                </div>
-              </div>
-            </div>
-
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:.55rem">
-              <div class="vas-field">
-                <label for="cfgElevenlabsModel">ElevenLabs 模型 (英文原盘 &amp; STS)</label>
-                <select id="cfgElevenlabsModel">
-                  <option value="eleven_v3">eleven_v3 (剧场级情绪爆发与气口标签 · 推荐)</option>
-                  <option value="eleven_multilingual_v2">eleven_multilingual_v2 (经典多语种)</option>
-                  <option value="eleven_flash_v2_5">eleven_flash_v2_5 (极速低耗试听)</option>
-                </select>
-              </div>
-              <div class="vas-field">
-                <label for="cfgTtsProvider">传统单轨模式兼容引擎</label>
-                <select id="cfgTtsProvider">
-                  <option value="elevenlabs">ElevenLabs 全栈电影音频</option>
-                  <option value="fish_audio">Fish Audio 角色声线克隆</option>
-                  <option value="edge_tts">Edge Neural / 本机免费语音</option>
-                </select>
-              </div>
-            </div>
-
-            <div class="vas-field">
-              <label for="cfgElevenlabsKey">ElevenLabs API 密钥 (英文对白 + STS换声 + 环境音) · <small id="elevenlabsKeyStatus">未配置</small></label>
-              <div class="vas-secret-row">
-                <input id="cfgElevenlabsKey" type="password" autocomplete="new-password" placeholder="xi-... 或 sk_...（留空保留现有密钥）">
-                <button type="button" class="button button-quiet button-small js-toggle-secret" data-target="cfgElevenlabsKey">显示</button>
-                <button id="fetchElevenVoicesBtn" type="button" class="button button-quiet button-small" title="使用已保存密钥拉取账号音色库与剩余字符额度">🔄 拉取音色</button>
-              </div>
-            </div>
-
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:.55rem">
-              <div class="vas-field">
-                <label for="cfgMireloKey">Mirelo V2A 同步拟音密钥 · <small id="mireloKeyStatus">未配置</small></label>
-                <div class="vas-secret-row">
-                  <input id="cfgMireloKey" type="password" autocomplete="new-password" placeholder="看无声视频自动配脚步动作音">
-                  <button type="button" class="button button-quiet button-small js-toggle-secret" data-target="cfgMireloKey">显示</button>
-                </div>
-              </div>
-              <div class="vas-field">
-                <label for="cfgFalKey">fal.ai MMAudio V2 密钥 · <small id="falKeyStatus">未配置</small></label>
-                <div class="vas-secret-row">
-                  <input id="cfgFalKey" type="password" autocomplete="new-password" placeholder="MMAudio V2 视频同步拟音">
-                  <button type="button" class="button button-quiet button-small js-toggle-secret" data-target="cfgFalKey">显示</button>
-                </div>
-              </div>
-            </div>
-
-            <label class="check-row"><input id="cfgDualMasterDefault" type="checkbox" checked>默认开启「中英双母带独立成片」（一次任务产出 <code>film_zh.mp4</code> + <code>film_en.mp4</code> 并复用静默镜头渲染）</label>
-            <label class="check-row"><input id="cfgDemucsSplitCheck" type="checkbox" checked>AI 配乐自动 4 轨拆解（HTDemucs / STFT 拆分为铺底/律动/战鼓/主奏，对话自动压低主旋律不抢人声）</label>
-            <label class="check-row"><input id="cfgDraftFreeTts" type="checkbox" checked>草稿省流保护：单轨 540p 预览用免费语音，终渲与双母带启用旗舰声优</label>
-            <label class="check-row"><input id="cfgElevenAutoSfx" type="checkbox" checked>奇幻环境音自动补全：调用 ElevenLabs 生成无缝循环环境声效</label>
-            <details id="elevenRoleMapDetails" style="margin:.45rem 0;padding:.5rem .65rem;border:1px solid rgba(255,255,255,0.09);border-radius:8px;background:rgba(8,18,22,0.5)">
-              <summary style="cursor:pointer;font-size:.82rem;color:#c9f27b">🎭 8 大角色专属 ElevenLabs Voice ID 映射（留空自动分配戏剧声线）</summary>
-              <datalist id="elevenVoiceDatalist"></datalist>
-              <div style="display:grid;grid-template-columns:1fr 1fr;gap:.45rem;margin-top:.55rem">
-                <div class="vas-field"><label>史诗旁白 narrator_epic</label><input type="text" list="elevenVoiceDatalist" data-el-role="narrator_epic" placeholder="默认 Brian"></div>
-                <div class="vas-field"><label>黑铁骑士 knight_vanguard</label><input type="text" list="elevenVoiceDatalist" data-el-role="knight_vanguard" placeholder="默认 Harry"></div>
-                <div class="vas-field"><label>探险少年 hero_explorer</label><input type="text" list="elevenVoiceDatalist" data-el-role="hero_explorer" placeholder="默认 Liam"></div>
-                <div class="vas-field"><label>精灵女游侠 ranger_female</label><input type="text" list="elevenVoiceDatalist" data-el-role="ranger_female" placeholder="默认 Lily"></div>
-                <div class="vas-field"><label>奥术学者 scholar_mage</label><input type="text" list="elevenVoiceDatalist" data-el-role="scholar_mage" placeholder="默认 Daniel"></div>
-                <div class="vas-field"><label>铁匠大师 blacksmith_heavy</label><input type="text" list="elevenVoiceDatalist" data-el-role="blacksmith_heavy" placeholder="默认 Bill"></div>
-                <div class="vas-field"><label>城邦守卫 sentinel_guard</label><input type="text" list="elevenVoiceDatalist" data-el-role="sentinel_guard" placeholder="默认 Callum"></div>
-                <div class="vas-field"><label>灵动伙伴 companion_bright</label><input type="text" list="elevenVoiceDatalist" data-el-role="companion_bright" placeholder="默认 Sarah"></div>
-              </div>
-            </details>
-            <div style="display:flex;gap:1rem;flex-wrap:wrap">
-              <label class="check-row"><input id="clearElevenlabsKey" type="checkbox">清除 ElevenLabs 密钥</label>
-              <label class="check-row"><input id="clearFishKey" type="checkbox">清除 Fish 密钥</label>
-              <label class="check-row"><input id="clearVolcKey" type="checkbox">清除豆包密钥</label>
-              <label class="check-row"><input id="clearMinimaxKey" type="checkbox">清除 MiniMax 密钥</label>
-            </div>
-            <div class="vas-field">
-              <label for="cfgEdgeVoice">离线/免费兜底声线标识</label>
-              <input id="cfgEdgeVoice" type="text" placeholder="如 zh-CN-YunxiNeural">
-            </div>
+            <label class="check-row"><input id="cfgDualMasterDefault" type="checkbox" checked>默认开启中英双母带输出 (<code>film_zh</code> + <code>film_en</code>)</label>
+            <label class="check-row"><input id="cfgDemucsSplitCheck" type="checkbox" checked>配乐自动四分轨闪避（人声对话时自动压低主旋律）</label>
           </div>
 
-          <!-- Card 3: AI Video (I2V) -->
+          <!-- Essential Block B: LLM Storyboard Director -->
           <div class="vas-settings-block">
             <div class="vas-settings-block-head">
-              <h4>03 · 图生视频扩展引擎 (可选 I2V)</h4>
-              <span id="i2vKeyStatus" class="vas-badge vas-badge-miss">未配置</span>
+              <h4>🧠 剧本与分镜大模型 (OpenAI 兼容接口)</h4>
+              <span id="llmKeyStatus" class="vas-badge vas-badge-miss">未配置</span>
             </div>
             <div class="vas-field">
-              <label for="cfgI2vBase">I2V API 地址</label>
-              <input id="cfgI2vBase" type="url" placeholder="留空则使用纯 Blender 3D 实时渲染">
+              <label for="cfgBaseUrl">接口地址 (Base URL)</label>
+              <input id="cfgBaseUrl" type="url" autocomplete="off" placeholder="如 https://api.openai.com/v1 或 DeepSeek / 本地 Ollama">
             </div>
             <div class="vas-field">
-              <label for="cfgI2vModel">I2V 模型名称</label>
-              <input id="cfgI2vModel" type="text" placeholder="可选图生视频模型名">
+              <label for="cfgModel">模型名称 (Model ID)</label>
+              <input id="cfgModel" type="text" autocomplete="off" placeholder="如 gpt-4o / deepseek-chat / qwen-plus">
             </div>
             <div class="vas-field">
-              <label for="cfgI2vKey">I2V API 密钥</label>
+              <label for="cfgApiKey">API 密钥</label>
               <div class="vas-secret-row">
-                <input id="cfgI2vKey" type="password" autocomplete="new-password" placeholder="留空保留现有密钥">
-                <button type="button" class="button button-quiet button-small js-toggle-secret" data-target="cfgI2vKey">显示</button>
+                <input id="cfgApiKey" type="password" autocomplete="new-password" placeholder="sk-...（留空保留已存密钥）">
+                <button type="button" class="button button-quiet button-small js-toggle-secret" data-target="cfgApiKey">显示</button>
               </div>
             </div>
-            <label class="check-row"><input id="clearI2vKey" type="checkbox">清除 I2V 密钥</label>
-          </div>
-
-          <!-- Card 4: MC Bot Live Server -->
-          <div class="vas-settings-block">
-            <div class="vas-settings-block-head">
-              <h4>04 · Minecraft 实机联机拍摄参数</h4>
-              <span class="vas-mono-tag">Mineflayer / 本机客户端</span>
-            </div>
-            <div class="vas-field">
-              <label for="cfgMcHost">联机服务器地址</label>
-              <input id="cfgMcHost" type="text" placeholder="127.0.0.1">
-            </div>
-            <div class="vas-field">
-              <label for="cfgMcPort">服务器端口</label>
-              <input id="cfgMcPort" type="number" min="1" max="65535" placeholder="25565">
-            </div>
-            <div class="vas-field">
-              <label for="cfgMcWindow">游戏窗口标题匹配</label>
-              <input id="cfgMcWindow" type="text" placeholder="Minecraft">
-            </div>
+            <label class="check-row"><input id="clearLlmKey" type="checkbox">保存时清除大模型密钥</label>
           </div>
         </div>
+
+        <!-- Progressive Disclosure Accordion 1: English & Optional Audio Providers -->
+        <details class="lp-fold-card">
+          <summary>展开多语种与备选音频引擎配置（ElevenLabs / MiniMax / Fish Audio / 拟音）</summary>
+          <div class="lp-fold-body vas-settings-grid">
+            <div class="vas-settings-block">
+              <div class="vas-settings-block-head">
+                <h4>ElevenLabs 英文配音与音效</h4>
+                <span id="elevenQuotaBadge" class="vas-mono-tag"><small id="elevenlabsKeyStatus">未配置</small></span>
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:.55rem">
+                <div class="vas-field">
+                  <label for="cfgEnProvider">英文对白引擎</label>
+                  <select id="cfgEnProvider">
+                    <option value="auto">自动最优级联</option>
+                    <option value="elevenlabs_sts_hybrid">OpenAI 导戏 + ElevenLabs STS</option>
+                    <option value="elevenlabs_v3">ElevenLabs v3</option>
+                    <option value="openai_audio">OpenAI Audio</option>
+                    <option value="minimax_speech02">MiniMax Speech-02</option>
+                  </select>
+                </div>
+                <div class="vas-field">
+                  <label for="cfgElevenlabsModel">ElevenLabs 模型</label>
+                  <select id="cfgElevenlabsModel">
+                    <option value="eleven_v3">eleven_v3</option>
+                    <option value="eleven_multilingual_v2">eleven_multilingual_v2</option>
+                    <option value="eleven_flash_v2_5">eleven_flash_v2_5</option>
+                  </select>
+                </div>
+              </div>
+              <div class="vas-field">
+                <label for="cfgElevenlabsKey">ElevenLabs API Key</label>
+                <div class="vas-secret-row">
+                  <input id="cfgElevenlabsKey" type="password" autocomplete="new-password" placeholder="留空保留已存密钥">
+                  <button type="button" class="button button-quiet button-small js-toggle-secret" data-target="cfgElevenlabsKey">显示</button>
+                  <button id="fetchElevenVoicesBtn" type="button" class="button button-quiet button-small">🔄 拉取音色</button>
+                </div>
+              </div>
+              <details id="elevenRoleMapDetails" style="padding:.45rem .6rem;border:1px solid var(--sp-border);border-radius:8px">
+                <summary style="cursor:pointer;font-size:.8rem;color:var(--sp-accent)">专属角色 Voice ID 映射（可选）</summary>
+                <datalist id="elevenVoiceDatalist"></datalist>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:.45rem;margin-top:.5rem">
+                  <div class="vas-field"><label>旁白 narrator_epic</label><input type="text" list="elevenVoiceDatalist" data-el-role="narrator_epic"></div>
+                  <div class="vas-field"><label>骑士 knight_vanguard</label><input type="text" list="elevenVoiceDatalist" data-el-role="knight_vanguard"></div>
+                  <div class="vas-field"><label>少年 hero_explorer</label><input type="text" list="elevenVoiceDatalist" data-el-role="hero_explorer"></div>
+                  <div class="vas-field"><label>游侠 ranger_female</label><input type="text" list="elevenVoiceDatalist" data-el-role="ranger_female"></div>
+                  <div class="vas-field"><label>学者 scholar_mage</label><input type="text" list="elevenVoiceDatalist" data-el-role="scholar_mage"></div>
+                  <div class="vas-field"><label>铁匠 blacksmith_heavy</label><input type="text" list="elevenVoiceDatalist" data-el-role="blacksmith_heavy"></div>
+                  <div class="vas-field"><label>守卫 sentinel_guard</label><input type="text" list="elevenVoiceDatalist" data-el-role="sentinel_guard"></div>
+                  <div class="vas-field"><label>伙伴 companion_bright</label><input type="text" list="elevenVoiceDatalist" data-el-role="companion_bright"></div>
+                </div>
+              </details>
+              <label class="check-row"><input id="cfgDraftFreeTts" type="checkbox" checked>540p 草稿预演使用免费语音省流</label>
+              <label class="check-row"><input id="cfgElevenAutoSfx" type="checkbox" checked>自动补全奇幻环境音</label>
+            </div>
+
+            <div class="vas-settings-block">
+              <div class="vas-settings-block-head">
+                <h4>备选语音与视频同步拟音</h4>
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:.55rem">
+                <div class="vas-field">
+                  <label for="cfgMinimaxKey">MiniMax Key · <small id="minimaxKeyStatus">未配置</small></label>
+                  <input id="cfgMinimaxKey" type="password" autocomplete="new-password" placeholder="留空保留">
+                </div>
+                <div class="vas-field">
+                  <label for="cfgFishKey">Fish Audio Key · <small id="fishKeyStatus">未配置</small></label>
+                  <input id="cfgFishKey" type="password" autocomplete="new-password" placeholder="留空保留">
+                </div>
+                <div class="vas-field">
+                  <label for="cfgMireloKey">Mirelo 拟音 · <small id="mireloKeyStatus">未配置</small></label>
+                  <input id="cfgMireloKey" type="password" autocomplete="new-password" placeholder="留空保留">
+                </div>
+                <div class="vas-field">
+                  <label for="cfgFalKey">fal MMAudio · <small id="falKeyStatus">未配置</small></label>
+                  <input id="cfgFalKey" type="password" autocomplete="new-password" placeholder="留空保留">
+                </div>
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:.55rem">
+                <div class="vas-field">
+                  <label for="cfgTtsProvider">单轨兼容引擎</label>
+                  <select id="cfgTtsProvider">
+                    <option value="elevenlabs">ElevenLabs</option>
+                    <option value="fish_audio">Fish Audio</option>
+                    <option value="edge_tts">Edge 免费语音</option>
+                  </select>
+                </div>
+                <div class="vas-field">
+                  <label for="cfgEdgeVoice">离线/免费兜底音色</label>
+                  <input id="cfgEdgeVoice" type="text" placeholder="zh-CN-YunxiNeural">
+                </div>
+              </div>
+              <div style="display:flex;gap:.8rem;flex-wrap:wrap">
+                <label class="check-row"><input id="clearVolcKey" type="checkbox">清除豆包密钥</label>
+                <label class="check-row"><input id="clearElevenlabsKey" type="checkbox">清除 ElevenLabs</label>
+                <label class="check-row"><input id="clearMinimaxKey" type="checkbox">清除 MiniMax</label>
+                <label class="check-row"><input id="clearFishKey" type="checkbox">清除 Fish</label>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <!-- Progressive Disclosure Accordion 2: Optional I2V, MC Live & Benchmarks -->
+        <details class="lp-fold-card">
+          <summary>展开扩展实验模块与硬件审计（图生视频 I2V / MC 联机实拍 / 渲染基准）</summary>
+          <div class="lp-fold-body">
+            <div class="vas-settings-grid" style="margin-bottom:1rem">
+              <div class="vas-settings-block">
+                <div class="vas-settings-block-head">
+                  <h4>可选图生视频扩展 (I2V)</h4>
+                  <span id="i2vKeyStatus" class="vas-badge vas-badge-miss">未配置</span>
+                </div>
+                <div class="vas-field"><label for="cfgI2vBase">API 地址</label><input id="cfgI2vBase" type="url" placeholder="留空使用纯 Blender 3D 渲染"></div>
+                <div class="vas-field"><label for="cfgI2vModel">模型名</label><input id="cfgI2vModel" type="text"></div>
+                <div class="vas-field"><label for="cfgI2vKey">密钥</label><input id="cfgI2vKey" type="password" autocomplete="new-password"></div>
+                <label class="check-row"><input id="clearI2vKey" type="checkbox">清除 I2V 密钥</label>
+              </div>
+              <div class="vas-settings-block">
+                <div class="vas-settings-block-head"><h4>Minecraft 联机客户端拍摄</h4></div>
+                <div class="vas-field"><label for="cfgMcHost">服务器地址</label><input id="cfgMcHost" type="text" placeholder="127.0.0.1"></div>
+                <div class="vas-field"><label for="cfgMcPort">端口</label><input id="cfgMcPort" type="number" placeholder="25565"></div>
+                <div class="vas-field"><label for="cfgMcWindow">窗口标题</label><input id="cfgMcWindow" type="text" placeholder="Minecraft"></div>
+              </div>
+            </div>
+            <div id="vasSecuritySummary" style="margin-bottom:1rem"></div>
+            <div id="vasBenchmarksTable" class="vas-table-wrap"></div>
+          </div>
+        </details>
 
         <p id="cfgError" class="error-message" role="alert" style="margin-top:1rem" hidden></p>
-
-        <div class="vas-settings-footer">
-          <span class="muted"><small>提示：密钥输入框留空表示保留原密钥不变；填写新密钥并点击右侧「保存设置」即刻落盘生效。</small></span>
-          <div class="vas-action-group">
-            <button id="resetCfgDraftBtn" class="button button-quiet" type="button">↺ 放弃未保存草稿</button>
-            <button id="saveCfgBtn" class="button button-primary" type="button">✓ 保存全部设置</button>
-          </div>
-        </div>
       </section>
     </div>
   </section>
 
-  <!-- Classic Quick Workshop Shell (100% preserved for V1.0/V2.0 compatibility) -->
-  <main id="classicShell" class="shell" hidden>
-    <div class="intro">
+  <!-- Laper-Style Dedicated Film Brief & Script Setup Dialog (Replaces Cluttered Bottom Floating Bar!) -->
+  <dialog id="vasBriefDialog" class="settings-dialog lp-brief-dialog" aria-labelledby="lpBriefDialogHeading">
+    <div class="dialog-head">
       <div>
-        <p class="eyebrow">MINECRAFT VIDEO WORKSHOP <span class="eyebrow-line"></span> 本地创作</p>
-        <h1>把一个故事，<br><em>做成一支短片。</em></h1>
-        <p class="intro-copy">写下想法，调整每个镜头，然后开始制作。音频、画面和字幕会自动合成为视频。</p>
+        <p class="section-kicker">SCREENPLAY &amp; CAST SETUP · 剧本立项与分镜编排</p>
+        <h2 id="lpBriefDialogHeading">创建或重新编排影片</h2>
+        <p>确定故事梗概、登场主角与主场景后，系统将自动拆解场次与关键分镜（亦可在外部使用 Claude / Codex 直接编写 VSDL）。</p>
       </div>
-      <div class="intro-art" aria-hidden="true"><span class="cube cube-a"></span><span class="cube cube-b"></span><span class="cube cube-c"></span><span class="orbit"></span></div>
+      <button id="closeBriefDialogBtn" class="icon-button" type="button" aria-label="关闭弹窗">×</button>
     </div>
-
-    <nav class="steps" aria-label="制作步骤">
-      <button class="step is-active" type="button" data-step="brief"><span class="step-number">01</span><span><strong>构思</strong><small>选素材，描述故事</small></span></button>
-      <button class="step" type="button" data-step="storyboard"><span class="step-number">02</span><span><strong>分镜</strong><small>检查并调整画面</small></span></button>
-      <button class="step" type="button" data-step="render"><span class="step-number">03</span><span><strong>制作</strong><small>跟踪进度，下载视频</small></span></button>
-    </nav>
-
-    <section id="stageBrief" class="stage" aria-labelledby="briefHeading">
-      <div class="stage-heading"><div><p class="section-kicker">STEP 01 · CREATIVE BRIEF</p><h2 id="briefHeading">先确定故事和画面</h2><p>这些选项会成为分镜草稿的起点，后面仍可以逐镜头修改。</p></div></div>
-      <div class="brief-grid">
-        <div class="panel brief-main">
-          <div class="field-heading"><label for="ideaInput">你的故事想法</label><button id="sampleIdeaBtn" class="text-button" type="button">填入示例</button></div>
-          <textarea id="ideaInput" rows="6" maxlength="2000" placeholder="例如：史蒂夫在暴风雨中的村庄发现一扇通往下界的神秘传送门……"></textarea>
-          <p class="field-hint">写清角色、地点和关键动作，分镜会更贴近预期。</p>
-          <div class="field-heading pack-heading"><span>选择视觉素材包</span><span id="packCountLabel" class="muted">加载中</span></div>
-          <div id="packGrid" class="pack-grid" role="group" aria-label="视觉素材包"></div>
-        </div>
-        <div class="panel brief-options">
-          <h3>画面设置</h3>
-          <p class="muted">先用草稿尺寸试做，满意后再切换成最终画幅。</p>
-          <label for="sceneSelect">场景</label><select id="sceneSelect"></select>
-          <label for="presetSelect">渲染品质</label><select id="presetSelect"><option value="fast">快速 · EEVEE</option><option value="cinematic">电影感 · Cycles</option></select>
-          <label for="resolutionSelect">画幅</label><select id="resolutionSelect"><option value="1080x1920">竖屏 9:16 · 1080 × 1920</option><option value="1920x1080">横屏 16:9 · 1920 × 1080</option><option value="540x960">快速草稿 · 540 × 960</option></select>
-          <div class="option-note"><span class="note-icon">i</span><p id="directorModeBadge">未设置模型密钥时，会使用离线模板生成分镜。</p></div>
-          <button id="generateBtn" class="button button-primary button-wide" type="button">生成分镜</button>
-          <p id="briefError" class="error-message" role="alert" hidden></p>
+    <div class="dialog-body">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:.75rem;flex-wrap:wrap">
+        <span class="muted"><small>快速选择 3D 体素或 2D/2.5D 动画模板：</small></span>
+        <div class="vas-preset-chips">
+          <button type="button" class="vas-chip-btn sp-mini-chip" data-preset="boss_cat_2d">🎨 橘猫老大 (2.5D 水彩手绘)</button>
+          <button type="button" class="vas-chip-btn sp-mini-chip" data-preset="shonen_duel_2d">⚔️ 疾风一闪 (三渲二剑戟番)</button>
+          <button type="button" class="vas-chip-btn sp-mini-chip" data-preset="red_door">🧊 《红门》30s (3D体素)</button>
+          <button type="button" class="vas-chip-btn sp-mini-chip" data-preset="snow">🧊 《雪山哨所》15s</button>
         </div>
       </div>
-    </section>
 
-    <section id="stageStoryboard" class="stage" aria-labelledby="storyboardHeading" hidden>
-      <div class="stage-heading"><div><p class="section-kicker">STEP 02 · STORYBOARD</p><h2 id="storyboardHeading">把每个镜头调到位</h2><p id="scriptMeta">检查对白、镜头和制作方式。完整参数可以在 JSON 中编辑。</p></div><button id="renderBtn" class="button button-primary" type="button">开始制作视频</button></div>
-      <div class="editor-layout">
-        <div class="panel editor-main">
-          <div class="editor-toolbar"><div class="tab-list" role="tablist" aria-label="分镜编辑模式"><button id="tabStoryboard" class="tab is-active" type="button" role="tab" aria-selected="true">镜头卡片</button><button id="tabJson" class="tab" type="button" role="tab" aria-selected="false">JSON 源码</button></div><div class="toolbar-actions"><button id="addShotBtn" class="button button-small button-quiet" type="button">添加镜头</button><button id="formatJsonBtn" class="button button-small button-quiet" type="button" hidden>应用 JSON</button></div></div>
-          <p id="scriptError" class="error-message" role="alert" hidden></p>
-          <div id="storyboardView" class="shot-list"></div>
-          <div id="jsonView" hidden><label class="visually-hidden" for="scriptEditor">分镜 JSON</label><textarea id="scriptEditor" class="json-editor" spellcheck="false"></textarea><p class="field-hint">应用 JSON 后会更新镜头卡片；开始制作时会再次校验。</p></div>
+      <div class="sp-omni-grid" style="margin-bottom:.75rem">
+        <div class="vas-field">
+          <label for="vasTitleInput">影片标题</label>
+          <input id="vasTitleInput" type="text" value="The Red Door (红门)">
         </div>
-        <aside class="panel editor-side"><p class="section-kicker">SHOT SEQUENCE</p><h3>镜头节奏</h3><div id="timelineBar" class="timeline"></div><div class="engine-legend"><span><i class="legend-dot blender"></i>Blender</span><span><i class="legend-dot ai_video"></i>AI 视频</span><span><i class="legend-dot mc_bot"></i>MC Bot</span></div><p class="field-hint">镜头按顺序制作。每个镜头可以选择不同的画面引擎。</p></aside>
+        <div class="vas-field">
+          <label for="vasDurationSelect">目标片长</label>
+          <select id="vasDurationSelect">
+            <option value="240">10 秒 · 高燃短镜头</option>
+            <option value="360">15 秒 · 单场短片</option>
+            <option value="720" selected>30 秒 · 标准短片</option>
+            <option value="1440">60 秒 · 双场叙事</option>
+            <option value="2160">90 秒 · 四幕剧集</option>
+            <option value="7200">5 分钟 · 章节长片</option>
+          </select>
+        </div>
+        <div class="vas-field">
+          <label for="vasDirectorSkillSelect">导演镜头风格</label>
+          <select id="vasDirectorSkillSelect">
+            <option value="squared_cinematic" selected>叙事电影感 (180° 正反打)</option>
+            <option value="action_choreography">高燃动作交锋 (顿帧急推)</option>
+            <option value="suspense_thriller">悬疑惊悚 (滑动变焦)</option>
+          </select>
+        </div>
+        <div class="vas-field">
+          <label for="vasCastCountSelect">同屏角色规模</label>
+          <select id="vasCastCountSelect">
+            <option value="1" selected>单主角叙事</option>
+            <option value="2">双主角对手戏</option>
+            <option value="3">三人小队</option>
+            <option value="4">四人完整剧组</option>
+          </select>
+        </div>
+        <div class="vas-field">
+          <label for="vasCharSelect">领衔主角模型 (3D / 2D)</label>
+          <select id="vasCharSelect">
+            <optgroup label="🎨 2D / 2.5D 手绘与三渲二角色">
+              <option value="boss_orange_cat">胖橘猫老大 · boss_orange_cat (2.5D 表情图集)</option>
+              <option value="shonen_swordsman_vrm">少年剑客影刃 · shonen_swordsman_vrm (三渲二)</option>
+            </optgroup>
+            <optgroup label="🧊 3D 体素电影角色">
+              <option value="steve_miner_v2">矿工史蒂夫 v2 (内嵌五官)</option>
+              <option value="veteran_hunter_v2">历战老猎人 v2 (3D胡须)</option>
+              <option value="herobrine_him_v2">传说白眼 HIM v2</option>
+              <option value="ardonia_knight_v2">守誓骑士 v2</option>
+              <option value="crimson_champion_v2">深红统帅 v2</option>
+              <option value="elven_ranger_v2">精灵游侠 v2</option>
+              <option value="arcane_sage_v2">奥术贤者 v2</option>
+              <option value="boy_explorer_001" selected>探险少年</option>
+              <option value="ranger_002">森林游侠</option>
+              <option value="mage_scholar_003">奥术学者</option>
+            </optgroup>
+          </select>
+        </div>
+        <div class="vas-field">
+          <label for="vasEnvSelect">主舞台场景 (3D / 2.5D)</label>
+          <select id="vasEnvSelect">
+            <optgroup label="🎨 2.5D 水彩景深舞台 &amp; 三渲二场景">
+              <option value="ghibli_veranda_stage">吉卜力水彩阳光廊台 · ghibli_veranda_stage</option>
+              <option value="anime_shrine_forest_01">暮色神社竹林 · anime_shrine_forest_01</option>
+            </optgroup>
+            <optgroup label="🧊 3D 体素舞台场景">
+              <option value="fortress_gate_011">暮色双塔要塞</option>
+              <option value="cabin_wood_001" selected>雨夜红门木屋</option>
+              <option value="forest_clearing_002">迷雾林间空地</option>
+              <option value="ancient_ruins_005">古老祭坛遗迹</option>
+              <option value="crimson_hall_006">深红门后大殿</option>
+              <option value="village_square_004">古村广场</option>
+              <option value="snowy_outpost_008">雪山哨所</option>
+              <option value="library_sanctum_010">奥术藏书阁</option>
+            </optgroup>
+          </select>
+        </div>
       </div>
-    </section>
 
-    <section id="stageRender" class="stage" aria-labelledby="renderHeading" hidden>
-      <div class="stage-heading"><div><p class="section-kicker">STEP 03 · PRODUCTION</p><h2 id="renderHeading">制作进度与成片</h2><p>任务会按提交顺序依次制作；完成后即可预览和下载。</p></div><button id="renderAgainBtn" class="button button-quiet" type="button">返回分镜</button></div>
-      <div class="render-layout">
-        <div class="panel output-panel"><div class="output-head"><span id="jobStatus" class="status-pill">暂无任务</span><strong id="jobPercent">0%</strong></div><div class="progress-track" role="progressbar" aria-label="制作进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="jobProgressBar"></span></div><p id="jobStageMsg" class="stage-message">提交分镜后，制作进度会显示在这里。</p><div class="video-frame"><video id="videoPreview" controls playsinline hidden></video><div id="videoEmpty" class="video-empty"><span class="play-icon" aria-hidden="true">▶</span><strong>成片预览</strong><small>视频制作完成后会出现在这里</small></div></div><a id="downloadLink" class="button button-primary button-wide download-link" download="final.mp4" hidden>下载 MP4 视频</a><p id="renderError" class="error-message" role="alert" hidden></p></div>
-        <aside class="panel history-panel"><div class="history-heading"><div><p class="section-kicker">RENDER QUEUE</p><h3>制作记录</h3></div><button id="refreshJobsBtn" class="text-button" type="button">刷新</button></div><div id="jobsList" class="jobs-list"></div></aside>
+      <div class="vas-field">
+        <label for="vasPromptInput">剧本故事梗概与关键冲突</label>
+        <textarea id="vasPromptInput" rows="4" placeholder="描述人物、场景氛围、冲突转折与结尾画面…">雨夜森林与木屋，镜头推近；小探险家走向木屋停步回头，随后看到门缝渗出红光，犹豫伸手推开红门，红光暴涨切黑。</textarea>
       </div>
-    </section>
-  </main>
 
-  <!-- Minecraft Save (.mca) & Mineways (.obj) Importer Dialog (no auto-dismiss on outside click!) -->
+      <label class="check-row" style="margin-top:.65rem">
+        <input id="vasCreateNewCheck" type="checkbox" checked>创建为独立新影片工程（取消勾选则覆盖更新当前影片分镜）
+      </label>
+    </div>
+    <div class="dialog-foot">
+      <div id="vasSkillHighlights" class="sp-skill-inline"><strong>自动一致性锁：</strong><span>角色模型、声纹与轴线连戏全程绑定</span></div>
+      <button id="vasPlanBtn" class="button button-primary" type="button">✦ 生成剧本与分镜</button>
+    </div>
+  </dialog>
+
+  <!-- Minecraft Save (.mca) & Mineways (.obj) Importer Dialog -->
   <dialog id="vasMcImportDialog" class="settings-dialog" aria-labelledby="mcImportHeading">
     <div class="dialog-head">
       <div>
-        <p class="section-kicker">MINECRAFT &amp; MINEWAYS PIPELINE</p>
-        <h2 id="mcImportHeading">导入 Minecraft 世界</h2>
-        <p>支持直读 Java 存档目录 (<code>.mca</code>) 或 Mineways 导出的 <code>.obj</code> 图集，自动完成 Z-up 转换、像素材质防糊与发光方块修复。</p>
+        <p class="section-kicker">MINECRAFT WORLD IMPORTER</p>
+        <h2 id="mcImportHeading">导入 Minecraft 世界地图</h2>
+        <p>直读 Java 存档目录 (<code>.mca</code>) 或 Mineways <code>.obj</code>，自动完成像素材质与光源转换。</p>
       </div>
       <button id="closeMcImportBtn" class="icon-button" type="button" aria-label="关闭导入弹窗">×</button>
     </div>
@@ -811,95 +861,185 @@
       <div class="settings-group">
         <div class="field-heading">
           <h3>世界来源</h3>
-          <button id="vasFillSampleMcBtn" class="text-button" type="button">填入内置 .mca 示例存档</button>
+          <button id="vasFillSampleMcBtn" class="text-button" type="button">填入内置示例存档</button>
         </div>
-        <label for="mcSourcePath">存档文件夹或 Mineways .obj 路径</label>
-        <input id="mcSourcePath" type="text" value="examples/mc-anvil-sample" placeholder="如 C:\Users\...\saves\MyWorld 或 D:\export\map.obj">
-        <label for="mcAssetId">新场景资产 ID（英文/数字/下划线）</label>
+        <label for="mcSourcePath">存档目录或 .obj 路径</label>
+        <input id="mcSourcePath" type="text" value="examples/mc-anvil-sample">
+        <label for="mcAssetId">新场景 ID</label>
         <input id="mcAssetId" type="text" value="mc_village_outpost_01">
-        <label for="mcBboxInput">截取区块方块范围 X1,Y1,Z1,X2,Y2,Z2（导入存档时生效）</label>
+        <label for="mcBboxInput">截取坐标范围 X1,Y1,Z1,X2,Y2,Z2</label>
         <input id="mcBboxInput" type="text" value="0,64,0,15,75,15">
-        <label for="mcMoodSelect">Blender 电影光影预设</label>
+        <label for="mcMoodSelect">光影氛围</label>
         <select id="mcMoodSelect">
-          <option value="night_fog">雨夜月光迷雾 · night_fog</option>
-          <option value="daylight">晴朗自然日光 · daylight</option>
+          <option value="night_fog">雨夜迷雾 · night_fog</option>
+          <option value="daylight">晴朗日光 · daylight</option>
         </select>
         <label class="check-row" style="margin-top:.6rem">
-          <input id="mcCommercialCheck" type="checkbox">
-          确认为纯原创自建结构（默认不勾选，标记为非商用隔离资产）
+          <input id="mcCommercialCheck" type="checkbox">确认为纯原创自建结构（可商用）
         </label>
       </div>
       <p id="mcImportStatus" class="vas-micro-note" hidden></p>
     </div>
     <div class="dialog-foot">
-      <span>自动生成可绑定 VSDL 门锚点的 <code>.blend</code> 场景</span>
-      <button id="submitMcImportBtn" class="button button-primary" type="button">开始导入并转换</button>
+      <span>自动生成可绑定 VSDL 的 <code>.blend</code> 舞台</span>
+      <button id="submitMcImportBtn" class="button button-primary" type="button">开始导入转换</button>
     </div>
   </dialog>
 
-  <!-- 64x64 / 64x32 Skin PNG -> 3D Rigged Character Factory Dialog -->
+  <!-- 64x64 Skin PNG -> 3D Rigged Character Dialog -->
   <dialog id="vasSkinImportDialog" class="settings-dialog" aria-labelledby="skinImportHeading">
     <div class="dialog-head">
       <div>
-        <p class="section-kicker">64×64 DUAL-LAYER SKIN TO 3D RIG FACTORY</p>
-        <h2 id="skinImportHeading">一键导入 64×64 皮肤自动造人</h2>
-        <p>上传任意 <code>64×64</code> 或 <code>64×32</code> Minecraft 皮肤 PNG，约 2.5 秒自动挤出第二层立体帽兜/披风外甲、绑定柔性弯曲四肢与 3D 眉眼口型骨骼。</p>
+        <p class="section-kicker">SKIN TO 3D CHARACTER</p>
+        <h2 id="skinImportHeading">64×64 皮肤一键生成 3D 角色</h2>
+        <p>自动挤出双层立体帽兜衣甲并绑定柔性骨骼与表情关节。</p>
       </div>
-      <button id="closeSkinImportBtn" class="icon-button" type="button" aria-label="关闭皮肤造人弹窗">×</button>
+      <button id="closeSkinImportBtn" class="icon-button" type="button" aria-label="关闭弹窗">×</button>
     </div>
     <div class="dialog-body">
       <div class="settings-group">
         <div class="field-heading">
-          <h3>皮肤源文件与角色标识</h3>
-          <button id="vasUseSampleSkinBtn" class="text-button" type="button">使用内置双层皇冠披风英雄皮肤示例</button>
+          <h3>皮肤文件</h3>
+          <button id="vasUseSampleSkinBtn" class="text-button" type="button">使用内置英雄皮肤示例</button>
         </div>
-        <label for="skinAssetIdInput">新角色资产 ID（英文/数字/下划线）</label>
+        <label for="skinAssetIdInput">新角色 ID</label>
         <input id="skinAssetIdInput" type="text" value="custom_crown_hero_01">
-        <label for="skinFileInput">选择本地 64×64 / 64×32 皮肤 PNG（不选则默认使用内置双层英雄皮肤）</label>
+        <label for="skinFileInput">选择 64×64 / 64×32 皮肤 PNG</label>
         <input id="skinFileInput" type="file" accept="image/png">
         <label class="check-row" style="margin-top:.6rem">
-          <input id="skinCommercialCheck" type="checkbox" checked>
-          标记为 CC0 / 原创可商用皮肤资产
+          <input id="skinCommercialCheck" type="checkbox" checked>标记为原创可商用角色
         </label>
       </div>
       <p id="skinImportStatus" class="vas-micro-note" hidden></p>
     </div>
     <div class="dialog-foot">
-      <span>自动写入 SHA-256 注册表并生成 3D 影棚证件照缩略图</span>
-      <button id="submitSkinImportBtn" class="button button-primary" type="button">✦ 立即生成 3D 绑定角色</button>
+      <span>自动注册并生成影棚缩略图</span>
+      <button id="submitSkinImportBtn" class="button button-primary" type="button">✦ 生成 3D 角色</button>
     </div>
   </dialog>
 
-  <!-- Pure-Software .BVH Motion Capture Retargeting Dialog -->
+  <!-- .BVH Motion Capture Retargeting Dialog -->
   <dialog id="vasBvhImportDialog" class="settings-dialog" aria-labelledby="bvhImportHeading">
     <div class="dialog-head">
       <div>
-        <p class="section-kicker">PURE-PC BVH MOCAP RETARGETER</p>
-        <h2 id="bvhImportHeading">导入 .BVH 人类动捕数据（零外部硬件）</h2>
-        <p>上传任意开源 <code>.bvh</code> 动捕纯文本文件（CMU / LaFAN1 / Mixamo），自动完成 <code>0.675m</code> 短肢步幅缩放、防滑步校准与高斯去抖滤波。</p>
+        <p class="section-kicker">BVH MOTION IMPORTER</p>
+        <h2 id="bvhImportHeading">导入 .BVH 动捕动作</h2>
+        <p>自动适配体素角色肢体比例并消除滑步抖动。</p>
       </div>
-      <button id="closeBvhImportBtn" class="icon-button" type="button" aria-label="关闭动捕导入弹窗">×</button>
+      <button id="closeBvhImportBtn" class="icon-button" type="button" aria-label="关闭弹窗">×</button>
     </div>
     <div class="dialog-body">
       <div class="settings-group">
         <div class="field-heading">
-          <h3>动作标识与 .BVH 文件来源</h3>
-          <button id="vasUseSampleBvhBtn" class="text-button" type="button">使用内置高帧率连斩动捕示例</button>
+          <h3>动捕源文件</h3>
+          <button id="vasUseSampleBvhBtn" class="text-button" type="button">使用内置连斩动捕示例</button>
         </div>
-        <label for="bvhClipIdInput">新动作片段 ID（英文/数字/下划线）</label>
+        <label for="bvhClipIdInput">动作片段 ID</label>
         <input id="bvhClipIdInput" type="text" value="mocap_heroic_combo_01">
-        <label for="bvhFileInput">选择本地 .bvh 动捕文件（留空则使用内置多关节动捕示例）</label>
+        <label for="bvhFileInput">选择 .bvh 文件</label>
         <input id="bvhFileInput" type="file" accept=".bvh,text/plain">
         <label class="check-row" style="margin-top:.6rem">
-          <input id="bvhLoopCheck" type="checkbox">
-          设为循环动作片段（适用于行走、奔跑、呼吸待机）
+          <input id="bvhLoopCheck" type="checkbox">设为无缝循环动作
         </label>
       </div>
       <p id="bvhImportStatus" class="vas-micro-note" hidden></p>
     </div>
     <div class="dialog-foot">
-      <span>自动烘焙至 <code>assets/motions/mocap_baked/</code> 供全角色共享</span>
-      <button id="submitBvhImportBtn" class="button button-primary" type="button">✦ 立即重定向并入库</button>
+      <span>入库后供全剧组角色共享调用</span>
+      <button id="submitBvhImportBtn" class="button button-primary" type="button">✦ 导入并重定向</button>
+    </div>
+  </dialog>
+
+  <!-- 2D / 2.5D / NPR Character Forge Dialog -->
+  <dialog id="vasNprCharDialog" class="settings-dialog" aria-labelledby="nprCharHeading">
+    <div class="dialog-head">
+      <div>
+        <p class="section-kicker">2D / 2.5D &amp; CEL CHARACTER FORGE</p>
+        <h2 id="nprCharHeading">新建 2D 纸偶 / 三渲二角色</h2>
+        <p>支持程序化三阶赛璐璐有机角色、2.5D 分层部件纸偶（含 2D 表情切片图集）或导入 .GLB 模型。</p>
+      </div>
+      <button id="closeNprCharBtn" class="icon-button" type="button" aria-label="关闭弹窗">×</button>
+    </div>
+    <div class="dialog-body">
+      <div class="settings-group">
+        <label for="nprCharIdInput">新角色资产 ID</label>
+        <input id="nprCharIdInput" type="text" value="custom_npr_cat_01">
+        <label for="nprCharModeSelect">2D / NPR 生成模式</label>
+        <select id="nprCharModeSelect">
+          <option value="procedural_organic" selected>程序化吉卜力三渲二角色 (零原画直接生成)</option>
+          <option value="rig_25d_parts">2.5D 分层部件纸偶 + 2D 表情切片绑定</option>
+          <option value="import_glb">导入本地 .GLB 模型并自动描边赛璐璐化</option>
+        </select>
+        <label for="nprCharArchSelect">角色体型基底</label>
+        <select id="nprCharArchSelect">
+          <option value="chubby_cat" selected>圆润萌宠 / 猫咪老大 (chubby_cat)</option>
+          <option value="stylized_biped">二次元人形角色 (stylized_biped)</option>
+        </select>
+        <label for="nprPartsDirInput">2.5D 部件目录或 .GLB 路径（选填，留空可用内置橘猫部件示例）</label>
+        <input id="nprPartsDirInput" type="text" value="assets/source_art/boss_cat/parts">
+        <label for="nprFacesDirInput">2D 表情切片目录（选填）</label>
+        <input id="nprFacesDirInput" type="text" value="assets/source_art/boss_cat/faces">
+      </div>
+      <p id="nprCharStatus" class="vas-micro-note" hidden></p>
+    </div>
+    <div class="dialog-foot">
+      <span>自动绑定 <code>npr_biped_v1</code> 柔性骨骼与描边着色器</span>
+      <button id="submitNprCharBtn" class="button button-primary" type="button">✦ 生成 2D/NPR 角色</button>
+    </div>
+  </dialog>
+
+  <!-- 2.5D Multiplane Parallax Stage Builder Dialog -->
+  <dialog id="vasStage25dDialog" class="settings-dialog" aria-labelledby="stage25dHeading">
+    <div class="dialog-head">
+      <div>
+        <p class="section-kicker">2.5D MULTIPLANE WATERCOLOR STAGE</p>
+        <h2 id="stage25dHeading">新建 2.5D 多平面景深舞台</h2>
+        <p>将任意 2D 水彩/手绘背景图转化为带真实视差推拉与地面透明阴影捕捉层的 Blender 舞台。</p>
+      </div>
+      <button id="closeStage25dBtn" class="icon-button" type="button" aria-label="关闭弹窗">×</button>
+    </div>
+    <div class="dialog-body">
+      <div class="settings-group">
+        <label for="stage25dIdInput">新舞台场景 ID</label>
+        <input id="stage25dIdInput" type="text" value="custom_25d_stage_01">
+        <label for="stage25dBgPathInput">2D 背景原画路径（支持从「2D 原画库」一键填入）</label>
+        <input id="stage25dBgPathInput" type="text" value="assets/source_art/boss_cat/ghibli_veranda_bg.png">
+        <label for="stage25dFovInput">基准视锥焦距 (mm)</label>
+        <input id="stage25dFovInput" type="number" value="38" min="14" max="150">
+      </div>
+      <p id="stage25dStatus" class="vas-micro-note" hidden></p>
+    </div>
+    <div class="dialog-foot">
+      <span>自动生成可自由运镜推拉的 <code>.blend</code> 舞台与导航网格</span>
+      <button id="submitStage25dBtn" class="button button-primary" type="button">✦ 生成 2.5D 舞台</button>
+    </div>
+  </dialog>
+
+  <!-- 2D Transparent Prop Card Builder Dialog -->
+  <dialog id="vasProp2dDialog" class="settings-dialog" aria-labelledby="prop2dHeading">
+    <div class="dialog-head">
+      <div>
+        <p class="section-kicker">2D HAND-DRAWN PROP CARD</p>
+        <h2 id="prop2dHeading">新建 2D 手绘贴片道具</h2>
+        <p>上传透明通道 PNG 道具图（如美食、刀剑、法器），自动生成可挂载角色手部骨骼的 2D 道具资产。</p>
+      </div>
+      <button id="closeProp2dBtn" class="icon-button" type="button" aria-label="关闭弹窗">×</button>
+    </div>
+    <div class="dialog-body">
+      <div class="settings-group">
+        <label for="prop2dIdInput">新道具 ID</label>
+        <input id="prop2dIdInput" type="text" value="custom_2d_prop_01">
+        <label for="prop2dFileInput">直接选择本地透明 PNG（选填）</label>
+        <input id="prop2dFileInput" type="file" accept="image/png,image/webp">
+        <label for="prop2dPathInput">或使用素材库已有 PNG 路径</label>
+        <input id="prop2dPathInput" type="text" value="assets/source_art/boss_cat/grilled_fish.png">
+        <label for="prop2dWidthInput">物理尺寸宽度 (米)</label>
+        <input id="prop2dWidthInput" type="number" step="0.05" value="0.48" min="0.05" max="10">
+      </div>
+    </div>
+    <div class="dialog-foot">
+      <span>支持在分镜中直接挂载至角色手部或场景坐标</span>
+      <button id="submitProp2dBtn" class="button button-primary" type="button">✦ 生成 2D 道具</button>
     </div>
   </dialog>
 

@@ -42,8 +42,10 @@ from backend.agents.contracts import CreativeBrief
 from backend.agents.pipeline import AgentOrchestrationPipeline
 from backend.agents.provider import LLMProviderAdapter
 from backend.agents.skills_registry import StudioSkillRegistry
+from backend.api_v1.agent_routes import register_agent_routes
 from backend.api_v1.asset_and_studio_routes import register_asset_and_studio_routes
 from backend.api_v1.audio_v2_routes import register_audio_v2_routes
+from backend.api_v1.hub_library_routes import register_hub_and_library_routes
 from backend.api_v1.render_cloud_routes import register_render_cloud_routes
 from backend.audio import DEFAULT_ELEVENLABS_VOICE_MAP, ElevenLabsAudioStudio
 from backend.audio_v2 import DualMasterOrchestrator
@@ -1188,7 +1190,7 @@ def create_v1_router(
         }
 
     @router.get("/projects/{project_id}/shots/{shot_id}/thumbnail")
-    def serve_shot_storyboard_thumbnail(project_id: str, shot_id: str) -> FileResponse:
+    def serve_shot_storyboard_thumbnail(project_id: str, shot_id: str, phase: str = "mid") -> FileResponse:
         _check_safe_id(project_id, "project_id")
         _check_safe_id(shot_id, "shot_id")
         proj = store.get_project(project_id)
@@ -1202,10 +1204,33 @@ def create_v1_router(
             if env_ref:
                 env_aid = env_ref.uri.split("/")[-1].split("@")[0]
         bdir = _project_build_dir(project_id)
-        thumb = canvas_engine.resolve_or_extract_shot_thumbnail(bdir, shot_id, env_asset_id=env_aid)
+        thumb = canvas_engine.resolve_or_extract_shot_thumbnail(bdir, shot_id, env_asset_id=env_aid, phase=phase)
         if thumb is None or not thumb.is_file():
             raise HTTPException(status_code=404, detail=f"No thumbnail available for {shot_id}")
         return FileResponse(str(thumb), media_type="image/png")
+
+    @router.get("/projects/{project_id}/shots/{shot_id}/voice")
+    def serve_shot_prebuilt_voice(project_id: str, shot_id: str) -> FileResponse:
+        _check_safe_id(project_id, "project_id")
+        _check_safe_id(shot_id, "shot_id")
+        bdir = _project_build_dir(project_id)
+        wav_p = canvas_engine.resolve_prebuilt_shot_voice(bdir, shot_id)
+        if wav_p is None or not wav_p.is_file():
+            raise HTTPException(status_code=404, detail=f"No prebuilt voice wav for {shot_id}")
+        return FileResponse(str(wav_p), media_type="audio/wav", filename=wav_p.name)
+
+    @router.get("/projects/{project_id}/storyboard-gate")
+    def get_project_storyboard_gate_report(project_id: str) -> Dict[str, Any]:
+        _check_safe_id(project_id, "project_id")
+        bdir = _project_build_dir(project_id)
+        rep_p = bdir / "storyboard_gate" / "storyboard_gate_report.json"
+        if not rep_p.is_file():
+            return {"available": False}
+        try:
+            data = json.loads(rep_p.read_text(encoding="utf-8"))
+            return {"available": True, **data}
+        except Exception:
+            return {"available": False}
 
     @router.post("/projects/{project_id}/shots/{shot_id}/render-frame")
     def render_shot_board_preview_frame(project_id: str, shot_id: str) -> Dict[str, Any]:
@@ -1443,6 +1468,20 @@ def create_v1_router(
         check_safe_id=_check_safe_id,
         project_build_dir=_project_build_dir,
         mk_worker=mk_worker,
+    )
+
+    register_agent_routes(
+        router=router,
+        root=root,
+        store=store,
+    )
+
+    register_hub_and_library_routes(
+        router=router,
+        root=root,
+        store=store,
+        check_safe_id=_check_safe_id,
+        project_build_dir=_project_build_dir,
     )
 
     register_asset_and_studio_routes(

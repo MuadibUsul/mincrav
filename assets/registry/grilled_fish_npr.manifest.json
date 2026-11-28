@@ -1,0 +1,53 @@
+{
+  "asset_id": "grilled_fish_npr",
+  "type": "prop",
+  "version": "1.0.0",
+  "uri": "asset://props/grilled_fish_npr@1.0.0",
+  "file_path": "assets/props/npr/grilled_fish_npr/grilled_fish_npr.blend",
+  "format": "blend",
+  "content_sha256": "5e5756628b0695c56f9cc4493687b5cc046079208468924caefcf4100dde151b",
+  "rig_profile": null,
+  "archetype": "npr_prop_card",
+  "bounds_m": [
+    0.65,
+    0.04,
+    0.326
+  ],
+  "anchors": {
+    "grip": {
+      "position": [
+        0.0,
+        0.0,
+        0.163
+      ]
+    }
+  },
+  "capabilities": [
+    "npr_cel",
+    "alpha_card"
+  ],
+  "dependencies": [],
+  "tags": [
+    "npr",
+    "prop",
+    "2d_card",
+    "grilled_fish_npr"
+  ],
+  "license": {
+    "type": "CC0-1.0",
+    "commercial_use": true
+  },
+  "provenance": {
+    "source": "multiplane_25d_prop_card",
+    "author": "MC-AutoStudio NPR Prop Forge",
+    "evidence_uri": "grilled_fish.png"
+  },
+  "physics": {
+    "category": "featherweight",
+    "mass_kg": 0.25,
+    "com_dist_m": 0.12,
+    "length_m": 0.65,
+    "grip_hands": 1,
+    "restitution": 0.2
+  }
+}

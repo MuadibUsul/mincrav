@@ -196,6 +196,9 @@ class InfiniteStoryboardEngine:
         board_png = build_dir / "shots" / f"{shot_id}_board.png"
         if board_png.is_file():
             return True
+        gate_raw = build_dir / "storyboard_gate" / "raw_shots" / shot_id
+        if gate_raw.is_dir() and any(gate_raw.glob("frame_*.png")):
+            return True
         fdir = build_dir / "frames" / shot_id
         if fdir.is_dir() and any(fdir.glob("frame_*.png")):
             return True
@@ -203,9 +206,54 @@ class InfiniteStoryboardEngine:
             return True
         return False
 
-    def resolve_or_extract_shot_thumbnail(self, build_dir: Path, shot_id: str, env_asset_id: str = "") -> Optional[Path]:
-        """Return best available visual storyboard frame PNG for `shot_id` (extracting from `.mp4` if pruned!)."""
+    def has_triptych_frames(self, build_dir: Path, shot_id: str) -> bool:
+        s_png = build_dir / "shots" / f"{shot_id}_board_start.png"
+        e_png = build_dir / "shots" / f"{shot_id}_board_end.png"
+        if s_png.is_file() and e_png.is_file():
+            return True
+        gate_raw = build_dir / "storyboard_gate" / "raw_shots" / shot_id
+        return gate_raw.is_dir() and len(list(gate_raw.glob("frame_*.png"))) >= 3
+
+    @staticmethod
+    def resolve_prebuilt_shot_voice(build_dir: Path, shot_id: str) -> Optional[Path]:
+        vdir = build_dir / "audio_v2"
+        if not vdir.is_dir():
+            return None
+        for suffix in ("_robotic.wav", "_bitcrush.wav", "_awakened_void.wav", ".wav"):
+            cand = vdir / f"{shot_id}{suffix}"
+            if cand.is_file() and cand.stat().st_size > 256:
+                return cand
+        matches = sorted(vdir.glob(f"*{shot_id}*.wav"), key=lambda p: p.stat().st_mtime, reverse=True)
+        return matches[0] if matches else None
+
+    def resolve_or_extract_shot_thumbnail(
+        self,
+        build_dir: Path,
+        shot_id: str,
+        env_asset_id: str = "",
+        phase: str = "mid",
+    ) -> Optional[Path]:
+        """Return best available visual storyboard frame PNG for `shot_id` (`phase` = `start` | `mid` | `end`)."""
+        norm_phase = phase.strip().lower() if phase else "mid"
+        if norm_phase in ("start", "mid", "end"):
+            ph_png = build_dir / "shots" / f"{shot_id}_board_{norm_phase}.png"
+            if ph_png.is_file() and ph_png.stat().st_size > 256:
+                return ph_png
+
         board_png = build_dir / "shots" / f"{shot_id}_board.png"
+        if norm_phase == "mid" and board_png.is_file() and board_png.stat().st_size > 256:
+            return board_png
+
+        gate_raw = build_dir / "storyboard_gate" / "raw_shots" / shot_id
+        if gate_raw.is_dir():
+            g_pngs = sorted(gate_raw.glob("frame_*.png"))
+            if g_pngs:
+                if norm_phase == "start":
+                    return g_pngs[0]
+                if norm_phase == "end":
+                    return g_pngs[-1]
+                return g_pngs[len(g_pngs) // 2]
+
         if board_png.is_file() and board_png.stat().st_size > 256:
             return board_png
 
@@ -213,6 +261,10 @@ class InfiniteStoryboardEngine:
         if fdir.is_dir():
             pngs = sorted(fdir.glob("frame_*.png"))
             if pngs:
+                if norm_phase == "start":
+                    return pngs[0]
+                if norm_phase == "end":
+                    return pngs[-1]
                 return pngs[len(pngs) // 2]
 
         clip_mp4 = build_dir / "shots" / f"{shot_id}.mp4"
@@ -253,11 +305,12 @@ class InfiniteStoryboardEngine:
         return None
 
     def render_single_shot_board_frame(self, doc: VSDLDocument, build_dir: Path, shot_id: str) -> Path:
-        """Render ONLY the middle keyframe of `shot_id` in headless Blender 5.3 for fast storyboard visualization!"""
+        """Render ONLY the middle keyframe of `shot_id` in headless Blender 5.3 or Moho Pro for fast storyboard visualization!"""
         raw = doc.model_dump(mode="json")
-        # Render fast 540p storyboard preview frame regardless of whether final mode is 4K/1080p
+        orig_engine = str(raw.get("render", {}).get("engine") or "eevee")
         raw["render"]["mode"] = "preview"
-        raw["render"]["engine"] = "eevee"
+        if orig_engine != "moho":
+            raw["render"]["engine"] = "eevee"
         preview_doc = VSDLDocument.model_validate(raw)
 
         comp = SceneCompiler(self.project_root).compile(preview_doc)
@@ -272,6 +325,29 @@ class InfiniteStoryboardEngine:
         m_file.write_text(json.dumps(asdict(sm), indent=2), encoding="utf-8")
         rendered_png = tmp_dir / f"frame_{mid_f:04d}.png"
         rendered_png.unlink(missing_ok=True)
+
+        if orig_engine == "moho":
+            from backend.config import load_config
+            from backend.moho import MohoShotExecutor, resolve_moho_executable
+
+            cfg = load_config(root=self.project_root)
+            moho_exe = resolve_moho_executable(cfg.moho.executable, self.project_root)
+            if moho_exe is None:
+                raise RuntimeError("Moho.exe not found for render.engine='moho' storyboard sketch")
+            m_exec = MohoShotExecutor(moho_exe=moho_exe, project_root=self.project_root)
+            m_exec.render_shot(
+                manifest_path=m_file,
+                moho_out=tmp_dir / f"{shot_id}_board.moho",
+                frames_dir=tmp_dir,
+                inspection_out=tmp_dir / f"{shot_id}_board.insp.json",
+                clear_existing_frames=False,
+                only_frame=mid_f,
+            )
+            board_out = build_dir / "shots" / f"{shot_id}_board.png"
+            board_out.parent.mkdir(parents=True, exist_ok=True)
+            if rendered_png.is_file():
+                board_out.write_bytes(rendered_png.read_bytes())
+            return board_out
 
         # P4 Warm Persistent Blender Daemon Pool (`<0.8s` single-frame storyboard sketch!), with CLI fallback
         used_daemon = False
@@ -438,10 +514,28 @@ class InfiniteStoryboardEngine:
 
                 s_env_aid = asset_lookup.get(sh.environment, sh.environment)
                 has_real_thumb = self.has_rendered_thumbnail(build_dir, sh.id)
+                has_triptych = self.has_triptych_frames(build_dir, sh.id)
+                prebuilt_wav = self.resolve_prebuilt_shot_voice(build_dir, sh.id)
+                base_q = f"rev={project.get('current_revision', 1)}&h={(shot_hashes.get(sh.id) or '')[:8]}"
+                base_shot_thumb = f"/v1/projects/{project['project_id']}/shots/{sh.id}/thumbnail"
                 thumb_url = (
-                    f"/v1/projects/{project['project_id']}/shots/{sh.id}/thumbnail?rev={project.get('current_revision', 1)}&h={(shot_hashes.get(sh.id) or '')[:8]}"
+                    f"{base_shot_thumb}?{base_q}"
                     if has_real_thumb
                     else f"/v1/assets/{s_env_aid}/thumbnail"
+                )
+                triptych_urls = (
+                    {
+                        "start": f"{base_shot_thumb}?phase=start&{base_q}",
+                        "mid": f"{base_shot_thumb}?phase=mid&{base_q}",
+                        "end": f"{base_shot_thumb}?phase=end&{base_q}",
+                    }
+                    if has_triptych
+                    else None
+                )
+                prebuilt_voice_url = (
+                    f"/v1/projects/{project['project_id']}/shots/{sh.id}/voice?{base_q}"
+                    if prebuilt_wav is not None
+                    else None
                 )
                 ch0 = sh.characters[0] if sh.characters else None
                 ch0_aid = asset_lookup.get(ch0.asset, ch0.asset) if ch0 else ""
@@ -474,6 +568,9 @@ class InfiniteStoryboardEngine:
                         "environment_asset_id": s_env_aid,
                         "thumb_url": thumb_url,
                         "has_rendered_frame": has_real_thumb,
+                        "has_triptych": has_triptych,
+                        "triptych_urls": triptych_urls,
+                        "prebuilt_voice_url": prebuilt_voice_url,
                         "cache_status": c_status,
                         "shot_hash": (shot_hashes.get(sh.id) or "")[:8],
                         "camera": sh.camera.model_dump(),

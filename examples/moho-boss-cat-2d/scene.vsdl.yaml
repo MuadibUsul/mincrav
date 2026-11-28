@@ -1,0 +1,171 @@
+schema_version: "0.2.0"
+project_id: "moho_boss_cat_2d_demo"
+film:
+  title: "胖橘老大 — Moho 13 原生 2D 骨骼动画集成样片"
+  fps: 24
+  duration_frames: 192
+  resolution: [1280, 720]
+coordinate_system:
+  up_axis: "Z"
+  forward_axis: "+Y"
+  unit: "meter"
+assets:
+  - id: boss_cat_moho_2d
+    uri: "asset://characters/boss_cat_moho_2d@1.0.0"
+    type: character
+    rig_profile: moho_rig_2d
+  - id: ghibli_veranda_moho
+    uri: "asset://environments/ghibli_veranda_moho@1.0.0"
+    type: environment
+  - id: grilled_fish_moho
+    uri: "asset://props/grilled_fish_moho@1.0.0"
+    type: prop
+shots:
+  - id: shot_001_boss_brag
+    range: [0, 56]
+    transition_in: fade_in
+    environment: ghibli_veranda_moho
+    camera:
+      focal_length_mm: 38.0
+      position: [0.0, -4.2, 1.0]
+      look_at: [0.0, 0.0, 1.0]
+      movement:
+        type: dolly
+        to: [0.08, -3.7, 1.02]
+        easing: ease_in_out
+    lighting:
+      preset: daylight_clear
+    characters:
+      - asset: boss_cat_moho_2d
+        instance_id: boss_cat
+        position: [-0.25, 0.0, 0.0]
+        yaw_deg: 0.0
+        actions:
+          - clip: talk_gesture
+            range: [0, 56]
+            weight: 1.0
+        expression_keyframes:
+          - [1, "glare"]
+    dialogue:
+      speaker: "胖橘老大"
+      speaker_instance_id: boss_cat
+      emotion: smug
+      text: "哼，当年这条街的老大，可全都是我罩着的！"
+
+  - id: shot_002_angry_swipe
+    range: [56, 108]
+    transition_in: cut
+    environment: ghibli_veranda_moho
+    camera:
+      focal_length_mm: 45.0
+      position: [-0.15, -3.3, 1.05]
+      look_at: [-0.15, 0.0, 1.05]
+      roll_deg: -2.0
+      movement:
+        type: dolly
+        to: [-0.10, -2.95, 1.08]
+        easing: ease_out
+    lighting:
+      preset: daylight_clear
+    characters:
+      - asset: boss_cat_moho_2d
+        instance_id: boss_cat
+        position: [-0.20, 0.0, 0.0]
+        yaw_deg: 0.0
+        actions:
+          - clip: startle
+            range: [0, 14]
+            weight: 1.0
+          - clip: sword_slash_combo
+            range: [14, 52]
+            weight: 1.0
+        expression_keyframes:
+          - [1, "shock"]
+          - [12, "roar"]
+    dialogue:
+      speaker: "胖橘老大"
+      speaker_instance_id: boss_cat
+      emotion: climax
+      text: "谁敢动我的地盘？！吃我三记老大铁爪！"
+
+  - id: shot_003_fish_compromise
+    range: [108, 156]
+    transition_in: cut
+    environment: ghibli_veranda_moho
+    camera:
+      focal_length_mm: 42.0
+      position: [0.10, -3.5, 1.0]
+      look_at: [0.10, 0.0, 1.0]
+      movement:
+        type: dolly
+        to: [0.18, -3.15, 1.0]
+        easing: ease_in_out
+    lighting:
+      preset: golden_hour
+    characters:
+      - asset: boss_cat_moho_2d
+        instance_id: boss_cat
+        position: [-0.45, 0.0, 0.0]
+        yaw_deg: 0.0
+        actions:
+          - clip: cheer
+            range: [0, 48]
+            weight: 1.0
+        expression_keyframes:
+          - [1, "shock"]
+          - [10, "food_love"]
+    props:
+      - asset: grilled_fish_moho
+        instance_id: fish
+        position: [3.2, 0.0, 0.6]
+        scale: 1.0
+        keyframes:
+          - frame: 1
+            position: [3.2, 0.0, 0.6]
+          - frame: 16
+            position: [1.15, 0.0, 0.65]
+          - frame: 48
+            position: [1.05, 0.0, 0.68]
+    dialogue:
+      speaker: "胖橘老大"
+      speaker_instance_id: boss_cat
+      emotion: joy
+      text: "呃……盐烤秋刀鱼？！咳咳，看在鱼的面子上，今天饶你一次！"
+
+  - id: shot_004_guard_pose
+    range: [156, 192]
+    transition_in: cut
+    environment: ghibli_veranda_moho
+    camera:
+      focal_length_mm: 40.0
+      position: [0.0, -3.8, 1.02]
+      look_at: [0.0, 0.0, 1.02]
+    lighting:
+      preset: golden_hour
+    characters:
+      - asset: boss_cat_moho_2d
+        instance_id: boss_cat
+        position: [-0.20, 0.0, 0.0]
+        yaw_deg: 0.0
+        actions:
+          - clip: idle
+            range: [0, 36]
+            weight: 1.0
+        expression_keyframes:
+          - [1, "glare"]
+    dialogue:
+      speaker: "胖橘老大"
+      speaker_instance_id: boss_cat
+      emotion: calm
+      text: "下不为例，记住我的规矩。"
+
+render:
+  mode: final
+  preview_resolution: [1280, 720]
+  engine: moho
+  style_profile: ghibli_cel_2d
+  score_theme: auto
+  reverb_preset: wood_cabin
+  subtitles_enabled: true
+  burn_subtitles: true
+  prune_frames_after_encode: false

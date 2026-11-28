@@ -5,8 +5,9 @@
   "uri": "asset://characters/test_dual_skin_hero@1.0.0",
   "file_path": "assets/characters/custom/test_dual_skin_hero/test_dual_skin_hero.blend",
   "format": "blend",
-  "content_sha256": "d7e354a6fdbc3abe39bdd12ea923e20c31b143de7e7e16e7f211ebeb20a80d0e",
+  "content_sha256": "3df105ba6e6d59903da2bbd7d2f2ef231b5cc979d866070b64ade4df5dd82fa2",
   "rig_profile": "voxel_humanoid_v2",
+  "archetype": "mail_infantry",
   "bounds_m": [
     0.75,
     0.45,
@@ -60,6 +61,5 @@
     "source": "skin_to_rig_factory_v1",
     "author": "Voxel Animation Studio Skin Factory",
     "evidence_uri": "skin://test_dual_skin_hero.png"
-  },
-  "archetype": "civilian_cloth"
+  }
 }

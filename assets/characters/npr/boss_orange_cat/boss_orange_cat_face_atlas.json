@@ -1,0 +1,38 @@
+{
+  "grid": [
+    4,
+    2
+  ],
+  "tile_size": 512,
+  "atlas_size": [
+    2048,
+    1024
+  ],
+  "slots": {
+    "blink": [
+      1,
+      0
+    ],
+    "food_love": [
+      1,
+      1
+    ],
+    "glare": [
+      0,
+      0
+    ],
+    "roar": [
+      3,
+      0
+    ],
+    "shock": [
+      0,
+      1
+    ],
+    "talk": [
+      2,
+      0
+    ]
+  },
+  "atlas_png": "E:\\Codes\\mincrav\\assets\\characters\\npr\\boss_orange_cat\\boss_orange_cat_face_atlas.png"
+}

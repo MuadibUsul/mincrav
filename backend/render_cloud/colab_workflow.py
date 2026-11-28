@@ -57,10 +57,17 @@ def generate_colab_renderer_notebook_json(
         "metadata": {},
         "outputs": [],
         "source": [
-            "# Step 1: 挂载 Google Drive 并检查 GPU 型号（防止误选昂贵 A100 或慢速 CPU）\n",
+            "# Step 1: 检查云端 GPU 型号，并按需挂载 Google Drive（若已直接上传任务包至 /content/ 则免弹窗直跑！）\n",
             "import os, subprocess\n",
-            "from google.colab import drive\n",
-            "drive.mount('/content/drive')\n",
+            "from pathlib import Path\n",
+            "\n",
+            f"DIRECT_BUNDLE = Path('/content/{bundle_filename}')\n",
+            "USE_DRIVE = not DIRECT_BUNDLE.is_file()\n",
+            "if USE_DRIVE:\n",
+            "    from google.colab import drive\n",
+            "    drive.mount('/content/drive')\n",
+            "else:\n",
+            "    print(f'⚡ 检测到直传任务包 {DIRECT_BUNDLE}，免挂载 Google Drive 直接启动高速渲染！')\n",
             "\n",
             "smi = subprocess.run(['nvidia-smi', '--query-gpu=name,memory.total', '--format=csv,noheader'], capture_output=True, text=True)\n",
             "if smi.returncode != 0:\n",
@@ -68,7 +75,7 @@ def generate_colab_renderer_notebook_json(
             "gpu_info = smi.stdout.strip()\n",
             "print('✅ 检测到云端 GPU:', gpu_info)\n",
             "if 'A100' in gpu_info:\n",
-            "    print('⚠️ 提示：检测到 A100（扣费速率较高且无光栅化优势），下次建议选 L4 GPU 可节省 65% 以上计算单位！')\n",
+            "    print('⚠️ 提示：检测到 A100（扣费速率较高），下次建议选 L4 GPU 可节省 65% 以上计算单位！')\n",
         ],
     }
 
@@ -78,34 +85,34 @@ def generate_colab_renderer_notebook_json(
         "metadata": {},
         "outputs": [],
         "source": [
-            "# Step 2: 从 Google Drive 持久缓存加载 Linux Blender 4.4/5.x（首次下载 ~40s，后续秒开不耗费算力！）\n",
+            "# Step 2: 加载与本地完全一致的 Linux Blender 5.3.0 便携版（支持 5.3 .blend 与 NVIDIA OptiX 光追！）\n",
             "from pathlib import Path\n",
-            "import subprocess, tarfile, urllib.request\n",
+            "import subprocess, urllib.request\n",
             "\n",
-            "DRIVE_ROOT = Path('/content/drive/MyDrive/MC_AutoStudio')\n",
-            "CACHE_DIR = DRIVE_ROOT / 'blender_cache'\n",
+            "STORAGE_ROOT = Path('/content/drive/MyDrive/MC_AutoStudio') if Path('/content/drive/MyDrive').is_dir() else Path('/content/mc_autostudio')\n",
+            "CACHE_DIR = STORAGE_ROOT / 'blender_cache'\n",
             "CACHE_DIR.mkdir(parents=True, exist_ok=True)\n",
-            "BLENDER_TAR = CACHE_DIR / 'blender-linux-x64.tar.xz'\n",
+            "BLENDER_TAR = CACHE_DIR / 'blender-5.3.0-linux-x64.tar.xz'\n",
             "LOCAL_BLENDER_DIR = Path('/content/blender_bin')\n",
             "\n",
             "if not BLENDER_TAR.is_file():\n",
-            "    url = 'https://download.blender.org/release/Blender4.4/blender-4.4.0-linux-x64.tar.xz'\n",
-            "    print('⬇️ 首次运行：正在下载 Linux 便携版 Blender 并永久缓存至 Google Drive...')\n",
+            "    url = 'https://download.blender.org/release/Blender5.3/blender-5.3.0-linux-x64.tar.xz'\n",
+            "    print('⬇️ 正在下载官方 Blender 5.3.0 Linux x64 便携版...')\n",
             "    urllib.request.urlretrieve(url, str(BLENDER_TAR))\n",
             "else:\n",
-            "    print('⚡ 命中 Google Drive Blender 缓存，0 流量秒级解压...')\n",
+            "    print('⚡ 命中 Blender 5.3.0 缓存，秒级解压...')\n",
             "\n",
-            "if not LOCAL_BLENDER_DIR.exists():\n",
+            "if not (LOCAL_BLENDER_DIR / 'blender').is_file():\n",
             "    LOCAL_BLENDER_DIR.mkdir(parents=True, exist_ok=True)\n",
             "    subprocess.run(['tar', '-xf', str(BLENDER_TAR), '-C', str(LOCAL_BLENDER_DIR), '--strip-components=1'], check=True)\n",
             "\n",
             "BLENDER_EXE = LOCAL_BLENDER_DIR / 'blender'\n",
-            "assert BLENDER_EXE.is_file(), 'Blender 解压失败'\n",
+            "assert BLENDER_EXE.is_file(), 'Blender 5.3.0 解压失败'\n",
             "print('✅ Blender 就绪:', subprocess.check_output([str(BLENDER_EXE), '--version'], text=True).splitlines()[0])\n",
         ],
     }
 
-    render_code = f"""# Step 3: 解压任务包，启用 NVIDIA EGL 硬件光追渲染全部未缓存镜头，并逐镜同步回 Google Drive
+    render_code = f"""# Step 3: 解压任务包，启用 NVIDIA OptiX/CUDA 硬件光追渲染全部未缓存镜头，并打包结果回传
 import json, os, shutil, subprocess, time, zipfile
 from pathlib import Path
 
@@ -113,14 +120,15 @@ PROJECT_ID = {project_id!r}
 BUNDLE_NAME = {bundle_filename!r}
 AUTO_UNASSIGN = {bool(auto_unassign)!r}
 
-DRIVE_ROOT = Path('/content/drive/MyDrive/MC_AutoStudio')
-JOB_ZIP = DRIVE_ROOT / 'jobs' / PROJECT_ID / BUNDLE_NAME
+HAS_DRIVE = Path('/content/drive/MyDrive').is_dir()
+STORAGE_ROOT = Path('/content/drive/MyDrive/MC_AutoStudio') if HAS_DRIVE else Path('/content/mc_autostudio')
+JOB_ZIP = Path('/content') / BUNDLE_NAME
 if not JOB_ZIP.is_file():
-    alt = Path('/content') / BUNDLE_NAME
-    if alt.is_file():
-        JOB_ZIP = alt
+    drive_cand = STORAGE_ROOT / 'jobs' / PROJECT_ID / BUNDLE_NAME
+    if drive_cand.is_file():
+        JOB_ZIP = drive_cand
     else:
-        raise FileNotFoundError(f'未找到任务包 {{JOB_ZIP}}，请确认本地 Google Drive 桌面版已完成同步，或将 {{BUNDLE_NAME}} 上传至 /content/')
+        raise FileNotFoundError(f'未找到任务包 {{BUNDLE_NAME}}，请将其上传至 Colab 左侧文件栏 /content/ 目录或同步至 Google Drive')
 
 WORK_WS = Path('/content/ws_' + PROJECT_ID)
 if WORK_WS.exists():
@@ -130,13 +138,20 @@ with zipfile.ZipFile(JOB_ZIP, 'r') as zf:
     zf.extractall(WORK_WS)
 
 spec = json.loads((WORK_WS / 'job_spec.json').read_text(encoding='utf-8'))
-OUT_DRIVE_DIR = DRIVE_ROOT / 'results' / PROJECT_ID
+OUT_DRIVE_DIR = STORAGE_ROOT / 'results' / PROJECT_ID
 (OUT_DRIVE_DIR / 'shots').mkdir(parents=True, exist_ok=True)
 (OUT_DRIVE_DIR / 'frames').mkdir(parents=True, exist_ok=True)
 
 env = dict(os.environ)
-if Path('/usr/share/glvnd/egl_vendor.d/10_nvidia.json').is_file():
-    env['__EGL_VENDOR_LIBRARY_FILENAMES'] = '/usr/share/glvnd/egl_vendor.d/10_nvidia.json'
+nv_libs = [p for p in ('/usr/lib64-nvidia', '/usr/local/nvidia/lib64', '/usr/local/cuda/lib64') if Path(p).is_dir()]
+if nv_libs:
+    env['LD_LIBRARY_PATH'] = ':'.join(nv_libs + ([env['LD_LIBRARY_PATH']] if env.get('LD_LIBRARY_PATH') else []))
+if not Path('/usr/share/nvidia/nvoptix.bin').is_file():
+    for _cand in ('/usr/lib64-nvidia/nvoptix.bin', '/usr/local/nvidia/nvoptix.bin'):
+        if Path(_cand).is_file():
+            Path('/usr/share/nvidia').mkdir(parents=True, exist_ok=True)
+            Path('/usr/share/nvidia/nvoptix.bin').symlink_to(_cand)
+            break
 
 shots = spec['shots']
 t_all = time.monotonic()
@@ -151,10 +166,10 @@ for idx, sh in enumerate(shots, start=1):
     done_meta = OUT_DRIVE_DIR / 'shots' / f'{{sid}}.hash'
 
     if done_mp4.is_file() and done_insp.is_file() and done_meta.is_file() and done_meta.read_text().strip() == sh_hash:
-        print(f'[{{idx}}/{{len(shots)}}] ⚡ 跳过已续渲保存镜头: {{sid}}')
+        print(f'[{{idx}}/{{len(shots)}}] ⚡ 跳过已续渲保存镜头: {{sid}}', flush=True)
         continue
 
-    print(f'[{{idx}}/{{len(shots)}}] 🚀 正在渲染 {{sid}} ({{n_f}} 帧)...')
+    print(f'[{{idx}}/{{len(shots)}}] 🚀 正在渲染 {{sid}} ({{n_f}} 帧)...', flush=True)
     t0 = time.monotonic()
     fdir = WORK_WS / 'render_frames' / sid
     fdir.mkdir(parents=True, exist_ok=True)
@@ -180,7 +195,6 @@ for idx, sh in enumerate(shots, start=1):
         '-pix_fmt', 'yuv420p', '-video_track_timescale', str(fps * 1000), str(mp4_p),
     ], check=True, capture_output=True)
 
-    # 立即增量同步单镜产物至 Google Drive（防断线保护！）
     shutil.copy2(mp4_p, done_mp4)
     shutil.copy2(insp_p, done_insp)
     done_meta.write_text(sh_hash, encoding='utf-8')
@@ -192,10 +206,11 @@ for idx, sh in enumerate(shots, start=1):
             shutil.copy2(kp, OUT_DRIVE_DIR / 'frames' / sid / kp.name)
     shutil.rmtree(fdir, ignore_errors=True)
     blend_p.unlink(missing_ok=True)
-    print(f'   ✓ {{sid}} 完成 ({{time.monotonic() - t0:.1f}}s) -> 已实时落盘 Google Drive')
+    print(f'   ✓ {{sid}} 完成 ({{time.monotonic() - t0:.1f}}s)', flush=True)
 
-# 打包汇总结果包供本地一键或自动拉回
-RES_ZIP = DRIVE_ROOT / 'results' / f'colab_results_{{PROJECT_ID}}.zip'
+RES_DIR = (STORAGE_ROOT / 'results') if HAS_DRIVE else Path('/content')
+RES_DIR.mkdir(parents=True, exist_ok=True)
+RES_ZIP = RES_DIR / f'colab_results_{{PROJECT_ID}}.zip'
 report = {{'project_id': PROJECT_ID, 'shots': [{{'shot_id': s['shot_id'], 'shot_hash': s['shot_hash']}} for s in shots]}}
 with zipfile.ZipFile(RES_ZIP, 'w', compression=zipfile.ZIP_DEFLATED) as zf:
     zf.writestr('colab_result_manifest.json', json.dumps(report, indent=2))
@@ -206,8 +221,18 @@ with zipfile.ZipFile(RES_ZIP, 'w', compression=zipfile.ZIP_DEFLATED) as zf:
         for kp in sorted((OUT_DRIVE_DIR / 'frames' / sid).glob('frame_*.png')):
             zf.write(kp, f'frames/{{sid}}/{{kp.name}}')
 
-print(f'🎉 全部 {{len(shots)}} 个镜头渲染完毕 (总耗时 {{time.monotonic() - t_all:.1f}}s)！结果已同步至: {{RES_ZIP}}')
-if AUTO_UNASSIGN:
+if RES_ZIP != Path(f'/content/colab_results_{{PROJECT_ID}}.zip'):
+    shutil.copy2(RES_ZIP, Path(f'/content/colab_results_{{PROJECT_ID}}.zip'))
+
+print(f'🎉 COLAB_RENDER_COMPLETE: 全部 {{len(shots)}} 个镜头渲染完毕 (总耗时 {{time.monotonic() - t_all:.1f}}s) -> {{RES_ZIP}}', flush=True)
+if not HAS_DRIVE:
+    try:
+        from google.colab import files
+        files.download(str(RES_ZIP))
+        time.sleep(20)
+    except Exception as _e:
+        print('提示：可从左侧文件面板下载', RES_ZIP, _e)
+if AUTO_UNASSIGN and HAS_DRIVE:
     print('🛑 正在自动释放 Colab GPU 运行时，立即停止计算单位扣费...')
     from google.colab import runtime
     runtime.unassign()

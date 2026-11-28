@@ -1,0 +1,44 @@
+{
+  "asset_id": "ghibli_veranda_moho",
+  "type": "environment",
+  "version": "1.0.0",
+  "uri": "asset://environments/ghibli_veranda_moho@1.0.0",
+  "file_path": "assets/environments/ghibli_veranda_moho/ghibli_veranda_moho.moho",
+  "format": "moho",
+  "content_sha256": "4c3875fd35d9144e0e5843ffa6a9875cc37bcee62821813db100f3332e2fdfa3",
+  "bounds_m": [
+    16.0,
+    6.0,
+    8.0
+  ],
+  "capabilities": [
+    "moho_stage_2d",
+    "parallax_25d"
+  ],
+  "dependencies": [],
+  "anchors": {
+    "stage_center": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "tags": [
+    "moho",
+    "2d",
+    "stage",
+    "anime_bg",
+    "ghibli_veranda_moho"
+  ],
+  "license": {
+    "type": "CC0-1.0",
+    "commercial_use": true
+  },
+  "provenance": {
+    "source": "moho_rig_builder",
+    "author": "MC-AutoStudio Moho 2D Forge",
+    "evidence_uri": "image://ghibli_veranda_bg.png"
+  }
+}

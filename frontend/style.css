@@ -1,17 +1,17 @@
 :root {
   color-scheme:dark;
-  font-family:Inter,"Microsoft YaHei UI","PingFang SC",system-ui,sans-serif;
+  font-family:Inter,"SF Pro Display","Microsoft YaHei UI","PingFang SC",system-ui,sans-serif;
   font-size:16px;
-  background:#0b1116;
-  color:#f0f5f4;
-  --bg:#0b1116;
-  --panel:#131d23;
-  --panel-raised:#19252c;
-  --line:#2a3840;
-  --muted:#9baeb6;
-  --lime:#c9f27b;
-  --teal:#89d9ce;
-  --danger:#ff9c9c;
+  background:#08090a;
+  color:#f7f8f8;
+  --bg:#08090a;
+  --panel:#101114;
+  --panel-raised:#16181d;
+  --line:rgba(255,255,255,0.08);
+  --muted:#8a8f98;
+  --lime:#818cf8;
+  --teal:#a5b4fc;
+  --danger:#f87171;
   --ease:cubic-bezier(.23,1,.32,1)
 }
 
@@ -27,7 +27,7 @@
 body {
   margin:0;
   min-width:320px;
-  background:radial-gradient(circle at 80% 0,#1a302c 0,transparent 30rem),var(--bg)
+  background:radial-gradient(ellipse 80% 45% at 50% -15%,rgba(94,106,210,0.14),transparent 70%),var(--bg)
 }
 
 button,input,select,textarea {
@@ -82,18 +82,18 @@ small {
 
 textarea,input,select {
   width:100%;
-  color:#eef4f2;
-  background:#0d161b;
-  border:1px solid var(--line);
-  border-radius:12px;
-  padding:.8rem .9rem;
+  color:#f7f8f8;
+  background:#0c0d10;
+  border:1px solid rgba(255,255,255,0.09);
+  border-radius:8px;
+  padding:.72rem .85rem;
   outline:none;
-  transition:border-color .16s ease,box-shadow .16s ease
+  transition:border-color .15s ease,box-shadow .15s ease
 }
 
 textarea:focus,input:focus,select:focus {
-  border-color:var(--lime);
-  box-shadow:0 0 0 3px #c9f27b22
+  border-color:#5e6ad2;
+  box-shadow:0 0 0 3px rgba(94,106,210,0.22)
 }
 
 textarea {
@@ -184,12 +184,12 @@ button:focus-visible,a:focus-visible {
 }
 
 .brand-mark span {
-  background:var(--lime);
+  background:#5e6ad2;
   border-radius:2px
 }
 
 .brand-mark span:nth-child(2),.brand-mark span:nth-child(3) {
-  background:#77bfae
+  background:#818cf8
 }
 
 .top-actions {
@@ -593,25 +593,29 @@ to {
 }
 
 .button-primary {
-  color:#18220d;
-  background:var(--lime);
-  box-shadow:0 9px 22px #c9f27b18
+  color:#ffffff;
+  background:#5e6ad2;
+  border-color:rgba(255,255,255,0.14);
+  box-shadow:0 1px 2px rgba(0,0,0,0.45),inset 0 1px 0 rgba(255,255,255,0.18)
 }
 
 .button-primary:hover:not(:disabled) {
-  background:#ddffa3;
-  box-shadow:0 10px 28px #c9f27b2e
+  background:#6e79de;
+  border-color:rgba(255,255,255,0.24);
+  box-shadow:0 4px 16px rgba(94,106,210,0.36),inset 0 1px 0 rgba(255,255,255,0.22)
 }
 
 .button-quiet {
-  color:#e5efeb;
-  background:#1c292e;
-  border-color:#3a4b51
+  color:#e2e4e9;
+  background:#16181d;
+  border-color:rgba(255,255,255,0.09);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,0.04)
 }
 
 .button-quiet:hover:not(:disabled) {
-  background:#2b3c42;
-  border-color:#6a8886
+  background:#1f2229;
+  border-color:rgba(255,255,255,0.18);
+  color:#ffffff
 }
 
 .button-wide {

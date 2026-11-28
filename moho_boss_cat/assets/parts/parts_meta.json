@@ -1,0 +1,97 @@
+{
+  "parts": {
+    "torso": {
+      "file": "torso.png",
+      "width": 342,
+      "height": 382
+    },
+    "head_ref": {
+      "file": "head_ref.png",
+      "width": 330,
+      "height": 268
+    },
+    "ear_R": {
+      "file": "ear_R.png",
+      "width": 139,
+      "height": 143
+    },
+    "ear_L": {
+      "file": "ear_L.png",
+      "width": 141,
+      "height": 150
+    },
+    "arm_R": {
+      "file": "arm_R.png",
+      "width": 177,
+      "height": 332
+    },
+    "arm_L": {
+      "file": "arm_L.png",
+      "width": 176,
+      "height": 323
+    },
+    "leg_R": {
+      "file": "leg_R.png",
+      "width": 188,
+      "height": 309
+    },
+    "leg_L": {
+      "file": "leg_L.png",
+      "width": 189,
+      "height": 308
+    },
+    "tail": {
+      "file": "tail.png",
+      "width": 424,
+      "height": 116
+    },
+    "face_glare": {
+      "file": "face_glare.png",
+      "width": 460,
+      "height": 460
+    },
+    "face_blink": {
+      "file": "face_blink.png",
+      "width": 460,
+      "height": 460
+    },
+    "face_talk": {
+      "file": "face_talk.png",
+      "width": 460,
+      "height": 460
+    },
+    "face_roar": {
+      "file": "face_roar.png",
+      "width": 460,
+      "height": 460
+    },
+    "face_shock": {
+      "file": "face_shock.png",
+      "width": 460,
+      "height": 460
+    },
+    "face_food_love": {
+      "file": "face_food_love.png",
+      "width": 460,
+      "height": 460
+    },
+    "grilled_fish": {
+      "file": "grilled_fish.png",
+      "width": 988,
+      "height": 495
+    },
+    "ghibli_veranda_bg": {
+      "file": "ghibli_veranda_bg.png",
+      "width": 1920,
+      "height": 1080
+    }
+  },
+  "faces": [
+    "face_glare",
+    "face_blink",
+    "face_talk",
+    "face_roar",
+    "face_shock",
+    "face_food_love"
+  ]
+}

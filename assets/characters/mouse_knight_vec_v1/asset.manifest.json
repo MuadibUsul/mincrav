@@ -1,0 +1,77 @@
+{
+  "asset_id": "mouse_knight_vec_v1",
+  "type": "character",
+  "version": "1.0.0",
+  "uri": "asset://characters/mouse_knight_vec_v1@1.0.0",
+  "file_path": "assets/characters/mouse_knight_vec_v1/mouse_knight_vec_v1.moho",
+  "format": "moho",
+  "content_sha256": "1ac79768f43e405d242145d09abd759c1fc0163a5af1ba2fb251ef848a5b3bd7",
+  "rig_profile": "moho_vector_biped_v1",
+  "archetype": "vector_mouse_2d",
+  "bounds_m": [
+    0.24,
+    0.35,
+    0.42
+  ],
+  "capabilities": [
+    "moho_rig_2d",
+    "moho_native_vector",
+    "moho_masked_eyes",
+    "moho_bone_dynamics",
+    "viseme_mouth_switch",
+    "articulated_limbs"
+  ],
+  "dependencies": [],
+  "anchors": {
+    "head": {
+      "bone": "head",
+      "position": [
+        0.0,
+        0.0,
+        0.3276
+      ]
+    },
+    "bones": {
+      "names": [
+        "root",
+        "pelvis",
+        "torso_lower",
+        "torso_upper",
+        "neck",
+        "head",
+        "ear_L",
+        "ear_R",
+        "arm_L",
+        "forearm_L",
+        "arm_R",
+        "forearm_R",
+        "leg_L",
+        "shin_L",
+        "leg_R",
+        "shin_R",
+        "tail_1",
+        "tail_2",
+        "tail_3",
+        "cloak_1",
+        "cloak_2"
+      ]
+    }
+  },
+  "tags": [
+    "moho",
+    "2d",
+    "vector",
+    "moho_vector_biped_v1",
+    "vector_mouse_2d",
+    "mouse_knight_vec_v1"
+  ],
+  "license": {
+    "type": "CC0-1.0",
+    "commercial_use": true
+  },
+  "provenance": {
+    "source": "mc_autostudio_moho_vector_rig_templates",
+    "author": "MC-AutoStudio",
+    "evidence_uri": "local://assets/characters/mouse_knight_vec_v1/mouse_knight_vec_v1.moho"
+  }
+}

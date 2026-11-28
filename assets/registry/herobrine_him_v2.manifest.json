@@ -5,13 +5,13 @@
   "uri": "asset://characters/herobrine_him_v2@2.0.0",
   "file_path": "assets/characters/herobrine_him_v2/herobrine_him_v2.blend",
   "format": "blend",
-  "content_sha256": "51d636ef49a29ca1ebd79fa3c26a2c344a42f682c83bff202d1952b43a2f9501",
+  "content_sha256": "e4c99768730d052916a2114c0ae17b78ec9ec58d4c5a1602cb4f77b2de997a8d",
   "rig_profile": "voxel_humanoid_v2",
   "archetype": "mythic_entity",
   "bounds_m": [
-    0.92,
-    0.62,
-    1.88
+    0.88,
+    0.56,
+    1.86
   ],
   "capabilities": [
     "locomotion",
@@ -19,9 +19,7 @@
     "recessed_face_v2",
     "viseme_shapekeys",
     "weapon_sockets",
-    "articulated_hands",
-    "spring_cape",
-    "emissive_eyes"
+    "articulated_hands"
   ],
   "dependencies": [],
   "anchors": {
@@ -61,21 +59,17 @@
   "tags": [
     "herobrine",
     "him",
-    "legend",
-    "boss",
-    "entity",
-    "glowing_eyes",
-    "v2",
-    "expressive",
-    "cape"
+    "white_eyes",
+    "vanilla_clean",
+    "v2"
   ],
   "license": {
     "type": "CC0-1.0",
     "commercial_use": true
   },
   "provenance": {
-    "source": "herobrine_legend_v2_foundry",
+    "source": "baitong_ep01_v2_foundry",
     "author": "Voxel Animation Studio",
-    "evidence_uri": "local://build_herobrine_cast_v2"
+    "evidence_uri": "local://build_baitong_ep01_assets"
   }
 }

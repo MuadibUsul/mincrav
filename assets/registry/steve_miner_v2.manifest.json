@@ -5,13 +5,13 @@
   "uri": "asset://characters/steve_miner_v2@2.0.0",
   "file_path": "assets/characters/steve_miner_v2/steve_miner_v2.blend",
   "format": "blend",
-  "content_sha256": "975af871e04bb0f75bf87350f54ede6ecce6f4492c3ed71d867b23304d020795",
+  "content_sha256": "67040d5319e4ddfb9e335fc362f8c918aec9c5b72314cb0f9e213e917bbc763d",
   "rig_profile": "voxel_humanoid_v2",
-  "archetype": "mail_infantry",
+  "archetype": "explorer_hero",
   "bounds_m": [
-    0.92,
-    0.62,
-    1.88
+    0.88,
+    0.56,
+    1.86
   ],
   "capabilities": [
     "locomotion",
@@ -58,20 +58,18 @@
   },
   "tags": [
     "steve",
-    "miner",
-    "explorer",
-    "protagonist",
-    "hero",
-    "v2",
-    "expressive"
+    "rookie",
+    "player",
+    "vanilla_clean",
+    "v2"
   ],
   "license": {
     "type": "CC0-1.0",
     "commercial_use": true
   },
   "provenance": {
-    "source": "herobrine_legend_v2_foundry",
+    "source": "baitong_ep01_v2_foundry",
     "author": "Voxel Animation Studio",
-    "evidence_uri": "local://build_herobrine_cast_v2"
+    "evidence_uri": "local://build_baitong_ep01_assets"
   }
 }

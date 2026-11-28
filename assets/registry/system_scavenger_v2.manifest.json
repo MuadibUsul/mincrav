@@ -5,9 +5,9 @@
   "uri": "asset://characters/system_scavenger_v2@2.0.0",
   "file_path": "assets/characters/system_scavenger_v2/system_scavenger_v2.blend",
   "format": "blend",
-  "content_sha256": "e89385ada78ae721d861f1f404bcb25ead6b9388b4954271f15744f8edd54807",
+  "content_sha256": "8f3fd337753adb3428fe3b80321ddac6f7969cfbad2c984cef13db2d1354d089",
   "rig_profile": "voxel_humanoid_v2",
-  "archetype": "civilian_cloth",
+  "archetype": "mythic_entity",
   "bounds_m": [
     0.88,
     0.56,

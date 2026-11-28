@@ -1,0 +1,61 @@
+{
+  "asset_id": "mouse_knight_kitchen_moho",
+  "type": "character",
+  "version": "1.0.0",
+  "uri": "asset://characters/mouse_knight_kitchen_moho@1.0.0",
+  "file_path": "assets/characters/mouse_knight_kitchen_moho/mouse_knight_kitchen_moho.moho",
+  "format": "moho",
+  "content_sha256": "f65cb7bd854f99fe6aa42854110c449b565c560f2c927f1923b1de1ed41df83a",
+  "rig_profile": "moho_rig_2d",
+  "archetype": "mouse_knight_2d",
+  "bounds_m": [
+    0.9,
+    0.35,
+    1.65
+  ],
+  "capabilities": [
+    "moho_rig_2d",
+    "locomotion",
+    "moho_switch_layers"
+  ],
+  "dependencies": [],
+  "anchors": {
+    "head": {
+      "bone": "head",
+      "position": [
+        0.0,
+        0.0,
+        1.35
+      ]
+    },
+    "moho_bones": {
+      "layers": []
+    },
+    "face_states": {
+      "options": [
+        "pose_idle",
+        "pose_45",
+        "pose_command",
+        "pose_leap",
+        "pose_chill",
+        "pose_panic"
+      ]
+    }
+  },
+  "tags": [
+    "moho",
+    "2d",
+    "imported_rig",
+    "mouse_knight_2d",
+    "mouse_knight_kitchen_moho"
+  ],
+  "license": {
+    "type": "CC0-1.0",
+    "commercial_use": true
+  },
+  "provenance": {
+    "source": "moho_import_rig",
+    "author": "User Moho Pro Project",
+    "evidence_uri": "moho://mouse_knight_kitchen_moho.moho"
+  }
+}

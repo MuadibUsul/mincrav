@@ -5,9 +5,9 @@
   "uri": "asset://characters/entity_000_v2@2.0.0",
   "file_path": "assets/characters/entity_000_v2/entity_000_v2.blend",
   "format": "blend",
-  "content_sha256": "5ee6bea288602a521d2eefdd717f2b46b03c54d9c618142c90470cf3630a36f6",
+  "content_sha256": "c21ff5e16293ff64fdd41a24d35a5843696c2e1f33f445ed25215356d7485bd3",
   "rig_profile": "voxel_humanoid_v2",
-  "archetype": "civilian_cloth",
+  "archetype": "explorer_hero",
   "bounds_m": [
     0.88,
     0.56,
